@@ -1,0 +1,30 @@
+[
+  {
+    "name": "image",
+    "filePath": "/UT/dataset/image-downloader/index.js",
+    "start": {
+      "line": 4,
+      "column": 23,
+      "index": 96
+    },
+    "end": {
+      "line": 29,
+      "column": 1,
+      "index": 796
+    }
+  },
+  {
+    "name": "TimeoutError",
+    "filePath": "/UT/dataset/image-downloader/lib/TimeoutError.js",
+    "start": {
+      "line": 1,
+      "column": 0,
+      "index": 0
+    },
+    "end": {
+      "line": 5,
+      "column": 1,
+      "index": 85
+    }
+  }
+]

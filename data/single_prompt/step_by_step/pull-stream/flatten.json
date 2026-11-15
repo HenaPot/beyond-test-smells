@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "flatten",
+  "tp_access_path": "pull-stream.flatten",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.flatten` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction flatten () {\n  return function (read) {\n    var _read\n    return function (abort, cb) {\n      if (abort) { //abort the current stream, and then stream of streams.\n        _read ? _read(abort, function(err) {\n          read(err || abort, cb)\n        }) : read(abort, cb)\n      }\n      else if(_read) nextChunk()\n      else nextStream()\n\n      function nextChunk () {\n        _read(null, function (err, data) {\n          if (err) {\n            if (err === true) nextStream()\n            else read(true, function(abortErr) {\n              // TODO: what do we do with the abortErr?\n              cb(err)\n            })\n          }\n          else cb(null, data)\n        })\n      }\n      function nextStream () {\n        _read = null\n        read(null, function (end, stream) {\n          if(end)\n            return cb(end)\n          if(stream && 'object' === typeof stream)\n            stream = values(stream)\n          else if ('function' !== typeof stream)\n            stream = once(stream)\n          _read = stream\n          nextChunk()\n        })\n      }\n    }\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 383,
+    "completion_tokens": 1123,
+    "total_tokens": 1506,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 383
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:22:23+00:00",
+  "response": {
+    "id": "01a1921fa293b4736b2b2866d53aafa8",
+    "object": "chat.completion",
+    "created": 1793452909,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `flatten` function step by step before writing the tests:\n\nUnderstanding the function:\n1. Purpose: `flatten` takes a stream of streams and flattens it into a single stream of values.\n2. Behavior:\n   - It handles nested streams by reading each stream sequentially\n   - When one inner stream ends (returns `true`), it moves to the next one\n   - It properly handles abort signals by propagating them to both current stream and parent stream\n   - It can handle different stream representations (pull-streams, iterables, single values via `once`)\n3. Important cases to test:\n   - Basic flattening of multiple streams\n   - Empty streams handling\n   - Error propagation\n   - Abort signal handling\n   - Mixed stream types (pull-streams, arrays, single values)\n   - End of stream handling\n\nEdge cases:\n1. Stream of empty streams\n2. Abort during stream reading\n3. Non-stream values in the stream\n4. Error in inner stream\n5. Immediate end of parent stream\n6. Mixed valid and invalid streams\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { flatten } = pull_stream;\nconst { values, once, drain, collect } = pull_stream;\n\ndescribe('pull-stream.flatten', function() {\n  it('should flatten a stream of streams', function(done) {\n    const streams = [\n      values([1, 2]),\n      values([3, 4]),\n      values([5, 6])\n    ];\n\n    pull_stream(\n      values(streams),\n      flatten(),\n      collect(function(err, result) {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1, 2, 3, 4, 5, 6]);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty streams', function(done) {\n    pull_stream(\n      values([values([]), values([1]), values([]), values([2])]),\n      flatten(),\n      collect(function(err, result) {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1, 2]);\n        done();\n      })\n    );\n  });\n\n  it('should handle mixed stream types', function(done) {\n    pull_stream(\n      values([\n        values([1, 2]),\n        [3, 4], // array as stream\n        5,      // single value\n        values([6])\n      ]),\n      flatten(),\n      collect(function(err, result) {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1, 2, 3, 4, 5, 6]);\n        done();\n      })\n    );\n  });\n\n  it('should propagate errors from inner streams', function(done) {\n    const error = new Error('test error');\n    const errorStream = function() {\n      return function(abort, cb) {\n        cb(error);\n      };\n    };\n\n    pull_stream(\n      values([values([1]), errorStream(), values([2])]),\n      flatten(),\n      collect(function(err, result) {\n        assert.strictEqual(err, error);\n        done();\n      })\n    );\n  });\n\n  it('should handle immediate abort', function(done) {\n    const abortError = new Error('abort');\n    let aborted = false;\n\n    const source = function(abort, cb) {\n      if (abort) {\n        aborted = true;\n        return cb(abort);\n      }\n      cb(null, values([1, 2]));\n    };\n\n    const flattened = flatten()(source);\n\n    flattened(abortError, function(err) {\n      assert.strictEqual(err, abortError);\n      assert(aborted, 'source should have been aborted');\n      done();\n    });\n  });\n\n  it('should handle abort during stream processing', function(done) {\n    let innerAborted = false;\n    let outerAborted = false;\n    const abortError = new Error('abort');\n\n    const inner = function(abort, cb) {\n      if (abort) {\n        innerAborted = true;\n        return cb(abort);\n      }\n      cb(null, 1); // emit one value\n    };\n\n    const outer = function(abort, cb) {\n      if (abort) {\n        outerAborted = true;\n        return cb(abort);\n      }\n      cb(null, inner);\n    };\n\n    const flattened = flatten()(outer);\n\n    // First read to start the stream\n    flattened(null, function(err, data) {\n      assert.ifError(err);\n      assert.strictEqual(data, 1);\n\n      // Then abort\n      flattened(abortError, function(err) {\n        assert.strictEqual(err, abortError);\n        assert(innerAborted, 'inner stream should be aborted');\n        assert(outerAborted, 'outer stream should be aborted');\n        done();\n      });\n    });\n  });\n\n  it('should handle immediate end of parent stream', function(done) {\n    pull_stream(\n      values([]), // empty parent stream\n      flatten(),\n      collect(function(err, result) {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, []);\n        done();\n      })\n    );\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 383,
+      "completion_tokens": 1123,
+      "total_tokens": 1506,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 383
+    },
+    "system_fingerprint": ""
+  }
+}

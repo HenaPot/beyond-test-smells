@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dirty",
+  "target": "get",
+  "tp_access_path": "dirty.Dirty.prototype.get",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.get` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nget(key) {\n    return this._data.get(key);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 92,
+    "completion_tokens": 516,
+    "total_tokens": 608,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 92
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:47:32+00:00",
+  "response": {
+    "id": "01a191ffec6bf49ed0097c739365c294",
+    "object": "chat.completion",
+    "created": 1793450831,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `dirty.Dirty.prototype.get` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst Dirty = require('dirty');\n\ndescribe('Dirty', function() {\n  describe('#get()', function() {\n    it('should return undefined for non-existent key', function() {\n      const db = new Dirty();\n      const result = db.get('nonexistent');\n      assert.strictEqual(result, undefined);\n    });\n\n    it('should return the correct value for an existing key', function() {\n      const db = new Dirty();\n      const testKey = 'testKey';\n      const testValue = 'testValue';\n      \n      // Manually set the data since we're testing get() in isolation\n      db._data = new Map();\n      db._data.set(testKey, testValue);\n      \n      const result = db.get(testKey);\n      assert.strictEqual(result, testValue);\n    });\n\n    it('should return the most recent value when key is overwritten', function() {\n      const db = new Dirty();\n      const testKey = 'testKey';\n      const value1 = 'value1';\n      const value2 = 'value2';\n      \n      db._data = new Map();\n      db._data.set(testKey, value1);\n      db._data.set(testKey, value2);\n      \n      const result = db.get(testKey);\n      assert.strictEqual(result, value2);\n    });\n\n    it('should handle different key types correctly', function() {\n      const db = new Dirty();\n      const testKey = 123;\n      const testValue = 'numeric key';\n      \n      db._data = new Map();\n      db._data.set(testKey, testValue);\n      \n      const result = db.get(testKey);\n      assert.strictEqual(result, testValue);\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. The basic case of getting a non-existent key (should return undefined)\n2. Getting an existing key (should return the correct value)\n3. The case where a key is overwritten (should return the latest value)\n4. Different key types (in this case, a numeric key)\n\nNote that we're directly manipulating `_data` in the tests since we're testing `get()` in isolation. In a real-world scenario, you might want to test the complete flow using the public API (set followed by get), but this approach allows us to specifically test the get functionality."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 92,
+      "completion_tokens": 516,
+      "total_tokens": 608,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 92
+    },
+    "system_fingerprint": ""
+  }
+}

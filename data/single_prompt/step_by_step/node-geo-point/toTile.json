@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "toTile",
+  "tp_access_path": "geo-point.GeoPoint.toTile",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.toTile` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ntoTile(coordinate, zoom) {\n        // retrieved from: https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames#ECMAScript_.28JavaScript.2FActionScript.2C_etc..29\n        const x = Math.floor((coordinate.longitude + 180) / 360 * Math.pow(2, zoom));\n        const y = Math.floor((1 - Math.log(Math.tan(coordinate.latitude * Math.PI / 180) + 1 / Math.cos(coordinate.latitude * Math.PI / 180)) / Math.PI) / 2 * Math.pow(2, zoom));\n        return { x, y };\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 268,
+    "completion_tokens": 1040,
+    "total_tokens": 1308,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 268
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:06:10+00:00",
+  "response": {
+    "id": "01a19210c56bcaeb127e34ab2ca24edd",
+    "object": "chat.completion",
+    "created": 1793451935,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me break down the analysis first:\n\n1. **Function Purpose**: Converts geographic coordinates (latitude/longitude) to tile coordinates (x/y) at a given zoom level for map tile systems like OpenStreetMap.\n\n2. **Key Inputs**:\n   - `coordinate`: Object with `latitude` and `longitude` properties\n   - `zoom`: Integer zoom level (0-20 is typical for most mapping systems)\n\n3. **Important Test Cases**:\n   - Basic conversion (known values from OSM examples)\n   - Edge coordinates (0,0; max lat/lon)\n   - Different zoom levels\n   - Invalid inputs (non-numbers, out of range values)\n   - Boundary conditions (latitude near ±90°)\n\n4. **Expected Behavior**:\n   - Should return object with integer x,y properties\n   - Should handle valid ranges (-180 to 180 longitude, -85 to 85 latitude)\n   - Should throw on invalid inputs\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\nconst GeoPoint = geo_point.GeoPoint;\n\ndescribe('GeoPoint.toTile', function() {\n    // Test known values from OSM examples\n    it('should convert coordinates to correct tile at zoom 0', function() {\n        const gp = new GeoPoint(0, 0);\n        const tile = gp.toTile(0);\n        assert.deepStrictEqual(tile, { x: 0, y: 0 });\n    });\n\n    it('should convert coordinates to correct tile at zoom 1', function() {\n        const gp = new GeoPoint(0, 0);\n        const tile = gp.toTile(1);\n        assert.deepStrictEqual(tile, { x: 1, y: 1 });\n    });\n\n    it('should handle coordinates near the international date line', function() {\n        const gp = new GeoPoint(0, 179.999);\n        const tile = gp.toTile(1);\n        assert.deepStrictEqual(tile, { x: 1, y: 1 });\n    });\n\n    it('should handle coordinates near the north pole', function() {\n        const gp = new GeoPoint(85.0511, 0); // Max valid latitude\n        const tile = gp.toTile(1);\n        assert.deepStrictEqual(tile, { x: 1, y: 0 });\n    });\n\n    it('should handle coordinates near the south pole', function() {\n        const gp = new GeoPoint(-85.0511, 0); // Min valid latitude\n        const tile = gp.toTile(1);\n        assert.deepStrictEqual(tile, { x: 1, y: 1 });\n    });\n\n    it('should return different tiles for different zoom levels', function() {\n        const gp = new GeoPoint(51.5, 0);\n        const tile1 = gp.toTile(10);\n        const tile2 = gp.toTile(11);\n        assert.notDeepStrictEqual(tile1, tile2);\n    });\n\n    // Error cases\n    it('should throw on invalid coordinate (non-number)', function() {\n        const gp = new GeoPoint(0, 0);\n        assert.throws(() => gp.toTile('invalid'), TypeError);\n    });\n\n    it('should throw on invalid coordinate (out of range)', function() {\n        const gp = new GeoPoint(91, 0); // Invalid latitude\n        assert.throws(() => gp.toTile(1), RangeError);\n    });\n\n    it('should throw on negative zoom level', function() {\n        const gp = new GeoPoint(0, 0);\n        assert.throws(() => gp.toTile(-1), RangeError);\n    });\n\n    it('should throw on non-integer zoom level', function() {\n        const gp = new GeoPoint(0, 0);\n        assert.throws(() => gp.toTile(1.5), TypeError);\n    });\n\n    // Boundary conditions\n    it('should handle coordinates exactly at tile boundaries', function() {\n        const gp = new GeoPoint(0, 180);\n        const tile = gp.toTile(1);\n        assert.deepStrictEqual(tile, { x: 2, y: 1 });\n    });\n\n    it('should handle max valid latitude', function() {\n        const gp = new GeoPoint(85.0511, 0);\n        const tile = gp.toTile(0);\n        assert.deepStrictEqual(tile, { x: 0, y: 0 });\n    });\n});\n```\n\nThe tests cover:\n1. Basic functionality with known values\n2. Edge cases (poles, date line)\n3. Different zoom levels\n4. Invalid inputs\n5. Boundary conditions\n6. Error cases\n\nEach test is isolated and focuses on one specific aspect of the function's behavior. The assertions use `deepStrictEqual` for object comparison and `throws` for error cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 268,
+      "completion_tokens": 1040,
+      "total_tokens": 1308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 268
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "find",
+  "tp_access_path": "pull-stream.find",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.find` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction find (test, cb) {\n  var ended = false\n  if(!cb)\n    cb = test, test = id\n  else\n    test = prop(test) || id\n\n  return drain(function (data) {\n    if(test(data)) {\n      ended = true\n      cb(null, data)\n    return false\n    }\n  }, function (err) {\n    if(ended) return //already called back\n    cb(err === true ? null : err, null)\n  })\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 224,
+    "completion_tokens": 997,
+    "total_tokens": 1221,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 224
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:21:14+00:00",
+  "response": {
+    "id": "01a1921ea32941829b0e8ead2a69fa44",
+    "object": "chat.completion",
+    "created": 1793452843,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.find` function first and determine what needs to be tested.\n\n**Function Analysis:**\n1. Purpose: Finds the first item in a pull-stream that matches a test function or property value.\n2. Parameters:\n   - `test`: Can be either a function or a property name. If omitted, the first truthy item is returned.\n   - `cb`: Callback that receives (err, foundItem). If not provided, `test` is used as the callback.\n3. Behavior:\n   - Stops the stream when a match is found (returns false to drain)\n   - Calls callback with (null, foundItem) when found\n   - Calls callback with (err, null) if stream ends without finding anything\n   - Handles the case where stream ends with `err === true` (common pull-stream end signal)\n4. Edge Cases:\n   - No matching item found\n   - Test is a property name vs function\n   - Callback vs no callback provided\n   - Stream ends with error\n   - Stream ends normally (err === true)\n\n**Test Coverage Needed:**\n1. Finds item using test function\n2. Finds item using property name\n3. Returns first truthy item when no test provided\n4. Handles callback as first argument\n5. Handles stream end without match\n6. Handles stream error\n7. Stops stream after finding match\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull = require('pull-stream');\nconst find = require('pull-stream').find;\n\ndescribe('pull-stream find', function() {\n  it('should find item using test function', function(done) {\n    pull(\n      pull.values([1, 2, 3, 4]),\n      find(function(x) { return x > 2; }, function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, 3);\n        done();\n      })\n    );\n  });\n\n  it('should find item using property name', function(done) {\n    pull(\n      pull.values([{a:1}, {a:2}, {a:3}]),\n      find('a', function(err, result) {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, {a:1});\n        done();\n      })\n    );\n  });\n\n  it('should return first truthy item when no test provided', function(done) {\n    pull(\n      pull.values([null, false, 0, 'found', 'another']),\n      find(function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, 'found');\n        done();\n      })\n    );\n  });\n\n  it('should handle callback as first argument', function(done) {\n    pull(\n      pull.values([false, true, false]),\n      find(function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, true);\n        done();\n      })\n    );\n  });\n\n  it('should handle stream end without match', function(done) {\n    pull(\n      pull.values([1, 2, 3]),\n      find(function(x) { return x > 5; }, function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, null);\n        done();\n      })\n    );\n  });\n\n  it('should handle stream error', function(done) {\n    const testError = new Error('test error');\n    pull(\n      pull.values([1, 2, 3]),\n      pull.asyncMap(function(x, cb) {\n        if (x === 3) return cb(testError);\n        cb(null, x);\n      }),\n      find(function(x) { return x > 1; }, function(err, result) {\n        assert.strictEqual(err, testError);\n        assert.strictEqual(result, null);\n        done();\n      })\n    );\n  });\n\n  it('should stop stream after finding match', function(done) {\n    let count = 0;\n    pull(\n      pull.values([1, 2, 3, 4]),\n      pull.through(function(x) { count++; }),\n      find(function(x) { return x === 2; }, function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, 2);\n        assert.strictEqual(count, 2); // Should stop after 2\n        done();\n      })\n    );\n  });\n\n  it('should handle stream ending with true (pull-stream end signal)', function(done) {\n    pull(\n      pull.values([]),\n      find(function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, null);\n        done();\n      })\n    );\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 224,
+      "completion_tokens": 997,
+      "total_tokens": 1221,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 224
+    },
+    "system_fingerprint": ""
+  }
+}

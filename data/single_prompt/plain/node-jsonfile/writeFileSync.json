@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-jsonfile",
+  "target": "writeFileSync",
+  "tp_access_path": "jsonfile.writeFileSync",
+  "package": "jsonfile",
+  "prompt": "Write unit tests for the function `jsonfile.writeFileSync` from the npm package `jsonfile`.\nLoad the package with: const jsonfile = require('jsonfile');\n\nHere is the function's code:\n```js\nfunction writeFileSync (file, obj, options = {}) {\n  const fs = options.fs || _fs\n\n  const str = stringify(obj, options)\n  // not sure if fs.writeFileSync returns anything, but just in case\n  return fs.writeFileSync(file, str, options)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 143,
+    "completion_tokens": 857,
+    "total_tokens": 1000,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 143
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:09:55+00:00",
+  "response": {
+    "id": "01a19214403e05a69c549694f29c563b",
+    "object": "chat.completion",
+    "created": 1793452163,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for `jsonfile.writeFileSync` using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst jsonfile = require('jsonfile');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('jsonfile.writeFileSync', () => {\n  const testFile = path.join(__dirname, 'test.json');\n  const testFile2 = path.join(__dirname, 'test2.json');\n  const mockFs = {\n    writeFileSync: (file, data, options) => {\n      mockFs.lastWrite = { file, data, options };\n    }\n  };\n\n  beforeEach(() => {\n    // Clean up any existing test files\n    try { fs.unlinkSync(testFile); } catch (e) {}\n    try { fs.unlinkSync(testFile2); } catch (e) {}\n  });\n\n  afterEach(() => {\n    // Clean up after tests\n    try { fs.unlinkSync(testFile); } catch (e) {}\n    try { fs.unlinkSync(testFile2); } catch (e) {}\n  });\n\n  it('should write JSON to file synchronously', () => {\n    const testObj = { foo: 'bar' };\n    const result = jsonfile.writeFileSync(testFile, testObj);\n\n    // Verify file exists and has correct content\n    const fileContent = fs.readFileSync(testFile, 'utf8');\n    assert.strictEqual(fileContent, JSON.stringify(testObj));\n  });\n\n  it('should accept options parameter', () => {\n    const testObj = { foo: 'bar' };\n    const options = { spaces: 2 };\n    jsonfile.writeFileSync(testFile, testObj, options);\n\n    // Verify file was written with pretty printing\n    const fileContent = fs.readFileSync(testFile, 'utf8');\n    assert.strictEqual(fileContent, JSON.stringify(testObj, null, 2));\n  });\n\n  it('should use custom fs implementation when provided', () => {\n    const testObj = { foo: 'bar' };\n    const options = { fs: mockFs };\n    jsonfile.writeFileSync(testFile2, testObj, options);\n\n    // Verify mock fs was called with correct parameters\n    assert.deepStrictEqual(mockFs.lastWrite.data, JSON.stringify(testObj));\n    assert.strictEqual(mockFs.lastWrite.file, testFile2);\n    assert.deepStrictEqual(mockFs.lastWrite.options, options);\n  });\n\n  it('should return whatever fs.writeFileSync returns', () => {\n    const mockFsWithReturn = {\n      writeFileSync: () => 'test-return-value'\n    };\n    const testObj = { foo: 'bar' };\n    const result = jsonfile.writeFileSync(testFile, testObj, { fs: mockFsWithReturn });\n\n    assert.strictEqual(result, 'test-return-value');\n  });\n\n  it('should handle ENOENT errors', () => {\n    const invalidPath = '/nonexistent/path/test.json';\n    const testObj = { foo: 'bar' };\n\n    assert.throws(() => {\n      jsonfile.writeFileSync(invalidPath, testObj);\n    }, /ENOENT/);\n  });\n\n  it('should handle JSON.stringify errors', () => {\n    const circularObj = {};\n    circularObj.circular = circularObj;\n\n    assert.throws(() => {\n      jsonfile.writeFileSync(testFile, circularObj);\n    }, /Converting circular structure to JSON/);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality of writing JSON to a file\n2. Proper handling of options (like pretty printing)\n3. Support for custom fs implementations\n4. Return value verification\n5. Error cases (file system errors and JSON stringify errors)\n6. Proper cleanup before and after tests\n\nThe tests use both real file system operations and a mock fs implementation to verify different aspects of the function's behavior. The `beforeEach` and `afterEach` hooks ensure a clean test environment."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 143,
+      "completion_tokens": 857,
+      "total_tokens": 1000,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 143
+    },
+    "system_fingerprint": ""
+  }
+}

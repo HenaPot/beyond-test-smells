@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "toString",
+  "tp_access_path": "geo-point.GeoPoint.prototype.toString",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.prototype.toString` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ntoString() {\n        return `${this.latitude},${this.longitude}`;\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 143,
+    "completion_tokens": 664,
+    "total_tokens": 807,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 143
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:05:06+00:00",
+  "response": {
+    "id": "01a1920ffa15ba7a11b20d668886da6f",
+    "object": "chat.completion",
+    "created": 1793451883,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `toString()` method step by step:\n\n1. **Function Purpose**: \n   - Converts a GeoPoint object to a string representation in \"latitude,longitude\" format\n   - Simply concatenates the two properties with a comma separator\n\n2. **Inputs/Outputs**:\n   - Input: None (uses object's latitude/longitude properties)\n   - Output: String in \"lat,long\" format\n\n3. **Edge Cases to Consider**:\n   - Normal coordinates (positive/negative, decimal places)\n   - Whole number coordinates (no decimal places)\n   - Zero values (0,0)\n   - Very small/large coordinate values\n   - Should work regardless of how the GeoPoint was constructed\n\n4. **Potential Errors**:\n   - The function doesn't explicitly validate the numbers, so it assumes valid lat/long values\n   - If lat/long are undefined/null, it would coerce them to strings (\"undefined,undefined\")\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.prototype.toString', function() {\n    it('should return correct string for positive coordinates', function() {\n        const point = new GeoPoint(40.7128, 74.0060);\n        assert.strictEqual(point.toString(), '40.7128,74.006');\n    });\n\n    it('should return correct string for negative coordinates', function() {\n        const point = new GeoPoint(-33.8688, 151.2093);\n        assert.strictEqual(point.toString(), '-33.8688,151.2093');\n    });\n\n    it('should return correct string for zero coordinates', function() {\n        const point = new GeoPoint(0, 0);\n        assert.strictEqual(point.toString(), '0,0');\n    });\n\n    it('should return correct string for whole number coordinates', function() {\n        const point = new GeoPoint(45, -90);\n        assert.strictEqual(point.toString(), '45,-90');\n    });\n\n    it('should return correct string for very precise coordinates', function() {\n        const point = new GeoPoint(12.3456789, -98.7654321);\n        assert.strictEqual(point.toString(), '12.3456789,-98.7654321');\n    });\n\n    it('should handle very large coordinate values', function() {\n        const point = new GeoPoint(179.999999, 89.999999);\n        assert.strictEqual(point.toString(), '179.999999,89.999999');\n    });\n\n    // Note: The following test shows current behavior, but may not be desired\n    it('should handle undefined coordinates by coercion', function() {\n        const point = new GeoPoint();\n        assert.strictEqual(point.toString(), 'undefined,undefined');\n    });\n});\n```\n\nNote: The last test shows that the function doesn't validate inputs and will coerce undefined values to strings. This might not be the desired behavior in a real application, but it's how the current implementation works. If proper validation is needed, it should be added to the constructor or the toString() method itself."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 143,
+      "completion_tokens": 664,
+      "total_tokens": 807,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 143
+    },
+    "system_fingerprint": ""
+  }
+}

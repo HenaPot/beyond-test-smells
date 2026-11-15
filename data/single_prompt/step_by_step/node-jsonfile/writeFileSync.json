@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-jsonfile",
+  "target": "writeFileSync",
+  "tp_access_path": "jsonfile.writeFileSync",
+  "package": "jsonfile",
+  "prompt": "Write unit tests for the function `jsonfile.writeFileSync` from the npm package `jsonfile`.\nLoad the package with: const jsonfile = require('jsonfile');\n\nHere is the function's code:\n```js\nfunction writeFileSync (file, obj, options = {}) {\n  const fs = options.fs || _fs\n\n  const str = stringify(obj, options)\n  // not sure if fs.writeFileSync returns anything, but just in case\n  return fs.writeFileSync(file, str, options)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 187,
+    "completion_tokens": 1057,
+    "total_tokens": 1244,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 187
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:10:33+00:00",
+  "response": {
+    "id": "01a19214c4b9c3e693d1f4755a553cb0",
+    "object": "chat.completion",
+    "created": 1793452197,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `jsonfile.writeFileSync` function and plan the tests before writing them:\n\n**Function Analysis:**\n1. Purpose: Synchronously writes a JavaScript object to a JSON file\n2. Parameters:\n   - file: Path to the file\n   - obj: JavaScript object to serialize\n   - options: Optional settings (including custom fs implementation)\n3. Key behaviors to test:\n   - Basic object serialization\n   - Options handling (spaces, replacer, etc.)\n   - Custom fs implementation\n   - Error cases (invalid paths, non-serializable objects)\n4. Edge cases:\n   - Empty objects\n   - Circular references\n   - Non-object inputs\n   - Invalid options\n\n**Test Strategy:**\n1. Mock the filesystem to avoid actual file I/O\n2. Test successful writes with different objects\n3. Test options handling (spaces, replacer)\n4. Test error cases\n5. Test custom fs implementation\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst jsonfile = require('jsonfile');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\nconst fs = require('fs');\nconst path = require('path');\nconst sinon = require('sinon');\n\ndescribe('jsonfile.writeFileSync', () => {\n  let mockFs;\n  const testFile = path.join(__dirname, 'test.json');\n\n  beforeEach(() => {\n    // Create a mock filesystem\n    mockFs = {\n      writeFileSync: sinon.stub().returns(undefined)\n    };\n  });\n\n  afterEach(() => {\n    sinon.restore();\n  });\n\n  it('should write a simple object to file', () => {\n    const obj = { name: 'test', value: 42 };\n    const result = jsonfile.writeFileSync(testFile, obj);\n    \n    assert.strictEqual(result, undefined);\n    sinon.assert.calledOnce(fs.writeFileSync);\n    const writtenContent = fs.writeFileSync.firstCall.args[1];\n    assert.strictEqual(writtenContent, JSON.stringify(obj));\n  });\n\n  it('should handle formatting options', () => {\n    const obj = { a: 1, b: 2 };\n    const options = { spaces: 2 };\n    jsonfile.writeFileSync(testFile, obj, options);\n    \n    const writtenContent = fs.writeFileSync.firstCall.args[1];\n    assert.strictEqual(writtenContent, JSON.stringify(obj, null, 2));\n  });\n\n  it('should accept custom fs implementation', () => {\n    const obj = { test: true };\n    const options = { fs: mockFs };\n    const result = jsonfile.writeFileSync(testFile, obj, options);\n    \n    assert.strictEqual(result, undefined);\n    sinon.assert.calledOnce(mockFs.writeFileSync);\n    sinon.assert.notCalled(fs.writeFileSync);\n  });\n\n  it('should throw for circular references', () => {\n    const obj = {};\n    obj.circular = obj;\n    \n    assert.throws(() => {\n      jsonfile.writeFileSync(testFile, obj);\n    }, TypeError);\n  });\n\n  it('should throw for invalid file paths', () => {\n    const invalidPath = '/nonexistent/path/test.json';\n    const obj = { valid: true };\n    \n    assert.throws(() => {\n      jsonfile.writeFileSync(invalidPath, obj);\n    }, Error);\n  });\n\n  it('should handle empty objects', () => {\n    const obj = {};\n    jsonfile.writeFileSync(testFile, obj);\n    \n    const writtenContent = fs.writeFileSync.firstCall.args[1];\n    assert.strictEqual(writtenContent, '{}');\n  });\n\n  it('should handle null values', () => {\n    const obj = { value: null };\n    jsonfile.writeFileSync(testFile, obj);\n    \n    const writtenContent = fs.writeFileSync.firstCall.args[1];\n    assert.strictEqual(writtenContent, JSON.stringify(obj));\n  });\n\n  it('should use replacer function when provided', () => {\n    const obj = { a: 1, b: 2, secret: 'hide-me' };\n    const replacer = (key, value) => key === 'secret' ? undefined : value;\n    const options = { replacer };\n    \n    jsonfile.writeFileSync(testFile, obj, options);\n    const writtenContent = fs.writeFileSync.firstCall.args[1];\n    assert.strictEqual(writtenContent, '{\"a\":1,\"b\":2}');\n  });\n});\n```\n\nKey notes about this test file:\n1. Uses sinon for mocking and spies\n2. Tests both happy paths and error cases\n3. Verifies the stringification behavior\n4. Checks options handling\n5. Tests the custom fs implementation feature\n6. Uses Node's built-in assert for assertions\n7. Follows Mocha's describe/it structure\n\nThe tests cover all the key aspects of the function while avoiding actual file system operations in most cases (except where we specifically want to test filesystem errors)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 187,
+      "completion_tokens": 1057,
+      "total_tokens": 1244,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 187
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "fromLatLngArray",
+  "tp_access_path": "geo-point.GeoPoint.fromLatLngArray",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.fromLatLngArray` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\nfromLatLngArray(array) {\n        return new GeoPoint(array[0], array[1]);\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 641,
+    "total_tokens": 747,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 106
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:59:14+00:00",
+  "response": {
+    "id": "01a1920aa46871c2bac716eb82e6b23f",
+    "object": "chat.completion",
+    "created": 1793451533,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `geo_point.GeoPoint.fromLatLngArray` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.fromLatLngArray', function() {\n    it('should create a GeoPoint from a valid lat-lng array', function() {\n        const testArray = [40.7128, -74.0060]; // New York coordinates\n        const point = geo_point.GeoPoint.fromLatLngArray(testArray);\n        \n        assert.strictEqual(point.lat(), testArray[0]);\n        assert.strictEqual(point.lng(), testArray[1]);\n    });\n\n    it('should create a GeoPoint from an array with zero values', function() {\n        const testArray = [0, 0]; // Null Island coordinates\n        const point = geo_point.GeoPoint.fromLatLngArray(testArray);\n        \n        assert.strictEqual(point.lat(), testArray[0]);\n        assert.strictEqual(point.lng(), testArray[1]);\n    });\n\n    it('should throw an error when array is undefined', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLatLngArray(undefined);\n        }, Error);\n    });\n\n    it('should throw an error when array has only one element', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLatLngArray([40.7128]);\n        }, Error);\n    });\n\n    it('should throw an error when array has more than two elements', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLatLngArray([40.7128, -74.0060, 100]);\n        }, Error);\n    });\n\n    it('should handle negative latitude values', function() {\n        const testArray = [-33.8688, 151.2093]; // Sydney coordinates\n        const point = geo_point.GeoPoint.fromLatLngArray(testArray);\n        \n        assert.strictEqual(point.lat(), testArray[0]);\n        assert.strictEqual(point.lng(), testArray[1]);\n    });\n\n    it('should handle negative longitude values', function() {\n        const testArray = [51.5074, -0.1278]; // London coordinates\n        const point = geo_point.GeoPoint.fromLatLngArray(testArray);\n        \n        assert.strictEqual(point.lat(), testArray[0]);\n        assert.strictEqual(point.lng(), testArray[1]);\n    });\n});\n```\n\nThis test suite includes:\n1. A basic happy path test with valid coordinates\n2. Tests for edge cases (zero values)\n3. Error handling tests for invalid inputs (undefined, insufficient elements, too many elements)\n4. Tests for negative coordinate values\n5. All tests use Node's assert module for verification\n6. Each test is properly isolated and describes one specific behavior\n\nThe tests cover both the normal operation and error cases of the function, following common testing best practices."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 106,
+      "completion_tokens": 641,
+      "total_tokens": 747,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 106
+    },
+    "system_fingerprint": ""
+  }
+}

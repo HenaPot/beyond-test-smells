@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dirty",
+  "target": "size",
+  "tp_access_path": "dirty.Dirty.prototype.size",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.size` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nsize() {\n    return this._data.size;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 90,
+    "completion_tokens": 578,
+    "total_tokens": 668,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 90
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:50:03+00:00",
+  "response": {
+    "id": "01a1920249c5c2facdb4cd958a7318e5",
+    "object": "chat.completion",
+    "created": 1793450986,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `dirty.Dirty.prototype.size` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\n\ndescribe('dirty.Dirty.prototype.size', function() {\n  let db;\n\n  beforeEach(function() {\n    db = dirty(); // Create a new Dirty instance for each test\n  });\n\n  afterEach(function() {\n    db.close(); // Clean up after each test\n  });\n\n  it('should return 0 for an empty database', function() {\n    assert.strictEqual(db.size(), 0);\n  });\n\n  it('should return the correct count after adding items', function() {\n    db.set('key1', 'value1');\n    assert.strictEqual(db.size(), 1);\n    \n    db.set('key2', 'value2');\n    assert.strictEqual(db.size(), 2);\n  });\n\n  it('should return the correct count after removing items', function() {\n    db.set('key1', 'value1');\n    db.set('key2', 'value2');\n    assert.strictEqual(db.size(), 2);\n    \n    db.rm('key1');\n    assert.strictEqual(db.size(), 1);\n    \n    db.rm('key2');\n    assert.strictEqual(db.size(), 0);\n  });\n\n  it('should not decrease size when removing non-existent key', function() {\n    db.set('key1', 'value1');\n    assert.strictEqual(db.size(), 1);\n    \n    db.rm('non-existent');\n    assert.strictEqual(db.size(), 1);\n  });\n\n  it('should update size when overwriting existing key', function() {\n    db.set('key1', 'value1');\n    assert.strictEqual(db.size(), 1);\n    \n    db.set('key1', 'value2'); // Overwrite\n    assert.strictEqual(db.size(), 1);\n  });\n\n  it('should return 0 after clearing the database', function() {\n    db.set('key1', 'value1');\n    db.set('key2', 'value2');\n    assert.strictEqual(db.size(), 2);\n    \n    db.clear();\n    assert.strictEqual(db.size(), 0);\n  });\n});\n```\n\nThis test suite covers:\n1. Initial state (empty database)\n2. Size changes when adding items\n3. Size changes when removing items\n4. Edge case for removing non-existent items\n5. Overwriting existing keys\n6. Clearing the entire database\n\nEach test is isolated with its own fresh Dirty instance created in the `beforeEach` hook and cleaned up in the `afterEach` hook. The tests use strict equality checks (`assert.strictEqual`) to ensure the size matches exactly what we expect."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 90,
+      "completion_tokens": 578,
+      "total_tokens": 668,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 90
+    },
+    "system_fingerprint": ""
+  }
+}

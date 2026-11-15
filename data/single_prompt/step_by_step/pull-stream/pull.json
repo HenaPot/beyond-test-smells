@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "pull",
+  "tp_access_path": "pull-stream",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction pull (a) {\n  var length = arguments.length\n  if (typeof a === 'function' && a.length === 1) {\n    var args = new Array(length)\n    for(var i = 0; i < length; i++)\n      args[i] = arguments[i]\n    return function (read) {\n      if (args == null) {\n        throw new TypeError(\"partial sink should only be called once!\")\n      }\n\n      // Grab the reference after the check, because it's always an array now\n      // (engines like that kind of consistency).\n      var ref = args\n      args = null\n\n      // Prioritize common case of small number of pulls.\n      switch (length) {\n      case 1: return pull(read, ref[0])\n      case 2: return pull(read, ref[0], ref[1])\n      case 3: return pull(read, ref[0], ref[1], ref[2])\n      case 4: return pull(read, ref[0], ref[1], ref[2], ref[3])\n      default:\n        ref.unshift(read)\n        return pull.apply(null, ref)\n      }\n    }\n  }\n\n  var read = a\n\n  if (read && typeof read.source === 'function') {\n    read = read.source\n  }\n\n  for (var i = 1; i < length; i++) {\n    var s = arguments[i]\n    if (typeof s === 'function') {\n      read = s(read)\n    } else if (s && typeof s === 'object') {\n      s.sink(read)\n      read = s.source\n    }\n  }\n\n  return read\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 466,
+    "completion_tokens": 1041,
+    "total_tokens": 1507,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 466
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:29:55+00:00",
+  "response": {
+    "id": "01a192268e6b20f3d96648bb92d489c3",
+    "object": "chat.completion",
+    "created": 1793453363,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull` function step by step to understand what tests we need:\n\n1. **Function Purpose**: This appears to be a stream processing function that:\n   - Can compose stream operations (sources, throughs, sinks)\n   - Handles both function-based and object-based stream operations\n   - Supports currying/partial application\n\n2. **Key Behaviors to Test**:\n   - Basic composition of sources, throughs, and sinks\n   - Partial application behavior (when called with a single function)\n   - Handling of object-based stream operations\n   - Error cases (like calling partial sink twice)\n   - Various argument lengths (optimized via switch statement)\n\n3. **Edge Cases**:\n   - Empty calls\n   - Invalid arguments\n   - Calling partial sinks multiple times\n   - Stream objects vs function streams\n   - Different argument counts (1-4 vs more)\n\n4. **Expected Outputs**:\n   - Should return a composed stream when given multiple arguments\n   - Should return a partial sink when given a single function\n   - Should throw when misused (e.g., calling partial twice)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull = require('pull-stream').pull;\n\ndescribe('pull-stream pull function', function() {\n  describe('basic stream composition', function() {\n    it('should compose source->sink', function() {\n      const source = () => {};\n      const sink = (read) => read;\n      const result = pull(source, sink);\n      assert.strictEqual(typeof result, 'function');\n    });\n\n    it('should compose source->through->sink', function() {\n      const source = () => {};\n      const through = (read) => read;\n      const sink = (read) => read;\n      const result = pull(source, through, sink);\n      assert.strictEqual(typeof result, 'function');\n    });\n\n    it('should handle object streams', function() {\n      const source = () => {};\n      const throughObj = {\n        sink: (read) => {},\n        source: (read) => read\n      };\n      const sink = (read) => read;\n      const result = pull(source, throughObj, sink);\n      assert.strictEqual(typeof result, 'function');\n    });\n  });\n\n  describe('partial application', function() {\n    it('should return a partial sink when given one function', function() {\n      const partial = pull(function() {});\n      assert.strictEqual(typeof partial, 'function');\n      assert.strictEqual(partial.length, 1);\n    });\n\n    it('should throw when partial sink is called twice', function() {\n      const partial = pull(function() {});\n      partial(() => {}); // First call is fine\n      assert.throws(() => {\n        partial(() => {});\n      }, TypeError);\n    });\n\n    it('should work with different argument counts', function() {\n      const testWithCount = (count) => {\n        const funcs = Array(count).fill().map(() => (read) => read);\n        const partial = pull(funcs[0]);\n        for (let i = 1; i < count; i++) {\n          partial = partial(funcs[i]);\n        }\n        const result = partial(() => {});\n        assert.strictEqual(typeof result, 'function');\n      };\n\n      testWithCount(1); // 1 arg\n      testWithCount(2); // 2 args\n      testWithCount(3); // 3 args\n      testWithCount(4); // 4 args\n      testWithCount(5); // 5+ args\n    });\n  });\n\n  describe('error cases', function() {\n    it('should throw with invalid arguments', function() {\n      assert.throws(() => pull(null), TypeError);\n      assert.throws(() => pull(undefined), TypeError);\n      assert.throws(() => pull(123), TypeError);\n    });\n\n    it('should throw with invalid through object', function() {\n      assert.throws(() => pull(() => {}, { invalid: 'object' }), TypeError);\n    });\n  });\n\n  describe('edge cases', function() {\n    it('should handle empty calls', function() {\n      assert.throws(() => pull(), TypeError);\n    });\n\n    it('should handle source property on read function', function() {\n      const source = () => {};\n      source.source = () => {};\n      const sink = (read) => read;\n      const result = pull(source, sink);\n      assert.strictEqual(result, sink(source.source));\n    });\n  });\n});\n```\n\nThis test file covers:\n1. Basic composition cases with different stream types\n2. Partial application behavior and its edge cases\n3. Error handling for invalid inputs\n4. Special cases like source property handling\n5. Different argument counts (testing the switch optimization)\n\nThe tests use Mocha's describe/it structure and Node's assert module as requested. Each test verifies a specific aspect of the function's behavior, including both happy paths and error cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 466,
+      "completion_tokens": 1041,
+      "total_tokens": 1507,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 466
+    },
+    "system_fingerprint": ""
+  }
+}

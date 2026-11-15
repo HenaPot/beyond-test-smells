@@ -1,0 +1,727 @@
+[
+  {
+    "type": "call-dependency",
+    "functions": [
+      {
+        "name": "Async",
+        "filePath": "/UT/dataset/bluebird/src/async.js",
+        "start": {
+          "line": 8,
+          "column": 0,
+          "index": 197
+        },
+        "end": {
+          "line": 19,
+          "column": 1,
+          "index": 556
+        }
+      },
+      {
+        "name": "Queue",
+        "filePath": "/UT/dataset/bluebird/src/queue.js",
+        "start": {
+          "line": 10,
+          "column": 0,
+          "index": 232
+        },
+        "end": {
+          "line": 14,
+          "column": 1,
+          "index": 334
+        }
+      }
+    ],
+    "hasAsyncVariants": true,
+    "callGraph": [
+      "Queue"
+    ]
+  },
+  {
+    "type": "call-dependency",
+    "functions": [
+      {
+        "name": "call_get",
+        "filePath": "/UT/dataset/bluebird/src/call_get.js",
+        "start": {
+          "line": 9,
+          "column": 17,
+          "index": 185
+        },
+        "end": {
+          "line": 123,
+          "column": 1,
+          "index": 4252
+        }
+      },
+      {
+        "name": "bind",
+        "filePath": "/UT/dataset/bluebird/src/bind.js",
+        "start": {
+          "line": 2,
+          "column": 17,
+          "index": 31
+        },
+        "end": {
+          "line": 67,
+          "column": 1,
+          "index": 2011
+        }
+      },
+      {
+        "name": "propertyIsWritable",
+        "filePath": "/UT/dataset/bluebird/src/es5.js",
+        "start": {
+          "line": 16,
+          "column": 28,
+          "index": 450
+        },
+        "end": {
+          "line": 19,
+          "column": 9,
+          "index": 631
+        }
+      },
+      {
+        "name": "filter",
+        "filePath": "/UT/dataset/bluebird/src/filter.js",
+        "start": {
+          "line": 2,
+          "column": 17,
+          "index": 31
+        },
+        "end": {
+          "line": 12,
+          "column": 1,
+          "index": 312
+        }
+      },
+      {
+        "name": "map",
+        "filePath": "/UT/dataset/bluebird/src/map.js",
+        "start": {
+          "line": 2,
+          "column": 17,
+          "index": 31
+        },
+        "end": {
+          "line": 192,
+          "column": 1,
+          "index": 6381
+        }
+      },
+      {
+        "name": "tryCatch",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 26,
+          "column": 0,
+          "index": 678
+        },
+        "end": {
+          "line": 30,
+          "column": 1,
+          "index": 789
+        }
+      },
+      {
+        "name": "inherits",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 34,
+          "column": 15,
+          "index": 912
+        },
+        "end": {
+          "line": 51,
+          "column": 1,
+          "index": 1465
+        }
+      },
+      {
+        "name": "isPrimitive",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 54,
+          "column": 0,
+          "index": 1469
+        },
+        "end": {
+          "line": 58,
+          "column": 1,
+          "index": 1618
+        }
+      },
+      {
+        "name": "isObject",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 60,
+          "column": 0,
+          "index": 1620
+        },
+        "end": {
+          "line": 63,
+          "column": 1,
+          "index": 1746
+        }
+      },
+      {
+        "name": "maybeWrapAsError",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 65,
+          "column": 0,
+          "index": 1748
+        },
+        "end": {
+          "line": 69,
+          "column": 1,
+          "index": 1891
+        }
+      },
+      {
+        "name": "withAppended",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 71,
+          "column": 0,
+          "index": 1893
+        },
+        "end": {
+          "line": 80,
+          "column": 1,
+          "index": 2115
+        }
+      },
+      {
+        "name": "getDataPropertyOrDefault",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 82,
+          "column": 0,
+          "index": 2117
+        },
+        "end": {
+          "line": 94,
+          "column": 1,
+          "index": 2516
+        }
+      },
+      {
+        "name": "notEnumerableProp",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 96,
+          "column": 0,
+          "index": 2518
+        },
+        "end": {
+          "line": 106,
+          "column": 1,
+          "index": 2797
+        }
+      },
+      {
+        "name": "thrower",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 108,
+          "column": 0,
+          "index": 2799
+        },
+        "end": {
+          "line": 110,
+          "column": 1,
+          "index": 2835
+        }
+      },
+      {
+        "name": "isClass",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 179,
+          "column": 0,
+          "index": 4918
+        },
+        "end": {
+          "line": 199,
+          "column": 1,
+          "index": 5607
+        }
+      },
+      {
+        "name": "toFastProperties",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 219,
+          "column": 0,
+          "index": 6087
+        },
+        "end": {
+          "line": 223,
+          "column": 1,
+          "index": 6203
+        }
+      },
+      {
+        "name": "isIdentifier",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 226,
+          "column": 0,
+          "index": 6243
+        },
+        "end": {
+          "line": 228,
+          "column": 1,
+          "index": 6302
+        }
+      },
+      {
+        "name": "filledRange",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 230,
+          "column": 0,
+          "index": 6304
+        },
+        "end": {
+          "line": 236,
+          "column": 1,
+          "index": 6480
+        }
+      },
+      {
+        "name": "isError",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 246,
+          "column": 0,
+          "index": 6618
+        },
+        "end": {
+          "line": 252,
+          "column": 1,
+          "index": 6829
+        }
+      },
+      {
+        "name": "markAsOriginatingFromRejection",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 254,
+          "column": 0,
+          "index": 6831
+        },
+        "end": {
+          "line": 259,
+          "column": 1,
+          "index": 6973
+        }
+      },
+      {
+        "name": "originatesFromRejection",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 261,
+          "column": 0,
+          "index": 6975
+        },
+        "end": {
+          "line": 265,
+          "column": 1,
+          "index": 7161
+        }
+      },
+      {
+        "name": "canAttachTrace",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 267,
+          "column": 0,
+          "index": 7163
+        },
+        "end": {
+          "line": 269,
+          "column": 1,
+          "index": 7260
+        }
+      },
+      {
+        "name": "classString",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 286,
+          "column": 0,
+          "index": 7701
+        },
+        "end": {
+          "line": 288,
+          "column": 1,
+          "index": 7764
+        }
+      },
+      {
+        "name": "copyDescriptors",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 290,
+          "column": 0,
+          "index": 7766
+        },
+        "end": {
+          "line": 300,
+          "column": 1,
+          "index": 8083
+        }
+      },
+      {
+        "name": "env",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 338,
+          "column": 0,
+          "index": 9011
+        },
+        "end": {
+          "line": 340,
+          "column": 1,
+          "index": 9091
+        }
+      },
+      {
+        "name": "getNativePromise",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 342,
+          "column": 0,
+          "index": 9093
+        },
+        "end": {
+          "line": 351,
+          "column": 1,
+          "index": 9370
+        }
+      },
+      {
+        "name": "contextBind",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 354,
+          "column": 0,
+          "index": 9392
+        },
+        "end": {
+          "line": 376,
+          "column": 1,
+          "index": 9923
+        }
+      }
+    ],
+    "hasAsyncVariants": true,
+    "callGraph": [
+      "isIdentifier",
+      "classString",
+      "bind",
+      "propertyIsWritable",
+      "filter",
+      "map",
+      "tryCatch",
+      "inherits",
+      "isPrimitive",
+      "isObject",
+      "maybeWrapAsError",
+      "withAppended",
+      "getDataPropertyOrDefault",
+      "notEnumerableProp",
+      "thrower",
+      "isClass",
+      "toFastProperties",
+      "filledRange",
+      "isError",
+      "markAsOriginatingFromRejection",
+      "originatesFromRejection",
+      "canAttachTrace",
+      "copyDescriptors",
+      "env",
+      "getNativePromise",
+      "contextBind"
+    ]
+  },
+  {
+    "type": "file-cohesion",
+    "file": "/UT/dataset/bluebird/tools/ast_passes.js",
+    "functions": [
+      {
+        "name": "inlineExpansion",
+        "filePath": "/UT/dataset/bluebird/tools/ast_passes.js",
+        "start": {
+          "line": 495,
+          "column": 21,
+          "index": 15586
+        },
+        "end": {
+          "line": 528,
+          "column": 5,
+          "index": 16614
+        }
+      },
+      {
+        "name": "readConstants",
+        "filePath": "/UT/dataset/bluebird/tools/ast_passes.js",
+        "start": {
+          "line": 531,
+          "column": 19,
+          "index": 16679
+        },
+        "end": {
+          "line": 578,
+          "column": 5,
+          "index": 18390
+        }
+      },
+      {
+        "name": "expandConstants",
+        "filePath": "/UT/dataset/bluebird/tools/ast_passes.js",
+        "start": {
+          "line": 581,
+          "column": 21,
+          "index": 18460
+        },
+        "end": {
+          "line": 608,
+          "column": 5,
+          "index": 19274
+        }
+      },
+      {
+        "name": "removeComments",
+        "filePath": "/UT/dataset/bluebird/tools/ast_passes.js",
+        "start": {
+          "line": 610,
+          "column": 20,
+          "index": 19297
+        },
+        "end": {
+          "line": 625,
+          "column": 5,
+          "index": 19885
+        }
+      },
+      {
+        "name": "expandAsserts",
+        "filePath": "/UT/dataset/bluebird/tools/ast_passes.js",
+        "start": {
+          "line": 627,
+          "column": 19,
+          "index": 19907
+        },
+        "end": {
+          "line": 660,
+          "column": 5,
+          "index": 21097
+        }
+      },
+      {
+        "name": "removeAsserts",
+        "filePath": "/UT/dataset/bluebird/tools/ast_passes.js",
+        "start": {
+          "line": 662,
+          "column": 19,
+          "index": 21119
+        },
+        "end": {
+          "line": 702,
+          "column": 5,
+          "index": 22724
+        }
+      },
+      {
+        "name": "asyncConvert",
+        "filePath": "/UT/dataset/bluebird/tools/ast_passes.js",
+        "start": {
+          "line": 704,
+          "column": 18,
+          "index": 22745
+        },
+        "end": {
+          "line": 745,
+          "column": 5,
+          "index": 24264
+        }
+      }
+    ]
+  },
+  {
+    "type": "file-cohesion",
+    "file": "/UT/dataset/bluebird/tools/build.js",
+    "functions": [
+      {
+        "name": "ensureDirectory",
+        "filePath": "/UT/dataset/bluebird/tools/build.js",
+        "start": {
+          "line": 124,
+          "column": 0,
+          "index": 5118
+        },
+        "end": {
+          "line": 129,
+          "column": 1,
+          "index": 5322
+        }
+      },
+      {
+        "name": "build",
+        "filePath": "/UT/dataset/bluebird/tools/build.js",
+        "start": {
+          "line": 270,
+          "column": 0,
+          "index": 11427
+        },
+        "end": {
+          "line": 321,
+          "column": 1,
+          "index": 13901
+        }
+      }
+    ]
+  },
+  {
+    "type": "file-cohesion",
+    "file": "/UT/dataset/bluebird/tools/utils.js",
+    "functions": [
+      {
+        "name": "checkAscii",
+        "filePath": "/UT/dataset/bluebird/tools/utils.js",
+        "start": {
+          "line": 16,
+          "column": 0,
+          "index": 389
+        },
+        "end": {
+          "line": 31,
+          "column": 1,
+          "index": 1159
+        }
+      },
+      {
+        "name": "getLicense",
+        "filePath": "/UT/dataset/bluebird/tools/utils.js",
+        "start": {
+          "line": 34,
+          "column": 0,
+          "index": 1174
+        },
+        "end": {
+          "line": 42,
+          "column": 1,
+          "index": 1522
+        }
+      },
+      {
+        "name": "cursorTo",
+        "filePath": "/UT/dataset/bluebird/tools/utils.js",
+        "start": {
+          "line": 44,
+          "column": 0,
+          "index": 1524
+        },
+        "end": {
+          "line": 47,
+          "column": 1,
+          "index": 1623
+        }
+      },
+      {
+        "name": "clearScreenDown",
+        "filePath": "/UT/dataset/bluebird/tools/utils.js",
+        "start": {
+          "line": 49,
+          "column": 0,
+          "index": 1625
+        },
+        "end": {
+          "line": 52,
+          "column": 1,
+          "index": 1737
+        }
+      },
+      {
+        "name": "run",
+        "filePath": "/UT/dataset/bluebird/tools/utils.js",
+        "start": {
+          "line": 54,
+          "column": 0,
+          "index": 1739
+        },
+        "end": {
+          "line": 84,
+          "column": 1,
+          "index": 2789
+        }
+      },
+      {
+        "name": "parseDeps",
+        "filePath": "/UT/dataset/bluebird/tools/utils.js",
+        "start": {
+          "line": 86,
+          "column": 0,
+          "index": 2791
+        },
+        "end": {
+          "line": 94,
+          "column": 1,
+          "index": 3046
+        }
+      },
+      {
+        "name": "stringToStream",
+        "filePath": "/UT/dataset/bluebird/tools/utils.js",
+        "start": {
+          "line": 199,
+          "column": 0,
+          "index": 5847
+        },
+        "end": {
+          "line": 205,
+          "column": 1,
+          "index": 6035
+        }
+      }
+    ]
+  },
+  {
+    "type": "naming-pattern",
+    "pattern": "verb:set",
+    "functions": [
+      {
+        "name": "settle",
+        "filePath": "/UT/dataset/bluebird/src/settle.js",
+        "start": {
+          "line": 3,
+          "column": 4,
+          "index": 35
+        },
+        "end": {
+          "line": 55,
+          "column": 1,
+          "index": 1610
+        }
+      },
+      {
+        "name": "setReflectHandler",
+        "filePath": "/UT/dataset/bluebird/src/util.js",
+        "start": {
+          "line": 379,
+          "column": 23,
+          "index": 9960
+        },
+        "end": {
+          "line": 381,
+          "column": 5,
+          "index": 10009
+        }
+      }
+    ]
+  }
+]

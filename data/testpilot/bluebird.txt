@@ -1,0 +1,1110 @@
+nohup: ignoring input
+[dotenv@17.2.0] injecting env (2) from .env (tip: ⚙️  override existing env vars with { override: true })
+[15.07.2025 13:24.24.346] [WARN]  Warning: --strictResponses has no effect when not using --responses
+[15.07.2025 13:24.24.348] [LOG]   Using GPT API at https://api.siliconflow.cn/v1/chat/completions
+[15.07.2025 13:24.24.362] [LOG]   Running experiment for bluebird
+[15.07.2025 13:24.24.362] [LOG]   Exploring API
+[15.07.2025 13:24.25.715] [LOG]   Extracting snippets
+[15.07.2025 13:24.26.077] [LOG]   Generating tests
+[15.07.2025 13:24.26.205] [ERROR] (node:77453) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }) will be removed. Use fs.rm(path, { recursive: true }) instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[15.07.2025 13:24.48.602] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorcGq2Xp/report.json'
+[15.07.2025 13:24.48.611] [LOG]   test_0.js (for bluebird at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:25.05.665] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator3vSEYe/report.json'
+[15.07.2025 13:25.05.667] [LOG]   test_1.js (for bluebird at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:25.23.405] [LOG]   test_2.js (for bluebird at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:25.42.643] [LOG]   test_3.js (for bluebird at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:25.58.858] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorHDBioy/report.json'
+[15.07.2025 13:25.58.860] [LOG]   test_4.js (for bluebird.TypeError at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 13:26.17.259] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqxOP18/report.json'
+[15.07.2025 13:26.17.276] [LOG]   test_5.js (for bluebird.TypeError at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 13:26.33.490] [LOG]   test_6.js (for bluebird.TypeError at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 13:26.51.377] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorSZJMFh/report.json'
+[15.07.2025 13:26.51.379] [LOG]   test_7.js (for bluebird.TypeError at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 13:27.03.917] [LOG]   test_8.js (for bluebird.TypeError at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 13:27.18.154] [LOG]   test_9.js (for bluebird.TypeError at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 13:27.41.702] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorEusWBL/report.json'
+[15.07.2025 13:27.41.704] [LOG]   test_10.js (for bluebird.TypeError at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 13:27.58.179] [LOG]   test_11.js (for bluebird.TypeError at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 13:28.13.621] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorafVRMH/report.json'
+[15.07.2025 13:28.13.623] [LOG]   test_12.js (for bluebird.RangeError at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:28.34.925] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator48TeVE/report.json'
+[15.07.2025 13:28.34.928] [LOG]   test_13.js (for bluebird.RangeError at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:28.50.019] [LOG]   test_14.js (for bluebird.RangeError at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:29.04.849] [LOG]   test_15.js (for bluebird.RangeError at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:29.22.125] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoraA3LsE/report.json'
+[15.07.2025 13:29.22.127] [LOG]   test_16.js (for bluebird.CancellationError at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:29.37.621] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator9LMPbd/report.json'
+[15.07.2025 13:29.37.623] [LOG]   test_17.js (for bluebird.CancellationError at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:29.53.498] [LOG]   test_18.js (for bluebird.CancellationError at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:30.09.841] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorhzp5aZ/report.json'
+[15.07.2025 13:30.09.843] [LOG]   test_19.js (for bluebird.CancellationError at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:30.22.333] [LOG]   test_20.js (for bluebird.CancellationError at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:30.38.247] [LOG]   test_21.js (for bluebird.CancellationError at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:30.54.257] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorEaTGtJ/report.json'
+[15.07.2025 13:30.54.258] [LOG]   test_22.js (for bluebird.CancellationError at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:31.06.237] [LOG]   test_23.js (for bluebird.CancellationError at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:31.24.119] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoraoblcK/report.json'
+[15.07.2025 13:31.24.121] [LOG]   test_24.js (for bluebird.CancellationError.prototype.constructor$ at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:31.39.933] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorvthHTA/report.json'
+[15.07.2025 13:31.39.934] [LOG]   test_25.js (for bluebird.CancellationError.prototype.constructor$ at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:31.53.089] [LOG]   test_26.js (for bluebird.CancellationError.prototype.constructor$ at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:32.11.521] [LOG]   test_27.js (for bluebird.CancellationError.prototype.constructor$ at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:32.27.361] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorKF9esn/report.json'
+[15.07.2025 13:32.27.363] [LOG]   test_28.js (for bluebird.CancellationError.prototype.constructor$.prototype.toString at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:32.45.710] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorkea37W/report.json'
+[15.07.2025 13:32.45.713] [LOG]   test_29.js (for bluebird.CancellationError.prototype.constructor$.prototype.toString at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:33.00.272] [LOG]   test_30.js (for bluebird.CancellationError.prototype.constructor$.prototype.toString at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:33.15.193] [LOG]   test_31.js (for bluebird.CancellationError.prototype.constructor$.prototype.toString at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:33.33.574] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorBDNRUa/report.json'
+[15.07.2025 13:33.33.579] [LOG]   test_32.js (for bluebird.CancellationError.prototype.constructor$.captureStackTrace at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:33.49.301] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorgoH4bV/report.json'
+[15.07.2025 13:33.49.303] [LOG]   test_33.js (for bluebird.CancellationError.prototype.constructor$.captureStackTrace at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:34.06.071] [LOG]   test_34.js (for bluebird.CancellationError.prototype.constructor$.captureStackTrace at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:34.22.305] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorDcE35E/report.json'
+[15.07.2025 13:34.22.306] [LOG]   test_35.js (for bluebird.CancellationError.prototype.constructor$.captureStackTrace at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:34.39.797] [LOG]   test_36.js (for bluebird.CancellationError.prototype.constructor$.captureStackTrace at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:34.59.417] [LOG]   test_37.js (for bluebird.CancellationError.prototype.constructor$.captureStackTrace at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:35.14.041] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoraolwxu/report.json'
+[15.07.2025 13:35.14.043] [LOG]   test_38.js (for bluebird.CancellationError.prototype.constructor$.captureStackTrace at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:35.28.896] [LOG]   test_39.js (for bluebird.CancellationError.prototype.constructor$.captureStackTrace at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:35.46.454] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorbIjQQ0/report.json'
+[15.07.2025 13:35.46.455] [LOG]   test_40.js (for bluebird.CancellationError.prototype.constructor$.prepareStackTrace at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:36.02.790] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatormp7HCQ/report.json'
+[15.07.2025 13:36.02.791] [LOG]   test_41.js (for bluebird.CancellationError.prototype.constructor$.prepareStackTrace at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:36.18.137] [LOG]   test_42.js (for bluebird.CancellationError.prototype.constructor$.prepareStackTrace at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:36.35.128] [LOG]   test_43.js (for bluebird.CancellationError.prototype.constructor$.prepareStackTrace at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:36.52.394] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorHJnZzx/report.json'
+[15.07.2025 13:36.52.395] [LOG]   test_44.js (for bluebird.CancellationError.prototype.constructor$.isError at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:37.14.006] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorxnXHSD/report.json'
+[15.07.2025 13:37.14.007] [LOG]   test_45.js (for bluebird.CancellationError.prototype.constructor$.isError at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:37.31.250] [LOG]   test_46.js (for bluebird.CancellationError.prototype.constructor$.isError at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:37.49.902] [LOG]   test_47.js (for bluebird.CancellationError.prototype.constructor$.isError at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:38.06.633] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator6GpEUz/report.json'
+[15.07.2025 13:38.06.634] [LOG]   test_48.js (for bluebird.TimeoutError at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:38.25.038] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorGppUlG/report.json'
+[15.07.2025 13:38.25.040] [LOG]   test_49.js (for bluebird.TimeoutError at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:38.42.677] [LOG]   test_50.js (for bluebird.TimeoutError at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:38.54.944] [LOG]   test_51.js (for bluebird.TimeoutError at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:39.14.652] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoroYt5IH/report.json'
+[15.07.2025 13:39.14.653] [LOG]   test_52.js (for bluebird.OperationalError at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:39.34.573] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator4aFDXY/report.json'
+[15.07.2025 13:39.34.574] [LOG]   test_53.js (for bluebird.OperationalError at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:39.50.581] [LOG]   test_54.js (for bluebird.OperationalError at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:40.04.921] [LOG]   test_55.js (for bluebird.OperationalError at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:40.19.546] [LOG]   test_56.js (for bluebird.AggregateError at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:40.34.814] [LOG]   test_57.js (for bluebird.AggregateError at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:40.52.703] [LOG]   test_58.js (for bluebird.AggregateError at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:41.11.357] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorQfRJwZ/report.json'
+[15.07.2025 13:41.11.358] [LOG]   test_59.js (for bluebird.AggregateError at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:41.30.609] [LOG]   test_60.js (for bluebird.AggregateError at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:41.47.051] [LOG]   test_61.js (for bluebird.AggregateError at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:42.02.966] [LOG]   test_62.js (for bluebird.AggregateError at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:42.18.974] [LOG]   test_63.js (for bluebird.AggregateError at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:42.33.950] [LOG]   test_64.js (for bluebird.AggregateError.prototype.join at temperature 0.7, 21 snippets available): FAILED
+[15.07.2025 13:42.50.130] [LOG]   test_65.js (for bluebird.AggregateError.prototype.join at temperature 0.7, 21 snippets available): FAILED
+[15.07.2025 13:43.07.448] [LOG]   test_66.js (for bluebird.AggregateError.prototype.join at temperature 0.7, 21 snippets available): FAILED
+[15.07.2025 13:43.27.671] [LOG]   test_67.js (for bluebird.AggregateError.prototype.join at temperature 0.7, 21 snippets available): PASSED
+[15.07.2025 13:43.48.218] [LOG]   test_68.js (for bluebird.AggregateError.prototype.join at temperature 0.7, 21 snippets available): FAILED
+[15.07.2025 13:44.06.573] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorpqdPEU/report.json'
+[15.07.2025 13:44.06.575] [LOG]   test_69.js (for bluebird.AggregateError.prototype.join at temperature 0.7, 21 snippets available): FAILED
+[15.07.2025 13:44.29.661] [LOG]   test_70.js (for bluebird.AggregateError.prototype.join at temperature 0.7, 21 snippets available): FAILED
+[15.07.2025 13:44.43.751] [LOG]   test_71.js (for bluebird.AggregateError.prototype.pop at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:45.02.877] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorZcEpBu/report.json'
+[15.07.2025 13:45.02.879] [LOG]   test_72.js (for bluebird.AggregateError.prototype.pop at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:45.23.536] [LOG]   test_73.js (for bluebird.AggregateError.prototype.pop at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:45.41.455] [LOG]   test_74.js (for bluebird.AggregateError.prototype.pop at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:45.57.985] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorDua7Pb/report.json'
+[15.07.2025 13:45.58.003] [LOG]   test_75.js (for bluebird.AggregateError.prototype.push at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 13:46.13.072] [LOG]   test_76.js (for bluebird.AggregateError.prototype.push at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 13:46.29.822] [LOG]   test_77.js (for bluebird.AggregateError.prototype.push at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 13:46.48.009] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorJElrAO/report.json'
+[15.07.2025 13:46.48.011] [LOG]   test_78.js (for bluebird.AggregateError.prototype.push at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 13:47.02.957] [LOG]   test_79.js (for bluebird.AggregateError.prototype.push at temperature 0.7, 7 snippets available): PASSED
+[15.07.2025 13:47.17.442] [LOG]   test_80.js (for bluebird.AggregateError.prototype.push at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 13:47.35.389] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator9aIMhe/report.json'
+[15.07.2025 13:47.35.391] [LOG]   test_81.js (for bluebird.AggregateError.prototype.push at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 13:47.49.358] [LOG]   test_82.js (for bluebird.AggregateError.prototype.push at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 13:48.10.264] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatord0WMp1/report.json'
+[15.07.2025 13:48.10.266] [LOG]   test_83.js (for bluebird.AggregateError.prototype.shift at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:48.32.460] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorvJD050/report.json'
+[15.07.2025 13:48.32.462] [LOG]   test_84.js (for bluebird.AggregateError.prototype.shift at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:48.50.341] [LOG]   test_85.js (for bluebird.AggregateError.prototype.shift at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:49.11.921] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatortKZQRR/report.json'
+[15.07.2025 13:49.11.923] [LOG]   test_86.js (for bluebird.AggregateError.prototype.shift at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:49.30.460] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorTMIjll/report.json'
+[15.07.2025 13:49.30.463] [LOG]   test_87.js (for bluebird.AggregateError.prototype.unshift at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:49.46.821] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorXz7GpV/report.json'
+[15.07.2025 13:49.46.822] [LOG]   test_88.js (for bluebird.AggregateError.prototype.unshift at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:50.06.262] [LOG]   test_89.js (for bluebird.AggregateError.prototype.unshift at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:50.23.135] [LOG]   test_90.js (for bluebird.AggregateError.prototype.unshift at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:50.42.698] [LOG]   test_91.js (for bluebird.AggregateError.prototype.slice at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:51.00.593] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorsjHFRN/report.json'
+[15.07.2025 13:51.00.595] [LOG]   test_92.js (for bluebird.AggregateError.prototype.slice at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:51.19.314] [LOG]   test_93.js (for bluebird.AggregateError.prototype.slice at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:51.42.874] [LOG]   test_94.js (for bluebird.AggregateError.prototype.slice at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:52.00.681] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqcYlRQ/report.json'
+[15.07.2025 13:52.00.682] [LOG]   test_95.js (for bluebird.AggregateError.prototype.filter at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 13:52.15.981] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorUadEZS/report.json'
+[15.07.2025 13:52.15.982] [LOG]   test_96.js (for bluebird.AggregateError.prototype.filter at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 13:52.33.390] [LOG]   test_97.js (for bluebird.AggregateError.prototype.filter at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 13:52.50.589] [LOG]   test_98.js (for bluebird.AggregateError.prototype.filter at temperature 0.7, 12 snippets available): PASSED
+[15.07.2025 13:53.06.820] [LOG]   test_99.js (for bluebird.AggregateError.prototype.filter at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 13:53.20.729] [LOG]   test_100.js (for bluebird.AggregateError.prototype.filter at temperature 0.7, 12 snippets available): PASSED
+[15.07.2025 13:53.43.674] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPtvXVG/report.json'
+[15.07.2025 13:53.43.675] [LOG]   test_101.js (for bluebird.AggregateError.prototype.forEach at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:54.07.401] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorr9sEIH/report.json'
+[15.07.2025 13:54.07.402] [LOG]   test_102.js (for bluebird.AggregateError.prototype.forEach at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:54.25.255] [LOG]   test_103.js (for bluebird.AggregateError.prototype.forEach at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:54.46.801] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoraZ0qe5/report.json'
+[15.07.2025 13:54.46.803] [LOG]   test_104.js (for bluebird.AggregateError.prototype.forEach at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:55.01.418] [LOG]   test_105.js (for bluebird.AggregateError.prototype.forEach at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:55.20.697] [LOG]   test_106.js (for bluebird.AggregateError.prototype.forEach at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:55.42.049] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorbFBNw3/report.json'
+[15.07.2025 13:55.42.052] [LOG]   test_107.js (for bluebird.AggregateError.prototype.forEach at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:56.00.303] [LOG]   test_108.js (for bluebird.AggregateError.prototype.forEach at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:56.16.465] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorfCZIAi/report.json'
+[15.07.2025 13:56.16.467] [LOG]   test_109.js (for bluebird.AggregateError.prototype.some at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 13:56.33.297] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatora7kjwO/report.json'
+[15.07.2025 13:56.33.298] [LOG]   test_110.js (for bluebird.AggregateError.prototype.some at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 13:56.51.074] [LOG]   test_111.js (for bluebird.AggregateError.prototype.some at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 13:57.05.911] [LOG]   test_112.js (for bluebird.AggregateError.prototype.some at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 13:57.18.978] [LOG]   test_113.js (for bluebird.AggregateError.prototype.some at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 13:57.36.917] [LOG]   test_114.js (for bluebird.AggregateError.prototype.some at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 13:57.51.415] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorF9uxRG/report.json'
+[15.07.2025 13:57.51.417] [LOG]   test_115.js (for bluebird.AggregateError.prototype.every at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:58.05.313] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator6pviKY/report.json'
+[15.07.2025 13:58.05.314] [LOG]   test_116.js (for bluebird.AggregateError.prototype.every at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:58.20.129] [LOG]   test_117.js (for bluebird.AggregateError.prototype.every at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:58.35.682] [LOG]   test_118.js (for bluebird.AggregateError.prototype.every at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:58.51.213] [LOG]   test_119.js (for bluebird.AggregateError.prototype.map at temperature 0.7, 63 snippets available): FAILED
+[15.07.2025 13:59.07.467] [LOG]   test_120.js (for bluebird.AggregateError.prototype.map at temperature 0.7, 63 snippets available): FAILED
+[15.07.2025 13:59.24.762] [LOG]   test_121.js (for bluebird.AggregateError.prototype.map at temperature 0.7, 63 snippets available): FAILED
+[15.07.2025 13:59.52.161] [LOG]   test_122.js (for bluebird.AggregateError.prototype.map at temperature 0.7, 63 snippets available): PASSED
+[15.07.2025 14:00.35.405] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPabkVY/report.json'
+[15.07.2025 14:00.35.406] [LOG]   test_123.js (for bluebird.AggregateError.prototype.map at temperature 0.7, 63 snippets available): FAILED
+[15.07.2025 14:01.01.117] [LOG]   test_124.js (for bluebird.AggregateError.prototype.map at temperature 0.7, 63 snippets available): FAILED
+[15.07.2025 14:01.18.110] [LOG]   test_125.js (for bluebird.AggregateError.prototype.indexOf at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:01.34.705] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorrt9251/report.json'
+[15.07.2025 14:01.34.743] [LOG]   test_126.js (for bluebird.AggregateError.prototype.indexOf at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:01.51.379] [LOG]   test_127.js (for bluebird.AggregateError.prototype.indexOf at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:02.07.573] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatornpsNDY/report.json'
+[15.07.2025 14:02.07.575] [LOG]   test_128.js (for bluebird.AggregateError.prototype.indexOf at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:02.24.454] [LOG]   test_129.js (for bluebird.AggregateError.prototype.indexOf at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:02.41.858] [LOG]   test_130.js (for bluebird.AggregateError.prototype.indexOf at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:02.59.501] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorylKY4G/report.json'
+[15.07.2025 14:02.59.503] [LOG]   test_131.js (for bluebird.AggregateError.prototype.indexOf at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:03.17.114] [LOG]   test_132.js (for bluebird.AggregateError.prototype.indexOf at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:03.33.682] [LOG]   test_133.js (for bluebird.AggregateError.prototype.lastIndexOf at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:03.52.217] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorl6bRUx/report.json'
+[15.07.2025 14:03.52.219] [LOG]   test_134.js (for bluebird.AggregateError.prototype.lastIndexOf at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:04.12.486] [LOG]   test_135.js (for bluebird.AggregateError.prototype.lastIndexOf at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:04.30.722] [LOG]   test_136.js (for bluebird.AggregateError.prototype.lastIndexOf at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:04.47.031] [LOG]   test_137.js (for bluebird.AggregateError.prototype.reduce at temperature 0.7, 15 snippets available): FAILED
+[15.07.2025 14:04.59.881] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorMzhmDQ/report.json'
+[15.07.2025 14:04.59.882] [LOG]   test_138.js (for bluebird.AggregateError.prototype.reduce at temperature 0.7, 15 snippets available): FAILED
+[15.07.2025 14:05.15.213] [LOG]   test_139.js (for bluebird.AggregateError.prototype.reduce at temperature 0.7, 15 snippets available): FAILED
+[15.07.2025 14:05.34.903] [LOG]   test_140.js (for bluebird.AggregateError.prototype.reduce at temperature 0.7, 15 snippets available): PASSED
+[15.07.2025 14:05.52.182] [LOG]   test_141.js (for bluebird.AggregateError.prototype.reduce at temperature 0.7, 15 snippets available): FAILED
+[15.07.2025 14:06.09.938] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorlanPy1/report.json'
+[15.07.2025 14:06.09.940] [LOG]   test_142.js (for bluebird.AggregateError.prototype.reduce at temperature 0.7, 15 snippets available): FAILED
+[15.07.2025 14:06.28.288] [LOG]   test_143.js (for bluebird.AggregateError.prototype.reduce at temperature 0.7, 15 snippets available): FAILED
+[15.07.2025 14:06.49.229] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorJk63He/report.json'
+[15.07.2025 14:06.49.230] [LOG]   test_144.js (for bluebird.AggregateError.prototype.reduceRight at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:07.04.669] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorJFFxTe/report.json'
+[15.07.2025 14:07.04.670] [LOG]   test_145.js (for bluebird.AggregateError.prototype.reduceRight at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:07.22.888] [LOG]   test_146.js (for bluebird.AggregateError.prototype.reduceRight at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:07.38.177] [LOG]   test_147.js (for bluebird.AggregateError.prototype.reduceRight at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:07.52.938] [LOG]   test_148.js (for bluebird.AggregateError.prototype.sort at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:08.08.421] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorperFkf/report.json'
+[15.07.2025 14:08.08.422] [LOG]   test_149.js (for bluebird.AggregateError.prototype.sort at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:08.24.558] [LOG]   test_150.js (for bluebird.AggregateError.prototype.sort at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:08.41.157] [LOG]   test_151.js (for bluebird.AggregateError.prototype.sort at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:08.59.978] [LOG]   test_152.js (for bluebird.AggregateError.prototype.reverse at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:09.13.728] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator4qRLUb/report.json'
+[15.07.2025 14:09.13.737] [LOG]   test_153.js (for bluebird.AggregateError.prototype.reverse at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:09.28.473] [LOG]   test_154.js (for bluebird.AggregateError.prototype.reverse at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:09.47.089] [LOG]   test_155.js (for bluebird.AggregateError.prototype.reverse at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:10.06.129] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatortD56mx/report.json'
+[15.07.2025 14:10.06.131] [LOG]   test_156.js (for bluebird.AggregateError.prototype.toString at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:10.21.499] [LOG]   test_157.js (for bluebird.AggregateError.prototype.toString at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:10.41.421] [LOG]   test_158.js (for bluebird.AggregateError.prototype.toString at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:10.57.210] [LOG]   test_159.js (for bluebird.AggregateError.prototype.toString at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:11.15.437] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatormHP6rw/report.json'
+[15.07.2025 14:11.15.438] [LOG]   test_160.js (for bluebird.onPossiblyUnhandledRejection at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:11.32.641] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoruzVMCp/report.json'
+[15.07.2025 14:11.32.642] [LOG]   test_161.js (for bluebird.onPossiblyUnhandledRejection at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:11.49.932] [LOG]   test_162.js (for bluebird.onPossiblyUnhandledRejection at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:12.12.445] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorXWQ2A4/report.json'
+[15.07.2025 14:12.12.447] [LOG]   test_163.js (for bluebird.onPossiblyUnhandledRejection at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:12.34.401] [LOG]   test_164.js (for bluebird.onPossiblyUnhandledRejection at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:12.53.873] [LOG]   test_165.js (for bluebird.onPossiblyUnhandledRejection at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:13.11.532] [LOG]   test_166.js (for bluebird.onPossiblyUnhandledRejection at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:13.26.873] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorw8hk55/report.json'
+[15.07.2025 14:13.26.874] [LOG]   test_167.js (for bluebird.onUnhandledRejectionHandled at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:13.46.365] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoredXpZ0/report.json'
+[15.07.2025 14:13.46.367] [LOG]   test_168.js (for bluebird.onUnhandledRejectionHandled at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:14.01.271] [LOG]   test_169.js (for bluebird.onUnhandledRejectionHandled at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:14.16.237] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorzDd72Y/report.json'
+[15.07.2025 14:14.16.241] [LOG]   test_170.js (for bluebird.onUnhandledRejectionHandled at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:14.34.445] [LOG]   test_171.js (for bluebird.onUnhandledRejectionHandled at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 14:14.50.778] [LOG]   test_172.js (for bluebird.onUnhandledRejectionHandled at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:15.07.556] [LOG]   test_173.js (for bluebird.onUnhandledRejectionHandled at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 14:15.22.835] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator0LTWWY/report.json'
+[15.07.2025 14:15.22.837] [LOG]   test_174.js (for bluebird.longStackTraces at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:15.37.705] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator4JK5Vf/report.json'
+[15.07.2025 14:15.37.706] [LOG]   test_175.js (for bluebird.longStackTraces at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:15.52.670] [LOG]   test_176.js (for bluebird.longStackTraces at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:16.10.605] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoroEvz5i/report.json'
+[15.07.2025 14:16.10.607] [LOG]   test_177.js (for bluebird.longStackTraces at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:16.25.892] [LOG]   test_178.js (for bluebird.longStackTraces at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 14:16.41.301] [LOG]   test_179.js (for bluebird.longStackTraces at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 14:16.59.457] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorEtvjpd/report.json'
+[15.07.2025 14:16.59.458] [LOG]   test_180.js (for bluebird.longStackTraces at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:17.15.741] [LOG]   test_181.js (for bluebird.longStackTraces at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:17.31.841] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorAoxwuH/report.json'
+[15.07.2025 14:17.31.842] [LOG]   test_182.js (for bluebird.hasLongStackTraces at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:17.46.911] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorXad6pm/report.json'
+[15.07.2025 14:17.46.928] [LOG]   test_183.js (for bluebird.hasLongStackTraces at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:17.59.917] [LOG]   test_184.js (for bluebird.hasLongStackTraces at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:18.11.017] [LOG]   test_185.js (for bluebird.hasLongStackTraces at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:18.27.123] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorrnsxTS/report.json'
+[15.07.2025 14:18.27.124] [LOG]   test_186.js (for bluebird.config at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 14:18.42.801] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorXNKjNi/report.json'
+[15.07.2025 14:18.42.803] [LOG]   test_187.js (for bluebird.config at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 14:19.02.481] [LOG]   test_188.js (for bluebird.config at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 14:19.22.138] [LOG]   test_189.js (for bluebird.config at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 14:19.42.742] [LOG]   test_190.js (for bluebird.config at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 14:19.58.102] [LOG]   test_191.js (for bluebird.config at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 14:20.14.643] [LOG]   test_192.js (for bluebird.config at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 14:20.34.208] [LOG]   test_193.js (for bluebird.config at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 14:20.48.561] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator1dYVB4/report.json'
+[15.07.2025 14:20.48.563] [LOG]   test_194.js (for bluebird.getNewLibraryCopy at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:21.06.517] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoregemM6/report.json'
+[15.07.2025 14:21.06.519] [LOG]   test_195.js (for bluebird.getNewLibraryCopy at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:21.28.798] [LOG]   test_196.js (for bluebird.getNewLibraryCopy at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:21.49.837] [LOG]   test_197.js (for bluebird.getNewLibraryCopy at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:22.05.809] [LOG]   test_198.js (for bluebird.getNewLibraryCopy at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:22.22.433] [LOG]   test_199.js (for bluebird.getNewLibraryCopy at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:22.35.687] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorFrxenD/report.json'
+[15.07.2025 14:22.35.703] [LOG]   test_200.js (for bluebird.is at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:22.50.397] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorb1SCgy/report.json'
+[15.07.2025 14:22.50.398] [LOG]   test_201.js (for bluebird.is at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:23.06.270] [LOG]   test_202.js (for bluebird.is at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:23.20.869] [LOG]   test_203.js (for bluebird.is at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:23.39.198] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorio5EF1/report.json'
+[15.07.2025 14:23.39.200] [LOG]   test_204.js (for bluebird.fromCallback at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 14:23.58.941] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorOuBdDG/report.json'
+[15.07.2025 14:23.58.943] [LOG]   test_205.js (for bluebird.fromCallback at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 14:24.19.966] [LOG]   test_206.js (for bluebird.fromCallback at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 14:24.39.573] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator6NGcxU/report.json'
+[15.07.2025 14:24.39.592] [LOG]   test_207.js (for bluebird.fromCallback at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 14:24.59.277] [LOG]   test_208.js (for bluebird.fromCallback at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 14:25.17.497] [LOG]   test_209.js (for bluebird.fromCallback at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 14:25.35.821] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoryL5U52/report.json'
+[15.07.2025 14:25.35.823] [LOG]   test_210.js (for bluebird.fromCallback at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 14:25.51.693] [LOG]   test_211.js (for bluebird.fromCallback at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 14:26.08.681] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorUdWObn/report.json'
+[15.07.2025 14:26.08.682] [LOG]   test_212.js (for bluebird.all at temperature 0.7, 34 snippets available): FAILED
+[15.07.2025 14:26.20.565] [LOG]   test_213.js (for bluebird.all at temperature 0.7, 34 snippets available): PASSED
+[15.07.2025 14:26.36.929] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorAU3LSE/report.json'
+[15.07.2025 14:26.36.930] [LOG]   test_214.js (for bluebird.all at temperature 0.7, 34 snippets available): FAILED
+[15.07.2025 14:26.52.349] [LOG]   test_215.js (for bluebird.all at temperature 0.7, 34 snippets available): PASSED
+[15.07.2025 14:27.05.149] [LOG]   test_216.js (for bluebird.all at temperature 0.7, 34 snippets available): PASSED
+[15.07.2025 14:27.34.943] [LOG]   test_217.js (for bluebird.all at temperature 0.7, 34 snippets available): PASSED
+[15.07.2025 14:27.50.497] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator20oF2T/report.json'
+[15.07.2025 14:27.50.499] [LOG]   test_218.js (for bluebird.cast at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:28.06.758] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorXpWJXw/report.json'
+[15.07.2025 14:28.06.760] [LOG]   test_219.js (for bluebird.cast at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:28.26.402] [LOG]   test_220.js (for bluebird.cast at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:28.41.029] [LOG]   test_221.js (for bluebird.cast at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:28.58.625] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator3g1eR2/report.json'
+[15.07.2025 14:28.58.626] [LOG]   test_222.js (for bluebird.rejected at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:29.11.048] [LOG]   test_223.js (for bluebird.rejected at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:29.24.253] [LOG]   test_224.js (for bluebird.rejected at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:29.38.002] [LOG]   test_225.js (for bluebird.rejected at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:29.51.873] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPgz2Zo/report.json'
+[15.07.2025 14:29.51.874] [LOG]   test_226.js (for bluebird.setScheduler at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 14:30.09.898] [LOG]   test_227.js (for bluebird.setScheduler at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 14:30.29.826] [LOG]   test_228.js (for bluebird.setScheduler at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 14:30.45.613] [LOG]   test_229.js (for bluebird.setScheduler at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 14:31.02.414] [LOG]   test_230.js (for bluebird.setScheduler at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 14:31.17.060] [LOG]   test_231.js (for bluebird.setScheduler at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 14:31.35.078] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatordbtYPI/report.json'
+[15.07.2025 14:31.35.080] [LOG]   test_232.js (for bluebird.pending at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:31.53.758] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorueCWVp/report.json'
+[15.07.2025 14:31.53.759] [LOG]   test_233.js (for bluebird.pending at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:32.12.018] [LOG]   test_234.js (for bluebird.pending at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:32.27.593] [LOG]   test_235.js (for bluebird.pending at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:32.43.141] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorKh7aY6/report.json'
+[15.07.2025 14:32.43.142] [LOG]   test_236.js (for bluebird.method at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:33.00.309] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator2j1K4u/report.json'
+[15.07.2025 14:33.00.311] [LOG]   test_237.js (for bluebird.method at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:33.20.123] [LOG]   test_238.js (for bluebird.method at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 14:33.39.637] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorpocUaJ/report.json'
+[15.07.2025 14:33.39.639] [LOG]   test_239.js (for bluebird.method at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:34.00.766] [LOG]   test_240.js (for bluebird.method at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 14:34.14.513] [LOG]   test_241.js (for bluebird.method at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 14:34.36.402] [LOG]   test_242.js (for bluebird.method at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:34.59.667] [LOG]   test_243.js (for bluebird.method at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 14:35.10.500] [LOG]   test_244.js (for bluebird.try at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 14:35.28.565] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoriywGjW/report.json'
+[15.07.2025 14:35.28.566] [LOG]   test_245.js (for bluebird.try at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 14:35.43.322] [LOG]   test_246.js (for bluebird.try at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 14:36.02.173] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorAwyyqS/report.json'
+[15.07.2025 14:36.02.175] [LOG]   test_247.js (for bluebird.try at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 14:36.17.913] [LOG]   test_248.js (for bluebird.try at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 14:36.32.770] [LOG]   test_249.js (for bluebird.try at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 14:36.45.286] [LOG]   test_250.js (for bluebird.bind at temperature 0.7, 22 snippets available): PASSED
+[15.07.2025 14:36.59.489] [LOG]   test_251.js (for bluebird.bind at temperature 0.7, 22 snippets available): PASSED
+[15.07.2025 14:37.25.009] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator2Bm8px/report.json'
+[15.07.2025 14:37.25.011] [LOG]   test_252.js (for bluebird.bind at temperature 0.7, 22 snippets available): FAILED
+[15.07.2025 14:37.55.011] [LOG]   test_253.js (for bluebird.bind at temperature 0.7, 22 snippets available): PASSED
+[15.07.2025 14:38.20.038] [LOG]   test_254.js (for bluebird.bind at temperature 0.7, 22 snippets available): FAILED
+[15.07.2025 14:38.44.441] [LOG]   test_255.js (for bluebird.bind at temperature 0.7, 22 snippets available): FAILED
+[15.07.2025 14:39.04.033] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorO5hXzF/report.json'
+[15.07.2025 14:39.04.035] [LOG]   test_256.js (for bluebird.PromiseInspection at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:39.19.141] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorzyMM0p/report.json'
+[15.07.2025 14:39.19.142] [LOG]   test_257.js (for bluebird.PromiseInspection at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:39.34.366] [LOG]   test_258.js (for bluebird.PromiseInspection at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:39.52.892] [LOG]   test_259.js (for bluebird.PromiseInspection at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:40.09.469] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatortTWnKD/report.json'
+[15.07.2025 14:40.09.470] [LOG]   test_260.js (for bluebird.PromiseInspection.prototype.value at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 14:40.28.202] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorOSMgWs/report.json'
+[15.07.2025 14:40.28.204] [LOG]   test_261.js (for bluebird.PromiseInspection.prototype.value at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 14:40.46.769] [LOG]   test_262.js (for bluebird.PromiseInspection.prototype.value at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 14:41.03.337] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorfNftI5/report.json'
+[15.07.2025 14:41.03.339] [LOG]   test_263.js (for bluebird.PromiseInspection.prototype.value at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 14:41.26.699] [LOG]   test_264.js (for bluebird.PromiseInspection.prototype.value at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 14:41.38.095] [LOG]   test_265.js (for bluebird.PromiseInspection.prototype.value at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 14:42.00.042] [LOG]   test_266.js (for bluebird.PromiseInspection.prototype.value at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 14:42.20.742] [LOG]   test_267.js (for bluebird.PromiseInspection.prototype.value at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 14:42.40.190] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorcyacvP/report.json'
+[15.07.2025 14:42.40.191] [LOG]   test_268.js (for bluebird.PromiseInspection.prototype.reason at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 14:43.05.937] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorKGxgWY/report.json'
+[15.07.2025 14:43.05.945] [LOG]   test_269.js (for bluebird.PromiseInspection.prototype.reason at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 14:43.21.322] [LOG]   test_270.js (for bluebird.PromiseInspection.prototype.reason at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 14:43.40.845] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorkgC63N/report.json'
+[15.07.2025 14:43.40.847] [LOG]   test_271.js (for bluebird.PromiseInspection.prototype.reason at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 14:44.01.037] [LOG]   test_272.js (for bluebird.PromiseInspection.prototype.reason at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 14:44.20.402] [LOG]   test_273.js (for bluebird.PromiseInspection.prototype.reason at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 14:44.32.817] [LOG]   test_274.js (for bluebird.PromiseInspection.prototype.reason at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 14:44.47.533] [LOG]   test_275.js (for bluebird.PromiseInspection.prototype.isFulfilled at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 14:45.05.205] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorzVPAZm/report.json'
+[15.07.2025 14:45.05.206] [LOG]   test_276.js (for bluebird.PromiseInspection.prototype.isFulfilled at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 14:45.23.269] [LOG]   test_277.js (for bluebird.PromiseInspection.prototype.isFulfilled at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 14:45.42.387] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator1DDsvG/report.json'
+[15.07.2025 14:45.42.389] [LOG]   test_278.js (for bluebird.PromiseInspection.prototype.isFulfilled at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 14:46.02.734] [LOG]   test_279.js (for bluebird.PromiseInspection.prototype.isFulfilled at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 14:46.23.545] [LOG]   test_280.js (for bluebird.PromiseInspection.prototype.isFulfilled at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 14:46.46.447] [LOG]   test_281.js (for bluebird.PromiseInspection.prototype.isFulfilled at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 14:47.02.357] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPKG8S4/report.json'
+[15.07.2025 14:47.02.359] [LOG]   test_282.js (for bluebird.PromiseInspection.prototype.isRejected at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:47.28.829] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorrc7wSX/report.json'
+[15.07.2025 14:47.28.831] [LOG]   test_283.js (for bluebird.PromiseInspection.prototype.isRejected at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:47.50.701] [LOG]   test_284.js (for bluebird.PromiseInspection.prototype.isRejected at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:48.09.134] [LOG]   test_285.js (for bluebird.PromiseInspection.prototype.isRejected at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:48.25.342] [LOG]   test_286.js (for bluebird.PromiseInspection.prototype.isRejected at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:48.41.489] [LOG]   test_287.js (for bluebird.PromiseInspection.prototype.isRejected at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:48.54.190] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorZJpWZ7/report.json'
+[15.07.2025 14:48.54.191] [LOG]   test_288.js (for bluebird.PromiseInspection.prototype.isRejected at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:49.09.613] [LOG]   test_289.js (for bluebird.PromiseInspection.prototype.isRejected at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:49.26.417] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorGcTWII/report.json'
+[15.07.2025 14:49.26.419] [LOG]   test_290.js (for bluebird.PromiseInspection.prototype.isPending at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:49.41.113] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorH6e8kn/report.json'
+[15.07.2025 14:49.41.115] [LOG]   test_291.js (for bluebird.PromiseInspection.prototype.isPending at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:49.56.466] [LOG]   test_292.js (for bluebird.PromiseInspection.prototype.isPending at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:50.12.143] [LOG]   test_293.js (for bluebird.PromiseInspection.prototype.isPending at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:50.30.923] [LOG]   test_294.js (for bluebird.PromiseInspection.prototype.isPending at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:50.47.164] [LOG]   test_295.js (for bluebird.PromiseInspection.prototype.isPending at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:51.02.153] [LOG]   test_296.js (for bluebird.PromiseInspection.prototype.isPending at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:51.16.189] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorCzCyHf/report.json'
+[15.07.2025 14:51.16.190] [LOG]   test_297.js (for bluebird.PromiseInspection.prototype.isResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:51.30.005] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorvCwsrx/report.json'
+[15.07.2025 14:51.30.007] [LOG]   test_298.js (for bluebird.PromiseInspection.prototype.isResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:51.43.854] [LOG]   test_299.js (for bluebird.PromiseInspection.prototype.isResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:52.00.942] [LOG]   test_300.js (for bluebird.PromiseInspection.prototype.isResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:52.12.707] [LOG]   test_301.js (for bluebird.PromiseInspection.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 14:52.28.317] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorIGxg9T/report.json'
+[15.07.2025 14:52.28.319] [LOG]   test_302.js (for bluebird.PromiseInspection.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 14:52.43.011] [LOG]   test_303.js (for bluebird.PromiseInspection.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 14:52.58.450] [LOG]   test_304.js (for bluebird.PromiseInspection.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 14:53.14.704] [LOG]   test_305.js (for bluebird.PromiseInspection.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 14:53.29.621] [LOG]   test_306.js (for bluebird.PromiseInspection.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 14:53.45.723] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorVoD7Mg/report.json'
+[15.07.2025 14:53.45.725] [LOG]   test_307.js (for bluebird.PromiseInspection.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 14:54.02.810] [LOG]   test_308.js (for bluebird.PromiseInspection.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 14:54.18.978] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoriBeCxc/report.json'
+[15.07.2025 14:54.18.979] [LOG]   test_309.js (for bluebird.join at temperature 0.7, 21 snippets available): FAILED
+[15.07.2025 14:54.35.677] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorskR65S/report.json'
+[15.07.2025 14:54.35.679] [LOG]   test_310.js (for bluebird.join at temperature 0.7, 21 snippets available): FAILED
+[15.07.2025 14:54.50.373] [LOG]   test_311.js (for bluebird.join at temperature 0.7, 21 snippets available): PASSED
+[15.07.2025 14:55.14.745] [LOG]   test_312.js (for bluebird.join at temperature 0.7, 21 snippets available): PASSED
+[15.07.2025 14:55.32.725] [LOG]   test_313.js (for bluebird.join at temperature 0.7, 21 snippets available): PASSED
+[15.07.2025 14:56.03.902] [LOG]   test_314.js (for bluebird.join at temperature 0.7, 21 snippets available): PASSED
+[15.07.2025 14:56.18.413] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorTRhOZT/report.json'
+[15.07.2025 14:56.18.415] [LOG]   test_315.js (for bluebird.coroutine at temperature 0.7, 11 snippets available): FAILED
+[15.07.2025 14:56.31.520] [LOG]   test_316.js (for bluebird.coroutine at temperature 0.7, 11 snippets available): PASSED
+[15.07.2025 14:56.49.961] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorpPLcq7/report.json'
+[15.07.2025 14:56.49.962] [LOG]   test_317.js (for bluebird.coroutine at temperature 0.7, 11 snippets available): FAILED
+[15.07.2025 14:57.12.153] [LOG]   test_318.js (for bluebird.coroutine at temperature 0.7, 11 snippets available): PASSED
+[15.07.2025 14:57.26.121] [LOG]   test_319.js (for bluebird.coroutine at temperature 0.7, 11 snippets available): PASSED
+[15.07.2025 14:57.42.522] [LOG]   test_320.js (for bluebird.coroutine at temperature 0.7, 11 snippets available): PASSED
+[15.07.2025 14:57.58.985] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorlMPG3l/report.json'
+[15.07.2025 14:57.58.986] [LOG]   test_321.js (for bluebird.coroutine.addYieldHandler at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 14:58.20.853] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoraHCBRK/report.json'
+[15.07.2025 14:58.20.855] [LOG]   test_322.js (for bluebird.coroutine.addYieldHandler at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 14:58.41.107] [LOG]   test_323.js (for bluebird.coroutine.addYieldHandler at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 14:58.57.691] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorp5vDOu/report.json'
+[15.07.2025 14:58.57.693] [LOG]   test_324.js (for bluebird.coroutine.addYieldHandler at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 14:59.14.609] [LOG]   test_325.js (for bluebird.coroutine.addYieldHandler at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 14:59.36.321] [LOG]   test_326.js (for bluebird.coroutine.addYieldHandler at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 14:59.54.597] [LOG]   test_327.js (for bluebird.coroutine.addYieldHandler at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 15:00.11.317] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorEQhg9K/report.json'
+[15.07.2025 15:00.11.319] [LOG]   test_328.js (for bluebird.spawn at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:00.28.617] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorhSowWm/report.json'
+[15.07.2025 15:00.28.618] [LOG]   test_329.js (for bluebird.spawn at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:00.44.362] [LOG]   test_330.js (for bluebird.spawn at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:00.57.855] [LOG]   test_331.js (for bluebird.spawn at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:01.15.421] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatormiazeJ/report.json'
+[15.07.2025 15:01.15.423] [LOG]   test_332.js (for bluebird.map at temperature 0.7, 63 snippets available): FAILED
+[15.07.2025 15:01.30.945] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorSml5gz/report.json'
+[15.07.2025 15:01.30.946] [LOG]   test_333.js (for bluebird.map at temperature 0.7, 63 snippets available): FAILED
+[15.07.2025 15:01.44.745] [LOG]   test_334.js (for bluebird.map at temperature 0.7, 63 snippets available): PASSED
+[15.07.2025 15:02.08.349] [LOG]   test_335.js (for bluebird.map at temperature 0.7, 63 snippets available): PASSED
+[15.07.2025 15:02.26.090] [LOG]   test_336.js (for bluebird.map at temperature 0.7, 63 snippets available): PASSED
+[15.07.2025 15:02.47.609] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorNMGYqB/report.json'
+[15.07.2025 15:02.47.611] [LOG]   test_337.js (for bluebird.map at temperature 0.7, 63 snippets available): FAILED
+[15.07.2025 15:03.09.861] [LOG]   test_338.js (for bluebird.map at temperature 0.7, 63 snippets available): PASSED
+[15.07.2025 15:03.29.611] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorO51t65/report.json'
+[15.07.2025 15:03.29.613] [LOG]   test_339.js (for bluebird.promisify at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 15:03.46.253] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorF69174/report.json'
+[15.07.2025 15:03.46.254] [LOG]   test_340.js (for bluebird.promisify at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 15:04.04.665] [LOG]   test_341.js (for bluebird.promisify at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 15:04.22.904] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorooHm9d/report.json'
+[15.07.2025 15:04.22.905] [LOG]   test_342.js (for bluebird.promisify at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 15:04.40.441] [LOG]   test_343.js (for bluebird.promisify at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 15:04.58.553] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoryCaVIa/report.json'
+[15.07.2025 15:04.58.554] [LOG]   test_344.js (for bluebird.promisify at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 15:05.16.684] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatordsoi7q/report.json'
+[15.07.2025 15:05.16.685] [LOG]   test_345.js (for bluebird.promisify at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 15:05.35.600] [LOG]   test_346.js (for bluebird.promisify at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 15:05.53.093] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorRJnMlt/report.json'
+[15.07.2025 15:05.53.094] [LOG]   test_347.js (for bluebird.promisifyAll at temperature 0.7, 46 snippets available): FAILED
+[15.07.2025 15:06.10.425] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorc7UDE8/report.json'
+[15.07.2025 15:06.10.428] [LOG]   test_348.js (for bluebird.promisifyAll at temperature 0.7, 46 snippets available): FAILED
+[15.07.2025 15:06.31.909] [LOG]   test_349.js (for bluebird.promisifyAll at temperature 0.7, 46 snippets available): PASSED
+[15.07.2025 15:06.56.580] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorronx62/report.json'
+[15.07.2025 15:06.56.582] [LOG]   test_350.js (for bluebird.promisifyAll at temperature 0.7, 46 snippets available): FAILED
+[15.07.2025 15:07.15.205] [LOG]   test_351.js (for bluebird.promisifyAll at temperature 0.7, 46 snippets available): PASSED
+[15.07.2025 15:07.34.535] [LOG]   test_352.js (for bluebird.promisifyAll at temperature 0.7, 46 snippets available): PASSED
+[15.07.2025 15:07.53.698] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator8ZuupO/report.json'
+[15.07.2025 15:07.53.700] [LOG]   test_353.js (for bluebird.promisifyAll at temperature 0.7, 46 snippets available): FAILED
+[15.07.2025 15:08.12.699] [LOG]   test_354.js (for bluebird.promisifyAll at temperature 0.7, 46 snippets available): PASSED
+[15.07.2025 15:08.28.905] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoriRzLW6/report.json'
+[15.07.2025 15:08.28.907] [LOG]   test_355.js (for bluebird.props at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 15:08.46.550] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorXpA2Us/report.json'
+[15.07.2025 15:08.46.552] [LOG]   test_356.js (for bluebird.props at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 15:09.00.657] [LOG]   test_357.js (for bluebird.props at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:09.16.861] [LOG]   test_358.js (for bluebird.props at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:09.33.593] [LOG]   test_359.js (for bluebird.props at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:09.49.908] [LOG]   test_360.js (for bluebird.props at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:10.04.709] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorX5JoKX/report.json'
+[15.07.2025 15:10.04.725] [LOG]   test_361.js (for bluebird.race at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 15:10.25.117] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoreLbWNt/report.json'
+[15.07.2025 15:10.25.120] [LOG]   test_362.js (for bluebird.race at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 15:10.41.583] [LOG]   test_363.js (for bluebird.race at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 15:10.58.077] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator06FiUv/report.json'
+[15.07.2025 15:10.58.079] [LOG]   test_364.js (for bluebird.race at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 15:11.11.045] [LOG]   test_365.js (for bluebird.race at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 15:11.29.493] [LOG]   test_366.js (for bluebird.race at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 15:11.44.957] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator2l8LHd/report.json'
+[15.07.2025 15:11.44.959] [LOG]   test_367.js (for bluebird.race at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 15:12.00.181] [LOG]   test_368.js (for bluebird.race at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 15:12.18.657] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorxQh2D3/report.json'
+[15.07.2025 15:12.18.658] [LOG]   test_369.js (for bluebird.reduce at temperature 0.7, 15 snippets available): FAILED
+[15.07.2025 15:12.37.857] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorKl6LqT/report.json'
+[15.07.2025 15:12.37.858] [LOG]   test_370.js (for bluebird.reduce at temperature 0.7, 15 snippets available): FAILED
+[15.07.2025 15:12.52.237] [LOG]   test_371.js (for bluebird.reduce at temperature 0.7, 15 snippets available): PASSED
+[15.07.2025 15:13.13.149] [LOG]   test_372.js (for bluebird.reduce at temperature 0.7, 15 snippets available): PASSED
+[15.07.2025 15:13.30.115] [LOG]   test_373.js (for bluebird.reduce at temperature 0.7, 15 snippets available): PASSED
+[15.07.2025 15:13.50.853] [LOG]   test_374.js (for bluebird.reduce at temperature 0.7, 15 snippets available): PASSED
+[15.07.2025 15:14.07.431] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorgk2rax/report.json'
+[15.07.2025 15:14.07.432] [LOG]   test_375.js (for bluebird.settle at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:14.23.521] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorgTQ7si/report.json'
+[15.07.2025 15:14.23.524] [LOG]   test_376.js (for bluebird.settle at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:14.40.505] [LOG]   test_377.js (for bluebird.settle at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:14.59.537] [LOG]   test_378.js (for bluebird.settle at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:15.17.477] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorlORoQn/report.json'
+[15.07.2025 15:15.17.494] [LOG]   test_379.js (for bluebird.allSettled at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:15.35.001] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoro7Utuw/report.json'
+[15.07.2025 15:15.35.002] [LOG]   test_380.js (for bluebird.allSettled at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:15.53.943] [LOG]   test_381.js (for bluebird.allSettled at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:16.10.890] [LOG]   test_382.js (for bluebird.allSettled at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:16.26.937] [LOG]   test_383.js (for bluebird.some at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 15:16.42.222] [LOG]   test_384.js (for bluebird.some at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 15:16.59.409] [LOG]   test_385.js (for bluebird.some at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 15:17.16.205] [LOG]   test_386.js (for bluebird.some at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 15:17.31.925] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorKTUmGw/report.json'
+[15.07.2025 15:17.31.926] [LOG]   test_387.js (for bluebird.delay at temperature 0.7, 36 snippets available): FAILED
+[15.07.2025 15:17.49.697] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorD8jMfA/report.json'
+[15.07.2025 15:17.49.698] [LOG]   test_388.js (for bluebird.delay at temperature 0.7, 36 snippets available): FAILED
+[15.07.2025 15:18.06.609] [LOG]   test_389.js (for bluebird.delay at temperature 0.7, 36 snippets available): PASSED
+[15.07.2025 15:18.26.776] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorJ6ztnQ/report.json'
+[15.07.2025 15:18.26.777] [LOG]   test_390.js (for bluebird.delay at temperature 0.7, 36 snippets available): FAILED
+[15.07.2025 15:18.40.935] [LOG]   test_391.js (for bluebird.delay at temperature 0.7, 36 snippets available): PASSED
+[15.07.2025 15:18.58.765] [LOG]   test_392.js (for bluebird.delay at temperature 0.7, 36 snippets available): PASSED
+[15.07.2025 15:19.24.225] [LOG]   test_393.js (for bluebird.delay at temperature 0.7, 36 snippets available): PASSED
+[15.07.2025 15:19.41.834] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorRCpyy9/report.json'
+[15.07.2025 15:19.41.838] [LOG]   test_394.js (for bluebird.using at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 15:19.57.369] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorfZZJX7/report.json'
+[15.07.2025 15:19.57.371] [LOG]   test_395.js (for bluebird.using at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 15:20.16.677] [LOG]   test_396.js (for bluebird.using at temperature 0.7, 12 snippets available): PASSED
+[15.07.2025 15:20.36.881] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorv4SeIg/report.json'
+[15.07.2025 15:20.36.883] [LOG]   test_397.js (for bluebird.using at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 15:21.09.919] [LOG]   test_398.js (for bluebird.using at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 15:21.32.408] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorV2ZnIz/report.json'
+[15.07.2025 15:21.32.409] [LOG]   test_399.js (for bluebird.using at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 15:21.51.445] [LOG]   test_400.js (for bluebird.using at temperature 0.7, 12 snippets available): PASSED
+[15.07.2025 15:22.08.789] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator5z10kG/report.json'
+[15.07.2025 15:22.08.791] [LOG]   test_401.js (for bluebird.any at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:22.24.209] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorGYnKf5/report.json'
+[15.07.2025 15:22.24.210] [LOG]   test_402.js (for bluebird.any at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:22.38.661] [LOG]   test_403.js (for bluebird.any at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:22.59.023] [LOG]   test_404.js (for bluebird.any at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:23.14.769] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator5nWuOs/report.json'
+[15.07.2025 15:23.14.770] [LOG]   test_405.js (for bluebird.each at temperature 0.7, 20 snippets available): FAILED
+[15.07.2025 15:23.32.153] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator74Ly7u/report.json'
+[15.07.2025 15:23.32.154] [LOG]   test_406.js (for bluebird.each at temperature 0.7, 20 snippets available): FAILED
+[15.07.2025 15:23.50.409] [LOG]   test_407.js (for bluebird.each at temperature 0.7, 20 snippets available): PASSED
+[15.07.2025 15:24.08.273] [LOG]   test_408.js (for bluebird.each at temperature 0.7, 20 snippets available): PASSED
+[15.07.2025 15:24.25.889] [LOG]   test_409.js (for bluebird.each at temperature 0.7, 20 snippets available): PASSED
+[15.07.2025 15:24.42.613] [LOG]   test_410.js (for bluebird.each at temperature 0.7, 20 snippets available): PASSED
+[15.07.2025 15:24.58.925] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator3SrdmA/report.json'
+[15.07.2025 15:24.58.926] [LOG]   test_411.js (for bluebird.mapSeries at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 15:25.16.301] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorwHqah5/report.json'
+[15.07.2025 15:25.16.303] [LOG]   test_412.js (for bluebird.mapSeries at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 15:25.35.221] [LOG]   test_413.js (for bluebird.mapSeries at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 15:25.54.421] [LOG]   test_414.js (for bluebird.mapSeries at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 15:26.10.421] [LOG]   test_415.js (for bluebird.mapSeries at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 15:26.28.577] [LOG]   test_416.js (for bluebird.mapSeries at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 15:26.43.305] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorjixrdQ/report.json'
+[15.07.2025 15:26.43.307] [LOG]   test_417.js (for bluebird.filter at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 15:27.02.561] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorFdL7Da/report.json'
+[15.07.2025 15:27.02.562] [LOG]   test_418.js (for bluebird.filter at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 15:27.24.873] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoruZcMkD/report.json'
+[15.07.2025 15:27.24.874] [LOG]   test_419.js (for bluebird.filter at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 15:27.40.619] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorlxLbto/report.json'
+[15.07.2025 15:27.40.621] [LOG]   test_420.js (for bluebird.filter at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 15:27.53.985] [LOG]   test_421.js (for bluebird.filter at temperature 0.7, 12 snippets available): PASSED
+[15.07.2025 15:28.08.784] [LOG]   test_422.js (for bluebird.filter at temperature 0.7, 12 snippets available): PASSED
+[15.07.2025 15:28.29.553] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorcQ02KH/report.json'
+[15.07.2025 15:28.29.555] [LOG]   test_423.js (for bluebird.filter at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 15:28.58.145] [LOG]   test_424.js (for bluebird.filter at temperature 0.7, 12 snippets available): PASSED
+[15.07.2025 15:29.14.965] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorHHZUn9/report.json'
+[15.07.2025 15:29.14.966] [LOG]   test_425.js (for bluebird.noConflict at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:29.29.958] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator7NttZn/report.json'
+[15.07.2025 15:29.29.960] [LOG]   test_426.js (for bluebird.noConflict at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:29.44.897] [LOG]   test_427.js (for bluebird.noConflict at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:30.03.777] [LOG]   test_428.js (for bluebird.noConflict at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:30.18.563] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorhumRl5/report.json'
+[15.07.2025 15:30.18.566] [LOG]   test_429.js (for bluebird.prototype.suppressUnhandledRejections at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 15:30.33.737] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator4kNnZL/report.json'
+[15.07.2025 15:30.33.739] [LOG]   test_430.js (for bluebird.prototype.suppressUnhandledRejections at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 15:30.52.581] [LOG]   test_431.js (for bluebird.prototype.suppressUnhandledRejections at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 15:31.11.329] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator1XkN0l/report.json'
+[15.07.2025 15:31.11.332] [LOG]   test_432.js (for bluebird.prototype.suppressUnhandledRejections at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 15:31.29.959] [LOG]   test_433.js (for bluebird.prototype.suppressUnhandledRejections at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 15:31.51.916] [LOG]   test_434.js (for bluebird.prototype.suppressUnhandledRejections at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 15:32.08.909] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoraxpqez/report.json'
+[15.07.2025 15:32.08.911] [LOG]   test_435.js (for bluebird.prototype.suppressUnhandledRejections at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 15:32.25.507] [LOG]   test_436.js (for bluebird.prototype.suppressUnhandledRejections at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 15:32.40.109] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatormbEDoA/report.json'
+[15.07.2025 15:32.40.110] [LOG]   test_437.js (for bluebird.prototype.finally at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 15:32.55.405] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorR6iKXl/report.json'
+[15.07.2025 15:32.55.406] [LOG]   test_438.js (for bluebird.prototype.finally at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 15:33.10.026] [LOG]   test_439.js (for bluebird.prototype.finally at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 15:33.25.649] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorn3NSQM/report.json'
+[15.07.2025 15:33.25.650] [LOG]   test_440.js (for bluebird.prototype.finally at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 15:33.48.833] [LOG]   test_441.js (for bluebird.prototype.finally at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 15:34.07.993] [LOG]   test_442.js (for bluebird.prototype.finally at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 15:34.24.397] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorF3HU9G/report.json'
+[15.07.2025 15:34.24.399] [LOG]   test_443.js (for bluebird.prototype.finally at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 15:34.43.321] [LOG]   test_444.js (for bluebird.prototype.finally at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 15:34.58.561] [LOG]   test_445.js (for bluebird.prototype.tap at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 15:35.19.055] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPz6OkX/report.json'
+[15.07.2025 15:35.19.056] [LOG]   test_446.js (for bluebird.prototype.tap at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 15:35.37.929] [LOG]   test_447.js (for bluebird.prototype.tap at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 15:36.02.581] [LOG]   test_448.js (for bluebird.prototype.tap at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 15:36.19.205] [LOG]   test_449.js (for bluebird.prototype.tap at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 15:36.33.104] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorZ1BDjd/report.json'
+[15.07.2025 15:36.33.114] [LOG]   test_450.js (for bluebird.prototype.tapCatch at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 15:36.56.600] [LOG]   test_451.js (for bluebird.prototype.tapCatch at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:37.10.323] [LOG]   test_452.js (for bluebird.prototype.tapCatch at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:37.24.920] [LOG]   test_453.js (for bluebird.prototype.tapCatch at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:37.39.605] [LOG]   test_454.js (for bluebird.prototype.tapCatch at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:38.01.553] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorx7KIPo/report.json'
+[15.07.2025 15:38.01.555] [LOG]   test_455.js (for bluebird.prototype.toString at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:38.17.937] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqUFaDJ/report.json'
+[15.07.2025 15:38.17.939] [LOG]   test_456.js (for bluebird.prototype.toString at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:38.32.450] [LOG]   test_457.js (for bluebird.prototype.toString at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:38.47.321] [LOG]   test_458.js (for bluebird.prototype.toString at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:39.04.741] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator56LZQC/report.json'
+[15.07.2025 15:39.04.743] [LOG]   test_459.js (for bluebird.prototype.catch at temperature 0.7, 52 snippets available): FAILED
+[15.07.2025 15:39.17.245] [LOG]   test_460.js (for bluebird.prototype.catch at temperature 0.7, 52 snippets available): PASSED
+[15.07.2025 15:39.40.117] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorRLcnJx/report.json'
+[15.07.2025 15:39.40.119] [LOG]   test_461.js (for bluebird.prototype.catch at temperature 0.7, 52 snippets available): FAILED
+[15.07.2025 15:40.05.657] [LOG]   test_462.js (for bluebird.prototype.catch at temperature 0.7, 52 snippets available): PASSED
+[15.07.2025 15:40.18.969] [LOG]   test_463.js (for bluebird.prototype.catch at temperature 0.7, 52 snippets available): PASSED
+[15.07.2025 15:40.39.521] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPq14Nh/report.json'
+[15.07.2025 15:40.39.522] [LOG]   test_464.js (for bluebird.prototype.catch at temperature 0.7, 52 snippets available): FAILED
+[15.07.2025 15:41.16.328] [LOG]   test_465.js (for bluebird.prototype.catch at temperature 0.7, 52 snippets available): PASSED
+[15.07.2025 15:41.32.160] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorjzFGMj/report.json'
+[15.07.2025 15:41.32.162] [LOG]   test_466.js (for bluebird.prototype.reflect at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:41.51.993] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorGyGhuU/report.json'
+[15.07.2025 15:41.51.994] [LOG]   test_467.js (for bluebird.prototype.reflect at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:42.08.685] [LOG]   test_468.js (for bluebird.prototype.reflect at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:42.29.281] [LOG]   test_469.js (for bluebird.prototype.reflect at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:42.44.453] [LOG]   test_470.js (for bluebird.prototype.reflect at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:43.01.260] [LOG]   test_471.js (for bluebird.prototype.reflect at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:43.18.905] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorSRREqd/report.json'
+[15.07.2025 15:43.18.906] [LOG]   test_472.js (for bluebird.prototype.then at temperature 0.7, 130 snippets available): FAILED
+[15.07.2025 15:43.37.113] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator0wyKOs/report.json'
+[15.07.2025 15:43.37.115] [LOG]   test_473.js (for bluebird.prototype.then at temperature 0.7, 130 snippets available): FAILED
+[15.07.2025 15:43.54.334] [LOG]   test_474.js (for bluebird.prototype.then at temperature 0.7, 130 snippets available): FAILED
+[15.07.2025 15:44.15.214] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorKcoWZC/report.json'
+[15.07.2025 15:44.15.216] [LOG]   test_475.js (for bluebird.prototype.then at temperature 0.7, 130 snippets available): FAILED
+[15.07.2025 15:44.35.669] [LOG]   test_476.js (for bluebird.prototype.then at temperature 0.7, 130 snippets available): PASSED
+[15.07.2025 15:44.51.467] [LOG]   test_477.js (for bluebird.prototype.then at temperature 0.7, 130 snippets available): PASSED
+[15.07.2025 15:45.10.889] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorBsNbzI/report.json'
+[15.07.2025 15:45.10.891] [LOG]   test_478.js (for bluebird.prototype.then at temperature 0.7, 130 snippets available): FAILED
+[15.07.2025 15:45.33.165] [LOG]   test_479.js (for bluebird.prototype.then at temperature 0.7, 130 snippets available): PASSED
+[15.07.2025 15:45.50.057] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorcaQpBS/report.json'
+[15.07.2025 15:45.50.058] [LOG]   test_480.js (for bluebird.prototype.done at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 15:46.06.365] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoraTj5Ar/report.json'
+[15.07.2025 15:46.06.367] [LOG]   test_481.js (for bluebird.prototype.done at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 15:46.25.369] [LOG]   test_482.js (for bluebird.prototype.done at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 15:46.38.392] [LOG]   test_483.js (for bluebird.prototype.done at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 15:46.54.649] [LOG]   test_484.js (for bluebird.prototype.done at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 15:47.15.149] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorWNVfTy/report.json'
+[15.07.2025 15:47.15.150] [LOG]   test_485.js (for bluebird.prototype.done at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 15:47.37.417] [LOG]   test_486.js (for bluebird.prototype.done at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 15:47.58.226] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorHVEM0s/report.json'
+[15.07.2025 15:47.58.227] [LOG]   test_487.js (for bluebird.prototype.spread at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 15:48.15.669] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorQbyzRp/report.json'
+[15.07.2025 15:48.15.671] [LOG]   test_488.js (for bluebird.prototype.spread at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 15:48.30.864] [LOG]   test_489.js (for bluebird.prototype.spread at temperature 0.7, 14 snippets available): PASSED
+[15.07.2025 15:48.51.449] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorcBIh5i/report.json'
+[15.07.2025 15:48.51.451] [LOG]   test_490.js (for bluebird.prototype.spread at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 15:49.23.957] [LOG]   test_491.js (for bluebird.prototype.spread at temperature 0.7, 14 snippets available): PASSED
+[15.07.2025 15:49.39.941] [LOG]   test_492.js (for bluebird.prototype.spread at temperature 0.7, 14 snippets available): PASSED
+[15.07.2025 15:50.00.737] [LOG]   test_493.js (for bluebird.prototype.spread at temperature 0.7, 14 snippets available): PASSED
+[15.07.2025 15:50.15.767] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatordtHqYc/report.json'
+[15.07.2025 15:50.15.769] [LOG]   test_494.js (for bluebird.prototype.toJSON at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:50.33.845] [LOG]   test_495.js (for bluebird.prototype.toJSON at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:50.48.106] [LOG]   test_496.js (for bluebird.prototype.toJSON at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:51.02.805] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator3r7yG5/report.json'
+[15.07.2025 15:51.02.807] [LOG]   test_497.js (for bluebird.prototype.all at temperature 0.7, 34 snippets available): FAILED
+[15.07.2025 15:51.23.025] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorL7OY3b/report.json'
+[15.07.2025 15:51.23.026] [LOG]   test_498.js (for bluebird.prototype.all at temperature 0.7, 34 snippets available): FAILED
+[15.07.2025 15:51.40.393] [LOG]   test_499.js (for bluebird.prototype.all at temperature 0.7, 34 snippets available): PASSED
+[15.07.2025 15:51.56.921] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorq3cg5V/report.json'
+[15.07.2025 15:51.56.922] [LOG]   test_500.js (for bluebird.prototype.all at temperature 0.7, 34 snippets available): FAILED
+[15.07.2025 15:52.14.649] [LOG]   test_501.js (for bluebird.prototype.all at temperature 0.7, 34 snippets available): PASSED
+[15.07.2025 15:52.29.369] [LOG]   test_502.js (for bluebird.prototype.all at temperature 0.7, 34 snippets available): PASSED
+[15.07.2025 15:52.50.669] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorh7YwKr/report.json'
+[15.07.2025 15:52.50.681] [LOG]   test_503.js (for bluebird.prototype.all at temperature 0.7, 34 snippets available): FAILED
+[15.07.2025 15:53.10.833] [LOG]   test_504.js (for bluebird.prototype.all at temperature 0.7, 34 snippets available): PASSED
+[15.07.2025 15:53.24.030] [LOG]   test_505.js (for bluebird.prototype.error at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 15:53.40.464] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator79bswn/report.json'
+[15.07.2025 15:53.40.466] [LOG]   test_506.js (for bluebird.prototype.error at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 15:53.56.510] [LOG]   test_507.js (for bluebird.prototype.error at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 15:54.17.278] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatordsaDCy/report.json'
+[15.07.2025 15:54.17.284] [LOG]   test_508.js (for bluebird.prototype.error at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 15:54.38.517] [LOG]   test_509.js (for bluebird.prototype.error at temperature 0.7, 14 snippets available): PASSED
+[15.07.2025 15:55.05.586] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator99eHYi/report.json'
+[15.07.2025 15:55.05.588] [LOG]   test_510.js (for bluebird.prototype.error at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 15:55.22.909] [LOG]   test_511.js (for bluebird.prototype.error at temperature 0.7, 14 snippets available): PASSED
+[15.07.2025 15:55.36.897] [LOG]   test_512.js (for bluebird.prototype.bind at temperature 0.7, 22 snippets available): PASSED
+[15.07.2025 15:55.54.776] [LOG]   test_513.js (for bluebird.prototype.bind at temperature 0.7, 22 snippets available): FAILED
+[15.07.2025 15:56.15.210] [LOG]   test_514.js (for bluebird.prototype.bind at temperature 0.7, 22 snippets available): FAILED
+[15.07.2025 15:56.39.774] [LOG]   test_515.js (for bluebird.prototype.bind at temperature 0.7, 22 snippets available): FAILED
+[15.07.2025 15:57.04.002] [LOG]   test_516.js (for bluebird.prototype.bind at temperature 0.7, 22 snippets available): FAILED
+[15.07.2025 15:57.27.352] [LOG]   test_517.js (for bluebird.prototype.bind at temperature 0.7, 22 snippets available): FAILED
+[15.07.2025 15:57.49.426] [LOG]   test_518.js (for bluebird.prototype.bind at temperature 0.7, 22 snippets available): FAILED
+[15.07.2025 15:58.02.360] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator3R0lo5/report.json'
+[15.07.2025 15:58.02.361] [LOG]   test_519.js (for bluebird.prototype.cancel at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 15:58.16.481] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorILfZ7k/report.json'
+[15.07.2025 15:58.16.482] [LOG]   test_520.js (for bluebird.prototype.cancel at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 15:58.32.236] [LOG]   test_521.js (for bluebird.prototype.cancel at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 15:58.50.983] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorOr6wce/report.json'
+[15.07.2025 15:58.50.985] [LOG]   test_522.js (for bluebird.prototype.cancel at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 15:59.12.893] [LOG]   test_523.js (for bluebird.prototype.cancel at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 15:59.31.111] [LOG]   test_524.js (for bluebird.prototype.cancel at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 15:59.50.185] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorGa85GC/report.json'
+[15.07.2025 15:59.50.186] [LOG]   test_525.js (for bluebird.prototype.cancel at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 16:00.09.872] [LOG]   test_526.js (for bluebird.prototype.cancel at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 16:00.25.254] [LOG]   test_527.js (for bluebird.prototype.isCancellable at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:00.40.613] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoru0G1z9/report.json'
+[15.07.2025 16:00.40.614] [LOG]   test_528.js (for bluebird.prototype.isCancellable at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:00.58.910] [LOG]   test_529.js (for bluebird.prototype.isCancellable at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:01.16.894] [LOG]   test_530.js (for bluebird.prototype.isCancellable at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:01.31.937] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorldOIV9/report.json'
+[15.07.2025 16:01.31.938] [LOG]   test_531.js (for bluebird.prototype.thenReturn at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:01.48.617] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorW4F4OT/report.json'
+[15.07.2025 16:01.48.619] [LOG]   test_532.js (for bluebird.prototype.thenReturn at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:02.00.313] [LOG]   test_533.js (for bluebird.prototype.thenReturn at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:02.14.997] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorgNWdw3/report.json'
+[15.07.2025 16:02.14.999] [LOG]   test_534.js (for bluebird.prototype.thenReturn at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:02.30.045] [LOG]   test_535.js (for bluebird.prototype.thenReturn at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:02.45.800] [LOG]   test_536.js (for bluebird.prototype.thenReturn at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:03.12.028] [LOG]   test_537.js (for bluebird.prototype.thenReturn at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:03.28.265] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorAyJMgH/report.json'
+[15.07.2025 16:03.28.267] [LOG]   test_538.js (for bluebird.prototype.thenThrow at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:03.45.385] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPsHiNy/report.json'
+[15.07.2025 16:03.45.387] [LOG]   test_539.js (for bluebird.prototype.thenThrow at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:04.01.065] [LOG]   test_540.js (for bluebird.prototype.thenThrow at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:04.22.225] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqhiNR1/report.json'
+[15.07.2025 16:04.22.227] [LOG]   test_541.js (for bluebird.prototype.thenThrow at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:04.43.659] [LOG]   test_542.js (for bluebird.prototype.thenThrow at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:04.57.825] [LOG]   test_543.js (for bluebird.prototype.thenThrow at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:05.21.542] [LOG]   test_544.js (for bluebird.prototype.thenThrow at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:05.36.353] [LOG]   test_545.js (for bluebird.prototype.thenThrow at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:05.52.901] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorW5OoCY/report.json'
+[15.07.2025 16:05.52.903] [LOG]   test_546.js (for bluebird.prototype.catchThrow at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 16:06.06.325] [LOG]   test_547.js (for bluebird.prototype.catchThrow at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 16:06.25.681] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorVd7QOV/report.json'
+[15.07.2025 16:06.25.682] [LOG]   test_548.js (for bluebird.prototype.catchThrow at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 16:06.46.373] [LOG]   test_549.js (for bluebird.prototype.catchThrow at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 16:06.59.735] [LOG]   test_550.js (for bluebird.prototype.catchThrow at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 16:07.17.661] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorJc4vW8/report.json'
+[15.07.2025 16:07.17.663] [LOG]   test_551.js (for bluebird.prototype.catchThrow at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 16:07.32.153] [LOG]   test_552.js (for bluebird.prototype.catchThrow at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 16:07.49.698] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqgCiy7/report.json'
+[15.07.2025 16:07.49.700] [LOG]   test_553.js (for bluebird.prototype.catchReturn at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 16:08.04.909] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorFJyY1n/report.json'
+[15.07.2025 16:08.04.910] [LOG]   test_554.js (for bluebird.prototype.catchReturn at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 16:08.23.117] [LOG]   test_555.js (for bluebird.prototype.catchReturn at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 16:08.41.860] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorEwY7bB/report.json'
+[15.07.2025 16:08.41.862] [LOG]   test_556.js (for bluebird.prototype.catchReturn at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 16:08.59.967] [LOG]   test_557.js (for bluebird.prototype.catchReturn at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 16:09.14.525] [LOG]   test_558.js (for bluebird.prototype.catchReturn at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 16:09.29.589] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorAdJUKO/report.json'
+[15.07.2025 16:09.29.591] [LOG]   test_559.js (for bluebird.prototype.catchReturn at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 16:09.44.453] [LOG]   test_560.js (for bluebird.prototype.catchReturn at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 16:10.01.222] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorjYRc5q/report.json'
+[15.07.2025 16:10.01.225] [LOG]   test_561.js (for bluebird.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:10.19.081] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorhwCCpp/report.json'
+[15.07.2025 16:10.19.082] [LOG]   test_562.js (for bluebird.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:10.32.658] [LOG]   test_563.js (for bluebird.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:10.48.961] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator9ZD4JL/report.json'
+[15.07.2025 16:10.48.963] [LOG]   test_564.js (for bluebird.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:11.06.946] [LOG]   test_565.js (for bluebird.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:11.23.828] [LOG]   test_566.js (for bluebird.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:11.39.481] [LOG]   test_567.js (for bluebird.prototype.isCancelled at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:11.55.521] [LOG]   test_568.js (for bluebird.prototype.isCancelled at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 16:12.10.853] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator8MN4AL/report.json'
+[15.07.2025 16:12.10.856] [LOG]   test_569.js (for bluebird.prototype.isPending at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:12.25.197] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorLlzJYu/report.json'
+[15.07.2025 16:12.25.199] [LOG]   test_570.js (for bluebird.prototype.isPending at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:12.40.401] [LOG]   test_571.js (for bluebird.prototype.isPending at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:12.58.645] [LOG]   test_572.js (for bluebird.prototype.isPending at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:13.12.189] [LOG]   test_573.js (for bluebird.prototype.isPending at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:13.33.457] [LOG]   test_574.js (for bluebird.prototype.isPending at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:13.52.917] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorNzgiQK/report.json'
+[15.07.2025 16:13.52.919] [LOG]   test_575.js (for bluebird.prototype.isRejected at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:14.08.133] [LOG]   test_576.js (for bluebird.prototype.isRejected at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:14.29.145] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatornpwRid/report.json'
+[15.07.2025 16:14.29.146] [LOG]   test_577.js (for bluebird.prototype.isRejected at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:14.45.889] [LOG]   test_578.js (for bluebird.prototype.isRejected at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:15.00.777] [LOG]   test_579.js (for bluebird.prototype.isRejected at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:15.20.258] [LOG]   test_580.js (for bluebird.prototype.isRejected at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:15.38.738] [LOG]   test_581.js (for bluebird.prototype.isRejected at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:15.54.661] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorvkxP12/report.json'
+[15.07.2025 16:15.54.663] [LOG]   test_582.js (for bluebird.prototype.isFulfilled at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 16:16.07.271] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorItJIkE/report.json'
+[15.07.2025 16:16.07.272] [LOG]   test_583.js (for bluebird.prototype.isFulfilled at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 16:16.20.581] [LOG]   test_584.js (for bluebird.prototype.isFulfilled at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 16:16.35.157] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorxXzUwd/report.json'
+[15.07.2025 16:16.35.166] [LOG]   test_585.js (for bluebird.prototype.isFulfilled at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 16:17.01.081] [LOG]   test_586.js (for bluebird.prototype.isFulfilled at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 16:17.19.254] [LOG]   test_587.js (for bluebird.prototype.isFulfilled at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 16:17.37.755] [LOG]   test_588.js (for bluebird.prototype.isFulfilled at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 16:17.56.366] [LOG]   test_589.js (for bluebird.prototype.isFulfilled at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 16:18.14.869] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorV4P4o9/report.json'
+[15.07.2025 16:18.14.871] [LOG]   test_590.js (for bluebird.prototype.isResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:18.32.989] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorrHZ73j/report.json'
+[15.07.2025 16:18.32.991] [LOG]   test_591.js (for bluebird.prototype.isResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:18.49.692] [LOG]   test_592.js (for bluebird.prototype.isResolved at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 16:19.06.922] [LOG]   test_593.js (for bluebird.prototype.isResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:19.24.649] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorIkiJnH/report.json'
+[15.07.2025 16:19.24.650] [LOG]   test_594.js (for bluebird.prototype.value at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 16:19.40.621] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorlQyjrc/report.json'
+[15.07.2025 16:19.40.623] [LOG]   test_595.js (for bluebird.prototype.value at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 16:19.54.425] [LOG]   test_596.js (for bluebird.prototype.value at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 16:20.09.741] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator3YHYzk/report.json'
+[15.07.2025 16:20.09.743] [LOG]   test_597.js (for bluebird.prototype.value at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 16:20.25.574] [LOG]   test_598.js (for bluebird.prototype.value at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 16:20.41.173] [LOG]   test_599.js (for bluebird.prototype.value at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 16:20.54.985] [LOG]   test_600.js (for bluebird.prototype.value at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 16:21.12.861] [LOG]   test_601.js (for bluebird.prototype.value at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 16:21.30.821] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorVdOvSu/report.json'
+[15.07.2025 16:21.30.823] [LOG]   test_602.js (for bluebird.prototype.reason at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 16:21.45.997] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorc7IDaG/report.json'
+[15.07.2025 16:21.45.999] [LOG]   test_603.js (for bluebird.prototype.reason at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 16:21.59.029] [LOG]   test_604.js (for bluebird.prototype.reason at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 16:22.14.813] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorwylKt6/report.json'
+[15.07.2025 16:22.14.815] [LOG]   test_605.js (for bluebird.prototype.reason at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 16:22.30.693] [LOG]   test_606.js (for bluebird.prototype.reason at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 16:22.44.065] [LOG]   test_607.js (for bluebird.prototype.reason at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 16:23.04.041] [LOG]   test_608.js (for bluebird.prototype.reason at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 16:23.21.368] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorpHdppz/report.json'
+[15.07.2025 16:23.21.369] [LOG]   test_609.js (for bluebird.prototype.call at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 16:23.39.265] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatora77O6k/report.json'
+[15.07.2025 16:23.39.267] [LOG]   test_610.js (for bluebird.prototype.call at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 16:23.54.053] [LOG]   test_611.js (for bluebird.prototype.call at temperature 0.7, 14 snippets available): PASSED
+[15.07.2025 16:24.12.933] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator86E7GF/report.json'
+[15.07.2025 16:24.12.935] [LOG]   test_612.js (for bluebird.prototype.call at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 16:24.36.065] [LOG]   test_613.js (for bluebird.prototype.call at temperature 0.7, 14 snippets available): PASSED
+[15.07.2025 16:24.51.873] [LOG]   test_614.js (for bluebird.prototype.call at temperature 0.7, 14 snippets available): PASSED
+[15.07.2025 16:25.12.996] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorXha52x/report.json'
+[15.07.2025 16:25.12.998] [LOG]   test_615.js (for bluebird.prototype.call at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 16:25.40.247] [LOG]   test_616.js (for bluebird.prototype.call at temperature 0.7, 14 snippets available): PASSED
+[15.07.2025 16:25.53.901] [LOG]   test_617.js (for bluebird.prototype.get at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 16:26.17.885] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorbTAKjz/report.json'
+[15.07.2025 16:26.17.886] [LOG]   test_618.js (for bluebird.prototype.get at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 16:26.44.637] [LOG]   test_619.js (for bluebird.prototype.get at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 16:27.00.977] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorKEhOBb/report.json'
+[15.07.2025 16:27.00.978] [LOG]   test_620.js (for bluebird.prototype.get at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 16:27.20.140] [LOG]   test_621.js (for bluebird.prototype.get at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 16:27.40.745] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorHHKfJp/report.json'
+[15.07.2025 16:27.40.746] [LOG]   test_622.js (for bluebird.prototype.get at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 16:28.03.233] [LOG]   test_623.js (for bluebird.prototype.get at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 16:28.19.973] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorlJ49dE/report.json'
+[15.07.2025 16:28.19.975] [LOG]   test_624.js (for bluebird.prototype.map at temperature 0.7, 63 snippets available): FAILED
+[15.07.2025 16:28.30.692] [LOG]   test_625.js (for bluebird.prototype.map at temperature 0.7, 63 snippets available): PASSED
+[15.07.2025 16:28.53.290] [LOG]   test_626.js (for bluebird.prototype.map at temperature 0.7, 63 snippets available): FAILED
+[15.07.2025 16:29.24.317] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorhazDet/report.json'
+[15.07.2025 16:29.24.319] [LOG]   test_627.js (for bluebird.prototype.map at temperature 0.7, 63 snippets available): FAILED
+[15.07.2025 16:29.38.285] [LOG]   test_628.js (for bluebird.prototype.map at temperature 0.7, 63 snippets available): PASSED
+[15.07.2025 16:30.04.106] [LOG]   test_629.js (for bluebird.prototype.map at temperature 0.7, 63 snippets available): PASSED
+[15.07.2025 16:30.22.917] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorG6MQOk/report.json'
+[15.07.2025 16:30.22.918] [LOG]   test_630.js (for bluebird.prototype.nodeify at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 16:30.40.325] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorssNOdA/report.json'
+[15.07.2025 16:30.40.337] [LOG]   test_631.js (for bluebird.prototype.nodeify at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 16:30.53.813] [LOG]   test_632.js (for bluebird.prototype.nodeify at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 16:31.20.629] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorDtCXDm/report.json'
+[15.07.2025 16:31.20.630] [LOG]   test_633.js (for bluebird.prototype.nodeify at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 16:31.44.158] [LOG]   test_634.js (for bluebird.prototype.nodeify at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 16:31.59.509] [LOG]   test_635.js (for bluebird.prototype.nodeify at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 16:32.17.673] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoreyqjct/report.json'
+[15.07.2025 16:32.17.675] [LOG]   test_636.js (for bluebird.prototype.nodeify at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 16:32.33.301] [LOG]   test_637.js (for bluebird.prototype.nodeify at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 16:32.49.509] [LOG]   test_638.js (for bluebird.prototype.props at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 16:33.05.645] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorNb2MLb/report.json'
+[15.07.2025 16:33.05.647] [LOG]   test_639.js (for bluebird.prototype.props at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 16:33.23.169] [LOG]   test_640.js (for bluebird.prototype.props at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 16:33.42.850] [LOG]   test_641.js (for bluebird.prototype.props at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 16:34.00.373] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorVZ2YnP/report.json'
+[15.07.2025 16:34.00.375] [LOG]   test_642.js (for bluebird.prototype.props at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 16:34.16.729] [LOG]   test_643.js (for bluebird.prototype.props at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 16:34.35.021] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorEBULfG/report.json'
+[15.07.2025 16:34.35.022] [LOG]   test_644.js (for bluebird.prototype.race at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:34.48.261] [LOG]   test_645.js (for bluebird.prototype.race at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 16:35.03.693] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoraQoXNt/report.json'
+[15.07.2025 16:35.03.697] [LOG]   test_646.js (for bluebird.prototype.race at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:35.17.093] [LOG]   test_647.js (for bluebird.prototype.race at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 16:35.31.973] [LOG]   test_648.js (for bluebird.prototype.race at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 16:35.49.821] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator3WVaDu/report.json'
+[15.07.2025 16:35.49.824] [LOG]   test_649.js (for bluebird.prototype.race at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:36.02.709] [LOG]   test_650.js (for bluebird.prototype.race at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 16:36.14.861] [LOG]   test_651.js (for bluebird.prototype.reduce at temperature 0.7, 15 snippets available): PASSED
+[15.07.2025 16:36.28.912] [LOG]   test_652.js (for bluebird.prototype.reduce at temperature 0.7, 15 snippets available): PASSED
+[15.07.2025 16:36.51.212] [LOG]   test_653.js (for bluebird.prototype.reduce at temperature 0.7, 15 snippets available): PASSED
+[15.07.2025 16:37.06.885] [LOG]   test_654.js (for bluebird.prototype.reduce at temperature 0.7, 15 snippets available): PASSED
+[15.07.2025 16:37.25.505] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorKdMmIe/report.json'
+[15.07.2025 16:37.25.507] [LOG]   test_655.js (for bluebird.prototype.settle at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:37.40.701] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator8KZqrK/report.json'
+[15.07.2025 16:37.40.703] [LOG]   test_656.js (for bluebird.prototype.settle at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:37.57.318] [LOG]   test_657.js (for bluebird.prototype.settle at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:38.17.485] [LOG]   test_658.js (for bluebird.prototype.settle at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 16:38.35.749] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorHcio4p/report.json'
+[15.07.2025 16:38.35.751] [LOG]   test_659.js (for bluebird.prototype.some at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 16:38.52.161] [LOG]   test_660.js (for bluebird.prototype.some at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 16:39.09.351] [LOG]   test_661.js (for bluebird.prototype.some at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 16:39.26.945] [LOG]   test_662.js (for bluebird.prototype.some at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 16:39.43.305] [LOG]   test_663.js (for bluebird.prototype.some at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 16:39.55.852] [LOG]   test_664.js (for bluebird.prototype.delay at temperature 0.7, 36 snippets available): PASSED
+[15.07.2025 16:40.11.118] [LOG]   test_665.js (for bluebird.prototype.delay at temperature 0.7, 36 snippets available): PASSED
+[15.07.2025 16:40.43.013] [LOG]   test_666.js (for bluebird.prototype.delay at temperature 0.7, 36 snippets available): PASSED
+[15.07.2025 16:40.57.128] [LOG]   test_667.js (for bluebird.prototype.delay at temperature 0.7, 36 snippets available): PASSED
+[15.07.2025 16:41.15.929] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorMVaISC/report.json'
+[15.07.2025 16:41.15.930] [LOG]   test_668.js (for bluebird.prototype.timeout at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:41.36.769] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorLK4RTU/report.json'
+[15.07.2025 16:41.36.770] [LOG]   test_669.js (for bluebird.prototype.timeout at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:41.54.145] [LOG]   test_670.js (for bluebird.prototype.timeout at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 16:42.11.709] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoreqeSGq/report.json'
+[15.07.2025 16:42.11.711] [LOG]   test_671.js (for bluebird.prototype.timeout at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:42.31.202] [LOG]   test_672.js (for bluebird.prototype.timeout at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 16:42.46.989] [LOG]   test_673.js (for bluebird.prototype.timeout at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 16:43.05.849] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorfteVtZ/report.json'
+[15.07.2025 16:43.05.851] [LOG]   test_674.js (for bluebird.prototype.timeout at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:43.21.741] [LOG]   test_675.js (for bluebird.prototype.timeout at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 16:43.39.153] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorCB5zMf/report.json'
+[15.07.2025 16:43.39.155] [LOG]   test_676.js (for bluebird.prototype.disposer at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:43.57.322] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatore9XWbo/report.json'
+[15.07.2025 16:43.57.324] [LOG]   test_677.js (for bluebird.prototype.disposer at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:44.14.987] [LOG]   test_678.js (for bluebird.prototype.disposer at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:44.35.162] [LOG]   test_679.js (for bluebird.prototype.disposer at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:44.55.691] [LOG]   test_680.js (for bluebird.prototype.disposer at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 16:45.14.169] [LOG]   test_681.js (for bluebird.prototype.disposer at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 16:45.30.810] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorxfohnG/report.json'
+[15.07.2025 16:45.30.828] [LOG]   test_682.js (for bluebird.prototype.disposer at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 16:45.48.357] [LOG]   test_683.js (for bluebird.prototype.disposer at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 16:46.06.327] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoraUmlXm/report.json'
+[15.07.2025 16:46.06.329] [LOG]   test_684.js (for bluebird.prototype.any at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:46.23.518] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorbVWiHC/report.json'
+[15.07.2025 16:46.23.520] [LOG]   test_685.js (for bluebird.prototype.any at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:46.38.381] [LOG]   test_686.js (for bluebird.prototype.any at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 16:46.53.097] [LOG]   test_687.js (for bluebird.prototype.any at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 16:47.08.369] [LOG]   test_688.js (for bluebird.prototype.each at temperature 0.7, 20 snippets available): PASSED
+[15.07.2025 16:47.25.874] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorXWO0Bf/report.json'
+[15.07.2025 16:47.25.875] [LOG]   test_689.js (for bluebird.prototype.each at temperature 0.7, 20 snippets available): FAILED
+[15.07.2025 16:47.39.757] [LOG]   test_690.js (for bluebird.prototype.each at temperature 0.7, 20 snippets available): PASSED
+[15.07.2025 16:47.55.633] [LOG]   test_691.js (for bluebird.prototype.each at temperature 0.7, 20 snippets available): PASSED
+[15.07.2025 16:48.11.776] [LOG]   test_692.js (for bluebird.prototype.each at temperature 0.7, 20 snippets available): PASSED
+[15.07.2025 16:48.29.693] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorfMc9rx/report.json'
+[15.07.2025 16:48.29.696] [LOG]   test_693.js (for bluebird.prototype.mapSeries at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 16:48.51.296] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorSJV9qm/report.json'
+[15.07.2025 16:48.51.298] [LOG]   test_694.js (for bluebird.prototype.mapSeries at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 16:49.09.925] [LOG]   test_695.js (for bluebird.prototype.mapSeries at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 16:49.26.841] [LOG]   test_696.js (for bluebird.prototype.mapSeries at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 16:49.43.505] [LOG]   test_697.js (for bluebird.prototype.mapSeries at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 16:49.59.640] [LOG]   test_698.js (for bluebird.prototype.mapSeries at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 16:50.19.512] [LOG]   test_699.js (for bluebird.prototype.mapSeries at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 16:50.34.557] [LOG]   test_700.js (for bluebird.prototype.filter at temperature 0.7, 12 snippets available): PASSED
+[15.07.2025 16:50.50.489] [LOG]   test_701.js (for bluebird.prototype.filter at temperature 0.7, 12 snippets available): PASSED
+[15.07.2025 16:51.04.681] [LOG]   test_702.js (for bluebird.prototype.filter at temperature 0.7, 12 snippets available): PASSED
+[15.07.2025 16:51.21.734] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator5yYVvD/report.json'
+[15.07.2025 16:51.21.736] [LOG]   test_703.js (for bluebird.prototype.filter at temperature 0.7, 12 snippets available): FAILED
+[15.07.2025 16:51.39.644] [LOG]   test_704.js (for bluebird.prototype.filter at temperature 0.7, 12 snippets available): PASSED
+[15.07.2025 16:52.06.861] [LOG]   275 passed, 430 failed, 0 pending, 0 other
+[15.07.2025 16:52.06.862] [LOG]   API coverage:
+[15.07.2025 16:52.06.863] [LOG]     bluebird: [31m✗test_0.js[0m, [31m✗test_1.js[0m, [32m✓test_2.js[0m, [32m✓test_3.js[0m
+[15.07.2025 16:52.06.863] [LOG]     bluebird.TypeError: [31m✗test_4.js[0m, [31m✗test_5.js[0m, [31m✗test_6.js[0m, [31m✗test_7.js[0m, [32m✓test_8.js[0m, [32m✓test_9.js[0m, [31m✗test_10.js[0m, [32m✓test_11.js[0m
+[15.07.2025 16:52.06.863] [LOG]     bluebird.RangeError: [31m✗test_12.js[0m, [31m✗test_13.js[0m, [32m✓test_14.js[0m, [32m✓test_15.js[0m
+[15.07.2025 16:52.06.863] [LOG]     bluebird.CancellationError: [31m✗test_16.js[0m, [31m✗test_17.js[0m, [32m✓test_18.js[0m, [31m✗test_19.js[0m, [32m✓test_20.js[0m, [31m✗test_21.js[0m, [31m✗test_22.js[0m, [32m✓test_23.js[0m
+[15.07.2025 16:52.06.863] [LOG]     bluebird.CancellationError.prototype.constructor$: [31m✗test_24.js[0m, [31m✗test_25.js[0m, [32m✓test_26.js[0m, [31m✗test_27.js[0m
+[15.07.2025 16:52.06.863] [LOG]     bluebird.CancellationError.prototype.constructor$.prototype.toString: [31m✗test_28.js[0m, [31m✗test_29.js[0m, [32m✓test_30.js[0m, [32m✓test_31.js[0m
+[15.07.2025 16:52.06.863] [LOG]     bluebird.CancellationError.prototype.constructor$.captureStackTrace: [31m✗test_32.js[0m, [31m✗test_33.js[0m, [32m✓test_34.js[0m, [31m✗test_35.js[0m, [32m✓test_36.js[0m, [32m✓test_37.js[0m, [31m✗test_38.js[0m, [32m✓test_39.js[0m
+[15.07.2025 16:52.06.863] [LOG]     bluebird.CancellationError.prototype.constructor$.prepareStackTrace: [31m✗test_40.js[0m, [31m✗test_41.js[0m, [32m✓test_42.js[0m, [32m✓test_43.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.CancellationError.prototype.constructor$.isError: [31m✗test_44.js[0m, [31m✗test_45.js[0m, [31m✗test_46.js[0m, [31m✗test_47.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.TimeoutError: [31m✗test_48.js[0m, [31m✗test_49.js[0m, [32m✓test_50.js[0m, [32m✓test_51.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.OperationalError: [31m✗test_52.js[0m, [31m✗test_53.js[0m, [32m✓test_54.js[0m, [32m✓test_55.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.AggregateError: [31m✗test_56.js[0m, [31m✗test_57.js[0m, [31m✗test_58.js[0m, [31m✗test_59.js[0m, [32m✓test_60.js[0m, [31m✗test_61.js[0m, [31m✗test_62.js[0m, [31m✗test_63.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.AggregateError.prototype.join: [31m✗test_64.js[0m, [31m✗test_65.js[0m, [31m✗test_66.js[0m, [32m✓test_67.js[0m, [31m✗test_68.js[0m, [31m✗test_69.js[0m, [31m✗test_70.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.AggregateError.prototype.pop: [31m✗test_71.js[0m, [31m✗test_72.js[0m, [31m✗test_73.js[0m, [31m✗test_74.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.AggregateError.prototype.push: [31m✗test_75.js[0m, [31m✗test_76.js[0m, [31m✗test_77.js[0m, [31m✗test_78.js[0m, [32m✓test_79.js[0m, [31m✗test_80.js[0m, [31m✗test_81.js[0m, [31m✗test_82.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.AggregateError.prototype.shift: [31m✗test_83.js[0m, [31m✗test_84.js[0m, [31m✗test_85.js[0m, [31m✗test_86.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.AggregateError.prototype.unshift: [31m✗test_87.js[0m, [31m✗test_88.js[0m, [31m✗test_89.js[0m, [31m✗test_90.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.AggregateError.prototype.slice: [31m✗test_91.js[0m, [31m✗test_92.js[0m, [31m✗test_93.js[0m, [31m✗test_94.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.AggregateError.prototype.filter: [31m✗test_95.js[0m, [31m✗test_96.js[0m, [31m✗test_97.js[0m, [32m✓test_98.js[0m, [31m✗test_99.js[0m, [32m✓test_100.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.AggregateError.prototype.forEach: [31m✗test_101.js[0m, [31m✗test_102.js[0m, [31m✗test_103.js[0m, [31m✗test_104.js[0m, [31m✗test_105.js[0m, [31m✗test_106.js[0m, [31m✗test_107.js[0m, [31m✗test_108.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.AggregateError.prototype.some: [31m✗test_109.js[0m, [31m✗test_110.js[0m, [31m✗test_111.js[0m, [32m✓test_112.js[0m, [31m✗test_113.js[0m, [32m✓test_114.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.AggregateError.prototype.every: [31m✗test_115.js[0m, [31m✗test_116.js[0m, [31m✗test_117.js[0m, [31m✗test_118.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.AggregateError.prototype.map: [31m✗test_119.js[0m, [31m✗test_120.js[0m, [31m✗test_121.js[0m, [32m✓test_122.js[0m, [31m✗test_123.js[0m, [31m✗test_124.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.AggregateError.prototype.indexOf: [31m✗test_125.js[0m, [31m✗test_126.js[0m, [31m✗test_127.js[0m, [31m✗test_128.js[0m, [31m✗test_129.js[0m, [31m✗test_130.js[0m, [31m✗test_131.js[0m, [31m✗test_132.js[0m
+[15.07.2025 16:52.06.864] [LOG]     bluebird.AggregateError.prototype.lastIndexOf: [31m✗test_133.js[0m, [31m✗test_134.js[0m, [31m✗test_135.js[0m, [31m✗test_136.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.AggregateError.prototype.reduce: [31m✗test_137.js[0m, [31m✗test_138.js[0m, [31m✗test_139.js[0m, [32m✓test_140.js[0m, [31m✗test_141.js[0m, [31m✗test_142.js[0m, [31m✗test_143.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.AggregateError.prototype.reduceRight: [31m✗test_144.js[0m, [31m✗test_145.js[0m, [31m✗test_146.js[0m, [31m✗test_147.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.AggregateError.prototype.sort: [31m✗test_148.js[0m, [31m✗test_149.js[0m, [31m✗test_150.js[0m, [31m✗test_151.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.AggregateError.prototype.reverse: [31m✗test_152.js[0m, [31m✗test_153.js[0m, [31m✗test_154.js[0m, [31m✗test_155.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.AggregateError.prototype.toString: [31m✗test_156.js[0m, [31m✗test_157.js[0m, [31m✗test_158.js[0m, [31m✗test_159.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.onPossiblyUnhandledRejection: [31m✗test_160.js[0m, [31m✗test_161.js[0m, [32m✓test_162.js[0m, [31m✗test_163.js[0m, [32m✓test_164.js[0m, [32m✓test_165.js[0m, [32m✓test_166.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.onUnhandledRejectionHandled: [31m✗test_167.js[0m, [31m✗test_168.js[0m, [31m✗test_169.js[0m, [31m✗test_170.js[0m, [32m✓test_171.js[0m, [31m✗test_172.js[0m, [32m✓test_173.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.longStackTraces: [31m✗test_174.js[0m, [31m✗test_175.js[0m, [31m✗test_176.js[0m, [31m✗test_177.js[0m, [32m✓test_178.js[0m, [32m✓test_179.js[0m, [31m✗test_180.js[0m, [31m✗test_181.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.hasLongStackTraces: [31m✗test_182.js[0m, [31m✗test_183.js[0m, [32m✓test_184.js[0m, [32m✓test_185.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.config: [31m✗test_186.js[0m, [31m✗test_187.js[0m, [32m✓test_188.js[0m, [31m✗test_189.js[0m, [31m✗test_190.js[0m, [31m✗test_191.js[0m, [31m✗test_192.js[0m, [31m✗test_193.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.getNewLibraryCopy: [31m✗test_194.js[0m, [31m✗test_195.js[0m, [31m✗test_196.js[0m, [32m✓test_197.js[0m, [32m✓test_198.js[0m, [32m✓test_199.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.is: [31m✗test_200.js[0m, [31m✗test_201.js[0m, [32m✓test_202.js[0m, [32m✓test_203.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.fromCallback: [31m✗test_204.js[0m, [31m✗test_205.js[0m, [32m✓test_206.js[0m, [31m✗test_207.js[0m, [32m✓test_208.js[0m, [32m✓test_209.js[0m, [31m✗test_210.js[0m, [32m✓test_211.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.all: [31m✗test_212.js[0m, [32m✓test_213.js[0m, [31m✗test_214.js[0m, [32m✓test_215.js[0m, [32m✓test_216.js[0m, [32m✓test_217.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.cast: [31m✗test_218.js[0m, [31m✗test_219.js[0m, [32m✓test_220.js[0m, [32m✓test_221.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.rejected: [31m✗test_222.js[0m, [31m✗test_223.js[0m, [32m✓test_224.js[0m, [32m✓test_225.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.setScheduler: [31m✗test_226.js[0m, [31m✗test_227.js[0m, [31m✗test_228.js[0m, [32m✓test_229.js[0m, [31m✗test_230.js[0m, [32m✓test_231.js[0m
+[15.07.2025 16:52.06.865] [LOG]     bluebird.pending: [31m✗test_232.js[0m, [31m✗test_233.js[0m, [31m✗test_234.js[0m, [32m✓test_235.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.method: [31m✗test_236.js[0m, [31m✗test_237.js[0m, [32m✓test_238.js[0m, [31m✗test_239.js[0m, [32m✓test_240.js[0m, [32m✓test_241.js[0m, [31m✗test_242.js[0m, [31m✗test_243.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.try: [32m✓test_244.js[0m, [31m✗test_245.js[0m, [32m✓test_246.js[0m, [31m✗test_247.js[0m, [32m✓test_248.js[0m, [32m✓test_249.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.bind: [32m✓test_250.js[0m, [32m✓test_251.js[0m, [31m✗test_252.js[0m, [32m✓test_253.js[0m, [31m✗test_254.js[0m, [31m✗test_255.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.PromiseInspection: [31m✗test_256.js[0m, [31m✗test_257.js[0m, [31m✗test_258.js[0m, [32m✓test_259.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.PromiseInspection.prototype.value: [31m✗test_260.js[0m, [31m✗test_261.js[0m, [32m✓test_262.js[0m, [31m✗test_263.js[0m, [31m✗test_264.js[0m, [31m✗test_265.js[0m, [31m✗test_266.js[0m, [31m✗test_267.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.PromiseInspection.prototype.reason: [31m✗test_268.js[0m, [31m✗test_269.js[0m, [31m✗test_270.js[0m, [31m✗test_271.js[0m, [32m✓test_272.js[0m, [31m✗test_273.js[0m, [32m✓test_274.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.PromiseInspection.prototype.isFulfilled: [32m✓test_275.js[0m, [31m✗test_276.js[0m, [32m✓test_277.js[0m, [31m✗test_278.js[0m, [31m✗test_279.js[0m, [31m✗test_280.js[0m, [31m✗test_281.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.PromiseInspection.prototype.isRejected: [31m✗test_282.js[0m, [31m✗test_283.js[0m, [31m✗test_284.js[0m, [31m✗test_285.js[0m, [31m✗test_286.js[0m, [32m✓test_287.js[0m, [31m✗test_288.js[0m, [32m✓test_289.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.PromiseInspection.prototype.isPending: [31m✗test_290.js[0m, [31m✗test_291.js[0m, [31m✗test_292.js[0m, [31m✗test_293.js[0m, [31m✗test_294.js[0m, [31m✗test_295.js[0m, [32m✓test_296.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.PromiseInspection.prototype.isResolved: [31m✗test_297.js[0m, [31m✗test_298.js[0m, [31m✗test_299.js[0m, [31m✗test_300.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.PromiseInspection.prototype.isCancelled: [31m✗test_301.js[0m, [31m✗test_302.js[0m, [31m✗test_303.js[0m, [31m✗test_304.js[0m, [31m✗test_305.js[0m, [31m✗test_306.js[0m, [31m✗test_307.js[0m, [31m✗test_308.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.join: [31m✗test_309.js[0m, [31m✗test_310.js[0m, [32m✓test_311.js[0m, [32m✓test_312.js[0m, [32m✓test_313.js[0m, [32m✓test_314.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.coroutine: [31m✗test_315.js[0m, [32m✓test_316.js[0m, [31m✗test_317.js[0m, [32m✓test_318.js[0m, [32m✓test_319.js[0m, [32m✓test_320.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.coroutine.addYieldHandler: [31m✗test_321.js[0m, [31m✗test_322.js[0m, [31m✗test_323.js[0m, [31m✗test_324.js[0m, [32m✓test_325.js[0m, [32m✓test_326.js[0m, [32m✓test_327.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.spawn: [31m✗test_328.js[0m, [31m✗test_329.js[0m, [31m✗test_330.js[0m, [32m✓test_331.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.map: [31m✗test_332.js[0m, [31m✗test_333.js[0m, [32m✓test_334.js[0m, [32m✓test_335.js[0m, [32m✓test_336.js[0m, [31m✗test_337.js[0m, [32m✓test_338.js[0m
+[15.07.2025 16:52.06.866] [LOG]     bluebird.promisify: [31m✗test_339.js[0m, [31m✗test_340.js[0m, [32m✓test_341.js[0m, [31m✗test_342.js[0m, [32m✓test_343.js[0m, [31m✗test_344.js[0m, [31m✗test_345.js[0m, [32m✓test_346.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.promisifyAll: [31m✗test_347.js[0m, [31m✗test_348.js[0m, [32m✓test_349.js[0m, [31m✗test_350.js[0m, [32m✓test_351.js[0m, [32m✓test_352.js[0m, [31m✗test_353.js[0m, [32m✓test_354.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.props: [31m✗test_355.js[0m, [31m✗test_356.js[0m, [32m✓test_357.js[0m, [32m✓test_358.js[0m, [32m✓test_359.js[0m, [32m✓test_360.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.race: [31m✗test_361.js[0m, [31m✗test_362.js[0m, [31m✗test_363.js[0m, [31m✗test_364.js[0m, [32m✓test_365.js[0m, [32m✓test_366.js[0m, [31m✗test_367.js[0m, [32m✓test_368.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.reduce: [31m✗test_369.js[0m, [31m✗test_370.js[0m, [32m✓test_371.js[0m, [32m✓test_372.js[0m, [32m✓test_373.js[0m, [32m✓test_374.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.settle: [31m✗test_375.js[0m, [31m✗test_376.js[0m, [32m✓test_377.js[0m, [32m✓test_378.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.allSettled: [31m✗test_379.js[0m, [31m✗test_380.js[0m, [31m✗test_381.js[0m, [32m✓test_382.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.some: [32m✓test_383.js[0m, [32m✓test_384.js[0m, [32m✓test_385.js[0m, [32m✓test_386.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.delay: [31m✗test_387.js[0m, [31m✗test_388.js[0m, [32m✓test_389.js[0m, [31m✗test_390.js[0m, [32m✓test_391.js[0m, [32m✓test_392.js[0m, [32m✓test_393.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.using: [31m✗test_394.js[0m, [31m✗test_395.js[0m, [32m✓test_396.js[0m, [31m✗test_397.js[0m, [31m✗test_398.js[0m, [31m✗test_399.js[0m, [32m✓test_400.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.any: [31m✗test_401.js[0m, [31m✗test_402.js[0m, [32m✓test_403.js[0m, [31m✗test_404.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.each: [31m✗test_405.js[0m, [31m✗test_406.js[0m, [32m✓test_407.js[0m, [32m✓test_408.js[0m, [32m✓test_409.js[0m, [32m✓test_410.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.mapSeries: [31m✗test_411.js[0m, [31m✗test_412.js[0m, [32m✓test_413.js[0m, [32m✓test_414.js[0m, [32m✓test_415.js[0m, [32m✓test_416.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.filter: [31m✗test_417.js[0m, [31m✗test_418.js[0m, [31m✗test_419.js[0m, [31m✗test_420.js[0m, [32m✓test_421.js[0m, [32m✓test_422.js[0m, [31m✗test_423.js[0m, [32m✓test_424.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.noConflict: [31m✗test_425.js[0m, [31m✗test_426.js[0m, [32m✓test_427.js[0m, [32m✓test_428.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.prototype.suppressUnhandledRejections: [31m✗test_429.js[0m, [31m✗test_430.js[0m, [32m✓test_431.js[0m, [31m✗test_432.js[0m, [32m✓test_433.js[0m, [31m✗test_434.js[0m, [31m✗test_435.js[0m, [32m✓test_436.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.prototype.finally: [31m✗test_437.js[0m, [31m✗test_438.js[0m, [32m✓test_439.js[0m, [31m✗test_440.js[0m, [32m✓test_441.js[0m, [32m✓test_442.js[0m, [31m✗test_443.js[0m, [32m✓test_444.js[0m
+[15.07.2025 16:52.06.867] [LOG]     bluebird.prototype.tap: [32m✓test_445.js[0m, [31m✗test_446.js[0m, [32m✓test_447.js[0m, [32m✓test_448.js[0m, [32m✓test_449.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.tapCatch: [31m✗test_450.js[0m, [32m✓test_451.js[0m, [32m✓test_452.js[0m, [32m✓test_453.js[0m, [32m✓test_454.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.toString: [31m✗test_455.js[0m, [31m✗test_456.js[0m, [32m✓test_457.js[0m, [32m✓test_458.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.catch: [31m✗test_459.js[0m, [32m✓test_460.js[0m, [31m✗test_461.js[0m, [32m✓test_462.js[0m, [32m✓test_463.js[0m, [31m✗test_464.js[0m, [32m✓test_465.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.reflect: [31m✗test_466.js[0m, [31m✗test_467.js[0m, [32m✓test_468.js[0m, [32m✓test_469.js[0m, [32m✓test_470.js[0m, [32m✓test_471.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.then: [31m✗test_472.js[0m, [31m✗test_473.js[0m, [31m✗test_474.js[0m, [31m✗test_475.js[0m, [32m✓test_476.js[0m, [32m✓test_477.js[0m, [31m✗test_478.js[0m, [32m✓test_479.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.done: [31m✗test_480.js[0m, [31m✗test_481.js[0m, [32m✓test_482.js[0m, [32m✓test_483.js[0m, [32m✓test_484.js[0m, [31m✗test_485.js[0m, [32m✓test_486.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.spread: [31m✗test_487.js[0m, [31m✗test_488.js[0m, [32m✓test_489.js[0m, [31m✗test_490.js[0m, [32m✓test_491.js[0m, [32m✓test_492.js[0m, [32m✓test_493.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.toJSON: [31m✗test_494.js[0m, [32m✓test_495.js[0m, [31m✗test_496.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.all: [31m✗test_497.js[0m, [31m✗test_498.js[0m, [32m✓test_499.js[0m, [31m✗test_500.js[0m, [32m✓test_501.js[0m, [32m✓test_502.js[0m, [31m✗test_503.js[0m, [32m✓test_504.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.error: [31m✗test_505.js[0m, [31m✗test_506.js[0m, [31m✗test_507.js[0m, [31m✗test_508.js[0m, [32m✓test_509.js[0m, [31m✗test_510.js[0m, [32m✓test_511.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.bind: [32m✓test_512.js[0m, [31m✗test_513.js[0m, [31m✗test_514.js[0m, [31m✗test_515.js[0m, [31m✗test_516.js[0m, [31m✗test_517.js[0m, [31m✗test_518.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.cancel: [31m✗test_519.js[0m, [31m✗test_520.js[0m, [31m✗test_521.js[0m, [31m✗test_522.js[0m, [32m✓test_523.js[0m, [31m✗test_524.js[0m, [31m✗test_525.js[0m, [31m✗test_526.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.isCancellable: [31m✗test_527.js[0m, [31m✗test_528.js[0m, [31m✗test_529.js[0m, [31m✗test_530.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.thenReturn: [31m✗test_531.js[0m, [31m✗test_532.js[0m, [32m✓test_533.js[0m, [31m✗test_534.js[0m, [32m✓test_535.js[0m, [32m✓test_536.js[0m, [32m✓test_537.js[0m
+[15.07.2025 16:52.06.868] [LOG]     bluebird.prototype.thenThrow: [31m✗test_538.js[0m, [31m✗test_539.js[0m, [32m✓test_540.js[0m, [31m✗test_541.js[0m, [31m✗test_542.js[0m, [32m✓test_543.js[0m, [31m✗test_544.js[0m, [32m✓test_545.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.catchThrow: [31m✗test_546.js[0m, [32m✓test_547.js[0m, [31m✗test_548.js[0m, [32m✓test_549.js[0m, [31m✗test_550.js[0m, [31m✗test_551.js[0m, [32m✓test_552.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.catchReturn: [31m✗test_553.js[0m, [31m✗test_554.js[0m, [32m✓test_555.js[0m, [31m✗test_556.js[0m, [31m✗test_557.js[0m, [32m✓test_558.js[0m, [31m✗test_559.js[0m, [32m✓test_560.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.isCancelled: [31m✗test_561.js[0m, [31m✗test_562.js[0m, [31m✗test_563.js[0m, [31m✗test_564.js[0m, [31m✗test_565.js[0m, [31m✗test_566.js[0m, [31m✗test_567.js[0m, [32m✓test_568.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.isPending: [31m✗test_569.js[0m, [31m✗test_570.js[0m, [32m✓test_571.js[0m, [32m✓test_572.js[0m, [32m✓test_573.js[0m, [32m✓test_574.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.isRejected: [31m✗test_575.js[0m, [32m✓test_576.js[0m, [31m✗test_577.js[0m, [32m✓test_578.js[0m, [32m✓test_579.js[0m, [31m✗test_580.js[0m, [31m✗test_581.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.isFulfilled: [31m✗test_582.js[0m, [31m✗test_583.js[0m, [32m✓test_584.js[0m, [31m✗test_585.js[0m, [32m✓test_586.js[0m, [31m✗test_587.js[0m, [31m✗test_588.js[0m, [31m✗test_589.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.isResolved: [31m✗test_590.js[0m, [31m✗test_591.js[0m, [32m✓test_592.js[0m, [31m✗test_593.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.value: [31m✗test_594.js[0m, [31m✗test_595.js[0m, [32m✓test_596.js[0m, [31m✗test_597.js[0m, [31m✗test_598.js[0m, [32m✓test_599.js[0m, [31m✗test_600.js[0m, [32m✓test_601.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.reason: [31m✗test_602.js[0m, [31m✗test_603.js[0m, [32m✓test_604.js[0m, [31m✗test_605.js[0m, [32m✓test_606.js[0m, [32m✓test_607.js[0m, [32m✓test_608.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.call: [31m✗test_609.js[0m, [31m✗test_610.js[0m, [32m✓test_611.js[0m, [31m✗test_612.js[0m, [32m✓test_613.js[0m, [32m✓test_614.js[0m, [31m✗test_615.js[0m, [32m✓test_616.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.get: [32m✓test_617.js[0m, [31m✗test_618.js[0m, [32m✓test_619.js[0m, [31m✗test_620.js[0m, [32m✓test_621.js[0m, [31m✗test_622.js[0m, [32m✓test_623.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.map: [31m✗test_624.js[0m, [32m✓test_625.js[0m, [31m✗test_626.js[0m, [31m✗test_627.js[0m, [32m✓test_628.js[0m, [32m✓test_629.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.nodeify: [31m✗test_630.js[0m, [31m✗test_631.js[0m, [32m✓test_632.js[0m, [31m✗test_633.js[0m, [31m✗test_634.js[0m, [32m✓test_635.js[0m, [31m✗test_636.js[0m, [32m✓test_637.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.props: [32m✓test_638.js[0m, [31m✗test_639.js[0m, [32m✓test_640.js[0m, [32m✓test_641.js[0m, [31m✗test_642.js[0m, [32m✓test_643.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.race: [31m✗test_644.js[0m, [32m✓test_645.js[0m, [31m✗test_646.js[0m, [32m✓test_647.js[0m, [32m✓test_648.js[0m, [31m✗test_649.js[0m, [32m✓test_650.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.reduce: [32m✓test_651.js[0m, [32m✓test_652.js[0m, [32m✓test_653.js[0m, [32m✓test_654.js[0m
+[15.07.2025 16:52.06.869] [LOG]     bluebird.prototype.settle: [31m✗test_655.js[0m, [31m✗test_656.js[0m, [31m✗test_657.js[0m, [32m✓test_658.js[0m
+[15.07.2025 16:52.06.870] [LOG]     bluebird.prototype.some: [31m✗test_659.js[0m, [32m✓test_660.js[0m, [32m✓test_661.js[0m, [32m✓test_662.js[0m, [32m✓test_663.js[0m
+[15.07.2025 16:52.06.870] [LOG]     bluebird.prototype.delay: [32m✓test_664.js[0m, [32m✓test_665.js[0m, [32m✓test_666.js[0m, [32m✓test_667.js[0m
+[15.07.2025 16:52.06.870] [LOG]     bluebird.prototype.timeout: [31m✗test_668.js[0m, [31m✗test_669.js[0m, [32m✓test_670.js[0m, [31m✗test_671.js[0m, [32m✓test_672.js[0m, [32m✓test_673.js[0m, [31m✗test_674.js[0m, [32m✓test_675.js[0m
+[15.07.2025 16:52.06.870] [LOG]     bluebird.prototype.disposer: [31m✗test_676.js[0m, [31m✗test_677.js[0m, [31m✗test_678.js[0m, [31m✗test_679.js[0m, [32m✓test_680.js[0m, [32m✓test_681.js[0m, [31m✗test_682.js[0m, [32m✓test_683.js[0m
+[15.07.2025 16:52.06.870] [LOG]     bluebird.prototype.any: [31m✗test_684.js[0m, [31m✗test_685.js[0m, [32m✓test_686.js[0m, [32m✓test_687.js[0m
+[15.07.2025 16:52.06.870] [LOG]     bluebird.prototype.each: [32m✓test_688.js[0m, [31m✗test_689.js[0m, [32m✓test_690.js[0m, [32m✓test_691.js[0m, [32m✓test_692.js[0m
+[15.07.2025 16:52.06.870] [LOG]     bluebird.prototype.mapSeries: [31m✗test_693.js[0m, [31m✗test_694.js[0m, [32m✓test_695.js[0m, [32m✓test_696.js[0m, [32m✓test_697.js[0m, [31m✗test_698.js[0m, [32m✓test_699.js[0m
+[15.07.2025 16:52.06.870] [LOG]     bluebird.prototype.filter: [32m✓test_700.js[0m, [32m✓test_701.js[0m, [32m✓test_702.js[0m, [31m✗test_703.js[0m, [32m✓test_704.js[0m
+[15.07.2025 16:52.10.674] [LOG]   69.74% statement coverage

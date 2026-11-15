@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-dirty",
+  "target": "close",
+  "tp_access_path": "dirty.Dirty.prototype.close",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.close` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nclose() {\n    if (this._queue.size || this._inFlightWrites > 0) {\n      this.once('drain', () => this.close());\n      return;\n    }\n    if (this._readStream) this._readStream.destroy();\n    if (this._writeStream) this._writeStream.end(() => this._writeStream.destroy());\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 201,
+    "completion_tokens": 1028,
+    "total_tokens": 1229,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 201
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:46:27+00:00",
+  "response": {
+    "id": "01a191feb9cffacaf5f9d56f8c6b0f7e",
+    "object": "chat.completion",
+    "created": 1793450752,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `close()` function first:\n\n1. **Behavior Analysis**:\n   - The function handles closing database streams while ensuring pending writes complete\n   - It has three main paths:\n     1. If queue has items or writes in flight: delays close until 'drain' event\n     2. Otherwise: closes read stream immediately\n     3. And closes write stream with proper cleanup\n\n2. **Test Scenarios**:\n   - Should close immediately when nothing pending\n   - Should wait for drain event when writes are pending\n   - Should properly clean up both streams\n   - Should handle cases where streams don't exist\n   - Should not throw errors in any case\n\n3. **Edge Cases**:\n   - Empty queue but writes in flight\n   - Non-empty queue but no writes in flight\n   - One stream exists but other doesn't\n   - Multiple close calls\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\nconst { EventEmitter } = require('events');\n\ndescribe('dirty.Dirty.prototype.close', function() {\n  // Mock Dirty instance with minimal required properties\n  function createMockDirty(options = {}) {\n    const mock = new EventEmitter();\n    mock._queue = {\n      size: options.queueSize || 0\n    };\n    mock._inFlightWrites = options.inFlightWrites || 0;\n    mock._readStream = options.readStream || null;\n    mock._writeStream = options.writeStream || null;\n    mock.close = dirty.Dirty.prototype.close.bind(mock);\n    mock.once = EventEmitter.prototype.once.bind(mock);\n    return mock;\n  }\n\n  it('should close immediately when nothing pending', function() {\n    const mockReadStream = { destroy: function() {} };\n    const mockWriteStream = { \n      end: function(cb) { cb(); },\n      destroy: function() {} \n    };\n    \n    const db = createMockDirty({\n      readStream: mockReadStream,\n      writeStream: mockWriteStream\n    });\n\n    let readDestroyed = false;\n    let writeDestroyed = false;\n    let writeEnded = false;\n\n    mockReadStream.destroy = () => { readDestroyed = true; };\n    mockWriteStream.end = (cb) => { writeEnded = true; cb(); };\n    mockWriteStream.destroy = () => { writeDestroyed = true; };\n\n    db.close();\n\n    assert.ok(readDestroyed, 'read stream should be destroyed');\n    assert.ok(writeEnded, 'write stream should be ended');\n    assert.ok(writeDestroyed, 'write stream should be destroyed');\n  });\n\n  it('should wait for drain event when writes are pending', function(done) {\n    const db = createMockDirty({\n      queueSize: 1,\n      inFlightWrites: 0\n    });\n\n    let closed = false;\n    const originalClose = db.close;\n    db.close = function() {\n      if (!closed) {\n        closed = true;\n        return originalClose.call(db);\n      }\n      done(); // Second call indicates drain handler worked\n    };\n\n    db.close();\n    assert.ok(!closed, 'close should be deferred');\n    db.emit('drain');\n  });\n\n  it('should handle case with no read stream', function() {\n    const mockWriteStream = { \n      end: function(cb) { cb(); },\n      destroy: function() {} \n    };\n    \n    const db = createMockDirty({\n      writeStream: mockWriteStream\n    });\n\n    let writeEnded = false;\n    mockWriteStream.end = (cb) => { writeEnded = true; cb(); };\n\n    assert.doesNotThrow(() => db.close());\n    assert.ok(writeEnded, 'write stream should still be closed');\n  });\n\n  it('should handle case with no write stream', function() {\n    const mockReadStream = { destroy: function() {} };\n    const db = createMockDirty({\n      readStream: mockReadStream\n    });\n\n    let readDestroyed = false;\n    mockReadStream.destroy = () => { readDestroyed = true; };\n\n    assert.doesNotThrow(() => db.close());\n    assert.ok(readDestroyed, 'read stream should still be destroyed');\n  });\n\n  it('should handle multiple close calls', function() {\n    const db = createMockDirty();\n    assert.doesNotThrow(() => {\n      db.close();\n      db.close();\n    });\n  });\n});\n```\n\nThe test file includes:\n1. A helper function to create mock Dirty instances\n2. Tests for all main scenarios and edge cases\n3. Verification of proper stream cleanup\n4. Tests for error-free operation\n5. Async test for drain event handling\n6. Multiple close call handling\n\nEach test verifies specific aspects of the close() function's behavior while keeping the tests isolated and independent."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 201,
+      "completion_tokens": 1028,
+      "total_tokens": 1229,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 201
+    },
+    "system_fingerprint": ""
+  }
+}

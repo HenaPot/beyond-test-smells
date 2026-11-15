@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dirty",
+  "target": "forEach",
+  "tp_access_path": "dirty.Dirty.prototype.forEach",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.forEach` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nforEach(fn) {\n    for (const [key, val] of this._data) {\n      if (fn(key, val) === false) break;\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 536,
+    "total_tokens": 651,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 115
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:46:44+00:00",
+  "response": {
+    "id": "01a191ff47ab70582d9c4f203870a2de",
+    "object": "chat.completion",
+    "created": 1793450788,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `dirty.Dirty.prototype.forEach` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\n\ndescribe('Dirty.prototype.forEach', function() {\n  let db;\n\n  beforeEach(function() {\n    db = dirty();\n    // Set up test data\n    db.set('key1', 'value1');\n    db.set('key2', 'value2');\n    db.set('key3', 'value3');\n  });\n\n  afterEach(function() {\n    db.close();\n  });\n\n  it('should iterate over all key-value pairs', function() {\n    const results = [];\n    db.forEach((key, val) => {\n      results.push({ key, val });\n    });\n\n    assert.strictEqual(results.length, 3);\n    assert.deepStrictEqual(results, [\n      { key: 'key1', val: 'value1' },\n      { key: 'key2', val: 'value2' },\n      { key: 'key3', val: 'value3' }\n    ]);\n  });\n\n  it('should stop iteration when callback returns false', function() {\n    const results = [];\n    db.forEach((key, val) => {\n      results.push({ key, val });\n      if (key === 'key2') return false;\n    });\n\n    assert.strictEqual(results.length, 2);\n    assert.deepStrictEqual(results, [\n      { key: 'key1', val: 'value1' },\n      { key: 'key2', val: 'value2' }\n    ]);\n  });\n\n  it('should handle empty database', function() {\n    const emptyDb = dirty();\n    let called = false;\n    \n    emptyDb.forEach(() => {\n      called = true;\n    });\n\n    assert.strictEqual(called, false);\n    emptyDb.close();\n  });\n\n  it('should maintain correct order of iteration', function() {\n    const keys = [];\n    db.forEach((key) => {\n      keys.push(key);\n    });\n\n    assert.deepStrictEqual(keys, ['key1', 'key2', 'key3']);\n  });\n});\n```\n\nThis test suite includes:\n1. A test for basic iteration over all key-value pairs\n2. A test for early termination when callback returns false\n3. A test for empty database handling\n4. A test to verify iteration order matches insertion order\n\nThe tests use beforeEach to set up a fresh database with test data before each test, and afterEach to clean up. The assert module is used to verify the expected behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 115,
+      "completion_tokens": 536,
+      "total_tokens": 651,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 115
+    },
+    "system_fingerprint": ""
+  }
+}

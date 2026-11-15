@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "drain",
+  "tp_access_path": "pull-stream.drain",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.drain` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction drain (op, done) {\n  var read, abort\n\n  // Declared here so that it captures the drain's stack trace\n  var doneLackingErr\n  if (!done) {\n    doneLackingErr = new Error('no done callback supplied')\n  }\n\n  function sink (_read) {\n    read = _read\n    if(abort) return sink.abort()\n    //this function is much simpler to write if you\n    //just use recursion, but by using a while loop\n    //we do not blow the stack if the stream happens to be sync.\n    ;(function next() {\n        var loop = true, cbed = false\n        while(loop) {\n          cbed = false\n          read(null, function (end, data) {\n            cbed = true\n            if(end = end || abort) {\n              loop = false\n              if(done) done(end === true ? null : end)\n              else if(end && end !== true) {\n                console.warn(doneLackingErr)\n                throw end\n              }\n            }\n            else if(op && false === op(data) || abort) {\n              loop = false\n              read(abort || true, done || function () {})\n            }\n            else if(!loop){\n              next()\n            }\n          })\n          if(!cbed) {\n            loop = false\n            return\n          }\n        }\n      })()\n  }\n\n  sink.abort = function (err, cb) {\n    if('function' == typeof err)\n      cb = err, err = true\n    abort = err || true\n    if(read) return read(abort, cb || function () {})\n  }\n\n  return sink\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 435,
+    "completion_tokens": 913,
+    "total_tokens": 1348,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 435
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:15:55+00:00",
+  "response": {
+    "id": "01a19219cb2a70280c232381e4431184",
+    "object": "chat.completion",
+    "created": 1793452526,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.drain` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.drain', () => {\n  it('should process all values in the stream when no abort is called', (done) => {\n    const values = [1, 2, 3];\n    const processed = [];\n    \n    const source = pull_stream.values(values);\n    const sink = pull_stream.drain((value) => {\n      processed.push(value);\n    }, (err) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(processed, values);\n      done();\n    });\n    \n    pull_stream(source, sink);\n  });\n\n  it('should stop processing when op returns false', (done) => {\n    const values = [1, 2, 3, 4, 5];\n    const processed = [];\n    \n    const source = pull_stream.values(values);\n    const sink = pull_stream.drain((value) => {\n      processed.push(value);\n      return value < 3; // stop after 3\n    }, (err) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(processed, [1, 2, 3]);\n      done();\n    });\n    \n    pull_stream(source, sink);\n  });\n\n  it('should handle empty streams', (done) => {\n    const processed = [];\n    \n    const source = pull_stream.values([]);\n    const sink = pull_stream.drain((value) => {\n      processed.push(value);\n    }, (err) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(processed, []);\n      done();\n    });\n    \n    pull_stream(source, sink);\n  });\n\n  it('should call done with error when stream errors', (done) => {\n    const error = new Error('test error');\n    const source = (abort, cb) => {\n      cb(error);\n    };\n    \n    const sink = pull_stream.drain(() => {}, (err) => {\n      assert.strictEqual(err, error);\n      done();\n    });\n    \n    pull_stream(source, sink);\n  });\n\n  it('should handle abort during processing', (done) => {\n    const values = [1, 2, 3, 4, 5];\n    const processed = [];\n    \n    const source = pull_stream.values(values);\n    const sink = pull_stream.drain((value) => {\n      processed.push(value);\n      if (value === 3) {\n        sink.abort();\n      }\n    }, (err) => {\n      assert.strictEqual(err, true);\n      assert.deepStrictEqual(processed, [1, 2, 3]);\n      done();\n    });\n    \n    pull_stream(source, sink);\n  });\n\n  it('should throw when stream errors and no done callback provided', (done) => {\n    const error = new Error('test error');\n    const source = (abort, cb) => {\n      cb(error);\n    };\n    \n    const sink = pull_stream.drain(() => {});\n    \n    try {\n      pull_stream(source, sink);\n      assert.fail('Should have thrown');\n    } catch (err) {\n      assert.strictEqual(err, error);\n      done();\n    }\n  });\n\n  it('should support abort with callback', (done) => {\n    const values = [1, 2, 3];\n    const processed = [];\n    \n    const source = pull_stream.values(values);\n    const sink = pull_stream.drain((value) => {\n      processed.push(value);\n    });\n    \n    sink.abort(null, (err) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(processed, []);\n      done();\n    });\n    \n    pull_stream(source, sink);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic draining of a stream\n2. Early termination when the operation returns false\n3. Empty stream handling\n4. Error handling\n5. Manual abort during processing\n6. Behavior when no done callback is provided\n7. Abort with callback support\n\nThe tests use Node's assert module for assertions and Mocha's describe/it structure. Each test case handles cleanup by calling done() when complete. The tests cover both successful and error scenarios, as well as edge cases like empty streams and early termination."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 435,
+      "completion_tokens": 913,
+      "total_tokens": 1348,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 435
+    },
+    "system_fingerprint": ""
+  }
+}

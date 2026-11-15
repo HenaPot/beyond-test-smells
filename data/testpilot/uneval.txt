@@ -1,0 +1,26 @@
+nohup: ignoring input
+[dotenv@17.2.0] injecting env (2) from .env (tip: ⚙️  override existing env vars with { override: true })
+[15.07.2025 09:24.48.761] [WARN]  Warning: --strictResponses has no effect when not using --responses
+[15.07.2025 09:24.48.763] [LOG]   Using GPT API at https://api.siliconflow.cn/v1/chat/completions
+[15.07.2025 09:24.48.764] [LOG]   Running experiment for uneval
+[15.07.2025 09:24.48.764] [LOG]   Exploring API
+[15.07.2025 09:24.48.785] [LOG]   Extracting snippets
+[15.07.2025 09:24.48.802] [LOG]   Generating tests
+[15.07.2025 09:24.48.898] [ERROR] (node:44534) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }) will be removed. Use fs.rm(path, { recursive: true }) instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[15.07.2025 09:25.08.101] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPX0ReO/report.json'
+[15.07.2025 09:25.08.103] [LOG]   test_0.js (for uneval at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 09:25.28.997] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorbinHej/report.json'
+[15.07.2025 09:25.28.998] [LOG]   test_1.js (for uneval at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 09:25.51.333] [LOG]   test_2.js (for uneval at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 09:26.14.629] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorbZZgkU/report.json'
+[15.07.2025 09:26.14.630] [LOG]   test_3.js (for uneval at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 09:26.37.744] [LOG]   test_4.js (for uneval at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 09:26.57.742] [LOG]   test_5.js (for uneval at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 09:27.14.501] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPSRlae/report.json'
+[15.07.2025 09:27.14.502] [LOG]   test_6.js (for uneval at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 09:27.36.416] [LOG]   test_7.js (for uneval at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 09:27.36.429] [LOG]   0 passed, 8 failed, 0 pending, 0 other
+[15.07.2025 09:27.36.429] [LOG]   API coverage:
+[15.07.2025 09:27.36.430] [LOG]     uneval: [31m✗test_0.js[0m, [31m✗test_1.js[0m, [31m✗test_2.js[0m, [31m✗test_3.js[0m, [31m✗test_4.js[0m, [31m✗test_5.js[0m, [31m✗test_6.js[0m, [31m✗test_7.js[0m
+[15.07.2025 09:27.36.431] [LOG]   0% statement coverage

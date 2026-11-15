@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "toGeoJSON",
+  "tp_access_path": "geo-point.GeoPoint.prototype.toGeoJSON",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.prototype.toGeoJSON` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ntoGeoJSON() {\n        return {\n            type: 'Point',\n            coordinates: [\n                this.longitude,\n                this.latitude,\n            ],\n        };\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 117,
+    "completion_tokens": 590,
+    "total_tokens": 707,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 117
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:01:46+00:00",
+  "response": {
+    "id": "01a1920cfaffffa03c97522cc9f32ea3",
+    "object": "chat.completion",
+    "created": 1793451686,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `toGeoJSON` method using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toGeoJSON', function() {\n    it('should return a valid GeoJSON Point object with correct coordinates', function() {\n        const latitude = 40.7128;\n        const longitude = -74.0060;\n        const point = new geo_point.GeoPoint(latitude, longitude);\n        \n        const result = point.toGeoJSON();\n        \n        assert.strictEqual(typeof result, 'object', 'should return an object');\n        assert.strictEqual(result.type, 'Point', 'should have type \"Point\"');\n        assert(Array.isArray(result.coordinates), 'coordinates should be an array');\n        assert.strictEqual(result.coordinates.length, 2, 'coordinates array should have 2 elements');\n        assert.strictEqual(result.coordinates[0], longitude, 'first element should be longitude');\n        assert.strictEqual(result.coordinates[1], latitude, 'second element should be latitude');\n    });\n\n    it('should handle different coordinate values correctly', function() {\n        const testCases = [\n            { lat: 0, lon: 0 },\n            { lat: -90, lon: -180 },\n            { lat: 90, lon: 180 },\n            { lat: 37.7749, lon: -122.4194 }\n        ];\n        \n        testCases.forEach(testCase => {\n            const point = new geo_point.GeoPoint(testCase.lat, testCase.lon);\n            const result = point.toGeoJSON();\n            \n            assert.strictEqual(result.coordinates[0], testCase.lon, `longitude should be ${testCase.lon}`);\n            assert.strictEqual(result.coordinates[1], testCase.lat, `latitude should be ${testCase.lat}`);\n        });\n    });\n\n    it('should maintain the exact coordinate values', function() {\n        const point = new geo_point.GeoPoint(51.5074, -0.1278);\n        const result = point.toGeoJSON();\n        \n        assert.strictEqual(result.coordinates[0], -0.1278, 'should maintain exact longitude value');\n        assert.strictEqual(result.coordinates[1], 51.5074, 'should maintain exact latitude value');\n    });\n});\n```\n\nThis test file includes three test cases:\n1. Verifies the basic structure and correctness of the returned GeoJSON object\n2. Tests with various coordinate values including edge cases\n3. Ensures exact coordinate values are preserved in the output\n\nAll tests use Node's built-in assert module for verification and follow Mocha's describe/it structure. The tests cover the main functionality of the toGeoJSON method while being concise and focused."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 117,
+      "completion_tokens": 590,
+      "total_tokens": 707,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 117
+    },
+    "system_fingerprint": ""
+  }
+}

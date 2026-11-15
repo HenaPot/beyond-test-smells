@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "calculateDistance",
+  "tp_access_path": "geo-point.GeoPoint.calculateDistance",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.calculateDistance` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ncalculateDistance(point1, point2) {\n        const point1Rad = deg2rad(point1.latitude);\n        const point2Rad = deg2rad(point2.latitude);\n        const a = deg2rad(point2.longitude) - deg2rad(point1.longitude);\n        const b = cos(point1Rad) * cos(point2Rad) * cos(a);\n        const c = sin(point1Rad) * sin(point2Rad);\n        const r = b + c;\n        return acos(r > 1 ? 1 : r) * 6371392.896;\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 207,
+    "completion_tokens": 896,
+    "total_tokens": 1103,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 207
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:57:16+00:00",
+  "response": {
+    "id": "01a19208b05725238b647b1628db4a90",
+    "object": "chat.completion",
+    "created": 1793451405,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file using Mocha and Node's built-in assert module to test the `geo_point.GeoPoint.calculateDistance` function:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.calculateDistance', function() {\n    // Helper function to compare floating point numbers with tolerance\n    function almostEqual(actual, expected, tolerance = 0.1) {\n        return Math.abs(actual - expected) < tolerance;\n    }\n\n    it('should calculate distance between two identical points as 0', function() {\n        const point = { latitude: 40.7128, longitude: -74.0060 };\n        const result = geo_point.GeoPoint.calculateDistance(point, point);\n        assert.strictEqual(result, 0);\n    });\n\n    it('should calculate distance between two points in NYC', function() {\n        const point1 = { latitude: 40.7128, longitude: -74.0060 }; // NYC\n        const point2 = { latitude: 40.7580, longitude: -73.9855 }; // Times Square\n        const result = geo_point.GeoPoint.calculateDistance(point1, point2);\n        assert.ok(almostEqual(result, 5120), `Expected ~5120 meters, got ${result}`);\n    });\n\n    it('should calculate distance between two points across the equator', function() {\n        const point1 = { latitude: 10, longitude: 0 };\n        const point2 = { latitude: -10, longitude: 0 };\n        const result = geo_point.GeoPoint.calculateDistance(point1, point2);\n        assert.ok(almostEqual(result, 2223898.5), `Expected ~2223898.5 meters, got ${result}`);\n    });\n\n    it('should calculate distance between two points across the international date line', function() {\n        const point1 = { latitude: 0, longitude: 179 };\n        const point2 = { latitude: 0, longitude: -179 };\n        const result = geo_point.GeoPoint.calculateDistance(point1, point2);\n        assert.ok(almostEqual(result, 222389.8), `Expected ~222389.8 meters, got ${result}`);\n    });\n\n    it('should handle north pole to south pole distance', function() {\n        const point1 = { latitude: 90, longitude: 0 };\n        const point2 = { latitude: -90, longitude: 0 };\n        const result = geo_point.GeoPoint.calculateDistance(point1, point2);\n        const expected = Math.PI * 6371392.896;\n        assert.ok(almostEqual(result, expected), `Expected ~${expected} meters, got ${result}`);\n    });\n\n    it('should handle points with same longitude but different latitude', function() {\n        const point1 = { latitude: 0, longitude: 0 };\n        const point2 = { latitude: 1, longitude: 0 };\n        const result = geo_point.GeoPoint.calculateDistance(point1, point2);\n        assert.ok(almostEqual(result, 111319.5), `Expected ~111319.5 meters, got ${result}`);\n    });\n\n    it('should handle points with same latitude but different longitude', function() {\n        const point1 = { latitude: 0, longitude: 0 };\n        const point2 = { latitude: 0, longitude: 1 };\n        const result = geo_point.GeoPoint.calculateDistance(point1, point2);\n        assert.ok(almostEqual(result, 111319.5), `Expected ~111319.5 meters, got ${result}`);\n    });\n});\n```\n\nThis test file includes:\n1. A helper function `almostEqual` to handle floating point comparisons with tolerance\n2. Tests for basic cases (identical points)\n3. Tests for real-world locations (NYC)\n4. Tests for edge cases (across equator, international date line, poles)\n5. Tests for coordinate axes variations (same longitude, same latitude)\n6. Uses the earth radius constant from the original function (6371392.896 meters)\n\nThe tests verify both the correctness of the calculation and the handling of edge cases. Note that some expected values might need slight adjustment if more precise reference values are available."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 207,
+      "completion_tokens": 896,
+      "total_tokens": 1103,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 207
+    },
+    "system_fingerprint": ""
+  }
+}

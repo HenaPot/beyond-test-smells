@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "once",
+  "tp_access_path": "pull-stream.once",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.once` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction once (value, onAbort) {\n  return function (abort, cb) {\n    if(abort)\n      return abortCb(cb, abort, onAbort)\n    if(value != null) {\n      var _value = value; value = null\n      cb(null, _value)\n    } else\n      cb(true)\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 197,
+    "completion_tokens": 661,
+    "total_tokens": 858,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 197
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:28:50+00:00",
+  "response": {
+    "id": "01a19225b09405d61f92c5b8e531d607",
+    "object": "chat.completion",
+    "created": 1793453306,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `once` function first:\n\n1. **Function Purpose**:\n   - Returns a pull-stream source function that emits a single value and then ends\n   - Handles abort signals properly\n   - Clears the value after first emission (to prevent memory leaks)\n\n2. **Key Behaviors to Test**:\n   - Normal case: emits the provided value once then ends\n   - Null/undefined value case: ends immediately\n   - Abort case: calls onAbort callback when stream is aborted\n   - Subsequent reads: ends after first value is emitted\n   - Error case: none (pull-streams handle errors via cb(err))\n\n3. **Edge Cases**:\n   - Value is falsy (0, false, empty string)\n   - onAbort callback is not provided\n   - Multiple reads after value is emitted\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.once', () => {\n  it('should emit the value once then end', (done) => {\n    const expected = 'test value';\n    const source = pull_stream.once(expected);\n\n    source(null, (err, data) => {\n      assert.ifError(err);\n      assert.strictEqual(data, expected);\n\n      // Subsequent read should end\n      source(null, (err, data) => {\n        assert.strictEqual(err, true);\n        assert.strictEqual(data, undefined);\n        done();\n      });\n    });\n  });\n\n  it('should handle falsy values correctly', (done) => {\n    const source = pull_stream.once(0);\n    \n    source(null, (err, data) => {\n      assert.ifError(err);\n      assert.strictEqual(data, 0);\n      \n      source(null, (err, data) => {\n        assert.strictEqual(err, true);\n        done();\n      });\n    });\n  });\n\n  it('should end immediately for null/undefined value', (done) => {\n    const source = pull_stream.once(null);\n    \n    source(null, (err, data) => {\n      assert.strictEqual(err, true);\n      assert.strictEqual(data, undefined);\n      done();\n    });\n  });\n\n  it('should call onAbort when aborted', (done) => {\n    const abortError = new Error('aborted');\n    let abortCalled = false;\n    \n    const onAbort = (err) => {\n      abortCalled = true;\n      assert.strictEqual(err, abortError);\n    };\n\n    const source = pull_stream.once('value', onAbort);\n    source(abortError, (err) => {\n      assert.strictEqual(err, abortError);\n      assert(abortCalled, 'onAbort should be called');\n      done();\n    });\n  });\n\n  it('should not throw when aborted without onAbort callback', (done) => {\n    const source = pull_stream.once('value');\n    \n    assert.doesNotThrow(() => {\n      source(new Error('abort'), (err) => {\n        assert(err);\n        done();\n      });\n    });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 197,
+      "completion_tokens": 661,
+      "total_tokens": 858,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 197
+    },
+    "system_fingerprint": ""
+  }
+}

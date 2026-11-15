@@ -1,0 +1,21 @@
+nohup: ignoring input
+[dotenv@17.2.0] injecting env (2) from .env (tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`)
+[15.07.2025 09:55.21.926] [WARN]  Warning: --strictResponses has no effect when not using --responses
+[15.07.2025 09:55.21.928] [LOG]   Using GPT API at https://api.siliconflow.cn/v1/chat/completions
+[15.07.2025 09:55.21.931] [LOG]   Running experiment for yo
+[15.07.2025 09:55.21.931] [LOG]   Exploring API
+[15.07.2025 09:55.21.934] [ERROR] Error: Cannot find module '/UT/baseline/dataset/yo/lib'. Please verify that the package.json has a valid "main" entry
+    at tryPackage (node:internal/modules/cjs/loader:504:19)
+    at Module._findPath (node:internal/modules/cjs/loader:764:18)
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1355:27)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)
+    at Module._load (node:internal/modules/cjs/loader:1179:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1449:12)
+    at require (node:internal/modules/helpers:135:16) {
+  code: 'MODULE_NOT_FOUND',
+  path: '/UT/baseline/dataset/yo/package.json',
+  requestPath: '/UT/baseline/dataset/yo/'
+}

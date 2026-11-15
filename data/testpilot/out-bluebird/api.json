@@ -1,0 +1,1289 @@
+[
+  {
+    "accessPath": "bluebird",
+    "descriptor": {
+      "type": "function",
+      "signature": "(executor)",
+      "implementation": "function Promise(executor) {\n    if (executor !== INTERNAL) {\n        check(this, executor);\n    }\n    this._bitField = 0;\n    this._fulfillmentHandler0 = undefined;\n    this._rejectionHandler0 = undefined;\n    this._promise0 = undefined;\n    this._receiver0 = undefined;\n    this._resolveFromExecutor(executor);\n    this._promiseCreated();\n    this._fireEvent(\"promiseCreated\", this);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.TypeError",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function TypeError() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.RangeError",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function RangeError() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.CancellationError",
+    "descriptor": {
+      "type": "function",
+      "signature": "(message)",
+      "implementation": "function SubError(message) {\n        if (!(this instanceof SubError)) return new SubError(message);\n        notEnumerableProp(this, \"message\",\n            typeof message === \"string\" ? message : defaultMessage);\n        notEnumerableProp(this, \"name\", nameProperty);\n        if (Error.captureStackTrace) {\n            Error.captureStackTrace(this, this.constructor);\n        } else {\n            Error.call(this);\n        }\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.CancellationError.prototype.constructor$",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function Error() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.CancellationError.prototype.constructor$.prototype.toString",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function toString() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.CancellationError.prototype.constructor$.captureStackTrace",
+    "descriptor": {
+      "type": "function",
+      "signature": "(arg1, arg2)",
+      "implementation": "function captureStackTrace() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.CancellationError.prototype.constructor$.prepareStackTrace",
+    "descriptor": {
+      "type": "function",
+      "signature": "(error, trace)",
+      "implementation": "function ErrorPrepareStackTrace(error, trace) {\n  return internalPrepareStackTrace(error, trace);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.CancellationError.prototype.constructor$.isError",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function isError() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.TimeoutError",
+    "descriptor": {
+      "type": "function",
+      "signature": "(message)",
+      "implementation": "function SubError(message) {\n        if (!(this instanceof SubError)) return new SubError(message);\n        notEnumerableProp(this, \"message\",\n            typeof message === \"string\" ? message : defaultMessage);\n        notEnumerableProp(this, \"name\", nameProperty);\n        if (Error.captureStackTrace) {\n            Error.captureStackTrace(this, this.constructor);\n        } else {\n            Error.call(this);\n        }\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.OperationalError",
+    "descriptor": {
+      "type": "function",
+      "signature": "(message)",
+      "implementation": "function OperationalError(message) {\n    if (!(this instanceof OperationalError))\n        return new OperationalError(message);\n    notEnumerableProp(this, \"name\", \"OperationalError\");\n    notEnumerableProp(this, \"message\", message);\n    this.cause = message;\n    this[\"isOperational\"] = true;\n\n    if (message instanceof Error) {\n        notEnumerableProp(this, \"message\", message.message);\n        notEnumerableProp(this, \"stack\", message.stack);\n    } else if (Error.captureStackTrace) {\n        Error.captureStackTrace(this, this.constructor);\n    }\n\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError",
+    "descriptor": {
+      "type": "function",
+      "signature": "(message)",
+      "implementation": "function SubError(message) {\n        if (!(this instanceof SubError)) return new SubError(message);\n        notEnumerableProp(this, \"message\",\n            typeof message === \"string\" ? message : defaultMessage);\n        notEnumerableProp(this, \"name\", nameProperty);\n        if (Error.captureStackTrace) {\n            Error.captureStackTrace(this, this.constructor);\n        } else {\n            Error.call(this);\n        }\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.join",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function join() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.pop",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function pop() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.push",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function push() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.shift",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function shift() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.unshift",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function unshift() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.slice",
+    "descriptor": {
+      "type": "function",
+      "signature": "(arg1, arg2)",
+      "implementation": "function slice() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.filter",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function filter() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.forEach",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function forEach() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.some",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function some() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.every",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function every() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.map",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function map() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.indexOf",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function indexOf() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.lastIndexOf",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function lastIndexOf() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.reduce",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function reduce() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.reduceRight",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function reduceRight() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.sort",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function sort() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.reverse",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function reverse() { [native code] }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.AggregateError.prototype.toString",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n    var indent = Array(level * 4 + 1).join(\" \");\n    var ret = \"\\n\" + indent + \"AggregateError of:\" + \"\\n\";\n    level++;\n    indent = Array(level * 4 + 1).join(\" \");\n    for (var i = 0; i < this.length; ++i) {\n        var str = this[i] === this ? \"[Circular AggregateError]\" : this[i] + \"\";\n        var lines = str.split(\"\\n\");\n        for (var j = 0; j < lines.length; ++j) {\n            lines[j] = indent + lines[j];\n        }\n        str = lines.join(\"\\n\");\n        ret += str + \"\\n\";\n    }\n    level--;\n    return ret;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.onPossiblyUnhandledRejection",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn)",
+      "implementation": "function (fn) {\n    var context = Promise._getContext();\n    possiblyUnhandledRejection = util.contextBind(context, fn);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.onUnhandledRejectionHandled",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn)",
+      "implementation": "function (fn) {\n    var context = Promise._getContext();\n    unhandledRejectionHandled = util.contextBind(context, fn);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.longStackTraces",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    if (async.haveItemsQueued() && !config.longStackTraces) {\n        throw new Error(\"cannot enable long stack traces after promises have been created\\u000a\\u000a    See http://goo.gl/MqrFmX\\u000a\");\n    }\n    if (!config.longStackTraces && longStackTracesIsSupported()) {\n        var Promise_captureStackTrace = Promise.prototype._captureStackTrace;\n        var Promise_attachExtraTrace = Promise.prototype._attachExtraTrace;\n        var Promise_dereferenceTrace = Promise.prototype._dereferenceTrace;\n        config.longStackTraces = true;\n        disableLongStackTraces = function() {\n            if (async.haveItemsQueued() && !config.longStackTraces) {\n                throw new Error(\"cannot enable long stack traces after promises have been created\\u000a\\u000a    See http://goo.gl/MqrFmX\\u000a\");\n            }\n            Promise.prototype._captureStackTrace = Promise_captureStackTrace;\n            Promise.prototype._attachExtraTrace = Promise_attachExtraTrace;\n            Promise.prototype._dereferenceTrace = Promise_dereferenceTrace;\n            Context.deactivateLongStackTraces();\n            config.longStackTraces = false;\n        };\n        Promise.prototype._captureStackTrace = longStackTracesCaptureStackTrace;\n        Promise.prototype._attachExtraTrace = longStackTracesAttachExtraTrace;\n        Promise.prototype._dereferenceTrace = longStackTracesDereferenceTrace;\n        Context.activateLongStackTraces();\n    }\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.hasLongStackTraces",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    return config.longStackTraces && longStackTracesIsSupported();\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.config",
+    "descriptor": {
+      "type": "function",
+      "signature": "(opts)",
+      "implementation": "function(opts) {\n    opts = Object(opts);\n    if (\"longStackTraces\" in opts) {\n        if (opts.longStackTraces) {\n            Promise.longStackTraces();\n        } else if (!opts.longStackTraces && Promise.hasLongStackTraces()) {\n            disableLongStackTraces();\n        }\n    }\n    if (\"warnings\" in opts) {\n        var warningsOption = opts.warnings;\n        config.warnings = !!warningsOption;\n        wForgottenReturn = config.warnings;\n\n        if (util.isObject(warningsOption)) {\n            if (\"wForgottenReturn\" in warningsOption) {\n                wForgottenReturn = !!warningsOption.wForgottenReturn;\n            }\n        }\n    }\n    if (\"cancellation\" in opts && opts.cancellation && !config.cancellation) {\n        if (async.haveItemsQueued()) {\n            throw new Error(\n                \"cannot enable cancellation after promises are in use\");\n        }\n        Promise.prototype._clearCancellationData =\n            cancellationClearCancellationData;\n        Promise.prototype._propagateFrom = cancellationPropagateFrom;\n        Promise.prototype._onCancel = cancellationOnCancel;\n        Promise.prototype._setOnCancel = cancellationSetOnCancel;\n        Promise.prototype._attachCancellationCallback =\n            cancellationAttachCancellationCallback;\n        Promise.prototype._execute = cancellationExecute;\n        propagateFromFunction = cancellationPropagateFrom;\n        config.cancellation = true;\n    }\n    if (\"monitoring\" in opts) {\n        if (opts.monitoring && !config.monitoring) {\n            config.monitoring = true;\n            Promise.prototype._fireEvent = activeFireEvent;\n        } else if (!opts.monitoring && config.monitoring) {\n            config.monitoring = false;\n            Promise.prototype._fireEvent = defaultFireEvent;\n        }\n    }\n    if (\"asyncHooks\" in opts && util.nodeSupportsAsyncResource) {\n        var prev = config.asyncHooks;\n        var cur = !!opts.asyncHooks;\n        if (prev !== cur) {\n            config.asyncHooks = cur;\n            if (cur) {\n                enableAsyncHooks();\n            } else {\n                disableAsyncHooks();\n            }\n        }\n    }\n    return Promise;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.getNewLibraryCopy",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\nvar makeSelfResolutionError = function () {\n    return new TypeError(\"circular promise resolution chain\\u000a\\u000a    See http://goo.gl/MqrFmX\\u000a\");\n};\nvar reflectHandler = function() {\n    return new Promise.PromiseInspection(this._target());\n};\nvar apiRejection = function(msg) {\n    return Promise.reject(new TypeError(msg));\n};\nfunction Proxyable() {}\nvar UNDEFINED_BINDING = {};\nvar util = require(\"./util\");\nutil.setReflectHandler(reflectHandler);\n\nvar getDomain = function() {\n    var domain = process.domain;\n    if (domain === undefined) {\n        return null;\n    }\n    return domain;\n};\nvar getContextDefault = function() {\n    return null;\n};\nvar getContextDomain = function() {\n    return {\n        domain: getDomain(),\n        async: null\n    };\n};\nvar AsyncResource = util.isNode && util.nodeSupportsAsyncResource ?\n    require(\"async_hooks\").AsyncResource : null;\nvar getContextAsyncHooks = function() {\n    return {\n        domain: getDomain(),\n        async: new AsyncResource(\"Bluebird::Promise\")\n    };\n};\nvar getContext = util.isNode ? getContextDomain : getContextDefault;\nutil.notEnumerableProp(Promise, \"_getContext\", getContext);\nvar enableAsyncHooks = function() {\n    getContext = getContextAsyncHooks;\n    util.notEnumerableProp(Promise, \"_getContext\", getContextAsyncHooks);\n};\nvar disableAsyncHooks = function() {\n    getContext = getContextDomain;\n    util.notEnumerableProp(Promise, \"_getContext\", getContextDomain);\n};\n\nvar es5 = require(\"./es5\");\nvar Async = require(\"./async\");\nvar async = new Async();\nes5.defineProperty(Promise, \"_async\", {value: async});\nvar errors = require(\"./errors\");\nvar TypeError = Promise.TypeError = errors.TypeError;\nPromise.RangeError = errors.RangeError;\nvar CancellationError = Promise.CancellationError = errors.CancellationError;\nPromise.TimeoutError = errors.TimeoutError;\nPromise.OperationalError = errors.OperationalError;\nPromise.RejectionError = errors.OperationalError;\nPromise.AggregateError = errors.AggregateError;\nvar INTERNAL = function(){};\nvar APPLY = {};\nvar NEXT_FILTER = {};\nvar tryConvertToPromise = require(\"./thenables\")(Promise, INTERNAL);\nvar PromiseArray =\n    require(\"./promise_array\")(Promise, INTERNAL,\n                               tryConvertToPromise, apiRejection, Proxyable);\nvar Context = require(\"./context\")(Promise);\n /*jshint unused:false*/\nvar createContext = Context.create;\n\nvar debug = require(\"./debuggability\")(Promise, Context,\n    enableAsyncHooks, disableAsyncHooks);\nvar CapturedTrace = debug.CapturedTrace;\nvar PassThroughHandlerContext =\n    require(\"./finally\")(Promise, tryConvertToPromise, NEXT_FILTER);\nvar catchFilter = require(\"./catch_filter\")(NEXT_FILTER);\nvar nodebackForPromise = require(\"./nodeback\");\nvar errorObj = util.errorObj;\nvar tryCatch = util.tryCatch;\nfunction check(self, executor) {\n    if (self == null || self.constructor !== Promise) {\n        throw new TypeError(\"the promise constructor cannot be invoked directly\\u000a\\u000a    See http://goo.gl/MqrFmX\\u000a\");\n    }\n    if (typeof executor !== \"function\") {\n        throw new TypeError(\"expecting a function but got \" + util.classString(executor));\n    }\n\n}\n\nfunction Promise(executor) {\n    if (executor !== INTERNAL) {\n        check(this, executor);\n    }\n    this._bitField = 0;\n    this._fulfillmentHandler0 = undefined;\n    this._rejectionHandler0 = undefined;\n    this._promise0 = undefined;\n    this._receiver0 = undefined;\n    this._resolveFromExecutor(executor);\n    this._promiseCreated();\n    this._fireEvent(\"promiseCreated\", this);\n}\n\nPromise.prototype.toString = function () {\n    return \"[object Promise]\";\n};\n\nPromise.prototype.caught = Promise.prototype[\"catch\"] = function (fn) {\n    var len = arguments.length;\n    if (len > 1) {\n        var catchInstances = new Array(len - 1),\n            j = 0, i;\n        for (i = 0; i < len - 1; ++i) {\n            var item = arguments[i];\n            if (util.isObject(item)) {\n                catchInstances[j++] = item;\n            } else {\n                return apiRejection(\"Catch statement predicate: \" +\n                    \"expecting an object but got \" + util.classString(item));\n            }\n        }\n        catchInstances.length = j;\n        fn = arguments[i];\n\n        if (typeof fn !== \"function\") {\n            throw new TypeError(\"The last argument to .catch() \" +\n                \"must be a function, got \" + util.toString(fn));\n        }\n        return this.then(undefined, catchFilter(catchInstances, fn, this));\n    }\n    return this.then(undefined, fn);\n};\n\nPromise.prototype.reflect = function () {\n    return this._then(reflectHandler,\n        reflectHandler, undefined, this, undefined);\n};\n\nPromise.prototype.then = function (didFulfill, didReject) {\n    if (debug.warnings() && arguments.length > 0 &&\n        typeof didFulfill !== \"function\" &&\n        typeof didReject !== \"function\") {\n        var msg = \".then() only accepts functions but was passed: \" +\n                util.classString(didFulfill);\n        if (arguments.length > 1) {\n            msg += \", \" + util.classString(didReject);\n        }\n        this._warn(msg);\n    }\n    return this._then(didFulfill, didReject, undefined, undefined, undefined);\n};\n\nPromise.prototype.done = function (didFulfill, didReject) {\n    var promise =\n        this._then(didFulfill, didReject, undefined, undefined, undefined);\n    promise._setIsFinal();\n};\n\nPromise.prototype.spread = function (fn) {\n    if (typeof fn !== \"function\") {\n        return apiRejection(\"expecting a function but got \" + util.classString(fn));\n    }\n    return this.all()._then(fn, undefined, undefined, APPLY, undefined);\n};\n\nPromise.prototype.toJSON = function () {\n    var ret = {\n        isFulfilled: false,\n        isRejected: false,\n        fulfillmentValue: undefined,\n        rejectionReason: undefined\n    };\n    if (this.isFulfilled()) {\n        ret.fulfillmentValue = this.value();\n        ret.isFulfilled = true;\n    } else if (this.isRejected()) {\n        ret.rejectionReason = this.reason();\n        ret.isRejected = true;\n    }\n    return ret;\n};\n\nPromise.prototype.all = function () {\n    if (arguments.length > 0) {\n        this._warn(\".all() was passed arguments but it does not take any\");\n    }\n    return new PromiseArray(this).promise();\n};\n\nPromise.prototype.error = function (fn) {\n    return this.caught(util.originatesFromRejection, fn);\n};\n\nPromise.getNewLibraryCopy = module.exports;\n\nPromise.is = function (val) {\n    return val instanceof Promise;\n};\n\nPromise.fromNode = Promise.fromCallback = function(fn) {\n    var ret = new Promise(INTERNAL);\n    ret._captureStackTrace();\n    var multiArgs = arguments.length > 1 ? !!Object(arguments[1]).multiArgs\n                                         : false;\n    var result = tryCatch(fn)(nodebackForPromise(ret, multiArgs));\n    if (result === errorObj) {\n        ret._rejectCallback(result.e, true);\n    }\n    if (!ret._isFateSealed()) ret._setAsyncGuaranteed();\n    return ret;\n};\n\nPromise.all = function (promises) {\n    return new PromiseArray(promises).promise();\n};\n\nPromise.cast = function (obj) {\n    var ret = tryConvertToPromise(obj);\n    if (!(ret instanceof Promise)) {\n        ret = new Promise(INTERNAL);\n        ret._captureStackTrace();\n        ret._setFulfilled();\n        ret._rejectionHandler0 = obj;\n    }\n    return ret;\n};\n\nPromise.resolve = Promise.fulfilled = Promise.cast;\n\nPromise.reject = Promise.rejected = function (reason) {\n    var ret = new Promise(INTERNAL);\n    ret._captureStackTrace();\n    ret._rejectCallback(reason, true);\n    return ret;\n};\n\nPromise.setScheduler = function(fn) {\n    if (typeof fn !== \"function\") {\n        throw new TypeError(\"expecting a function but got \" + util.classString(fn));\n    }\n    return async.setScheduler(fn);\n};\n\nPromise.prototype._then = function (\n    didFulfill,\n    didReject,\n    _,    receiver,\n    internalData\n) {\n    var haveInternalData = internalData !== undefined;\n    var promise = haveInternalData ? internalData : new Promise(INTERNAL);\n    var target = this._target();\n    var bitField = target._bitField;\n\n    if (!haveInternalData) {\n        promise._propagateFrom(this, 3);\n        promise._captureStackTrace();\n        if (receiver === undefined &&\n            ((this._bitField & 2097152) !== 0)) {\n            if (!((bitField & 50397184) === 0)) {\n                receiver = this._boundValue();\n            } else {\n                receiver = target === this ? undefined : this._boundTo;\n            }\n        }\n        this._fireEvent(\"promiseChained\", this, promise);\n    }\n\n    var context = getContext();\n    if (!((bitField & 50397184) === 0)) {\n        var handler, value, settler = target._settlePromiseCtx;\n        if (((bitField & 33554432) !== 0)) {\n            value = target._rejectionHandler0;\n            handler = didFulfill;\n        } else if (((bitField & 16777216) !== 0)) {\n            value = target._fulfillmentHandler0;\n            handler = didReject;\n            target._unsetRejectionIsUnhandled();\n        } else {\n            settler = target._settlePromiseLateCancellationObserver;\n            value = new CancellationError(\"late cancellation observer\");\n            target._attachExtraTrace(value);\n            handler = didReject;\n        }\n\n        async.invoke(settler, target, {\n            handler: util.contextBind(context, handler),\n            promise: promise,\n            receiver: receiver,\n            value: value\n        });\n    } else {\n        target._addCallbacks(didFulfill, didReject, promise,\n                receiver, context);\n    }\n\n    return promise;\n};\n\nPromise.prototype._length = function () {\n    return this._bitField & 65535;\n};\n\nPromise.prototype._isFateSealed = function () {\n    return (this._bitField & 117506048) !== 0;\n};\n\nPromise.prototype._isFollowing = function () {\n    return (this._bitField & 67108864) === 67108864;\n};\n\nPromise.prototype._setLength = function (len) {\n    this._bitField = (this._bitField & -65536) |\n        (len & 65535);\n};\n\nPromise.prototype._setFulfilled = function () {\n    this._bitField = this._bitField | 33554432;\n    this._fireEvent(\"promiseFulfilled\", this);\n};\n\nPromise.prototype._setRejected = function () {\n    this._bitField = this._bitField | 16777216;\n    this._fireEvent(\"promiseRejected\", this);\n};\n\nPromise.prototype._setFollowing = function () {\n    this._bitField = this._bitField | 67108864;\n    this._fireEvent(\"promiseResolved\", this);\n};\n\nPromise.prototype._setIsFinal = function () {\n    this._bitField = this._bitField | 4194304;\n};\n\nPromise.prototype._isFinal = function () {\n    return (this._bitField & 4194304) > 0;\n};\n\nPromise.prototype._unsetCancelled = function() {\n    this._bitField = this._bitField & (~65536);\n};\n\nPromise.prototype._setCancelled = function() {\n    this._bitField = this._bitField | 65536;\n    this._fireEvent(\"promiseCancelled\", this);\n};\n\nPromise.prototype._setWillBeCancelled = function() {\n    this._bitField = this._bitField | 8388608;\n};\n\nPromise.prototype._setAsyncGuaranteed = function() {\n    if (async.hasCustomScheduler()) return;\n    var bitField = this._bitField;\n    this._bitField = bitField |\n        (((bitField & 536870912) >> 2) ^\n        134217728);\n};\n\nPromise.prototype._setNoAsyncGuarantee = function() {\n    this._bitField = (this._bitField | 536870912) &\n        (~134217728);\n};\n\nPromise.prototype._receiverAt = function (index) {\n    var ret = index === 0 ? this._receiver0 : this[\n            index * 4 - 4 + 3];\n    if (ret === UNDEFINED_BINDING) {\n        return undefined;\n    } else if (ret === undefined && this._isBound()) {\n        return this._boundValue();\n    }\n    return ret;\n};\n\nPromise.prototype._promiseAt = function (index) {\n    return this[\n            index * 4 - 4 + 2];\n};\n\nPromise.prototype._fulfillmentHandlerAt = function (index) {\n    return this[\n            index * 4 - 4 + 0];\n};\n\nPromise.prototype._rejectionHandlerAt = function (index) {\n    return this[\n            index * 4 - 4 + 1];\n};\n\nPromise.prototype._boundValue = function() {};\n\nPromise.prototype._migrateCallback0 = function (follower) {\n    var bitField = follower._bitField;\n    var fulfill = follower._fulfillmentHandler0;\n    var reject = follower._rejectionHandler0;\n    var promise = follower._promise0;\n    var receiver = follower._receiverAt(0);\n    if (receiver === undefined) receiver = UNDEFINED_BINDING;\n    this._addCallbacks(fulfill, reject, promise, receiver, null);\n};\n\nPromise.prototype._migrateCallbackAt = function (follower, index) {\n    var fulfill = follower._fulfillmentHandlerAt(index);\n    var reject = follower._rejectionHandlerAt(index);\n    var promise = follower._promiseAt(index);\n    var receiver = follower._receiverAt(index);\n    if (receiver === undefined) receiver = UNDEFINED_BINDING;\n    this._addCallbacks(fulfill, reject, promise, receiver, null);\n};\n\nPromise.prototype._addCallbacks = function (\n    fulfill,\n    reject,\n    promise,\n    receiver,\n    context\n) {\n    var index = this._length();\n\n    if (index >= 65535 - 4) {\n        index = 0;\n        this._setLength(0);\n    }\n\n    if (index === 0) {\n        this._promise0 = promise;\n        this._receiver0 = receiver;\n        if (typeof fulfill === \"function\") {\n            this._fulfillmentHandler0 = util.contextBind(context, fulfill);\n        }\n        if (typeof reject === \"function\") {\n            this._rejectionHandler0 = util.contextBind(context, reject);\n        }\n    } else {\n        var base = index * 4 - 4;\n        this[base + 2] = promise;\n        this[base + 3] = receiver;\n        if (typeof fulfill === \"function\") {\n            this[base + 0] =\n                util.contextBind(context, fulfill);\n        }\n        if (typeof reject === \"function\") {\n            this[base + 1] =\n                util.contextBind(context, reject);\n        }\n    }\n    this._setLength(index + 1);\n    return index;\n};\n\nPromise.prototype._proxy = function (proxyable, arg) {\n    this._addCallbacks(undefined, undefined, arg, proxyable, null);\n};\n\nPromise.prototype._resolveCallback = function(value, shouldBind) {\n    if (((this._bitField & 117506048) !== 0)) return;\n    if (value === this)\n        return this._rejectCallback(makeSelfResolutionError(), false);\n    var maybePromise = tryConvertToPromise(value, this);\n    if (!(maybePromise instanceof Promise)) return this._fulfill(value);\n\n    if (shouldBind) this._propagateFrom(maybePromise, 2);\n\n\n    var promise = maybePromise._target();\n\n    if (promise === this) {\n        this._reject(makeSelfResolutionError());\n        return;\n    }\n\n    var bitField = promise._bitField;\n    if (((bitField & 50397184) === 0)) {\n        var len = this._length();\n        if (len > 0) promise._migrateCallback0(this);\n        for (var i = 1; i < len; ++i) {\n            promise._migrateCallbackAt(this, i);\n        }\n        this._setFollowing();\n        this._setLength(0);\n        this._setFollowee(maybePromise);\n    } else if (((bitField & 33554432) !== 0)) {\n        this._fulfill(promise._value());\n    } else if (((bitField & 16777216) !== 0)) {\n        this._reject(promise._reason());\n    } else {\n        var reason = new CancellationError(\"late cancellation observer\");\n        promise._attachExtraTrace(reason);\n        this._reject(reason);\n    }\n};\n\nPromise.prototype._rejectCallback =\nfunction(reason, synchronous, ignoreNonErrorWarnings) {\n    var trace = util.ensureErrorObject(reason);\n    var hasStack = trace === reason;\n    if (!hasStack && !ignoreNonErrorWarnings && debug.warnings()) {\n        var message = \"a promise was rejected with a non-error: \" +\n            util.classString(reason);\n        this._warn(message, true);\n    }\n    this._attachExtraTrace(trace, synchronous ? hasStack : false);\n    this._reject(reason);\n};\n\nPromise.prototype._resolveFromExecutor = function (executor) {\n    if (executor === INTERNAL) return;\n    var promise = this;\n    this._captureStackTrace();\n    this._pushContext();\n    var synchronous = true;\n    var r = this._execute(executor, function(value) {\n        promise._resolveCallback(value);\n    }, function (reason) {\n        promise._rejectCallback(reason, synchronous);\n    });\n    synchronous = false;\n    this._popContext();\n\n    if (r !== undefined) {\n        promise._rejectCallback(r, true);\n    }\n};\n\nPromise.prototype._settlePromiseFromHandler = function (\n    handler, receiver, value, promise\n) {\n    var bitField = promise._bitField;\n    if (((bitField & 65536) !== 0)) return;\n    promise._pushContext();\n    var x;\n    if (receiver === APPLY) {\n        if (!value || typeof value.length !== \"number\") {\n            x = errorObj;\n            x.e = new TypeError(\"cannot .spread() a non-array: \" +\n                                    util.classString(value));\n        } else {\n            x = tryCatch(handler).apply(this._boundValue(), value);\n        }\n    } else {\n        x = tryCatch(handler).call(receiver, value);\n    }\n    var promiseCreated = promise._popContext();\n    bitField = promise._bitField;\n    if (((bitField & 65536) !== 0)) return;\n\n    if (x === NEXT_FILTER) {\n        promise._reject(value);\n    } else if (x === errorObj) {\n        promise._rejectCallback(x.e, false);\n    } else {\n        debug.checkForgottenReturns(x, promiseCreated, \"\",  promise, this);\n        promise._resolveCallback(x);\n    }\n};\n\nPromise.prototype._target = function() {\n    var ret = this;\n    while (ret._isFollowing()) ret = ret._followee();\n    return ret;\n};\n\nPromise.prototype._followee = function() {\n    return this._rejectionHandler0;\n};\n\nPromise.prototype._setFollowee = function(promise) {\n    this._rejectionHandler0 = promise;\n};\n\nPromise.prototype._settlePromise = function(promise, handler, receiver, value) {\n    var isPromise = promise instanceof Promise;\n    var bitField = this._bitField;\n    var asyncGuaranteed = ((bitField & 134217728) !== 0);\n    if (((bitField & 65536) !== 0)) {\n        if (isPromise) promise._invokeInternalOnCancel();\n\n        if (receiver instanceof PassThroughHandlerContext &&\n            receiver.isFinallyHandler()) {\n            receiver.cancelPromise = promise;\n            if (tryCatch(handler).call(receiver, value) === errorObj) {\n                promise._reject(errorObj.e);\n            }\n        } else if (handler === reflectHandler) {\n            promise._fulfill(reflectHandler.call(receiver));\n        } else if (receiver instanceof Proxyable) {\n            receiver._promiseCancelled(promise);\n        } else if (isPromise || promise instanceof PromiseArray) {\n            promise._cancel();\n        } else {\n            receiver.cancel();\n        }\n    } else if (typeof handler === \"function\") {\n        if (!isPromise) {\n            handler.call(receiver, value, promise);\n        } else {\n            if (asyncGuaranteed) promise._setAsyncGuaranteed();\n            this._settlePromiseFromHandler(handler, receiver, value, promise);\n        }\n    } else if (receiver instanceof Proxyable) {\n        if (!receiver._isResolved()) {\n            if (((bitField & 33554432) !== 0)) {\n                receiver._promiseFulfilled(value, promise);\n            } else {\n                receiver._promiseRejected(value, promise);\n            }\n        }\n    } else if (isPromise) {\n        if (asyncGuaranteed) promise._setAsyncGuaranteed();\n        if (((bitField & 33554432) !== 0)) {\n            promise._fulfill(value);\n        } else {\n            promise._reject(value);\n        }\n    }\n};\n\nPromise.prototype._settlePromiseLateCancellationObserver = function(ctx) {\n    var handler = ctx.handler;\n    var promise = ctx.promise;\n    var receiver = ctx.receiver;\n    var value = ctx.value;\n    if (typeof handler === \"function\") {\n        if (!(promise instanceof Promise)) {\n            handler.call(receiver, value, promise);\n        } else {\n            this._settlePromiseFromHandler(handler, receiver, value, promise);\n        }\n    } else if (promise instanceof Promise) {\n        promise._reject(value);\n    }\n};\n\nPromise.prototype._settlePromiseCtx = function(ctx) {\n    this._settlePromise(ctx.promise, ctx.handler, ctx.receiver, ctx.value);\n};\n\nPromise.prototype._settlePromise0 = function(handler, value, bitField) {\n    var promise = this._promise0;\n    var receiver = this._receiverAt(0);\n    this._promise0 = undefined;\n    this._receiver0 = undefined;\n    this._settlePromise(promise, handler, receiver, value);\n};\n\nPromise.prototype._clearCallbackDataAtIndex = function(index) {\n    var base = index * 4 - 4;\n    this[base + 2] =\n    this[base + 3] =\n    this[base + 0] =\n    this[base + 1] = undefined;\n};\n\nPromise.prototype._fulfill = function (value) {\n    var bitField = this._bitField;\n    if (((bitField & 117506048) >>> 16)) return;\n    if (value === this) {\n        var err = makeSelfResolutionError();\n        this._attachExtraTrace(err);\n        return this._reject(err);\n    }\n    this._setFulfilled();\n    this._rejectionHandler0 = value;\n\n    if ((bitField & 65535) > 0) {\n        if (((bitField & 134217728) !== 0)) {\n            this._settlePromises();\n        } else {\n            async.settlePromises(this);\n        }\n        this._dereferenceTrace();\n    }\n};\n\nPromise.prototype._reject = function (reason) {\n    var bitField = this._bitField;\n    if (((bitField & 117506048) >>> 16)) return;\n    this._setRejected();\n    this._fulfillmentHandler0 = reason;\n\n    if (this._isFinal()) {\n        return async.fatalError(reason, util.isNode);\n    }\n\n    if ((bitField & 65535) > 0) {\n        async.settlePromises(this);\n    } else {\n        this._ensurePossibleRejectionHandled();\n    }\n};\n\nPromise.prototype._fulfillPromises = function (len, value) {\n    for (var i = 1; i < len; i++) {\n        var handler = this._fulfillmentHandlerAt(i);\n        var promise = this._promiseAt(i);\n        var receiver = this._receiverAt(i);\n        this._clearCallbackDataAtIndex(i);\n        this._settlePromise(promise, handler, receiver, value);\n    }\n};\n\nPromise.prototype._rejectPromises = function (len, reason) {\n    for (var i = 1; i < len; i++) {\n        var handler = this._rejectionHandlerAt(i);\n        var promise = this._promiseAt(i);\n        var receiver = this._receiverAt(i);\n        this._clearCallbackDataAtIndex(i);\n        this._settlePromise(promise, handler, receiver, reason);\n    }\n};\n\nPromise.prototype._settlePromises = function () {\n    var bitField = this._bitField;\n    var len = (bitField & 65535);\n\n    if (len > 0) {\n        if (((bitField & 16842752) !== 0)) {\n            var reason = this._fulfillmentHandler0;\n            this._settlePromise0(this._rejectionHandler0, reason, bitField);\n            this._rejectPromises(len, reason);\n        } else {\n            var value = this._rejectionHandler0;\n            this._settlePromise0(this._fulfillmentHandler0, value, bitField);\n            this._fulfillPromises(len, value);\n        }\n        this._setLength(0);\n    }\n    this._clearCancellationData();\n};\n\nPromise.prototype._settledValue = function() {\n    var bitField = this._bitField;\n    if (((bitField & 33554432) !== 0)) {\n        return this._rejectionHandler0;\n    } else if (((bitField & 16777216) !== 0)) {\n        return this._fulfillmentHandler0;\n    }\n};\n\nif (typeof Symbol !== \"undefined\" && Symbol.toStringTag) {\n    es5.defineProperty(Promise.prototype, Symbol.toStringTag, {\n        get: function () {\n            return \"Object\";\n        }\n    });\n}\n\nfunction deferResolve(v) {this.promise._resolveCallback(v);}\nfunction deferReject(v) {this.promise._rejectCallback(v, false);}\n\nPromise.defer = Promise.pending = function() {\n    debug.deprecated(\"Promise.defer\", \"new Promise\");\n    var promise = new Promise(INTERNAL);\n    return {\n        promise: promise,\n        resolve: deferResolve,\n        reject: deferReject\n    };\n};\n\nutil.notEnumerableProp(Promise,\n                       \"_makeSelfResolutionError\",\n                       makeSelfResolutionError);\n\nrequire(\"./method\")(Promise, INTERNAL, tryConvertToPromise, apiRejection,\n    debug);\nrequire(\"./bind\")(Promise, INTERNAL, tryConvertToPromise, debug);\nrequire(\"./cancel\")(Promise, PromiseArray, apiRejection, debug);\nrequire(\"./direct_resolve\")(Promise);\nrequire(\"./synchronous_inspection\")(Promise);\nrequire(\"./join\")(\n    Promise, PromiseArray, tryConvertToPromise, INTERNAL, async);\nPromise.Promise = Promise;\nPromise.version = \"3.7.2\";\nrequire('./call_get.js')(Promise);\nrequire('./generators.js')(Promise, apiRejection, INTERNAL, tryConvertToPromise, Proxyable, debug);\nrequire('./map.js')(Promise, PromiseArray, apiRejection, tryConvertToPromise, INTERNAL, debug);\nrequire('./nodeify.js')(Promise);\nrequire('./promisify.js')(Promise, INTERNAL);\nrequire('./props.js')(Promise, PromiseArray, tryConvertToPromise, apiRejection);\nrequire('./race.js')(Promise, INTERNAL, tryConvertToPromise, apiRejection);\nrequire('./reduce.js')(Promise, PromiseArray, apiRejection, tryConvertToPromise, INTERNAL, debug);\nrequire('./settle.js')(Promise, PromiseArray, debug);\nrequire('./some.js')(Promise, PromiseArray, apiRejection);\nrequire('./timers.js')(Promise, INTERNAL, debug);\nrequire('./using.js')(Promise, apiRejection, tryConvertToPromise, createContext, INTERNAL, debug);\nrequire('./any.js')(Promise);\nrequire('./each.js')(Promise, INTERNAL);\nrequire('./filter.js')(Promise, INTERNAL);\n                                                         \n    util.toFastProperties(Promise);                                          \n    util.toFastProperties(Promise.prototype);                                \n    function fillTypes(value) {                                              \n        var p = new Promise(INTERNAL);                                       \n        p._fulfillmentHandler0 = value;                                      \n        p._rejectionHandler0 = value;                                        \n        p._promise0 = value;                                                 \n        p._receiver0 = value;                                                \n    }                                                                        \n    // Complete slack tracking, opt out of field-type tracking and           \n    // stabilize map                                                         \n    fillTypes({a: 1});                                                       \n    fillTypes({b: 2});                                                       \n    fillTypes({c: 3});                                                       \n    fillTypes(1);                                                            \n    fillTypes(function(){});                                                 \n    fillTypes(undefined);                                                    \n    fillTypes(false);                                                        \n    fillTypes(new Promise(INTERNAL));                                        \n    debug.setBounds(Async.firstLineError, util.lastLineError);               \n    return Promise;                                                          \n\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.is",
+    "descriptor": {
+      "type": "function",
+      "signature": "(val)",
+      "implementation": "function (val) {\n    return val instanceof Promise;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.fromCallback",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn)",
+      "implementation": "function(fn) {\n    var ret = new Promise(INTERNAL);\n    ret._captureStackTrace();\n    var multiArgs = arguments.length > 1 ? !!Object(arguments[1]).multiArgs\n                                         : false;\n    var result = tryCatch(fn)(nodebackForPromise(ret, multiArgs));\n    if (result === errorObj) {\n        ret._rejectCallback(result.e, true);\n    }\n    if (!ret._isFateSealed()) ret._setAsyncGuaranteed();\n    return ret;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.all",
+    "descriptor": {
+      "type": "function",
+      "signature": "(promises)",
+      "implementation": "function (promises) {\n    return new PromiseArray(promises).promise();\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.cast",
+    "descriptor": {
+      "type": "function",
+      "signature": "(obj)",
+      "implementation": "function (obj) {\n    var ret = tryConvertToPromise(obj);\n    if (!(ret instanceof Promise)) {\n        ret = new Promise(INTERNAL);\n        ret._captureStackTrace();\n        ret._setFulfilled();\n        ret._rejectionHandler0 = obj;\n    }\n    return ret;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.rejected",
+    "descriptor": {
+      "type": "function",
+      "signature": "(reason)",
+      "implementation": "function (reason) {\n    var ret = new Promise(INTERNAL);\n    ret._captureStackTrace();\n    ret._rejectCallback(reason, true);\n    return ret;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.setScheduler",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn)",
+      "implementation": "function(fn) {\n    if (typeof fn !== \"function\") {\n        throw new TypeError(\"expecting a function but got \" + util.classString(fn));\n    }\n    return async.setScheduler(fn);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.pending",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n    debug.deprecated(\"Promise.defer\", \"new Promise\");\n    var promise = new Promise(INTERNAL);\n    return {\n        promise: promise,\n        resolve: deferResolve,\n        reject: deferReject\n    };\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.method",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn)",
+      "implementation": "function (fn) {\n    if (typeof fn !== \"function\") {\n        throw new Promise.TypeError(\"expecting a function but got \" + util.classString(fn));\n    }\n    return function () {\n        var ret = new Promise(INTERNAL);\n        ret._captureStackTrace();\n        ret._pushContext();\n        var value = tryCatch(fn).apply(this, arguments);\n        var promiseCreated = ret._popContext();\n        debug.checkForgottenReturns(\n            value, promiseCreated, \"Promise.method\", ret);\n        ret._resolveFromSyncValue(value);\n        return ret;\n    };\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.try",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn)",
+      "implementation": "function (fn) {\n    if (typeof fn !== \"function\") {\n        return apiRejection(\"expecting a function but got \" + util.classString(fn));\n    }\n    var ret = new Promise(INTERNAL);\n    ret._captureStackTrace();\n    ret._pushContext();\n    var value;\n    if (arguments.length > 1) {\n        debug.deprecated(\"calling Promise.try with more than 1 argument\");\n        var arg = arguments[1];\n        var ctx = arguments[2];\n        value = util.isArray(arg) ? tryCatch(fn).apply(ctx, arg)\n                                  : tryCatch(fn).call(ctx, arg);\n    } else {\n        value = tryCatch(fn)();\n    }\n    var promiseCreated = ret._popContext();\n    debug.checkForgottenReturns(\n        value, promiseCreated, \"Promise.try\", ret);\n    ret._resolveFromSyncValue(value);\n    return ret;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.bind",
+    "descriptor": {
+      "type": "function",
+      "signature": "(thisArg, value)",
+      "implementation": "function (thisArg, value) {\n    return Promise.resolve(value).bind(thisArg);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.PromiseInspection",
+    "descriptor": {
+      "type": "function",
+      "signature": "(promise)",
+      "implementation": "function PromiseInspection(promise) {\n    if (promise !== undefined) {\n        promise = promise._target();\n        this._bitField = promise._bitField;\n        this._settledValueField = promise._isFateSealed()\n            ? promise._settledValue() : undefined;\n    }\n    else {\n        this._bitField = 0;\n        this._settledValueField = undefined;\n    }\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.PromiseInspection.prototype.value",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    if (!this.isFulfilled()) {\n        throw new TypeError(\"cannot get fulfillment value of a non-fulfilled promise\\u000a\\u000a    See http://goo.gl/MqrFmX\\u000a\");\n    }\n    return this._settledValue();\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.PromiseInspection.prototype.reason",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    if (!this.isRejected()) {\n        throw new TypeError(\"cannot get rejection reason of a non-rejected promise\\u000a\\u000a    See http://goo.gl/MqrFmX\\u000a\");\n    }\n    return this._settledValue();\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.PromiseInspection.prototype.isFulfilled",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n    return (this._bitField & 33554432) !== 0;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.PromiseInspection.prototype.isRejected",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    return (this._bitField & 16777216) !== 0;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.PromiseInspection.prototype.isPending",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    return (this._bitField & 50397184) === 0;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.PromiseInspection.prototype.isResolved",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    return (this._bitField & 50331648) !== 0;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.PromiseInspection.prototype.isCancelled",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n    return (this._bitField & 8454144) !== 0;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.join",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    var last = arguments.length - 1;\n    var fn;\n    if (last > 0 && typeof arguments[last] === \"function\") {\n        fn = arguments[last];\n        if (!false) {\n            if (last <= 8 && canEvaluate) {\n                var ret = new Promise(INTERNAL);\n                ret._captureStackTrace();\n                var HolderClass = holderClasses[last - 1];\n                var holder = new HolderClass(fn);\n                var callbacks = thenCallbacks;\n\n                for (var i = 0; i < last; ++i) {\n                    var maybePromise = tryConvertToPromise(arguments[i], ret);\n                    if (maybePromise instanceof Promise) {\n                        maybePromise = maybePromise._target();\n                        var bitField = maybePromise._bitField;\n                        ;\n                        if (((bitField & 50397184) === 0)) {\n                            maybePromise._then(callbacks[i], reject,\n                                               undefined, ret, holder);\n                            promiseSetters[i](maybePromise, holder);\n                            holder.asyncNeeded = false;\n                        } else if (((bitField & 33554432) !== 0)) {\n                            callbacks[i].call(ret,\n                                              maybePromise._value(), holder);\n                        } else if (((bitField & 16777216) !== 0)) {\n                            ret._reject(maybePromise._reason());\n                        } else {\n                            ret._cancel();\n                        }\n                    } else {\n                        callbacks[i].call(ret, maybePromise, holder);\n                    }\n                }\n\n                if (!ret._isFateSealed()) {\n                    if (holder.asyncNeeded) {\n                        var context = Promise._getContext();\n                        holder.fn = util.contextBind(context, holder.fn);\n                    }\n                    ret._setAsyncGuaranteed();\n                    ret._setOnCancel(holder);\n                }\n                return ret;\n            }\n        }\n    }\n    var $_len = arguments.length;var args = new Array($_len); for(var $_i = 0; $_i < $_len ; ++$_i) {args[$_i] = arguments[$_i ];};\n    if (fn) args.pop();\n    var ret = new PromiseArray(args).promise();\n    return fn !== undefined ? ret.spread(fn) : ret;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.coroutine",
+    "descriptor": {
+      "type": "function",
+      "signature": "(generatorFunction, options)",
+      "implementation": "function (generatorFunction, options) {\n    if (typeof generatorFunction !== \"function\") {\n        throw new TypeError(\"generatorFunction must be a function\\u000a\\u000a    See http://goo.gl/MqrFmX\\u000a\");\n    }\n    var yieldHandler = Object(options).yieldHandler;\n    var PromiseSpawn$ = PromiseSpawn;\n    var stack = new Error().stack;\n    return function () {\n        var generator = generatorFunction.apply(this, arguments);\n        var spawn = new PromiseSpawn$(undefined, undefined, yieldHandler,\n                                      stack);\n        var ret = spawn.promise();\n        spawn._generator = generator;\n        spawn._promiseFulfilled(undefined);\n        return ret;\n    };\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.coroutine.addYieldHandler",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn)",
+      "implementation": "function(fn) {\n    if (typeof fn !== \"function\") {\n        throw new TypeError(\"expecting a function but got \" + util.classString(fn));\n    }\n    yieldHandlers.push(fn);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.spawn",
+    "descriptor": {
+      "type": "function",
+      "signature": "(generatorFunction)",
+      "implementation": "function (generatorFunction) {\n    debug.deprecated(\"Promise.spawn()\", \"Promise.coroutine()\");\n    if (typeof generatorFunction !== \"function\") {\n        return apiRejection(\"generatorFunction must be a function\\u000a\\u000a    See http://goo.gl/MqrFmX\\u000a\");\n    }\n    var spawn = new PromiseSpawn(generatorFunction, this);\n    var ret = spawn.promise();\n    spawn._run(Promise.spawn);\n    return ret;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.map",
+    "descriptor": {
+      "type": "function",
+      "signature": "(promises, fn, options, _filter)",
+      "implementation": "function (promises, fn, options, _filter) {\n    return map(promises, fn, options, _filter);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.promisify",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn, options)",
+      "implementation": "function (fn, options) {\n    if (typeof fn !== \"function\") {\n        throw new TypeError(\"expecting a function but got \" + util.classString(fn));\n    }\n    if (isPromisified(fn)) {\n        return fn;\n    }\n    options = Object(options);\n    var receiver = options.context === undefined ? THIS : options.context;\n    var multiArgs = !!options.multiArgs;\n    var ret = promisify(fn, receiver, multiArgs);\n    util.copyDescriptors(fn, ret, propsFilter);\n    return ret;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.promisifyAll",
+    "descriptor": {
+      "type": "function",
+      "signature": "(target, options)",
+      "implementation": "function (target, options) {\n    if (typeof target !== \"function\" && typeof target !== \"object\") {\n        throw new TypeError(\"the target of promisifyAll must be an object or a function\\u000a\\u000a    See http://goo.gl/MqrFmX\\u000a\");\n    }\n    options = Object(options);\n    var multiArgs = !!options.multiArgs;\n    var suffix = options.suffix;\n    if (typeof suffix !== \"string\") suffix = defaultSuffix;\n    var filter = options.filter;\n    if (typeof filter !== \"function\") filter = defaultFilter;\n    var promisifier = options.promisifier;\n    if (typeof promisifier !== \"function\") promisifier = makeNodePromisified;\n\n    if (!util.isIdentifier(suffix)) {\n        throw new RangeError(\"suffix must be a valid identifier\\u000a\\u000a    See http://goo.gl/MqrFmX\\u000a\");\n    }\n\n    var keys = util.inheritedDataKeys(target);\n    for (var i = 0; i < keys.length; ++i) {\n        var value = target[keys[i]];\n        if (keys[i] !== \"constructor\" &&\n            util.isClass(value)) {\n            promisifyAll(value.prototype, suffix, filter, promisifier,\n                multiArgs);\n            promisifyAll(value, suffix, filter, promisifier, multiArgs);\n        }\n    }\n\n    return promisifyAll(target, suffix, filter, promisifier, multiArgs);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.props",
+    "descriptor": {
+      "type": "function",
+      "signature": "(promises)",
+      "implementation": "function (promises) {\n    return props(promises);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.race",
+    "descriptor": {
+      "type": "function",
+      "signature": "(promises)",
+      "implementation": "function (promises) {\n    return race(promises, undefined);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.reduce",
+    "descriptor": {
+      "type": "function",
+      "signature": "(promises, fn, initialValue, _each)",
+      "implementation": "function (promises, fn, initialValue, _each) {\n    return reduce(promises, fn, initialValue, _each);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.settle",
+    "descriptor": {
+      "type": "function",
+      "signature": "(promises)",
+      "implementation": "function (promises) {\n    debug.deprecated(\".settle()\", \".reflect()\");\n    return new SettledPromiseArray(promises).promise();\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.allSettled",
+    "descriptor": {
+      "type": "function",
+      "signature": "(promises)",
+      "implementation": "function (promises) {\n    return new SettledPromiseArray(promises).promise();\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.some",
+    "descriptor": {
+      "type": "function",
+      "signature": "(promises, howMany)",
+      "implementation": "function (promises, howMany) {\n    return some(promises, howMany);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.delay",
+    "descriptor": {
+      "type": "function",
+      "signature": "(ms, value)",
+      "implementation": "function (ms, value) {\n    var ret;\n    var handle;\n    if (value !== undefined) {\n        ret = Promise.resolve(value)\n                ._then(afterValue, null, null, ms, undefined);\n        if (debug.cancellation() && value instanceof Promise) {\n            ret._setOnCancel(value);\n        }\n    } else {\n        ret = new Promise(INTERNAL);\n        handle = setTimeout(function() { ret._fulfill(); }, +ms);\n        if (debug.cancellation()) {\n            ret._setOnCancel(new HandleWrapper(handle));\n        }\n        ret._captureStackTrace();\n    }\n    ret._setAsyncGuaranteed();\n    return ret;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.using",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n        var len = arguments.length;\n        if (len < 2) return apiRejection(\n                        \"you must pass at least 2 arguments to Promise.using\");\n        var fn = arguments[len - 1];\n        if (typeof fn !== \"function\") {\n            return apiRejection(\"expecting a function but got \" + util.classString(fn));\n        }\n        var input;\n        var spreadArgs = true;\n        if (len === 2 && Array.isArray(arguments[0])) {\n            input = arguments[0];\n            len = input.length;\n            spreadArgs = false;\n        } else {\n            input = arguments;\n            len--;\n        }\n        var resources = new ResourceList(len);\n        for (var i = 0; i < len; ++i) {\n            var resource = input[i];\n            if (Disposer.isDisposer(resource)) {\n                var disposer = resource;\n                resource = resource.promise();\n                resource._setDisposable(disposer);\n            } else {\n                var maybePromise = tryConvertToPromise(resource);\n                if (maybePromise instanceof Promise) {\n                    resource =\n                        maybePromise._then(maybeUnwrapDisposer, null, null, {\n                            resources: resources,\n                            index: i\n                    }, undefined);\n                }\n            }\n            resources[i] = resource;\n        }\n\n        var reflectedResources = new Array(resources.length);\n        for (var i = 0; i < reflectedResources.length; ++i) {\n            reflectedResources[i] = Promise.resolve(resources[i]).reflect();\n        }\n\n        var resultPromise = Promise.all(reflectedResources)\n            .then(function(inspections) {\n                for (var i = 0; i < inspections.length; ++i) {\n                    var inspection = inspections[i];\n                    if (inspection.isRejected()) {\n                        errorObj.e = inspection.error();\n                        return errorObj;\n                    } else if (!inspection.isFulfilled()) {\n                        resultPromise.cancel();\n                        return;\n                    }\n                    inspections[i] = inspection.value();\n                }\n                promise._pushContext();\n\n                fn = tryCatch(fn);\n                var ret = spreadArgs\n                    ? fn.apply(undefined, inspections) : fn(inspections);\n                var promiseCreated = promise._popContext();\n                debug.checkForgottenReturns(\n                    ret, promiseCreated, \"Promise.using\", promise);\n                return ret;\n            });\n\n        var promise = resultPromise.lastly(function() {\n            var inspection = new Promise.PromiseInspection(resultPromise);\n            return dispose(resources, inspection);\n        });\n        resources.promise = promise;\n        promise._setOnCancel(resources);\n        return promise;\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.any",
+    "descriptor": {
+      "type": "function",
+      "signature": "(promises)",
+      "implementation": "function (promises) {\n    return any(promises);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.each",
+    "descriptor": {
+      "type": "function",
+      "signature": "(promises, fn)",
+      "implementation": "function (promises, fn) {\n    return PromiseReduce(promises, fn, INTERNAL, 0)\n              ._then(promiseAllThis, undefined, undefined, promises, undefined);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.mapSeries",
+    "descriptor": {
+      "type": "function",
+      "signature": "(promises, fn)",
+      "implementation": "function PromiseMapSeries(promises, fn) {\n    return PromiseReduce(promises, fn, INTERNAL, INTERNAL);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.filter",
+    "descriptor": {
+      "type": "function",
+      "signature": "(promises, fn, options)",
+      "implementation": "function (promises, fn, options) {\n    return PromiseMap(promises, fn, options, INTERNAL);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.noConflict",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function noConflict() {\n    try { if (Promise === bluebird) Promise = old; }\n    catch (e) {}\n    return bluebird;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.suppressUnhandledRejections",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n    var target = this._target();\n    target._bitField = ((target._bitField & (~1048576)) |\n                      524288);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.finally",
+    "descriptor": {
+      "type": "function",
+      "signature": "(handler)",
+      "implementation": "function (handler) {\n    return this._passThrough(handler,\n                             0,\n                             finallyHandler,\n                             finallyHandler);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.tap",
+    "descriptor": {
+      "type": "function",
+      "signature": "(handler)",
+      "implementation": "function (handler) {\n    return this._passThrough(handler, 1, finallyHandler);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.tapCatch",
+    "descriptor": {
+      "type": "function",
+      "signature": "(handlerOrPredicate)",
+      "implementation": "function (handlerOrPredicate) {\n    var len = arguments.length;\n    if(len === 1) {\n        return this._passThrough(handlerOrPredicate,\n                                 1,\n                                 undefined,\n                                 finallyHandler);\n    } else {\n         var catchInstances = new Array(len - 1),\n            j = 0, i;\n        for (i = 0; i < len - 1; ++i) {\n            var item = arguments[i];\n            if (util.isObject(item)) {\n                catchInstances[j++] = item;\n            } else {\n                return Promise.reject(new TypeError(\n                    \"tapCatch statement predicate: \"\n                    + \"expecting an object but got \" + util.classString(item)\n                ));\n            }\n        }\n        catchInstances.length = j;\n        var handler = arguments[i];\n        return this._passThrough(catchFilter(catchInstances, handler, this),\n                                 1,\n                                 undefined,\n                                 finallyHandler);\n    }\n\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.toString",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    return \"[object Promise]\";\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.catch",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn)",
+      "implementation": "function (fn) {\n    var len = arguments.length;\n    if (len > 1) {\n        var catchInstances = new Array(len - 1),\n            j = 0, i;\n        for (i = 0; i < len - 1; ++i) {\n            var item = arguments[i];\n            if (util.isObject(item)) {\n                catchInstances[j++] = item;\n            } else {\n                return apiRejection(\"Catch statement predicate: \" +\n                    \"expecting an object but got \" + util.classString(item));\n            }\n        }\n        catchInstances.length = j;\n        fn = arguments[i];\n\n        if (typeof fn !== \"function\") {\n            throw new TypeError(\"The last argument to .catch() \" +\n                \"must be a function, got \" + util.toString(fn));\n        }\n        return this.then(undefined, catchFilter(catchInstances, fn, this));\n    }\n    return this.then(undefined, fn);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.reflect",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    return this._then(reflectHandler,\n        reflectHandler, undefined, this, undefined);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.then",
+    "descriptor": {
+      "type": "function",
+      "signature": "(didFulfill, didReject)",
+      "implementation": "function (didFulfill, didReject) {\n    if (debug.warnings() && arguments.length > 0 &&\n        typeof didFulfill !== \"function\" &&\n        typeof didReject !== \"function\") {\n        var msg = \".then() only accepts functions but was passed: \" +\n                util.classString(didFulfill);\n        if (arguments.length > 1) {\n            msg += \", \" + util.classString(didReject);\n        }\n        this._warn(msg);\n    }\n    return this._then(didFulfill, didReject, undefined, undefined, undefined);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.done",
+    "descriptor": {
+      "type": "function",
+      "signature": "(didFulfill, didReject)",
+      "implementation": "function (didFulfill, didReject) {\n    var promise =\n        this._then(didFulfill, didReject, undefined, undefined, undefined);\n    promise._setIsFinal();\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.spread",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn)",
+      "implementation": "function (fn) {\n    if (typeof fn !== \"function\") {\n        return apiRejection(\"expecting a function but got \" + util.classString(fn));\n    }\n    return this.all()._then(fn, undefined, undefined, APPLY, undefined);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.toJSON",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    var ret = {\n        isFulfilled: false,\n        isRejected: false,\n        fulfillmentValue: undefined,\n        rejectionReason: undefined\n    };\n    if (this.isFulfilled()) {\n        ret.fulfillmentValue = this.value();\n        ret.isFulfilled = true;\n    } else if (this.isRejected()) {\n        ret.rejectionReason = this.reason();\n        ret.isRejected = true;\n    }\n    return ret;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.all",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    if (arguments.length > 0) {\n        this._warn(\".all() was passed arguments but it does not take any\");\n    }\n    return new PromiseArray(this).promise();\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.error",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn)",
+      "implementation": "function (fn) {\n    return this.caught(util.originatesFromRejection, fn);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.bind",
+    "descriptor": {
+      "type": "function",
+      "signature": "(thisArg)",
+      "implementation": "function (thisArg) {\n    if (!calledBind) {\n        calledBind = true;\n        Promise.prototype._propagateFrom = debug.propagateFromFunction();\n        Promise.prototype._boundValue = debug.boundValueFunction();\n    }\n    var maybePromise = tryConvertToPromise(thisArg);\n    var ret = new Promise(INTERNAL);\n    ret._propagateFrom(this, 1);\n    var target = this._target();\n    ret._setBoundTo(maybePromise);\n    if (maybePromise instanceof Promise) {\n        var context = {\n            promiseRejectionQueued: false,\n            promise: ret,\n            target: target,\n            bindingPromise: maybePromise\n        };\n        target._then(INTERNAL, targetRejected, undefined, ret, context);\n        maybePromise._then(\n            bindingResolved, bindingRejected, undefined, ret, context);\n        ret._setOnCancel(maybePromise);\n    } else {\n        ret._resolveCallback(target);\n    }\n    return ret;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.cancel",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n    if (!debug.cancellation()) return this._warn(\"cancellation is disabled\");\n\n    var promise = this;\n    var child = promise;\n    while (promise._isCancellable()) {\n        if (!promise._cancelBy(child)) {\n            if (child._isFollowing()) {\n                child._followee().cancel();\n            } else {\n                child._cancelBranched();\n            }\n            break;\n        }\n\n        var parent = promise._cancellationParent;\n        if (parent == null || !parent._isCancellable()) {\n            if (promise._isFollowing()) {\n                promise._followee().cancel();\n            } else {\n                promise._cancelBranched();\n            }\n            break;\n        } else {\n            if (promise._isFollowing()) promise._followee().cancel();\n            promise._setWillBeCancelled();\n            child = promise;\n            promise = parent;\n        }\n    }\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.isCancellable",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n    return this.isPending() && !this.isCancelled();\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.thenReturn",
+    "descriptor": {
+      "type": "function",
+      "signature": "(value)",
+      "implementation": "function (value) {\n    if (value instanceof Promise) value.suppressUnhandledRejections();\n    return this._then(\n        returner, undefined, undefined, {value: value}, undefined);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.thenThrow",
+    "descriptor": {
+      "type": "function",
+      "signature": "(reason)",
+      "implementation": "function (reason) {\n    return this._then(\n        thrower, undefined, undefined, {reason: reason}, undefined);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.catchThrow",
+    "descriptor": {
+      "type": "function",
+      "signature": "(reason)",
+      "implementation": "function (reason) {\n    if (arguments.length <= 1) {\n        return this._then(\n            undefined, thrower, undefined, {reason: reason}, undefined);\n    } else {\n        var _reason = arguments[1];\n        var handler = function() {throw _reason;};\n        return this.caught(reason, handler);\n    }\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.catchReturn",
+    "descriptor": {
+      "type": "function",
+      "signature": "(value)",
+      "implementation": "function (value) {\n    if (arguments.length <= 1) {\n        if (value instanceof Promise) value.suppressUnhandledRejections();\n        return this._then(\n            undefined, returner, undefined, {value: value}, undefined);\n    } else {\n        var _value = arguments[1];\n        if (_value instanceof Promise) _value.suppressUnhandledRejections();\n        var handler = function() {return _value;};\n        return this.caught(value, handler);\n    }\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.isCancelled",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n    return (this._target()._bitField & 8454144) !== 0;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.isPending",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n    return isPending.call(this._target());\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.isRejected",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n    return isRejected.call(this._target());\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.isFulfilled",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n    return isFulfilled.call(this._target());\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.isResolved",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n    return isResolved.call(this._target());\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.value",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n    return value.call(this._target());\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.reason",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n    var target = this._target();\n    target._unsetRejectionIsUnhandled();\n    return reason.call(target);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.call",
+    "descriptor": {
+      "type": "function",
+      "signature": "(methodName)",
+      "implementation": "function (methodName) {\n    var $_len = arguments.length;var args = new Array(Math.max($_len - 1, 0)); for(var $_i = 1; $_i < $_len; ++$_i) {args[$_i - 1] = arguments[$_i];};\n    if (!false) {\n        if (canEvaluate) {\n            var maybeCaller = getMethodCaller(methodName);\n            if (maybeCaller !== null) {\n                return this._then(\n                    maybeCaller, undefined, undefined, args, undefined);\n            }\n        }\n    }\n    args.push(methodName);\n    return this._then(caller, undefined, undefined, args, undefined);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.get",
+    "descriptor": {
+      "type": "function",
+      "signature": "(propertyName)",
+      "implementation": "function (propertyName) {\n    var isIndex = (typeof propertyName === \"number\");\n    var getter;\n    if (!isIndex) {\n        if (canEvaluate) {\n            var maybeGetter = getGetter(propertyName);\n            getter = maybeGetter !== null ? maybeGetter : namedGetter;\n        } else {\n            getter = namedGetter;\n        }\n    } else {\n        getter = indexedGetter;\n    }\n    return this._then(getter, undefined, undefined, propertyName, undefined);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.map",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn, options)",
+      "implementation": "function (fn, options) {\n    return map(this, fn, options, null);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.nodeify",
+    "descriptor": {
+      "type": "function",
+      "signature": "(nodeback,\n                                                                     options)",
+      "implementation": "function (nodeback,\n                                                                     options) {\n    if (typeof nodeback == \"function\") {\n        var adapter = successAdapter;\n        if (options !== undefined && Object(options).spread) {\n            adapter = spreadAdapter;\n        }\n        this._then(\n            adapter,\n            errorAdapter,\n            undefined,\n            this,\n            nodeback\n        );\n    }\n    return this;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.props",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    return props(this);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.race",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    return race(this, undefined);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.reduce",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn, initialValue)",
+      "implementation": "function (fn, initialValue) {\n    return reduce(this, fn, initialValue, null);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.settle",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    return Promise.settle(this);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.some",
+    "descriptor": {
+      "type": "function",
+      "signature": "(howMany)",
+      "implementation": "function (howMany) {\n    return some(this, howMany);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.delay",
+    "descriptor": {
+      "type": "function",
+      "signature": "(ms)",
+      "implementation": "function (ms) {\n    return delay(ms, this);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.timeout",
+    "descriptor": {
+      "type": "function",
+      "signature": "(ms, message)",
+      "implementation": "function (ms, message) {\n    ms = +ms;\n    var ret, parent;\n\n    var handleWrapper = new HandleWrapper(setTimeout(function timeoutTimeout() {\n        if (ret.isPending()) {\n            afterTimeout(ret, message, parent);\n        }\n    }, ms));\n\n    if (debug.cancellation()) {\n        parent = this.then();\n        ret = parent._then(successClear, failureClear,\n                            undefined, handleWrapper, undefined);\n        ret._setOnCancel(handleWrapper);\n    } else {\n        ret = this._then(successClear, failureClear,\n                            undefined, handleWrapper, undefined);\n    }\n\n    return ret;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.disposer",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn)",
+      "implementation": "function (fn) {\n        if (typeof fn === \"function\") {\n            return new FunctionDisposer(fn, this, createContext());\n        }\n        throw new TypeError();\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.any",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {\n    return any(this);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.each",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn)",
+      "implementation": "function (fn) {\n    return PromiseReduce(this, fn, INTERNAL, 0)\n              ._then(promiseAllThis, undefined, undefined, this, undefined);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.mapSeries",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn)",
+      "implementation": "function (fn) {\n    return PromiseReduce(this, fn, INTERNAL, INTERNAL);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  },
+  {
+    "accessPath": "bluebird.prototype.filter",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fn, options)",
+      "implementation": "function (fn, options) {\n    return PromiseMap(this, fn, options, INTERNAL);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "bluebird"
+  }
+]

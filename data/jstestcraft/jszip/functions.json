@@ -1,0 +1,786 @@
+[
+  {
+    "name": "Gruntfile",
+    "filePath": "/UT/dataset/jszip/Gruntfile.js",
+    "start": {
+      "line": 3,
+      "column": 17,
+      "index": 32
+    },
+    "end": {
+      "line": 46,
+      "column": 1,
+      "index": 1471
+    }
+  },
+  {
+    "name": "encode",
+    "filePath": "/UT/dataset/jszip/lib/base64.js",
+    "start": {
+      "line": 9,
+      "column": 17,
+      "index": 234
+    },
+    "end": {
+      "line": 38,
+      "column": 1,
+      "index": 1184
+    }
+  },
+  {
+    "name": "decode",
+    "filePath": "/UT/dataset/jszip/lib/base64.js",
+    "start": {
+      "line": 41,
+      "column": 17,
+      "index": 1234
+    },
+    "end": {
+      "line": 106,
+      "column": 1,
+      "index": 3380
+    }
+  },
+  {
+    "name": "CompressedObject",
+    "filePath": "/UT/dataset/jszip/lib/compressedObject.js",
+    "start": {
+      "line": 17,
+      "column": 0,
+      "index": 672
+    },
+    "end": {
+      "line": 23,
+      "column": 1,
+      "index": 944
+    }
+  },
+  {
+    "name": "createWorkerFrom",
+    "filePath": "/UT/dataset/jszip/lib/compressedObject.js",
+    "start": {
+      "line": 65,
+      "column": 36,
+      "index": 2501
+    },
+    "end": {
+      "line": 72,
+      "column": 1,
+      "index": 2852
+    }
+  },
+  {
+    "name": "crc32wrapper",
+    "filePath": "/UT/dataset/jszip/lib/crc32.js",
+    "start": {
+      "line": 65,
+      "column": 17,
+      "index": 1601
+    },
+    "end": {
+      "line": 77,
+      "column": 1,
+      "index": 1922
+    }
+  },
+  {
+    "name": "compressWorker",
+    "filePath": "/UT/dataset/jszip/lib/flate.js",
+    "start": {
+      "line": 80,
+      "column": 25,
+      "index": 2184
+    },
+    "end": {
+      "line": 82,
+      "column": 1,
+      "index": 2276
+    }
+  },
+  {
+    "name": "uncompressWorker",
+    "filePath": "/UT/dataset/jszip/lib/flate.js",
+    "start": {
+      "line": 83,
+      "column": 27,
+      "index": 2305
+    },
+    "end": {
+      "line": 85,
+      "column": 1,
+      "index": 2363
+    }
+  },
+  {
+    "name": "ZipFileWorker",
+    "filePath": "/UT/dataset/jszip/lib/generate/ZipFileWorker.js",
+    "start": {
+      "line": 321,
+      "column": 0,
+      "index": 11382
+    },
+    "end": {
+      "line": 353,
+      "column": 1,
+      "index": 12812
+    }
+  },
+  {
+    "name": "generateWorker",
+    "filePath": "/UT/dataset/jszip/lib/generate/index.js",
+    "start": {
+      "line": 28,
+      "column": 25,
+      "index": 931
+    },
+    "end": {
+      "line": 57,
+      "column": 1,
+      "index": 2033
+    }
+  },
+  {
+    "name": "JSZip",
+    "filePath": "/UT/dataset/jszip/lib/index.js",
+    "start": {
+      "line": 7,
+      "column": 0,
+      "index": 77
+    },
+    "end": {
+      "line": 40,
+      "column": 1,
+      "index": 1056
+    }
+  },
+  {
+    "name": "loadAsync",
+    "filePath": "/UT/dataset/jszip/lib/index.js",
+    "start": {
+      "line": 50,
+      "column": 18,
+      "index": 1390
+    },
+    "end": {
+      "line": 52,
+      "column": 1,
+      "index": 1473
+    }
+  },
+  {
+    "name": "load",
+    "filePath": "/UT/dataset/jszip/lib/load.js",
+    "start": {
+      "line": 31,
+      "column": 17,
+      "index": 966
+    },
+    "end": {
+      "line": 88,
+      "column": 1,
+      "index": 3194
+    }
+  },
+  {
+    "name": "NodejsStreamInputAdapter",
+    "filePath": "/UT/dataset/jszip/lib/nodejs/NodejsStreamInputAdapter.js",
+    "start": {
+      "line": 12,
+      "column": 0,
+      "index": 296
+    },
+    "end": {
+      "line": 16,
+      "column": 1,
+      "index": 491
+    }
+  },
+  {
+    "name": "NodejsStreamOutputAdapter",
+    "filePath": "/UT/dataset/jszip/lib/nodejs/NodejsStreamOutputAdapter.js",
+    "start": {
+      "line": 16,
+      "column": 0,
+      "index": 447
+    },
+    "end": {
+      "line": 35,
+      "column": 1,
+      "index": 940
+    }
+  },
+  {
+    "name": "newBufferFrom",
+    "filePath": "/UT/dataset/jszip/lib/nodejsUtils.js",
+    "start": {
+      "line": 16,
+      "column": 19,
+      "index": 537
+    },
+    "end": {
+      "line": 27,
+      "column": 5,
+      "index": 1045
+    }
+  },
+  {
+    "name": "allocBuffer",
+    "filePath": "/UT/dataset/jszip/lib/nodejsUtils.js",
+    "start": {
+      "line": 33,
+      "column": 17,
+      "index": 1230
+    },
+    "end": {
+      "line": 41,
+      "column": 5,
+      "index": 1436
+    }
+  },
+  {
+    "name": "isBuffer",
+    "filePath": "/UT/dataset/jszip/lib/nodejsUtils.js",
+    "start": {
+      "line": 47,
+      "column": 15,
+      "index": 1630
+    },
+    "end": {
+      "line": 49,
+      "column": 5,
+      "index": 1683
+    }
+  },
+  {
+    "name": "isStream",
+    "filePath": "/UT/dataset/jszip/lib/nodejsUtils.js",
+    "start": {
+      "line": 51,
+      "column": 15,
+      "index": 1701
+    },
+    "end": {
+      "line": 56,
+      "column": 5,
+      "index": 1882
+    }
+  },
+  {
+    "name": "forEach",
+    "filePath": "/UT/dataset/jszip/lib/object.js",
+    "start": {
+      "line": 180,
+      "column": 13,
+      "index": 5306
+    },
+    "end": {
+      "line": 191,
+      "column": 5,
+      "index": 5954
+    }
+  },
+  {
+    "name": "filter",
+    "filePath": "/UT/dataset/jszip/lib/object.js",
+    "start": {
+      "line": 200,
+      "column": 12,
+      "index": 6263
+    },
+    "end": {
+      "line": 209,
+      "column": 5,
+      "index": 6532
+    }
+  },
+  {
+    "name": "folder",
+    "filePath": "/UT/dataset/jszip/lib/object.js",
+    "start": {
+      "line": 249,
+      "column": 12,
+      "index": 8117
+    },
+    "end": {
+      "line": 268,
+      "column": 5,
+      "index": 8666
+    }
+  },
+  {
+    "name": "remove",
+    "filePath": "/UT/dataset/jszip/lib/object.js",
+    "start": {
+      "line": 275,
+      "column": 12,
+      "index": 8866
+    },
+    "end": {
+      "line": 300,
+      "column": 5,
+      "index": 9599
+    }
+  },
+  {
+    "name": "generateInternalStream",
+    "filePath": "/UT/dataset/jszip/lib/object.js",
+    "start": {
+      "line": 316,
+      "column": 28,
+      "index": 10216
+    },
+    "end": {
+      "line": 364,
+      "column": 5,
+      "index": 11822
+    }
+  },
+  {
+    "name": "generateAsync",
+    "filePath": "/UT/dataset/jszip/lib/object.js",
+    "start": {
+      "line": 369,
+      "column": 19,
+      "index": 11948
+    },
+    "end": {
+      "line": 371,
+      "column": 5,
+      "index": 12057
+    }
+  },
+  {
+    "name": "generateNodeStream",
+    "filePath": "/UT/dataset/jszip/lib/object.js",
+    "start": {
+      "line": 376,
+      "column": 24,
+      "index": 12188
+    },
+    "end": {
+      "line": 382,
+      "column": 5,
+      "index": 12414
+    }
+  },
+  {
+    "name": "ArrayReader",
+    "filePath": "/UT/dataset/jszip/lib/reader/ArrayReader.js",
+    "start": {
+      "line": 5,
+      "column": 0,
+      "index": 90
+    },
+    "end": {
+      "line": 10,
+      "column": 1,
+      "index": 241
+    }
+  },
+  {
+    "name": "DataReader",
+    "filePath": "/UT/dataset/jszip/lib/reader/DataReader.js",
+    "start": {
+      "line": 4,
+      "column": 0,
+      "index": 48
+    },
+    "end": {
+      "line": 9,
+      "column": 1,
+      "index": 198
+    }
+  },
+  {
+    "name": "NodeBufferReader",
+    "filePath": "/UT/dataset/jszip/lib/reader/NodeBufferReader.js",
+    "start": {
+      "line": 5,
+      "column": 0,
+      "index": 102
+    },
+    "end": {
+      "line": 7,
+      "column": 1,
+      "index": 176
+    }
+  },
+  {
+    "name": "StringReader",
+    "filePath": "/UT/dataset/jszip/lib/reader/StringReader.js",
+    "start": {
+      "line": 5,
+      "column": 0,
+      "index": 90
+    },
+    "end": {
+      "line": 7,
+      "column": 1,
+      "index": 154
+    }
+  },
+  {
+    "name": "Uint8ArrayReader",
+    "filePath": "/UT/dataset/jszip/lib/reader/Uint8ArrayReader.js",
+    "start": {
+      "line": 5,
+      "column": 0,
+      "index": 92
+    },
+    "end": {
+      "line": 7,
+      "column": 1,
+      "index": 161
+    }
+  },
+  {
+    "name": "readerFor",
+    "filePath": "/UT/dataset/jszip/lib/reader/readerFor.js",
+    "start": {
+      "line": 15,
+      "column": 17,
+      "index": 462
+    },
+    "end": {
+      "line": 28,
+      "column": 1,
+      "index": 902
+    }
+  },
+  {
+    "name": "ConvertWorker",
+    "filePath": "/UT/dataset/jszip/lib/stream/ConvertWorker.js",
+    "start": {
+      "line": 11,
+      "column": 0,
+      "index": 225
+    },
+    "end": {
+      "line": 14,
+      "column": 1,
+      "index": 353
+    }
+  },
+  {
+    "name": "Crc32Probe",
+    "filePath": "/UT/dataset/jszip/lib/stream/Crc32Probe.js",
+    "start": {
+      "line": 11,
+      "column": 0,
+      "index": 221
+    },
+    "end": {
+      "line": 14,
+      "column": 1,
+      "index": 327
+    }
+  },
+  {
+    "name": "DataLengthProbe",
+    "filePath": "/UT/dataset/jszip/lib/stream/DataLengthProbe.js",
+    "start": {
+      "line": 11,
+      "column": 0,
+      "index": 258
+    },
+    "end": {
+      "line": 15,
+      "column": 1,
+      "index": 429
+    }
+  },
+  {
+    "name": "DataWorker",
+    "filePath": "/UT/dataset/jszip/lib/stream/DataWorker.js",
+    "start": {
+      "line": 15,
+      "column": 0,
+      "index": 345
+    },
+    "end": {
+      "line": 37,
+      "column": 1,
+      "index": 892
+    }
+  },
+  {
+    "name": "GenericWorker",
+    "filePath": "/UT/dataset/jszip/lib/stream/GenericWorker.js",
+    "start": {
+      "line": 17,
+      "column": 0,
+      "index": 698
+    },
+    "end": {
+      "line": 40,
+      "column": 1,
+      "index": 1614
+    }
+  },
+  {
+    "name": "StreamHelper",
+    "filePath": "/UT/dataset/jszip/lib/stream/StreamHelper.js",
+    "start": {
+      "line": 116,
+      "column": 0,
+      "index": 3830
+    },
+    "end": {
+      "line": 144,
+      "column": 1,
+      "index": 4707
+    }
+  },
+  {
+    "name": "utf8encode",
+    "filePath": "/UT/dataset/jszip/lib/utf8.js",
+    "start": {
+      "line": 169,
+      "column": 21,
+      "index": 5157
+    },
+    "end": {
+      "line": 175,
+      "column": 1,
+      "index": 5306
+    }
+  },
+  {
+    "name": "utf8decode",
+    "filePath": "/UT/dataset/jszip/lib/utf8.js",
+    "start": {
+      "line": 184,
+      "column": 21,
+      "index": 5553
+    },
+    "end": {
+      "line": 192,
+      "column": 1,
+      "index": 5797
+    }
+  },
+  {
+    "name": "Utf8DecodeWorker",
+    "filePath": "/UT/dataset/jszip/lib/utf8.js",
+    "start": {
+      "line": 198,
+      "column": 0,
+      "index": 5893
+    },
+    "end": {
+      "line": 202,
+      "column": 1,
+      "index": 6067
+    }
+  },
+  {
+    "name": "Utf8EncodeWorker",
+    "filePath": "/UT/dataset/jszip/lib/utf8.js",
+    "start": {
+      "line": 261,
+      "column": 0,
+      "index": 7725
+    },
+    "end": {
+      "line": 263,
+      "column": 1,
+      "index": 7802
+    }
+  },
+  {
+    "name": "newBlob",
+    "filePath": "/UT/dataset/jszip/lib/utils.js",
+    "start": {
+      "line": 40,
+      "column": 18,
+      "index": 1352
+    },
+    "end": {
+      "line": 66,
+      "column": 1,
+      "index": 1978
+    }
+  },
+  {
+    "name": "transformTo",
+    "filePath": "/UT/dataset/jszip/lib/utils.js",
+    "start": {
+      "line": 305,
+      "column": 22,
+      "index": 9794
+    },
+    "end": {
+      "line": 318,
+      "column": 1,
+      "index": 10152
+    }
+  },
+  {
+    "name": "resolve",
+    "filePath": "/UT/dataset/jszip/lib/utils.js",
+    "start": {
+      "line": 328,
+      "column": 18,
+      "index": 10551
+    },
+    "end": {
+      "line": 343,
+      "column": 1,
+      "index": 11060
+    }
+  },
+  {
+    "name": "getTypeOf",
+    "filePath": "/UT/dataset/jszip/lib/utils.js",
+    "start": {
+      "line": 351,
+      "column": 20,
+      "index": 11335
+    },
+    "end": {
+      "line": 367,
+      "column": 1,
+      "index": 11813
+    }
+  },
+  {
+    "name": "checkSupport",
+    "filePath": "/UT/dataset/jszip/lib/utils.js",
+    "start": {
+      "line": 374,
+      "column": 23,
+      "index": 12021
+    },
+    "end": {
+      "line": 379,
+      "column": 1,
+      "index": 12186
+    }
+  },
+  {
+    "name": "pretty",
+    "filePath": "/UT/dataset/jszip/lib/utils.js",
+    "start": {
+      "line": 389,
+      "column": 17,
+      "index": 12461
+    },
+    "end": {
+      "line": 397,
+      "column": 1,
+      "index": 12697
+    }
+  },
+  {
+    "name": "delay",
+    "filePath": "/UT/dataset/jszip/lib/utils.js",
+    "start": {
+      "line": 404,
+      "column": 16,
+      "index": 12886
+    },
+    "end": {
+      "line": 408,
+      "column": 1,
+      "index": 13009
+    }
+  },
+  {
+    "name": "inherits",
+    "filePath": "/UT/dataset/jszip/lib/utils.js",
+    "start": {
+      "line": 416,
+      "column": 19,
+      "index": 13280
+    },
+    "end": {
+      "line": 420,
+      "column": 1,
+      "index": 13412
+    }
+  },
+  {
+    "name": "extend",
+    "filePath": "/UT/dataset/jszip/lib/utils.js",
+    "start": {
+      "line": 428,
+      "column": 17,
+      "index": 13625
+    },
+    "end": {
+      "line": 438,
+      "column": 1,
+      "index": 14014
+    }
+  },
+  {
+    "name": "prepareContent",
+    "filePath": "/UT/dataset/jszip/lib/utils.js",
+    "start": {
+      "line": 449,
+      "column": 25,
+      "index": 14532
+    },
+    "end": {
+      "line": 501,
+      "column": 1,
+      "index": 16550
+    }
+  },
+  {
+    "name": "ZipEntries",
+    "filePath": "/UT/dataset/jszip/lib/zipEntries.js",
+    "start": {
+      "line": 13,
+      "column": 0,
+      "index": 349
+    },
+    "end": {
+      "line": 16,
+      "column": 1,
+      "index": 442
+    }
+  },
+  {
+    "name": "ZipEntry",
+    "filePath": "/UT/dataset/jszip/lib/zipEntry.js",
+    "start": {
+      "line": 37,
+      "column": 0,
+      "index": 1067
+    },
+    "end": {
+      "line": 40,
+      "column": 1,
+      "index": 1174
+    }
+  },
+  {
+    "name": "ZipObject",
+    "filePath": "/UT/dataset/jszip/lib/zipObject.js",
+    "start": {
+      "line": 16,
+      "column": 16,
+      "index": 512
+    },
+    "end": {
+      "line": 31,
+      "column": 1,
+      "index": 986
+    }
+  },
+  {
+    "name": "unload",
+    "filePath": "/UT/dataset/jszip/vendor/FileSaver.js",
+    "start": {
+      "line": 233,
+      "column": 17,
+      "index": 7266
+    },
+    "end": {
+      "line": 236,
+      "column": 2,
+      "index": 7378
+    }
+  }
+]

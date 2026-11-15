@@ -1,0 +1,45 @@
+nohup: ignoring input
+[dotenv@17.2.0] injecting env (2) from .env (tip: 🔐 prevent building .env in docker: https://dotenvx.com/prebuild)
+[15.07.2025 07:24.39.521] [WARN]  Warning: --strictResponses has no effect when not using --responses
+[15.07.2025 07:24.39.524] [LOG]   Using GPT API at https://api.siliconflow.cn/v1/chat/completions
+[15.07.2025 07:24.39.527] [LOG]   Running experiment for plural
+[15.07.2025 07:24.39.528] [LOG]   Exploring API
+[15.07.2025 07:24.39.580] [LOG]   Extracting snippets
+[15.07.2025 07:24.39.609] [LOG]   Generating tests
+[15.07.2025 07:24.54.950] [LOG]   test_0.js (for plural at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 07:24.54.954] [ERROR] (node:21648) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }) will be removed. Use fs.rm(path, { recursive: true }) instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[15.07.2025 07:25.19.791] [LOG]   test_1.js (for plural at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 07:25.42.655] [LOG]   test_2.js (for plural at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 07:26.03.226] [LOG]   test_3.js (for plural at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 07:26.22.627] [LOG]   test_4.js (for plural at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 07:26.39.987] [LOG]   test_5.js (for plural at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 07:26.57.354] [LOG]   test_6.js (for plural at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 07:27.15.870] [LOG]   test_7.js (for plural at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 07:27.29.901] [LOG]   test_8.js (for plural.addRule at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:27.43.719] [LOG]   test_9.js (for plural.addRule at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:28.00.522] [LOG]   test_10.js (for plural.addRule at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:28.13.164] [LOG]   test_11.js (for plural.addRule at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:28.28.682] [LOG]   test_12.js (for plural.addRule at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:28.43.576] [LOG]   test_13.js (for plural.addRule at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:28.59.745] [LOG]   test_14.js (for plural.addRule at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:29.14.861] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorFxSuIh/report.json'
+[15.07.2025 07:29.14.862] [LOG]   test_15.js (for plural.unmonkeyPatch at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:29.29.651] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator7mBkq3/report.json'
+[15.07.2025 07:29.29.652] [LOG]   test_16.js (for plural.unmonkeyPatch at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:29.45.534] [LOG]   test_17.js (for plural.unmonkeyPatch at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:29.59.275] [LOG]   test_18.js (for plural.unmonkeyPatch at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:30.16.904] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorMNpDgY/report.json'
+[15.07.2025 07:30.16.905] [LOG]   test_19.js (for plural.monkeyPatch at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:30.33.825] [LOG]   test_20.js (for plural.monkeyPatch at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:30.49.981] [LOG]   test_21.js (for plural.monkeyPatch at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:31.05.386] [LOG]   test_22.js (for plural.monkeyPatch at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:31.20.763] [LOG]   test_23.js (for plural.monkeyPatch at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:31.42.137] [LOG]   test_24.js (for plural.monkeyPatch at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:31.42.802] [LOG]   6 passed, 19 failed, 0 pending, 0 other
+[15.07.2025 07:31.42.808] [LOG]   API coverage:
+[15.07.2025 07:31.42.808] [LOG]     plural: [31m✗test_0.js[0m, [31m✗test_1.js[0m, [31m✗test_2.js[0m, [31m✗test_3.js[0m, [32m✓test_4.js[0m, [32m✓test_5.js[0m, [31m✗test_6.js[0m, [31m✗test_7.js[0m
+[15.07.2025 07:31.42.809] [LOG]     plural.addRule: [31m✗test_8.js[0m, [31m✗test_9.js[0m, [31m✗test_10.js[0m, [31m✗test_11.js[0m, [31m✗test_12.js[0m, [31m✗test_13.js[0m, [32m✓test_14.js[0m
+[15.07.2025 07:31.42.809] [LOG]     plural.unmonkeyPatch: [31m✗test_15.js[0m, [31m✗test_16.js[0m, [31m✗test_17.js[0m, [31m✗test_18.js[0m
+[15.07.2025 07:31.42.809] [LOG]     plural.monkeyPatch: [31m✗test_19.js[0m, [32m✓test_20.js[0m, [32m✓test_21.js[0m, [31m✗test_22.js[0m, [31m✗test_23.js[0m, [32m✓test_24.js[0m
+[15.07.2025 07:31.42.811] [LOG]   76.92% statement coverage

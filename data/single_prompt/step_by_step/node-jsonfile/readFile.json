@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-jsonfile",
+  "target": "readFile",
+  "tp_access_path": "jsonfile.readFile",
+  "package": "jsonfile",
+  "prompt": "Write unit tests for the function `jsonfile.readFile` from the npm package `jsonfile`.\nLoad the package with: const jsonfile = require('jsonfile');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 182,
+    "completion_tokens": 899,
+    "total_tokens": 1081,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 182
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:07:12+00:00",
+  "response": {
+    "id": "01a19211bee139b11ff8681b39cc50c9",
+    "object": "chat.completion",
+    "created": 1793451999,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and plan the tests step by step:\n\nAnalysis:\n1. This is a wrapper function that handles both callback and promise-based usage of `jsonfile.readFile`\n2. Behavior:\n   - If last argument is not a function: treats as promise call and forwards all args\n   - If last argument is a function: treats as callback, removes it from args, calls promise version, then:\n     - On success: calls callback with (null, result)\n     - On error: calls callback with error\n3. Key test cases:\n   - Promise-style usage (no callback)\n   - Callback-style usage (with function)\n   - Error cases (file not found, invalid JSON)\n   - Edge cases: no args, non-function last arg\n\nTest Plan:\n1. Happy path - promise resolves with JSON content\n2. Happy path - callback receives JSON content\n3. Error path - promise rejects with error\n4. Error path - callback receives error\n5. Edge case - last arg not a function\n6. Edge case - no callback provided\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst jsonfile = require('jsonfile');\nconst fs = require('fs');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\nconst sinon = require('sinon');\nconst { promisify } = require('util');\n\ndescribe('jsonfile.readFile', () => {\n  const testFile = 'test.json';\n  const testData = { key: 'value' };\n  let readFileStub;\n\n  beforeEach(() => {\n    // Write test file\n    fs.writeFileSync(testFile, JSON.stringify(testData));\n    // Stub the underlying implementation to control behavior\n    readFileStub = sinon.stub(jsonfile, 'readFile').callThrough();\n  });\n\n  afterEach(() => {\n    // Clean up\n    if (fs.existsSync(testFile)) fs.unlinkSync(testFile);\n    readFileStub.restore();\n  });\n\n  describe('Promise-style usage', () => {\n    it('should resolve with JSON content when no callback provided', async () => {\n      const result = await jsonfile.readFile(testFile);\n      assert.deepStrictEqual(result, testData);\n    });\n\n    it('should reject with error when file does not exist', async () => {\n      const missingFile = 'missing.json';\n      await assert.rejects(\n        jsonfile.readFile(missingFile),\n        { code: 'ENOENT' } // File not found error\n      );\n    });\n  });\n\n  describe('Callback-style usage', () => {\n    it('should call callback with (null, data) on success', (done) => {\n      jsonfile.readFile(testFile, (err, data) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(data, testData);\n        done();\n      });\n    });\n\n    it('should call callback with error on failure', (done) => {\n      const missingFile = 'missing.json';\n      jsonfile.readFile(missingFile, (err, data) => {\n        assert(err);\n        assert.strictEqual(err.code, 'ENOENT');\n        assert.strictEqual(data, undefined);\n        done();\n      });\n    });\n  });\n\n  describe('Edge cases', () => {\n    it('should treat as promise when last arg is not a function', async () => {\n      const result = await jsonfile.readFile(testFile, {});\n      assert.deepStrictEqual(result, testData);\n    });\n\n    it('should throw when no arguments provided', () => {\n      assert.throws(\n        () => jsonfile.readFile(),\n        { name: 'TypeError' }\n      );\n    });\n  });\n});\n```\n\nNotes:\n1. Uses sinon to stub the original function while still allowing callThrough()\n2. Tests both promise and callback interfaces\n3. Tests success and error cases\n4. Includes edge case testing\n5. Uses Node's assert module as requested\n6. Includes proper setup/teardown with beforeEach/afterEach\n7. Tests both the resolved value and error object properties\n\nThe tests cover all the key behaviors while being maintainable and clear. The test file creates and cleans up a real JSON file to test against, but also verifies error cases with non-existent files."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 182,
+      "completion_tokens": 899,
+      "total_tokens": 1081,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 182
+    },
+    "system_fingerprint": ""
+  }
+}

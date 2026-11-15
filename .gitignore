@@ -1,0 +1,23 @@
+# secrets
+.env
+*.env
+
+# python
+__pycache__/
+*.pyc
+
+# node
+node_modules/
+
+# rebuilt by the scripts
+output/corpus/
+output/snuts-patched/
+output/pilot/work/
+output/pilot/passA/
+output/pilot/passB.html
+output/pilot/second_rater/
+output/pilot/run_logs/
+
+# transient
+*.log
+data/single_prompt.partial/

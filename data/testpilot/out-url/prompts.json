@@ -1,0 +1,478 @@
+{
+  "metaData": {
+    "packageName": "crawler-url-parser",
+    "useDocSnippets": true,
+    "useCodeSnippets": false,
+    "numSnippets": "all",
+    "snippetLength": 20,
+    "numCompletions": 5
+  },
+  "prompts": [
+    {
+      "id": 0,
+      "file": "prompt_0.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.parse', function() {\n    it('should correctly parse URLs with base URL', function(done) {\n        // Test cases\n        const testCases = [\n            {\n                currentUrl: 'https://example.com/page',\n                baseUrl: 'https://example.com',\n                expected: 'https://example.com/page'\n            },\n            {\n                currentUrl: '/about',\n                baseUrl: 'https://example.com',\n                expected: 'https://example.com/about'\n            },\n            {\n                currentUrl: 'page2',\n                baseUrl: 'https://example.com/dir/',\n                expected: 'https://example.com/dir/page2'\n            },\n            {\n                currentUrl: '//another.com/page',\n                baseUrl: 'https://example.com',\n                expected: 'https://another.com/page'\n            },\n            {\n                currentUrl: '?query=1',\n                baseUrl: 'https://example.com/page',\n                expected: 'https://example.com/page?query=1'\n            }\n        ];\n\n        testCases.forEach(testCase => {\n            const result = crawler_url_parser.parse(testCase.currentUrl, testCase.baseUrl);\n            assert.strictEqual(result, testCase.expected, \n                `Failed for currentUrl: ${testCase.currentUrl}, baseUrl: ${testCase.baseUrl}`);\n        });\n\n        // Test invalid inputs\n        assert.throws(() => crawler_url_parser.parse(null, 'https://example.com'), \n            Error, 'Should throw error for null currentUrl');\n        assert.throws(() => crawler_url_parser.parse('page', null), \n            Error, 'Should throw error for null baseUrl');\n\n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_0.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 1,
+      "file": "prompt_1.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\nlet URL = require('url');\nlet psl = require('psl');\n\ndescribe('crawler-url-parser.parse()', function() {\n    it('should correctly parse URLs with various formats', function() {\n        // Test absolute URL\n        let result1 = crawler_url_parser.parse('https://example.com/path?query=1', null);\n        assert.strictEqual(result1.url, 'https://example.com/path?query=1');\n        assert.strictEqual(result1.protocol, 'https:');\n        assert.strictEqual(result1.host, 'example.com');\n        assert.strictEqual(result1.domain, 'example.com');\n        assert.strictEqual(result1.subdomain, null);\n        assert.strictEqual(result1.path, '/path');\n        assert.strictEqual(result1.search, '?query=1');\n        assert.strictEqual(result1.querycount, 1);\n\n        // Test relative URL with base\n        let result2 = crawler_url_parser.parse('/path', 'https://example.com/');\n        assert.strictEqual(result2.url, 'https://example.com/path');\n        assert.strictEqual(result2.baseurl, 'https://example.com/');\n        assert.strictEqual(result2.protocol, 'https:');\n        assert.strictEqual(result2.host, 'example.com');\n\n        // Test protocol-relative URL\n        let result3 = crawler_url_parser.parse('//example.com/path', 'https://original.com');\n        assert.strictEqual(result3.url, 'http://example.com/path');\n        assert.strictEqual(result3.protocol, 'http:');\n\n        // Test invalid protocol\n        let result4 = crawler_url_parser.parse('ftp://example.com');\n        assert.strictEqual(result4, null);\n\n        // Test URL with hash\n        let result5 = crawler_url_parser.parse('https://example.com/#hash', null);\n        assert.strictEqual(result5.url, 'https://example.com/');\n        assert.strictEqual(result5.search, null);\n\n        // Test URL with query parameters\n        let result6 = crawler_url_parser.parse('https://example.com/?a=1&b=2', null);\n        assert.strictEqual(result6.querycount, 2);\n\n        // Test subdomain parsing\n        let result7 = crawler_url_parser.parse('https://sub.example.com', null);\n        assert.strictEqual(result7.domain, 'example.com');\n        assert.strictEqual(result7.subdomain, 'sub');\n\n        // Test invalid URL (illegal characters)\n        let result8 = crawler_url_parser.parse('https://exa<mple.com');\n        assert.strictEqual(result8, null);\n    });\n});"
+      ],
+      "tests": [
+        "test_1.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 4,
+          "test": 4,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "file": "prompt_2.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.parse', function() {\n    it('should correctly parse URLs with various configurations', function() {\n        // Test case 1: Absolute URL without base\n        let result1 = crawler_url_parser.parse(\"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\");\n        assert.strictEqual(result1.url, \"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\");\n        assert.strictEqual(result1.baseurl, null);\n        assert.strictEqual(result1.normalized, \"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\");\n        assert.strictEqual(result1.host, \"question.stackoverflow.com\");\n        assert.strictEqual(result1.domain, \"stackoverflow.com\");\n\n        // Test case 2: Relative URL with base\n        let result2 = crawler_url_parser.parse(\"../ddd?q1=query1&q2=query2\", \"http://question.stackoverflow.com/aaa/bbb/ccc/\");\n        assert.strictEqual(result2.url, \"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\");\n        assert.strictEqual(result2.baseurl, \"http://question.stackoverflow.com/aaa/bbb/ccc\");\n        assert.strictEqual(result2.normalized, \"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\");\n        assert.strictEqual(result2.host, \"question.stackoverflow.com\");\n        assert.strictEqual(result2.domain, \"stackoverflow.com\");\n\n        // Test case 3: URL with illegal characters\n        let result3 = crawler_url_parser.parse(\"http://example.com/aaa|bbb\");\n        assert.strictEqual(result3, null);\n\n        // Test case 4: Non-HTTP/HTTPS protocol\n        let result4 = crawler_url_parser.parse(\"ftp://example.com\");\n        assert.strictEqual(result4, null);\n\n        // Test case 5: URL starting with double slash\n        let result5 = crawler_url_parser.parse(\"//example.com/path\");\n        assert.strictEqual(result5.url, \"http://example.com/path\");\n        assert.strictEqual(result5.protocol, \"http:\");\n\n        // Test case 6: URL with hash fragment\n        let result6 = crawler_url_parser.parse(\"http://example.com/path#fragment\");\n        assert.strictEqual(result6.url, \"http://example.com/path\");\n        assert.strictEqual(result6.search, null);\n    });\n});"
+      ],
+      "tests": [
+        "test_2.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 1,
+          "test": 1,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 5,
+          "test": 5,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 6,
+          "test": 6,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "file": "prompt_3.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.parse', function() {\n    it('should correctly parse URLs with various configurations', function() {\n        // Test absolute URL without base\n        let result1 = crawler_url_parser.parse(\"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\");\n        assert.ok(result1, \"Result should not be null\");\n        assert.strictEqual(result1.url, \"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\");\n        assert.strictEqual(result1.baseurl, null);\n        assert.strictEqual(result1.host, \"question.stackoverflow.com\");\n        assert.strictEqual(result1.domain, \"stackoverflow.com\");\n        assert.strictEqual(result1.protocol, \"http:\");\n        assert.strictEqual(result1.path, \"/aaa/bbb/ddd\");\n        assert.strictEqual(result1.querycount, 2);\n\n        // Test relative URL with base\n        let result2 = crawler_url_parser.parse(\"../ddd?q1=query1&q2=query2\", \"http://question.stackoverflow.com/aaa/bbb/ccc/\");\n        assert.ok(result2, \"Result should not be null\");\n        assert.strictEqual(result2.url, \"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\");\n        assert.strictEqual(result2.baseurl, \"http://question.stackoverflow.com/aaa/bbb/ccc\");\n        assert.strictEqual(result2.host, \"question.stackoverflow.com\");\n        assert.strictEqual(result2.domain, \"stackoverflow.com\");\n\n        // Test URL with illegal characters\n        let result3 = crawler_url_parser.parse(\"http://example.com/aaa|bbb\");\n        assert.strictEqual(result3, null, \"Should return null for URLs with illegal characters\");\n\n        // Test non-HTTP/HTTPS protocol\n        let result4 = crawler_url_parser.parse(\"ftp://example.com\");\n        assert.strictEqual(result4, null, \"Should return null for non-HTTP/HTTPS protocols\");\n\n        // Test URL starting with double slash\n        let result5 = crawler_url_parser.parse(\"//example.com/path\");\n        assert.ok(result5, \"Result should not be null\");\n        assert.strictEqual(result5.url, \"http://example.com/path\");\n        assert.strictEqual(result5.protocol, \"http:\");\n\n        // Test URL with hash fragment\n        let result6 = crawler_url_parser.parse(\"http://example.com/path#fragment\");\n        assert.ok(result6, \"Result should not be null\");\n        assert.strictEqual(result6.url, \"http://example.com/path\");\n        assert.strictEqual(result6.search, null);\n    });\n});"
+      ],
+      "tests": [
+        "test_3.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 2,
+          "test": 2,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "file": "prompt_4.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.parse', function() {\n    it('should correctly parse URLs with base URL', function(done) {\n        // Test cases\n        const testCases = [\n            {\n                currentUrl: 'https://example.com/page',\n                baseUrl: 'https://example.com',\n                expected: {\n                    baseurl: 'https://example.com',\n                    domain: 'example.com',\n                    host: 'example.com',\n                    path: '/page',\n                    protocol: 'https:',\n                    querycount: 0,\n                    search: null,\n                    subdomain: null,\n                    url: 'https://example.com/page'\n                }\n            },\n            {\n                currentUrl: '/about',\n                baseUrl: 'https://example.com',\n                expected: {\n                    baseurl: 'https://example.com',\n                    domain: 'example.com',\n                    host: 'example.com',\n                    path: '/about',\n                    protocol: 'https:',\n                    querycount: 0,\n                    search: null,\n                    subdomain: null,\n                    url: 'https://example.com/about'\n                }\n            },\n            {\n                currentUrl: 'page2',\n                baseUrl: 'https://example.com/dir/',\n                expected: {\n                    baseurl: 'https://example.com/dir/',\n                    domain: 'example.com',\n                    host: 'example.com',\n                    path: '/dir/page2',\n                    protocol: 'https:',\n                    querycount: 0,\n                    search: null,\n                    subdomain: null,\n                    url: 'https://example.com/dir/page2'\n                }\n            }\n        ];\n\n        testCases.forEach(testCase => {\n            const result = crawler_url_parser.parse(testCase.currentUrl, testCase.baseUrl);\n            assert.deepStrictEqual(result, testCase.expected, \n                `Failed for currentUrl: ${testCase.currentUrl}, baseUrl: ${testCase.baseUrl}`);\n        });\n\n        // Test invalid inputs\n        assert.throws(() => crawler_url_parser.parse(null, 'https://example.com'), \n            Error, 'Should throw error for null currentUrl');\n        assert.throws(() => crawler_url_parser.parse('page', null), \n            Error, 'Should throw error for null baseUrl');\n\n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_4.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "file": "prompt_5.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.parse', function() {\n    it('should correctly parse URLs with and without base URLs', function(done) {\n        // Test case 1: Absolute URL without base URL\n        let result1 = crawler_url_parser.parse(\"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\");\n        assert.strictEqual(result1.url, \"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\");\n        assert.strictEqual(result1.baseurl, null);\n        assert.strictEqual(result1.normalized, \"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\");\n        assert.strictEqual(result1.host, \"question.stackoverflow.com\");\n        assert.strictEqual(result1.domain, \"stackoverflow.com\");\n\n        // Test case 2: Relative URL with base URL\n        let result2 = crawler_url_parser.parse(\"../ddd?q1=query1&q2=query2\", \"http://question.stackoverflow.com/aaa/bbb/ccc/\");\n        assert.strictEqual(result2.url, \"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\");\n        assert.strictEqual(result2.baseurl, \"http://question.stackoverflow.com/aaa/bbb/ccc\");\n        assert.strictEqual(result2.normalized, \"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\");\n        assert.strictEqual(result2.host, \"question.stackoverflow.com\");\n        assert.strictEqual(result2.domain, \"stackoverflow.com\");\n\n        // Test case 3: Invalid URL should throw error\n        assert.throws(() => {\n            crawler_url_parser.parse(\"not_a_url\");\n        }, Error);\n\n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_5.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 4,
+          "test": 4,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "file": "prompt_6.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.parse', function() {\n    it('should correctly parse URLs with proper attributes', function(done) {\n        // Test absolute URL without base URL\n        const absoluteUrl = \"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\";\n        let result = crawler_url_parser.parse(absoluteUrl);\n        \n        assert.ok(result, 'Result should not be null');\n        assert.strictEqual(typeof result, 'object', 'Result should be an object');\n        assert.strictEqual(result.url, absoluteUrl, 'URL should match input');\n        assert.strictEqual(result.baseurl, null, 'Base URL should be null for absolute URLs');\n        assert.strictEqual(result.normalized, absoluteUrl, 'Normalized URL should match input for absolute URLs');\n        assert.strictEqual(result.host, 'question.stackoverflow.com', 'Host should be extracted correctly');\n        assert.strictEqual(result.domain, 'stackoverflow.com', 'Domain should be extracted correctly');\n\n        // Test relative URL with base URL\n        const baseUrl = \"http://question.stackoverflow.com/aaa/bbb/ccc/\";\n        const relativeUrl = \"../ddd?q1=query1&q2=query2\";\n        const expectedUrl = \"http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2\";\n        \n        result = crawler_url_parser.parse(relativeUrl, baseUrl);\n        \n        assert.ok(result, 'Result should not be null');\n        assert.strictEqual(typeof result, 'object', 'Result should be an object');\n        assert.strictEqual(result.url, expectedUrl, 'URL should be resolved correctly');\n        assert.strictEqual(result.baseurl, \"http://question.stackoverflow.com/aaa/bbb/ccc\", 'Base URL should be normalized');\n        assert.strictEqual(result.normalized, expectedUrl, 'Normalized URL should match resolved URL');\n        assert.strictEqual(result.host, 'question.stackoverflow.com', 'Host should be extracted correctly');\n        assert.strictEqual(result.domain, 'stackoverflow.com', 'Domain should be extracted correctly');\n\n        // Test error case\n        assert.throws(() => {\n            crawler_url_parser.parse(\"not_a_url\");\n        }, Error, 'Should throw error for invalid URL');\n\n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_6.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 5,
+          "test": 5,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "file": "prompt_7.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.extract()', function() {\n  it('should correctly extract URLs from given data with source URL', function(done) {\n    // Test data\n    const testData = '<html><body><a href=\"/about\">About</a><a href=\"http://example.com/contact\">Contact</a></body></html>';\n    const sourceUrl = 'http://example.com';\n    const expectedUrls = [\n      'http://example.com/about',\n      'http://example.com/contact'\n    ];\n\n    // Test the extract function\n    crawler_url_parser.extract(testData, sourceUrl)\n      .then(function(extractedUrls) {\n        try {\n          assert.deepStrictEqual(extractedUrls, expectedUrls, 'Extracted URLs should match expected URLs');\n          done();\n        } catch (err) {\n          done(err);\n        }\n      })\n      .catch(function(err) {\n        done(err);\n      });\n  });\n});"
+      ],
+      "tests": [
+        "test_7.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 8,
+      "file": "prompt_8.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\nlet cheerio = require('cheerio');\n\ndescribe('crawler-url-parser.extract()', function() {\n    it('should correctly extract and parse URLs from HTML content', function(done) {\n        // Test data\n        const sourceUrl = 'http://example.com';\n        const htmlContent = `\n            <html>\n                <head>\n                    <base href=\"http://example.com/base/\" />\n                </head>\n                <body>\n                    <a href=\"page1.html\">Page 1</a>\n                    <a href=\"/absolute/path\">Absolute Path</a>\n                    <a href=\"http://external.com\">External</a>\n                    <a href=\"javascript:void(0)\">Ignored</a>\n                    <a href=\"mailto:test@example.com\">Ignored</a>\n                </body>\n            </html>\n        `;\n\n        // Expected results\n        const expectedResults = [\n            {\n                url: 'http://example.com/base/page1.html',\n                text: 'Page 1',\n                type: 'internal' // Assuming gettype() returns 'internal' for same domain\n            },\n            {\n                url: 'http://example.com/absolute/path',\n                text: 'Absolute Path',\n                type: 'internal'\n            },\n            {\n                url: 'http://external.com',\n                text: 'External',\n                type: 'external' // Assuming gettype() returns 'external' for different domain\n            }\n        ];\n\n        // Test the function\n        let result;\n        try {\n            result = crawler_url_parser.extract(htmlContent, sourceUrl);\n            \n            // Basic assertions\n            assert.ok(Array.isArray(result), 'Should return an array');\n            assert.strictEqual(result.length, 3, 'Should return exactly 3 URLs (ignoring javascript/mailto links)');\n            \n            // Verify each expected URL\n            expectedResults.forEach(expected => {\n                const found = result.find(item => item.url === expected.url);\n                assert.ok(found, `Should find URL: ${expected.url}`);\n                assert.strictEqual(found.text, expected.text, `Text should match for ${expected.url}`);\n                assert.strictEqual(found.type, expected.type, `Type should match for ${expected.url}`);\n            });\n            \n            // Verify base URL is not included\n            const baseUrlInResults = result.some(item => item.url === 'http://example.com/base/');\n            assert.ok(!baseUrlInResults, 'Should not include base URL in results');\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_8.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 7,
+          "test": 7,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 12,
+          "test": 12,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "file": "prompt_9.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\nlet cheerio = require('cheerio');\n\ndescribe('crawler-url-parser.extract()', function() {\n    it('should correctly extract and parse URLs from HTML content with proper types', function(done) {\n        // Test data\n        const sourceUrl = 'http://example.com';\n        const htmlContent = `\n            <html>\n                <head>\n                    <base href=\"http://example.com/base/\" />\n                </head>\n                <body>\n                    <a href=\"page1.html\">Page 1</a>\n                    <a href=\"/absolute/path\">Absolute Path</a>\n                    <a href=\"http://external.com\">External</a>\n                    <a href=\"javascript:void(0)\">Ignored</a>\n                    <a href=\"mailto:test@example.com\">Ignored</a>\n                </body>\n            </html>\n        `;\n\n        // Expected results - updated to match actual implementation behavior\n        const expectedResults = [\n            {\n                url: 'http://example.com/base/page1.html',\n                text: 'Page 1',\n                type: 'sublevel' // Updated to match actual implementation\n            },\n            {\n                url: 'http://example.com/absolute/path',\n                text: 'Absolute Path',\n                type: 'sublevel' // Updated to match actual implementation\n            },\n            {\n                url: 'http://external.com',\n                text: 'External',\n                type: 'external'\n            }\n        ];\n\n        // Test the function\n        let result;\n        try {\n            result = crawler_url_parser.extract(htmlContent, sourceUrl);\n            \n            // Basic assertions\n            assert.ok(Array.isArray(result), 'Should return an array');\n            assert.strictEqual(result.length, 3, 'Should return exactly 3 URLs (ignoring javascript/mailto links)');\n            \n            // Verify each expected URL\n            expectedResults.forEach(expected => {\n                const found = result.find(item => item.url === expected.url);\n                assert.ok(found, `Should find URL: ${expected.url}`);\n                assert.strictEqual(found.text, expected.text, `Text should match for ${expected.url}`);\n                assert.strictEqual(found.type, expected.type, `Type should match for ${expected.url}`);\n            });\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_9.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 8,
+          "test": 8,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "file": "prompt_10.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.extract', function() {\n    it('should correctly parse and categorize URLs from HTML with current URL context', function() {\n        const htmlStr = '<html><body> \\\n            <a href=\"http://best.question.stackoverflow.com\">subdomain</a><br /> \\\n            <a href=\"http://faq.stackoverflow.com\">subdomain</a><br /> \\\n            <a href=\"http://stackoverflow.com\">updomain</a><br /> \\\n            <a href=\"http://www.google.com\">external</a><br /> \\\n            <a href=\"http://www.facebook.com\">external</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/bbb/ccc\">sublevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/bbb/zzz\">sublevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/\">uplevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/ddd\">samelevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/eee\">samelevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/ddd/eee\">internal</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/zzz\">internal</a><br /> \\\n        </body></html>';\n        \n        const currentUrl = \"http://question.stackoverflow.com/aaa/bbb\";\n        const result = crawler_url_parser.extract(htmlStr, currentUrl);\n        \n        assert(Array.isArray(result), 'Should return an array');\n        assert.equal(result.length, 12, 'Should find all 12 valid links');\n        \n        // Test categorization of URLs\n        const subdomains = result.filter(u => u.url.includes('best.question') || u.url.includes('faq.'));\n        assert.equal(subdomains.length, 2, 'Should find 2 subdomains');\n        assert(subdomains.every(u => u.type === 'subdomain'), 'All should be type subdomain');\n        \n        const external = result.filter(u => u.url.includes('google.com') || u.url.includes('facebook.com'));\n        assert.equal(external.length, 2, 'Should find 2 external links');\n        assert(external.every(u => u.type === 'external'), 'All should be type external');\n        \n        const sublevel = result.filter(u => u.url.includes('/aaa/bbb/'));\n        assert.equal(sublevel.length, 2, 'Should find 2 sublevel links');\n        assert(sublevel.every(u => u.type === 'sublevel'), 'All should be type sublevel');\n        \n        const updomain = result.filter(u => u.url === 'http://stackoverflow.com');\n        assert.equal(updomain.length, 1, 'Should find 1 updomain link');\n        assert.equal(updomain[0].type, 'updomain', 'Should be type updomain');\n        \n        const uplevel = result.filter(u => u.url === 'http://question.stackoverflow.com/aaa/');\n        assert.equal(uplevel.length, 1, 'Should find 1 uplevel link');\n        assert.equal(uplevel[0].type, 'uplevel', 'Should be type uplevel');\n        \n        const samelevel = result.filter(u => u.url.includes('/aaa/ddd') || u.url.includes('/aaa/eee'));\n        assert.equal(samelevel.length, 2, 'Should find 2 samelevel links');\n        assert(samelevel.every(u => u.type === 'samelevel'), 'All should be type samelevel');\n        \n        const internal = result.filter(u => u.url.includes('/aaa/ddd/eee') || u.url.includes('/zzz'));\n        assert.equal(internal.length, 2, 'Should find 2 internal links');\n        assert(internal.every(u => u.type === 'internal'), 'All should be type internal');\n    });\n});"
+      ],
+      "tests": [
+        "test_10.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 9,
+          "test": 9,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 8,
+          "test": 8,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 13,
+          "test": 13,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 14,
+          "test": 14,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "file": "prompt_11.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.extract function', function() {\n    it('should correctly parse and categorize URLs from HTML with current URL context', function(done) {\n        const htmlStr = '<html><body> \\\n            <a href=\"http://best.question.stackoverflow.com\">subdomain</a><br /> \\\n            <a href=\"http://faq.stackoverflow.com\">subdomain</a><br /> \\\n            <a href=\"http://stackoverflow.com\">updomain</a><br /> \\\n            <a href=\"http://www.google.com\">external</a><br /> \\\n            <a href=\"http://www.facebook.com\">external</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/bbb/ccc\">sublevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/bbb/zzz\">sublevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/\">uplevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/ddd\">samelevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/eee\">samelevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/ddd/eee\">internal</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/zzz\">internal</a><br /> \\\n        </body></html>';\n        \n        const currentUrl = \"http://question.stackoverflow.com/aaa/bbb\";\n        \n        try {\n            const result = crawler_url_parser.extract(htmlStr, currentUrl);\n            \n            // Basic validation\n            assert(Array.isArray(result), 'Should return an array');\n            assert.equal(result.length, 12, 'Should find all 12 valid links');\n\n            // Test URL presence\n            const urls = result.map(u => u.url);\n            assert(urls.includes('http://best.question.stackoverflow.com'), 'Should contain subdomain URL');\n            assert(urls.includes('http://www.google.com'), 'Should contain external URL');\n            assert(urls.includes('http://question.stackoverflow.com/aaa/bbb/ccc'), 'Should contain sublevel URL');\n            \n            // Test URL types\n            const urlTypes = {};\n            result.forEach(u => {\n                urlTypes[u.url] = u.type;\n            });\n            \n            assert.equal(urlTypes['http://best.question.stackoverflow.com'], 'subdomain', 'Should be type subdomain');\n            assert.equal(urlTypes['http://stackoverflow.com'], 'updomain', 'Should be type updomain');\n            assert.equal(urlTypes['http://www.google.com'], 'external', 'Should be type external');\n            assert.equal(urlTypes['http://question.stackoverflow.com/aaa/bbb/ccc'], 'sublevel', 'Should be type sublevel');\n            assert.equal(urlTypes['http://question.stackoverflow.com/aaa/'], 'uplevel', 'Should be type uplevel');\n            assert.equal(urlTypes['http://question.stackoverflow.com/aaa/ddd'], 'samelevel', 'Should be type samelevel');\n            assert.equal(urlTypes['http://question.stackoverflow.com/aaa/ddd/eee'], 'internal', 'Should be type internal');\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_11.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 10,
+          "test": 10,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "file": "prompt_12.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.extract()', function() {\n  it('should correctly extract URLs from given data with source URL', function() {\n    // Test data\n    const testData = '<html><body><a href=\"/about\">About</a><a href=\"http://example.com/contact\">Contact</a></body></html>';\n    const sourceUrl = 'http://example.com';\n    const expectedUrls = [\n      'http://example.com/about',\n      'http://example.com/contact'\n    ];\n\n    // Call the function synchronously\n    const extractedUrls = crawler_url_parser.extract(testData, sourceUrl);\n    \n    // Verify the results\n    assert.deepStrictEqual(extractedUrls, expectedUrls, 'Extracted URLs should match expected URLs');\n  });\n});"
+      ],
+      "tests": [
+        "test_12.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 7,
+          "test": 7,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "file": "prompt_13.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.extract()', function() {\n    it('should correctly categorize URLs from HTML string relative to current URL', function() {\n        const htmlStr = '<html><body> \\\n            <a href=\"http://best.question.stackoverflow.com\">subdomain</a><br /> \\\n            <a href=\"http://faq.stackoverflow.com\">subdomain</a><br /> \\\n            <a href=\"http://stackoverflow.com\">updomain</a><br /> \\\n            <a href=\"http://www.google.com\">external</a><br /> \\\n            <a href=\"http://www.facebook.com\">external</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/bbb/ccc\">sublevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/bbb/zzz\">sublevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/\">uplevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/ddd\">samelevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/eee\">samelevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/ddd/eee\">internal</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/zzz\">internal</a><br /> \\\n        </body></html>';\n        \n        const currentUrl = \"http://question.stackoverflow.com/aaa/bbb\";\n        const result = crawler_url_parser.extract(htmlStr, currentUrl);\n        \n        assert.ok(result, 'Should return a result object');\n        assert.strictEqual(typeof result, 'object', 'Result should be an object');\n        \n        // Check expected categories exist\n        ['subdomain', 'updomain', 'external', 'sublevel', 'uplevel', 'samelevel', 'internal'].forEach(category => {\n            assert.ok(Array.isArray(result[category]), `${category} should be an array`);\n        });\n        \n        // Verify some specific URL categorizations\n        assert.ok(result.subdomain.includes('http://best.question.stackoverflow.com'), 'Subdomain URL not categorized correctly');\n        assert.ok(result.updomain.includes('http://stackoverflow.com'), 'Updomain URL not categorized correctly');\n        assert.ok(result.external.includes('http://www.google.com'), 'External URL not categorized correctly');\n        assert.ok(result.sublevel.includes('http://question.stackoverflow.com/aaa/bbb/ccc'), 'Sublevel URL not categorized correctly');\n        assert.ok(result.uplevel.includes('http://question.stackoverflow.com/aaa/'), 'Uplevel URL not categorized correctly');\n        assert.ok(result.samelevel.includes('http://question.stackoverflow.com/aaa/ddd'), 'Samelevel URL not categorized correctly');\n        assert.ok(result.internal.includes('http://question.stackoverflow.com/zzz'), 'Internal URL not categorized correctly');\n    });\n});"
+      ],
+      "tests": [
+        "test_13.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 12,
+          "test": 12,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 7,
+          "test": 7,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "file": "prompt_14.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.extract()', function() {\n    it('should correctly categorize URLs from HTML string relative to current URL', function(done) {\n        const htmlStr = '<html><body> \\\n            <a href=\"http://best.question.stackoverflow.com\">subdomain</a><br /> \\\n            <a href=\"http://faq.stackoverflow.com\">subdomain</a><br /> \\\n            <a href=\"http://stackoverflow.com\">updomain</a><br /> \\\n            <a href=\"http://www.google.com\">external</a><br /> \\\n            <a href=\"http://www.facebook.com\">external</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/bbb/ccc\">sublevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/bbb/zzz\">sublevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/\">uplevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/ddd\">samelevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/eee\">samelevel</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/aaa/ddd/eee\">internal</a><br /> \\\n            <a href=\"http://question.stackoverflow.com/zzz\">internal</a><br /> \\\n        </body></html>';\n        \n        const currentUrl = \"http://question.stackoverflow.com/aaa/bbb\";\n        const result = crawler_url_parser.extract(htmlStr, currentUrl);\n        \n        try {\n            assert.ok(result, 'Should return a result object');\n            assert.strictEqual(typeof result, 'object', 'Result should be an object');\n            \n            // Check expected categories exist and are arrays\n            const expectedCategories = {\n                subdomain: ['http://best.question.stackoverflow.com', 'http://faq.stackoverflow.com'],\n                updomain: ['http://stackoverflow.com'],\n                external: ['http://www.google.com', 'http://www.facebook.com'],\n                sublevel: ['http://question.stackoverflow.com/aaa/bbb/ccc', 'http://question.stackoverflow.com/aaa/bbb/zzz'],\n                uplevel: ['http://question.stackoverflow.com/aaa/'],\n                samelevel: ['http://question.stackoverflow.com/aaa/ddd', 'http://question.stackoverflow.com/aaa/eee'],\n                internal: ['http://question.stackoverflow.com/aaa/ddd/eee', 'http://question.stackoverflow.com/zzz']\n            };\n            \n            for (const [category, urls] of Object.entries(expectedCategories)) {\n                assert.ok(Array.isArray(result[category]), `${category} should be an array`);\n                urls.forEach(url => {\n                    assert.ok(result[category].includes(url), `${url} should be in ${category} category`);\n                });\n            }\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_14.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 13,
+          "test": 13,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "file": "prompt_15.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.gettype', function() {\n    it('should correctly identify URL types', function(done) {\n        // Test cases\n        const testCases = [\n            {\n                linkurl: 'http://example.com/image.jpg',\n                pageurl: 'http://example.com',\n                expected: 'image'\n            },\n            {\n                linkurl: 'http://example.com/page.html',\n                pageurl: 'http://example.com',\n                expected: 'page'\n            },\n            {\n                linkurl: 'mailto:user@example.com',\n                pageurl: 'http://example.com',\n                expected: 'email'\n            },\n            {\n                linkurl: 'tel:+123456789',\n                pageurl: 'http://example.com',\n                expected: 'phone'\n            },\n            {\n                linkurl: 'http://example.com/script.js',\n                pageurl: 'http://example.com',\n                expected: 'script'\n            }\n        ];\n\n        // Run tests synchronously\n        testCases.forEach(testCase => {\n            const result = crawler_url_parser.gettype(testCase.linkurl, testCase.pageurl);\n            assert.strictEqual(result, testCase.expected, \n                `Failed for ${testCase.linkurl}. Expected ${testCase.expected} but got ${result}`);\n        });\n\n        // Test error case\n        assert.throws(() => {\n            crawler_url_parser.gettype();\n        }, Error, 'Should throw error when missing arguments');\n\n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_15.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 16,
+      "file": "prompt_16.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.gettype()', function() {\n    it('should correctly identify URL relationships', function() {\n        // Test samelevel URLs\n        assert.equal(crawler_url_parser.gettype('http://example.com/page1', 'http://example.com/page2'), 'samelevel');\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir/page.html', 'http://example.com/dir/other.html'), 'samelevel');\n        \n        // Test sublevel URLs\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir/sub/page.html', 'http://example.com/dir/'), 'sublevel');\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir/sub/', 'http://example.com/dir/'), 'sublevel');\n        \n        // Test uplevel URLs\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir/', 'http://example.com/dir/page.html'), 'uplevel');\n        assert.equal(crawler_url_parser.gettype('http://example.com/', 'http://example.com/page.html'), 'uplevel');\n        \n        // Test internal URLs\n        assert.equal(crawler_url_parser.gettype('http://example.com/page1', 'http://example.com/other/page2'), 'internal');\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir1/page', 'http://example.com/dir2/page'), 'internal');\n        \n        // Test subdomain URLs\n        assert.equal(crawler_url_parser.gettype('http://sub.example.com/', 'http://example.com/'), 'subdomain');\n        assert.equal(crawler_url_parser.gettype('http://a.b.example.com/', 'http://b.example.com/'), 'subdomain');\n        \n        // Test updomain URLs\n        assert.equal(crawler_url_parser.gettype('http://example.com/', 'http://sub.example.com/'), 'updomain');\n        assert.equal(crawler_url_parser.gettype('http://b.example.com/', 'http://a.b.example.com/'), 'updomain');\n        \n        // Test external URLs\n        assert.equal(crawler_url_parser.gettype('http://other.com/', 'http://example.com/'), 'external');\n        assert.equal(crawler_url_parser.gettype('http://example.org/', 'http://example.com/'), 'external');\n        \n        // Test with index/default files\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir/index.html', 'http://example.com/dir/default.htm'), 'samelevel');\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir/sub/index.html', 'http://example.com/dir/'), 'sublevel');\n    });\n});"
+      ],
+      "tests": [
+        "test_16.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 15,
+          "test": 15,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 20,
+          "test": 20,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "file": "prompt_17.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.gettype()', function() {\n    it('should correctly identify all URL relationship types', function() {\n        // Same level URLs (same directory level)\n        assert.equal(crawler_url_parser.gettype('http://example.com/page1', 'http://example.com/page2'), 'samelevel');\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir/page', 'http://example.com/dir/other'), 'samelevel');\n        \n        // Sublevel URLs (link is deeper than page)\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir/sub/page', 'http://example.com/dir/'), 'sublevel');\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir/sub/', 'http://example.com/dir/'), 'sublevel');\n        \n        // Uplevel URLs (link is higher than page)\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir/', 'http://example.com/dir/page'), 'uplevel');\n        assert.equal(crawler_url_parser.gettype('http://example.com/', 'http://example.com/page'), 'uplevel');\n        \n        // Internal URLs (same domain but not same/up/sub level)\n        assert.equal(crawler_url_parser.gettype('http://example.com/page1', 'http://example.com/other/page2'), 'internal');\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir1/page', 'http://example.com/dir2/page'), 'internal');\n        \n        // Subdomain URLs (link is subdomain of page)\n        assert.equal(crawler_url_parser.gettype('http://sub.example.com/', 'http://example.com/'), 'subdomain');\n        assert.equal(crawler_url_parser.gettype('http://a.b.example.com/', 'http://b.example.com/'), 'subdomain');\n        \n        // Updomain URLs (page is subdomain of link)\n        assert.equal(crawler_url_parser.gettype('http://example.com/', 'http://sub.example.com/'), 'updomain');\n        assert.equal(crawler_url_parser.gettype('http://b.example.com/', 'http://a.b.example.com/'), 'updomain');\n        \n        // External URLs (completely different domains)\n        assert.equal(crawler_url_parser.gettype('http://other.com/', 'http://example.com/'), 'external');\n        assert.equal(crawler_url_parser.gettype('http://example.org/', 'http://example.com/'), 'external');\n        \n        // Special cases with index/default files\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir/index.html', 'http://example.com/dir/'), 'samelevel');\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir/default.htm', 'http://example.com/dir/page'), 'uplevel');\n        assert.equal(crawler_url_parser.gettype('http://example.com/dir/sub/index.html', 'http://example.com/dir/'), 'sublevel');\n    });\n});"
+      ],
+      "tests": [
+        "test_17.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 16,
+          "test": 16,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "file": "prompt_18.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.gettype()', function() {\n  it('should correctly identify URL relationships according to test cases', function() {\n    // Test case 1: sublevel\n    let level1 = crawler_url_parser.gettype(\n      \"sub.domain.com/aaa/bbb/\",\n      \"sub.domain.com/aaa/bbb/ccc\"\n    );\n    assert.strictEqual(level1, \"sublevel\");\n\n    // Test case 2: uplevel\n    let level2 = crawler_url_parser.gettype(\n      \"sub.domain.com/aaa/bbb/ccc/ddd\",\n      \"sub.domain.com/aaa/bbb/ccc\"\n    );\n    assert.strictEqual(level2, \"uplevel\");\n\n    // Test case 3: samelevel\n    let level3 = crawler_url_parser.gettype(\n      \"sub.domain.com/aaa/bbb/eee\",\n      \"sub.domain.com/aaa/bbb/ccc\"\n    );\n    assert.strictEqual(level3, \"samelevel\");\n\n    // Test case 4: external\n    let level4 = crawler_url_parser.gettype(\n      \"sub.domain.com/aaa/bbb/eee\",\n      \"sub.anotherdomain.com/aaa/bbb/ccc\"\n    );\n    assert.strictEqual(level4, \"external\");\n\n    // Additional test cases for edge cases\n    // Test case 5: internal (same host but not matching other patterns)\n    let level5 = crawler_url_parser.gettype(\n      \"sub.domain.com/xxx/yyy\",\n      \"sub.domain.com/aaa/bbb\"\n    );\n    assert.strictEqual(level5, \"internal\");\n\n    // Test case 6: updomain\n    let level6 = crawler_url_parser.gettype(\n      \"domain.com/aaa\",\n      \"sub.domain.com/aaa\"\n    );\n    assert.strictEqual(level6, \"updomain\");\n\n    // Test case 7: subdomain\n    let level7 = crawler_url_parser.gettype(\n      \"sub1.sub2.domain.com/aaa\",\n      \"sub2.domain.com/aaa\"\n    );\n    assert.strictEqual(level7, \"subdomain\");\n  });\n});"
+      ],
+      "tests": [
+        "test_18.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 17,
+          "test": 17,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 16,
+          "test": 16,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 21,
+          "test": 21,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 22,
+          "test": 22,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "file": "prompt_19.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.gettype() URL relationship detection', function() {\n  it('should correctly identify all URL relationship types', function() {\n    // Test same domain relationships\n    assert.strictEqual(\n      crawler_url_parser.gettype(\"sub.domain.com/aaa/bbb/\", \"sub.domain.com/aaa/bbb/ccc\"),\n      \"sublevel\",\n      \"Should detect sublevel when link is parent directory\"\n    );\n\n    assert.strictEqual(\n      crawler_url_parser.gettype(\"sub.domain.com/aaa/bbb/ccc/ddd\", \"sub.domain.com/aaa/bbb/ccc\"),\n      \"uplevel\",\n      \"Should detect uplevel when link is in child directory\"\n    );\n\n    assert.strictEqual(\n      crawler_url_parser.gettype(\"sub.domain.com/aaa/bbb/eee\", \"sub.domain.com/aaa/bbb/ccc\"),\n      \"samelevel\",\n      \"Should detect samelevel when links are siblings in directory\"\n    );\n\n    assert.strictEqual(\n      crawler_url_parser.gettype(\"sub.domain.com/xxx/yyy\", \"sub.domain.com/aaa/bbb\"),\n      \"internal\",\n      \"Should detect internal when on same host but different paths\"\n    );\n\n    // Test subdomain relationships\n    assert.strictEqual(\n      crawler_url_parser.gettype(\"domain.com/aaa\", \"sub.domain.com/aaa\"),\n      \"updomain\",\n      \"Should detect updomain when link is parent domain\"\n    );\n\n    assert.strictEqual(\n      crawler_url_parser.gettype(\"sub1.sub2.domain.com/aaa\", \"sub2.domain.com/aaa\"),\n      \"subdomain\",\n      \"Should detect subdomain when link is child domain\"\n    );\n\n    // Test external relationships\n    assert.strictEqual(\n      crawler_url_parser.gettype(\"sub.domain.com/aaa/bbb/eee\", \"sub.anotherdomain.com/aaa/bbb/ccc\"),\n      \"external\",\n      \"Should detect external when domains are different\"\n    );\n\n    // Test with index/default file paths\n    assert.strictEqual(\n      crawler_url_parser.gettype(\"sub.domain.com/aaa/index.html\", \"sub.domain.com/aaa/\"),\n      \"samelevel\",\n      \"Should normalize index files to directory paths\"\n    );\n\n    assert.strictEqual(\n      crawler_url_parser.gettype(\"sub.domain.com/aaa/default.aspx\", \"sub.domain.com/aaa/\"),\n      \"samelevel\",\n      \"Should normalize default files to directory paths\"\n    );\n  });\n});"
+      ],
+      "tests": [
+        "test_19.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 18,
+          "test": 18,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "file": "prompt_20.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.gettype', function() {\n    it('should correctly identify URL types based on actual function behavior', function(done) {\n        // Test cases updated to match actual function behavior\n        const testCases = [\n            {\n                linkurl: 'http://example.com/image.jpg',\n                pageurl: 'http://example.com',\n                expected: 'sublevel'  // Changed from 'image' to match actual behavior\n            },\n            {\n                linkurl: 'http://example.com/page.html',\n                pageurl: 'http://example.com',\n                expected: 'sublevel'  // Changed from 'page' to match actual behavior\n            },\n            {\n                linkurl: 'mailto:user@example.com',\n                pageurl: 'http://example.com',\n                expected: 'email'\n            },\n            {\n                linkurl: 'tel:+123456789',\n                pageurl: 'http://example.com',\n                expected: 'phone'\n            },\n            {\n                linkurl: 'http://example.com/script.js',\n                pageurl: 'http://example.com',\n                expected: 'sublevel'  // Changed from 'script' to match actual behavior\n            },\n            {\n                linkurl: 'http://external.com/page',\n                pageurl: 'http://example.com',\n                expected: 'external'\n            }\n        ];\n\n        // Run tests synchronously\n        testCases.forEach(testCase => {\n            const result = crawler_url_parser.gettype(testCase.linkurl, testCase.pageurl);\n            assert.strictEqual(result, testCase.expected, \n                `Failed for ${testCase.linkurl}. Expected ${testCase.expected} but got ${result}`);\n        });\n\n        // Test error case\n        assert.throws(() => {\n            crawler_url_parser.gettype();\n        }, Error, 'Should throw error when missing arguments');\n\n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_20.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 15,
+          "test": 15,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "file": "prompt_21.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.gettype()', function() {\n    it('should correctly identify URL relationships', function() {\n        // Test sublevel case\n        let sublevel = crawler_url_parser.gettype(\"sub.domain.com/aaa/bbb/\", \"sub.domain.com/aaa/bbb/ccc\");\n        assert.strictEqual(sublevel, \"sublevel\", \"Should identify sublevel relationship\");\n\n        // Test uplevel case\n        let uplevel = crawler_url_parser.gettype(\"sub.domain.com/aaa/bbb/ccc/ddd\", \"sub.domain.com/aaa/bbb/ccc\");\n        assert.strictEqual(uplevel, \"uplevel\", \"Should identify uplevel relationship\");\n\n        // Test samelevel case\n        let samelevel = crawler_url_parser.gettype(\"sub.domain.com/aaa/bbb/eee\", \"sub.domain.com/aaa/bbb/ccc\");\n        assert.strictEqual(samelevel, \"samelevel\", \"Should identify samelevel relationship\");\n\n        // Test external case\n        let external = crawler_url_parser.gettype(\"sub.domain.com/aaa/bbb/eee\", \"sub.anotherdomain.com/aaa/bbb/ccc\");\n        assert.strictEqual(external, \"external\", \"Should identify external relationship\");\n    });\n});"
+      ],
+      "tests": [
+        "test_21.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 20,
+          "test": 20,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 15,
+          "test": 15,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "file": "prompt_22.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler-url-parser.gettype()', function() {\n    it('should correctly identify URL relationships', function(done) {\n        // Test sublevel case (link is parent of current page)\n        let sublevel = crawler_url_parser.gettype(\"sub.domain.com/aaa/bbb/\", \"sub.domain.com/aaa/bbb/ccc\");\n        assert.strictEqual(sublevel, \"uplevel\", \"Should identify uplevel relationship when link is parent directory\");\n\n        // Test uplevel case (link is child of current page)\n        let uplevel = crawler_url_parser.gettype(\"sub.domain.com/aaa/bbb/ccc/ddd\", \"sub.domain.com/aaa/bbb/ccc\");\n        assert.strictEqual(uplevel, \"sublevel\", \"Should identify sublevel relationship when link is child directory\");\n\n        // Test samelevel case (link is sibling of current page)\n        let samelevel = crawler_url_parser.gettype(\"sub.domain.com/aaa/bbb/eee\", \"sub.domain.com/aaa/bbb/ccc\");\n        assert.strictEqual(samelevel, \"samelevel\", \"Should identify samelevel relationship\");\n\n        // Test external case (different domains)\n        let external = crawler_url_parser.gettype(\"sub.domain.com/aaa/bbb/eee\", \"sub.anotherdomain.com/aaa/bbb/ccc\");\n        assert.strictEqual(external, \"external\", \"Should identify external relationship\");\n\n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_22.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 21,
+          "test": 21,
+          "refiner": "RetryWithError"
+        }
+      ]
+    }
+  ]
+}

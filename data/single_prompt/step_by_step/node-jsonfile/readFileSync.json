@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-jsonfile",
+  "target": "readFileSync",
+  "tp_access_path": "jsonfile.readFileSync",
+  "package": "jsonfile",
+  "prompt": "Write unit tests for the function `jsonfile.readFileSync` from the npm package `jsonfile`.\nLoad the package with: const jsonfile = require('jsonfile');\n\nHere is the function's code:\n```js\nfunction readFileSync (file, options = {}) {\n  if (typeof options === 'string') {\n    options = { encoding: options }\n  }\n\n  const fs = options.fs || _fs\n\n  const shouldThrow = 'throws' in options ? options.throws : true\n\n  try {\n    let content = fs.readFileSync(file, options)\n    content = stripBom(content)\n    return JSON.parse(content, options.reviver)\n  } catch (err) {\n    if (shouldThrow) {\n      err.message = `${file}: ${err.message}`\n      throw err\n    } else {\n      return null\n    }\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 259,
+    "completion_tokens": 1163,
+    "total_tokens": 1422,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 259
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:08:16+00:00",
+  "response": {
+    "id": "01a19212aa3c750efce0c49262f8ddd4",
+    "object": "chat.completion",
+    "created": 1793452059,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the function and test cases before writing the tests:\n\n**Function Analysis:**\n1. Reads and parses a JSON file synchronously\n2. Accepts two parameters: file path and options (can be string or object)\n3. Options can specify:\n   - Encoding (if passed as string)\n   - Custom fs implementation\n   - Whether to throw on error (default true)\n   - JSON reviver function\n4. Handles BOM stripping\n5. Error behavior:\n   - Throws by default (with modified error message)\n   - Returns null if throws=false\n\n**Key Test Cases:**\n1. Success cases:\n   - Valid JSON file\n   - With reviver function\n2. Error cases:\n   - Non-existent file (with and without throws)\n   - Invalid JSON file (with and without throws)\n3. Option variations:\n   - String options (encoding)\n   - Custom fs implementation\n   - throws=false\n4. Edge cases:\n   - Empty file\n   - File with BOM\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst path = require('path');\nconst fs = require('fs');\nconst jsonfile = require('jsonfile');\nconst sinon = require('sinon');\n\ndescribe('jsonfile.readFileSync', function() {\n  const testDir = path.join(__dirname, 'test-temp');\n  const validFile = path.join(testDir, 'valid.json');\n  const invalidFile = path.join(testDir, 'invalid.json');\n  const nonExistentFile = path.join(testDir, 'nonexistent.json');\n  const bomFile = path.join(testDir, 'bom.json');\n\n  before(function() {\n    // Create test directory and files\n    if (!fs.existsSync(testDir)) {\n      fs.mkdirSync(testDir);\n    }\n    fs.writeFileSync(validFile, '{\"name\": \"test\", \"value\": 42}');\n    fs.writeFileSync(invalidFile, 'not json');\n    fs.writeFileSync(bomFile, '\\uFEFF{\"name\": \"test\"}');\n    fs.writeFileSync(path.join(testDir, 'empty.json'), '');\n  });\n\n  after(function() {\n    // Clean up\n    fs.rmSync(testDir, { recursive: true, force: true });\n  });\n\n  it('should read and parse valid JSON file', function() {\n    const result = jsonfile.readFileSync(validFile);\n    assert.deepStrictEqual(result, { name: 'test', value: 42 });\n  });\n\n  it('should apply reviver function when provided', function() {\n    const reviver = (key, value) => key === 'value' ? value * 2 : value;\n    const result = jsonfile.readFileSync(validFile, { reviver });\n    assert.deepStrictEqual(result, { name: 'test', value: 84 });\n  });\n\n  it('should strip BOM from file', function() {\n    const result = jsonfile.readFileSync(bomFile);\n    assert.deepStrictEqual(result, { name: 'test' });\n  });\n\n  it('should throw for non-existent file by default', function() {\n    assert.throws(() => {\n      jsonfile.readFileSync(nonExistentFile);\n    }, /nonexistent\\.json/);\n  });\n\n  it('should return null for non-existent file when throws=false', function() {\n    const result = jsonfile.readFileSync(nonExistentFile, { throws: false });\n    assert.strictEqual(result, null);\n  });\n\n  it('should throw for invalid JSON by default', function() {\n    assert.throws(() => {\n      jsonfile.readFileSync(invalidFile);\n    }, /invalid\\.json/);\n  });\n\n  it('should return null for invalid JSON when throws=false', function() {\n    const result = jsonfile.readFileSync(invalidFile, { throws: false });\n    assert.strictEqual(result, null);\n  });\n\n  it('should handle string options as encoding', function() {\n    // This just verifies the option processing, actual encoding test would be similar\n    const result = jsonfile.readFileSync(validFile, 'utf8');\n    assert.deepStrictEqual(result, { name: 'test', value: 42 });\n  });\n\n  it('should use custom fs implementation when provided', function() {\n    const customFs = {\n      readFileSync: sinon.stub().returns('{\"custom\": \"fs\"}')\n    };\n    const result = jsonfile.readFileSync('any-file.json', { fs: customFs });\n    assert.deepStrictEqual(result, { custom: 'fs' });\n    sinon.assert.calledOnce(customFs.readFileSync);\n  });\n\n  it('should throw for empty file by default', function() {\n    const emptyFile = path.join(testDir, 'empty.json');\n    assert.throws(() => {\n      jsonfile.readFileSync(emptyFile);\n    }, /empty\\.json/);\n  });\n\n  it('should return null for empty file when throws=false', function() {\n    const emptyFile = path.join(testDir, 'empty.json');\n    const result = jsonfile.readFileSync(emptyFile, { throws: false });\n    assert.strictEqual(result, null);\n  });\n});\n```\n\nNote: This test file uses sinon for stubbing the custom fs implementation. If you don't want to use sinon, you could replace that test with a simple mock implementation. Also, make sure to install sinon if you want to run these tests (`npm install sinon --save-dev`)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 259,
+      "completion_tokens": 1163,
+      "total_tokens": 1422,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 259
+    },
+    "system_fingerprint": ""
+  }
+}

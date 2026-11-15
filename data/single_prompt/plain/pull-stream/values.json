@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "values",
+  "tp_access_path": "pull-stream.values",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.values` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction values (array, onAbort) {\n  if(!array)\n    return function (abort, cb) {\n      if(abort) return abortCb(cb, abort, onAbort)\n      return cb(true)\n    }\n  if(!Array.isArray(array))\n    array = Object.keys(array).map(function (k) {\n      return array[k]\n    })\n  var i = 0\n  return function (abort, cb) {\n    if(abort)\n      return abortCb(cb, abort, onAbort)\n    if(i >= array.length)\n      cb(true)\n    else\n      cb(null, array[i++])\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 217,
+    "completion_tokens": 757,
+    "total_tokens": 974,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 217
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:34:49+00:00",
+  "response": {
+    "id": "01a1922b363ebc1ed5a45de3e57b4643",
+    "object": "chat.completion",
+    "created": 1793453668,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.values` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.values', function() {\n  it('should handle empty array input', function(done) {\n    const source = pull_stream.values([]);\n    source(null, function(end, data) {\n      assert.strictEqual(end, true);\n      assert.strictEqual(data, undefined);\n      done();\n    });\n  });\n\n  it('should handle null input', function(done) {\n    const source = pull_stream.values(null);\n    source(null, function(end, data) {\n      assert.strictEqual(end, true);\n      assert.strictEqual(data, undefined);\n      done();\n    });\n  });\n\n  it('should handle undefined input', function(done) {\n    const source = pull_stream.values();\n    source(null, function(end, data) {\n      assert.strictEqual(end, true);\n      assert.strictEqual(data, undefined);\n      done();\n    });\n  });\n\n  it('should iterate through array values', function(done) {\n    const testArray = [1, 2, 3];\n    const source = pull_stream.values(testArray);\n    let index = 0;\n\n    function next() {\n      source(null, function(end, data) {\n        if (end) {\n          assert.strictEqual(index, testArray.length);\n          done();\n        } else {\n          assert.strictEqual(data, testArray[index]);\n          index++;\n          next();\n        }\n      });\n    }\n\n    next();\n  });\n\n  it('should convert object to array of values', function(done) {\n    const testObject = {a: 1, b: 2, c: 3};\n    const source = pull_stream.values(testObject);\n    const expectedValues = Object.values(testObject);\n    let index = 0;\n\n    function next() {\n      source(null, function(end, data) {\n        if (end) {\n          assert.strictEqual(index, expectedValues.length);\n          done();\n        } else {\n          assert.strictEqual(data, expectedValues[index]);\n          index++;\n          next();\n        }\n      });\n    }\n\n    next();\n  });\n\n  it('should handle abort signal', function(done) {\n    const testArray = [1, 2, 3];\n    const source = pull_stream.values(testArray);\n    const abortError = new Error('Aborted');\n\n    source(abortError, function(end, data) {\n      assert.strictEqual(end, abortError);\n      assert.strictEqual(data, undefined);\n      done();\n    });\n  });\n\n  it('should call onAbort callback when aborted', function(done) {\n    const testArray = [1, 2, 3];\n    let abortCalled = false;\n    const abortError = new Error('Aborted');\n\n    const source = pull_stream.values(testArray, function(err) {\n      abortCalled = true;\n      assert.strictEqual(err, abortError);\n    });\n\n    source(abortError, function() {\n      assert(abortCalled);\n      done();\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. Empty array input\n2. Null input\n3. Undefined input\n4. Proper iteration through array values\n5. Conversion of objects to arrays of values\n6. Handling of abort signals\n7. The onAbort callback functionality\n\nEach test follows the Mocha structure with descriptive names and uses Node's assert module to verify the expected behavior. The tests for iteration use recursive calls to properly handle the asynchronous nature of pull-stream sources."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 217,
+      "completion_tokens": 757,
+      "total_tokens": 974,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 217
+    },
+    "system_fingerprint": ""
+  }
+}

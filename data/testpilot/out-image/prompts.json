@@ -1,0 +1,175 @@
+{
+  "metaData": {
+    "packageName": "image-downloader",
+    "useDocSnippets": true,
+    "useCodeSnippets": false,
+    "numSnippets": "all",
+    "snippetLength": 20,
+    "numCompletions": 5
+  },
+  "prompts": [
+    {
+      "id": 0,
+      "file": "prompt_0.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet image_downloader = require('image-downloader');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('image-downloader.image()', function() {\n    // Increase timeout for file download operations\n    this.timeout(5000);\n\n    it('should successfully download an image from URL and save to specified destination', function(done) {\n        const testUrl = 'https://example.com/image.jpg'; // Replace with a valid test image URL\n        const destPath = path.join(__dirname, 'test-download.jpg');\n        \n        // Clean up test file if it already exists\n        if (fs.existsSync(destPath)) {\n            fs.unlinkSync(destPath);\n        }\n\n        image_downloader.image({\n            url: testUrl,\n            dest: destPath,\n            extractFilename: true\n        })\n        .then(({ filename }) => {\n            try {\n                // Verify the file was downloaded\n                assert.strictEqual(fs.existsSync(filename), true);\n                assert.strictEqual(path.basename(filename), 'test-download.jpg');\n                \n                // Clean up\n                fs.unlinkSync(filename);\n                done();\n            } catch (err) {\n                done(err);\n            }\n        })\n        .catch(err => {\n            done(err);\n        });\n    });\n});"
+      ],
+      "tests": [
+        "test_0.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 1,
+      "file": "prompt_1.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet image_downloader = require('image-downloader');\nlet path = require('path');\nlet fs = require('fs');\n\ndescribe('image-downloader.image()', function() {\n    // Increase timeout for file operations\n    this.timeout(5000);\n\n    it('should handle image download with all valid parameters', function(done) {\n        const testUrl = 'https://example.com/image.jpg';\n        const testDest = './test-downloads';\n        \n        // Ensure test directory exists\n        if (!fs.existsSync(testDest)) {\n            fs.mkdirSync(testDest);\n        }\n\n        image_downloader.image({\n            url: testUrl,\n            dest: testDest,\n            extractFilename: true\n        })\n        .then(({ filename }) => {\n            // Verify the expected behavior\n            assert.ok(filename.includes('image.jpg'), 'Filename should include the image name');\n            assert.ok(path.isAbsolute(filename), 'Destination path should be absolute');\n            \n            // Clean up\n            if (fs.existsSync(filename)) {\n                fs.unlinkSync(filename);\n            }\n            done();\n        })\n        .catch(done); // Pass any errors to done\n    });\n});"
+      ],
+      "tests": [
+        "test_1.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 5,
+          "test": 5,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "file": "prompt_2.js",
+      "temperature": 0.7,
+      "completions": [
+        "const assert = require('assert');\nconst imageDownloader = require('image-downloader');\nconst path = require('path');\nconst fs = require('fs');\nconst { URL } = require('url');\n\ndescribe('image-downloader.image()', function() {\n    // Increase timeout for file operations\n    this.timeout(5000);\n\n    it('should download image with valid parameters and extract filename', function(done) {\n        // Setup test directory\n        const testDir = path.join(__dirname, 'test-downloads');\n        if (!fs.existsSync(testDir)) {\n            fs.mkdirSync(testDir);\n        }\n\n        // Test parameters\n        const testUrl = 'https://example.com/test-image.jpg';\n        const options = {\n            url: testUrl,\n            dest: testDir,\n            extractFilename: true\n        };\n\n        imageDownloader.image(options)\n            .then(({ filename }) => {\n                try {\n                    // Verify results\n                    assert.strictEqual(typeof filename, 'string', 'Should return filename string');\n                    assert.ok(filename.includes('test-image.jpg'), 'Filename should include original image name');\n                    assert.ok(path.isAbsolute(filename), 'Destination path should be absolute');\n                    \n                    // Cleanup\n                    if (fs.existsSync(filename)) {\n                        fs.unlinkSync(filename);\n                    }\n                    if (fs.existsSync(testDir)) {\n                        fs.rmdirSync(testDir);\n                    }\n                    \n                    done();\n                } catch (assertError) {\n                    done(assertError);\n                }\n            })\n            .catch(done);\n    });\n});"
+      ],
+      "tests": [
+        "test_2.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 1,
+          "test": 1,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "file": "prompt_3.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet image_downloader = require('image-downloader');\nlet path = require('path');\nlet fs = require('fs');\nlet tempDir = require('temp-dir');\n\ndescribe('image-downloader.image', function() {\n  it('should download an image with proper options and handle different cases', function(done) {\n    // Create a temporary directory for testing\n    const testDir = path.join(tempDir, 'image-downloader-test');\n    if (!fs.existsSync(testDir)) {\n      fs.mkdirSync(testDir);\n    }\n\n    // Test cases to verify\n    const testCases = [\n      {\n        description: 'should download with automatic filename extraction',\n        options: {\n          url: 'http://example.com/test.jpg',\n          dest: testDir\n        },\n        expected: path.join(testDir, 'test.jpg')\n      },\n      {\n        description: 'should download with explicit filename',\n        options: {\n          url: 'http://example.com/test.jpg',\n          dest: path.join(testDir, 'custom.jpg')\n        },\n        expected: path.join(testDir, 'custom.jpg')\n      },\n      {\n        description: 'should download without filename extraction',\n        options: {\n          url: 'http://example.com/test.jpg',\n          dest: path.join(testDir, 'custom'),\n          extractFilename: false\n        },\n        expected: path.join(testDir, 'custom')\n      }\n    ];\n\n    // Run all test cases in sequence\n    const runTests = testCases.reduce((promise, testCase) => {\n      return promise.then(() => {\n        return image_downloader.image(testCase.options)\n          .then(({ filename }) => {\n            assert.strictEqual(filename, testCase.expected, testCase.description);\n          })\n          .catch(err => {\n            // Skip actual downloads in test (would require mock HTTP server)\n            if (err.message.includes('getaddrinfo ENOTFOUND')) {\n              return; // Expected error for test purposes\n            }\n            throw err;\n          });\n      });\n    }, Promise.resolve());\n\n    // Verify required options\n    Promise.all([\n      image_downloader.image({ dest: 'somepath' }).then(\n        () => { throw new Error('Should reject when url is missing'); },\n        err => assert.ok(err.message.includes('options.url is required'))\n      ),\n      image_downloader.image({ url: 'http://example.com' }).then(\n        () => { throw new Error('Should reject when dest is missing'); },\n        err => assert.ok(err.message.includes('options.dest is required'))\n      ),\n      runTests\n    ])\n    .then(() => done())\n    .catch(done);\n  });\n});"
+      ],
+      "tests": [
+        "test_3.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 2,
+          "test": 2,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 1,
+          "test": 1,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 6,
+          "test": 6,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 7,
+          "test": 7,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "file": "prompt_4.js",
+      "temperature": 0.7,
+      "completions": [
+        "const assert = require('assert');\nconst imageDownloader = require('image-downloader');\nconst path = require('path');\nconst fs = require('fs');\nconst tempDir = require('temp-dir');\n\ndescribe('image-downloader.image', function() {\n  it('should handle different download scenarios and validate required options', function(done) {\n    // Create a temporary directory for testing\n    const testDir = path.join(tempDir, 'image-downloader-test');\n    if (!fs.existsSync(testDir)) {\n      fs.mkdirSync(testDir);\n    }\n\n    // Test valid download scenarios (mocked since we can't actually download in tests)\n    const testValidOptions = [\n      {\n        description: 'should handle URL with automatic filename extraction',\n        options: {\n          url: 'http://example.com/image.jpg',\n          dest: testDir\n        },\n        expected: path.join(testDir, 'image.jpg')\n      },\n      {\n        description: 'should handle explicit destination filename',\n        options: {\n          url: 'http://example.com/image.jpg',\n          dest: path.join(testDir, 'custom.jpg')\n        },\n        expected: path.join(testDir, 'custom.jpg')\n      },\n      {\n        description: 'should handle extractFilename: false',\n        options: {\n          url: 'http://example.com/image.jpg',\n          dest: path.join(testDir, 'custom'),\n          extractFilename: false\n        },\n        expected: path.join(testDir, 'custom')\n      }\n    ];\n\n    // Test invalid scenarios\n    const testInvalidOptions = [\n      {\n        description: 'should reject when URL is missing',\n        options: { dest: testDir },\n        expectedError: 'options.url is required'\n      },\n      {\n        description: 'should reject when dest is missing',\n        options: { url: 'http://example.com/image.jpg' },\n        expectedError: 'options.dest is required'\n      }\n    ];\n\n    // Run all tests sequentially\n    const runTests = async () => {\n      // Test valid cases\n      for (const test of testValidOptions) {\n        try {\n          await imageDownloader.image(test.options)\n            .then(({ filename }) => {\n              assert.strictEqual(filename, test.expected, test.description);\n            })\n            .catch(err => {\n              // Skip actual network errors in test environment\n              if (!err.message.includes('ENOTFOUND') && !err.message.includes('ECONNREFUSED')) {\n                throw err;\n              }\n            });\n        } catch (err) {\n          throw new Error(`${test.description} failed: ${err.message}`);\n        }\n      }\n\n      // Test invalid cases\n      for (const test of testInvalidOptions) {\n        try {\n          await imageDownloader.image(test.options)\n            .then(() => {\n              throw new Error('Should have rejected');\n            })\n            .catch(err => {\n              assert.ok(\n                err.message.includes(test.expectedError),\n                `${test.description} failed. Expected \"${test.expectedError}\" but got \"${err.message}\"`\n              );\n            });\n        } catch (err) {\n          throw new Error(`${test.description} failed: ${err.message}`);\n        }\n      }\n    };\n\n    runTests()\n      .then(() => done())\n      .catch(done);\n  });\n});"
+      ],
+      "tests": [
+        "test_4.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 3,
+          "test": 3,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "file": "prompt_5.js",
+      "temperature": 0.7,
+      "completions": [
+        "const assert = require('assert');\nconst imageDownloader = require('image-downloader');\nconst fs = require('fs');\nconst path = require('path');\n\ndescribe('image-downloader.image()', function() {\n    // Increase timeout for file download operations\n    this.timeout(5000);\n\n    it('should download an image from URL and save to specified destination', function(done) {\n        // Using a small test image from placeholder service\n        const testUrl = 'https://via.placeholder.com/150';\n        const destPath = path.join(__dirname, 'test-download.jpg');\n        \n        // Clean up test file if it already exists\n        if (fs.existsSync(destPath)) {\n            fs.unlinkSync(destPath);\n        }\n\n        imageDownloader.image({\n            url: testUrl,\n            dest: destPath,\n            extractFilename: true\n        })\n        .then(({ filename }) => {\n            try {\n                // Verify the file was downloaded\n                assert.strictEqual(fs.existsSync(filename), true);\n                assert.strictEqual(path.basename(filename), 'test-download.jpg');\n                \n                // Verify it's actually an image file\n                const stats = fs.statSync(filename);\n                assert(stats.size > 0, 'Downloaded file should have content');\n                \n                // Clean up\n                fs.unlinkSync(filename);\n                done();\n            } catch (err) {\n                // Clean up if assertion fails\n                if (fs.existsSync(destPath)) {\n                    fs.unlinkSync(destPath);\n                }\n                done(err);\n            }\n        })\n        .catch(err => {\n            // Clean up if download fails\n            if (fs.existsSync(destPath)) {\n                fs.unlinkSync(destPath);\n            }\n            done(err);\n        });\n    });\n});"
+      ],
+      "tests": [
+        "test_5.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "file": "prompt_6.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet imageDownloader = require('image-downloader');\nlet fs = require('fs');\nlet path = require('path');\nlet tempDir = path.join(__dirname, 'temp_test_downloads');\n\ndescribe('image-downloader.image()', function() {\n  // Create temp directory before tests\n  before(function() {\n    if (!fs.existsSync(tempDir)) {\n      fs.mkdirSync(tempDir);\n    }\n  });\n\n  // Clean up temp directory after tests\n  after(function() {\n    if (fs.existsSync(tempDir)) {\n      fs.readdirSync(tempDir).forEach(file => {\n        fs.unlinkSync(path.join(tempDir, file));\n      });\n      fs.rmdirSync(tempDir);\n    }\n  });\n\n  it('should download an image file with automatic filename extraction', function(done) {\n    const testUrl = 'https://via.placeholder.com/150';\n    const options = {\n      url: testUrl,\n      dest: tempDir\n    };\n\n    imageDownloader.image(options)\n      .then(({ filename }) => {\n        assert.ok(fs.existsSync(filename), 'File should exist');\n        assert.ok(filename.startsWith(tempDir), 'File should be in temp directory');\n        assert.ok(/150\\.(jpg|png|gif)$/i.test(filename), 'Filename should be extracted from URL');\n        done();\n      })\n      .catch(err => {\n        done(err);\n      });\n  });\n\n  it('should download an image file with specific destination filename', function(done) {\n    const testUrl = 'https://via.placeholder.com/300';\n    const destFile = path.join(tempDir, 'specific_name.jpg');\n    const options = {\n      url: testUrl,\n      dest: destFile\n    };\n\n    imageDownloader.image(options)\n      .then(({ filename }) => {\n        assert.strictEqual(filename, destFile, 'Filename should match specified destination');\n        assert.ok(fs.existsSync(destFile), 'File should exist at specified path');\n        done();\n      })\n      .catch(err => {\n        done(err);\n      });\n  });\n\n  it('should download an image file without filename extraction when extractFilename=false', function(done) {\n    const testUrl = 'https://via.placeholder.com/200';\n    const destPath = path.join(tempDir, 'no_extraction');\n    const options = {\n      url: testUrl,\n      dest: destPath,\n      extractFilename: false\n    };\n\n    imageDownloader.image(options)\n      .then(({ filename }) => {\n        assert.strictEqual(filename, destPath, 'Filename should not have extension added');\n        assert.ok(fs.existsSync(destPath), 'File should exist without extension');\n        done();\n      })\n      .catch(err => {\n        done(err);\n      });\n  });\n});"
+      ],
+      "tests": [
+        "test_6.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 5,
+          "test": 5,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "file": "prompt_7.js",
+      "temperature": 0.7,
+      "completions": [
+        "const assert = require('assert');\nconst imageDownloader = require('image-downloader');\nconst fs = require('fs');\nconst path = require('path');\n\n// Create a temporary directory for testing\nconst tempDir = path.join(__dirname, 'temp_test_downloads');\n\ndescribe('image-downloader.image()', function() {\n  // Setup temp directory before tests\n  before(function() {\n    if (!fs.existsSync(tempDir)) {\n      fs.mkdirSync(tempDir);\n    }\n  });\n\n  // Cleanup temp directory after tests\n  after(function() {\n    if (fs.existsSync(tempDir)) {\n      fs.readdirSync(tempDir).forEach(file => {\n        fs.unlinkSync(path.join(tempDir, file));\n      });\n      fs.rmdirSync(tempDir);\n    }\n  });\n\n  it('should successfully download an image with various options', function(done) {\n    const testUrl1 = 'https://via.placeholder.com/150';\n    const testUrl2 = 'https://via.placeholder.com/300';\n    const testUrl3 = 'https://via.placeholder.com/200';\n\n    // Test with automatic filename extraction\n    const options1 = {\n      url: testUrl1,\n      dest: tempDir\n    };\n\n    // Test with specific filename\n    const destFile = path.join(tempDir, 'specific_name.jpg');\n    const options2 = {\n      url: testUrl2,\n      dest: destFile\n    };\n\n    // Test without filename extraction\n    const destPath = path.join(tempDir, 'no_extraction');\n    const options3 = {\n      url: testUrl3,\n      dest: destPath,\n      extractFilename: false\n    };\n\n    // Execute all tests in sequence\n    imageDownloader.image(options1)\n      .then(({ filename: filename1 }) => {\n        assert.ok(fs.existsSync(filename1), 'File 1 should exist');\n        assert.ok(filename1.startsWith(tempDir), 'File 1 should be in temp directory');\n        assert.ok(/150\\.(jpg|png|gif)$/i.test(filename1), 'Filename 1 should be extracted from URL');\n\n        return imageDownloader.image(options2);\n      })\n      .then(({ filename: filename2 }) => {\n        assert.strictEqual(filename2, destFile, 'Filename 2 should match specified destination');\n        assert.ok(fs.existsSync(destFile), 'File 2 should exist at specified path');\n\n        return imageDownloader.image(options3);\n      })\n      .then(({ filename: filename3 }) => {\n        assert.strictEqual(filename3, destPath, 'Filename 3 should not have extension added');\n        assert.ok(fs.existsSync(destPath), 'File 3 should exist without extension');\n        done();\n      })\n      .catch(err => {\n        done(err);\n      });\n  });\n});"
+      ],
+      "tests": [
+        "test_7.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 6,
+          "test": 6,
+          "refiner": "RetryWithError"
+        }
+      ]
+    }
+  ]
+}

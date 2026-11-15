@@ -1,0 +1,797 @@
+{
+  "metaData": {
+    "packageName": "plural",
+    "useDocSnippets": true,
+    "useCodeSnippets": false,
+    "numSnippets": "all",
+    "snippetLength": 20,
+    "numCompletions": 5
+  },
+  "nrUniqueSnippets": 3,
+  "stats": {
+    "nrTests": 25,
+    "nrPasses": 6,
+    "nrFailures": 19,
+    "nrPending": 0,
+    "nrOther": 0,
+    "apiExplorationTime": 10.657242999999937,
+    "docCommentExtractionTime": 37.21209200000004,
+    "snippetExtractionTime": 31.80039899999997,
+    "codexQueryTime": 370697.6460719999,
+    "totalTime": 423243.08677199995
+  },
+  "tests": [
+    {
+      "testName": "test_0.js",
+      "api": "plural",
+      "testFile": "test_0.js",
+      "promptIds": [
+        0
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'childs'\n- 'children'\n        ^\n\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_0.js:13:16)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'childs'\n- 'children'\n        ^\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "childs",
+        "expected": "children",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 2036.9855790000001
+    },
+    {
+      "testName": "test_1.js",
+      "api": "plural",
+      "testFile": "test_1.js",
+      "promptIds": [
+        1
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'childs'\n- 'children'\n        ^\n\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_1.js:14:12)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'childs'\n- 'children'\n        ^\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "childs",
+        "expected": "children",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1308.549592000003
+    },
+    {
+      "testName": "test_2.js",
+      "api": "plural",
+      "testFile": "test_2.js",
+      "promptIds": [
+        2
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'childs'\n- 'children'\n        ^\n\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_2.js:14:12)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'childs'\n- 'children'\n        ^\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "childs",
+        "expected": "children",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1179.0247579999996
+    },
+    {
+      "testName": "test_3.js",
+      "api": "plural",
+      "testFile": "test_3.js",
+      "promptIds": [
+        3
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'childs'\n- 'children'\n        ^\n\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_3.js:17:12)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'childs'\n- 'children'\n        ^\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "childs",
+        "expected": "children",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1156.4568530000106
+    },
+    {
+      "testName": "test_4.js",
+      "api": "plural",
+      "testFile": "test_4.js",
+      "promptIds": [
+        4
+      ],
+      "status": "PASSED",
+      "err": {},
+      "coveredStatements": [
+        "index.js@3:12-3:14",
+        "index.js@6:2-6:57",
+        "index.js@10:2-10:32",
+        "index.js@11:2-11:15",
+        "index.js@16:0-16:85",
+        "index.js@19:0-19:54",
+        "index.js@22:0-22:105",
+        "index.js@23:0-23:83",
+        "index.js@24:0-24:86",
+        "index.js@27:0-27:55",
+        "index.js@28:0-28:57",
+        "index.js@32:0-37:2",
+        "index.js@39:0-39:32",
+        "index.js@40:0-40:32",
+        "index.js@41:0-41:24",
+        "index.js@42:0-42:26",
+        "index.js@43:0-43:22",
+        "index.js@44:0-44:25",
+        "index.js@45:0-45:24",
+        "index.js@46:0-46:27",
+        "index.js@47:0-47:29",
+        "index.js@49:0-49:68",
+        "index.js@52:0-52:85",
+        "index.js@55:12-55:61",
+        "index.js@56:14-56:53",
+        "index.js@57:12-57:70",
+        "index.js@58:16-58:75",
+        "index.js@59:11-62:1",
+        "index.js@63:0-63:127",
+        "index.js@67:0-67:42",
+        "index.js@70:0-70:134",
+        "index.js@76:2-90:3",
+        "index.js@77:4-87:5",
+        "index.js@78:6-78:21",
+        "index.js@80:6-82:7",
+        "index.js@81:8-81:78",
+        "index.js@83:6-85:7",
+        "index.js@89:4-89:21",
+        "index.js@91:2-91:13",
+        "index.js@94:0-94:23",
+        "index.js@96:0-96:32",
+        "index.js@98:0-100:1",
+        "index.js@102:0-111:1",
+        "index.js@103:2-110:3",
+        "index.js@104:4-106:5",
+        "index.js@105:6-105:30",
+        "index.js@113:0-113:58"
+      ],
+      "duration": 1282.2044749999914
+    },
+    {
+      "testName": "test_5.js",
+      "api": "plural",
+      "testFile": "test_5.js",
+      "promptIds": [
+        5
+      ],
+      "status": "PASSED",
+      "err": {},
+      "coveredStatements": [
+        "index.js@3:12-3:14",
+        "index.js@6:2-6:57",
+        "index.js@10:2-10:32",
+        "index.js@11:2-11:15",
+        "index.js@16:0-16:85",
+        "index.js@16:42-16:82",
+        "index.js@19:0-19:54",
+        "index.js@19:36-19:51",
+        "index.js@22:0-22:105",
+        "index.js@23:0-23:83",
+        "index.js@24:0-24:86",
+        "index.js@27:0-27:55",
+        "index.js@28:0-28:57",
+        "index.js@32:0-37:2",
+        "index.js@39:0-39:32",
+        "index.js@40:0-40:32",
+        "index.js@41:0-41:24",
+        "index.js@42:0-42:26",
+        "index.js@43:0-43:22",
+        "index.js@44:0-44:25",
+        "index.js@45:0-45:24",
+        "index.js@46:0-46:27",
+        "index.js@47:0-47:29",
+        "index.js@49:0-49:68",
+        "index.js@52:0-52:85",
+        "index.js@55:12-55:61",
+        "index.js@56:14-56:53",
+        "index.js@57:12-57:70",
+        "index.js@58:16-58:75",
+        "index.js@59:11-62:1",
+        "index.js@63:0-63:127",
+        "index.js@67:0-67:42",
+        "index.js@70:0-70:134",
+        "index.js@76:2-90:3",
+        "index.js@77:4-87:5",
+        "index.js@78:6-78:21",
+        "index.js@80:6-82:7",
+        "index.js@81:8-81:78",
+        "index.js@83:6-85:7",
+        "index.js@89:4-89:21",
+        "index.js@91:2-91:13",
+        "index.js@94:0-94:23",
+        "index.js@96:0-96:32",
+        "index.js@98:0-100:1",
+        "index.js@102:0-111:1",
+        "index.js@113:0-113:58"
+      ],
+      "duration": 1094.5223419999966
+    },
+    {
+      "testName": "test_6.js",
+      "api": "plural",
+      "testFile": "test_6.js",
+      "promptIds": [
+        6
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n's' !== ''\n\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_6.js:23:16)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n\n's' !== ''\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "s",
+        "expected": "",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1233.7613879999844
+    },
+    {
+      "testName": "test_7.js",
+      "api": "plural",
+      "testFile": "test_7.js",
+      "promptIds": [
+        7
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n's' !== ''\n\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_7.js:23:16)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n\n's' !== ''\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "s",
+        "expected": "",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1405.099264999997
+    },
+    {
+      "testName": "test_8.js",
+      "api": "plural.addRule",
+      "testFile": "test_8.js",
+      "promptIds": [
+        8
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Should pluralize \"ox\" to \"oxen\"\n\n'$1en' !== 'oxen'\n\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_8.js:11:16)\n    at callFnAsync (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:394:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:338:7)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Should pluralize \"ox\" to \"oxen\"\n\n'$1en' !== 'oxen'\n",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "$1en",
+        "expected": "oxen",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1286.2427029999963
+    },
+    {
+      "testName": "test_9.js",
+      "api": "plural.addRule",
+      "testFile": "test_9.js",
+      "promptIds": [
+        9
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "TypeError: Cannot read properties of undefined (reading 'length')\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_9.js:8:45)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Cannot read properties of undefined (reading 'length')"
+      },
+      "coveredStatements": [],
+      "duration": 1302.660223999992
+    },
+    {
+      "testName": "test_10.js",
+      "api": "plural.addRule",
+      "testFile": "test_10.js",
+      "promptIds": [
+        10
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "TypeError: Cannot read properties of undefined (reading '0')\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_10.js:19:39)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Cannot read properties of undefined (reading '0')"
+      },
+      "coveredStatements": [],
+      "duration": 1268.150290999998
+    },
+    {
+      "testName": "test_11.js",
+      "api": "plural.addRule",
+      "testFile": "test_11.js",
+      "promptIds": [
+        11
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_11.js:18:12)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n\n0 !== 1\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "0",
+        "expected": "1",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1058.3365440000198
+    },
+    {
+      "testName": "test_12.js",
+      "api": "plural.addRule",
+      "testFile": "test_12.js",
+      "promptIds": [
+        12
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "TypeError: Cannot read properties of undefined (reading 'slice')\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_12.js:8:40)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Cannot read properties of undefined (reading 'slice')"
+      },
+      "coveredStatements": [],
+      "duration": 1148.8546819999756
+    },
+    {
+      "testName": "test_13.js",
+      "api": "plural.addRule",
+      "testFile": "test_13.js",
+      "promptIds": [
+        13
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Should pluralize \"ox\" to \"oxen\"\n\n'$1en' !== 'oxen'\n\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_13.js:11:16)\n    at callFnAsync (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:394:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:338:7)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Should pluralize \"ox\" to \"oxen\"\n\n'$1en' !== 'oxen'\n",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "$1en",
+        "expected": "oxen",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1326.8231799999776
+    },
+    {
+      "testName": "test_14.js",
+      "api": "plural.addRule",
+      "testFile": "test_14.js",
+      "promptIds": [
+        14
+      ],
+      "status": "PASSED",
+      "err": {},
+      "coveredStatements": [
+        "index.js@3:12-3:14",
+        "index.js@6:2-6:57",
+        "index.js@10:2-10:32",
+        "index.js@11:2-11:15",
+        "index.js@16:0-16:85",
+        "index.js@19:0-19:54",
+        "index.js@22:0-22:105",
+        "index.js@23:0-23:83",
+        "index.js@24:0-24:86",
+        "index.js@27:0-27:55",
+        "index.js@28:0-28:57",
+        "index.js@32:0-37:2",
+        "index.js@39:0-39:32",
+        "index.js@40:0-40:32",
+        "index.js@41:0-41:24",
+        "index.js@42:0-42:26",
+        "index.js@43:0-43:22",
+        "index.js@44:0-44:25",
+        "index.js@45:0-45:24",
+        "index.js@46:0-46:27",
+        "index.js@47:0-47:29",
+        "index.js@49:0-49:68",
+        "index.js@52:0-52:85",
+        "index.js@55:12-55:61",
+        "index.js@56:14-56:53",
+        "index.js@57:12-57:70",
+        "index.js@58:16-58:75",
+        "index.js@59:11-62:1",
+        "index.js@63:0-63:127",
+        "index.js@67:0-67:42",
+        "index.js@70:0-70:134",
+        "index.js@76:2-90:3",
+        "index.js@77:4-87:5",
+        "index.js@78:6-78:21",
+        "index.js@80:6-82:7",
+        "index.js@81:8-81:78",
+        "index.js@83:6-85:7",
+        "index.js@89:4-89:21",
+        "index.js@94:0-94:23",
+        "index.js@96:0-96:32",
+        "index.js@98:0-100:1",
+        "index.js@102:0-111:1",
+        "index.js@113:0-113:58"
+      ],
+      "duration": 1129.8766370000085
+    },
+    {
+      "testName": "test_15.js",
+      "api": "plural.unmonkeyPatch",
+      "testFile": "test_15.js",
+      "promptIds": [
+        15
+      ],
+      "status": "FAILED",
+      "err": {
+        "message": "\nError: Cannot find module 'jsonfile'\nRequire stack:\n- /path/to/test/test_15.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1369:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1179:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at Module.require (node:internal/modules/cjs/loader:1449:12)\n    at require (node:internal/modules/helpers:135:16)\n    at Object.<anonymous> (/path/to/test/test_15.js:3:16)\n    at Module._compile (node:internal/modules/cjs/loader:1692:14)\n    at Module.replacementCompile (/UT/baseline/testpilot/node_modules/append-transform/index.js:60:13)\n    at node:internal/modules/cjs/loader:1824:10\n    at Object.<anonymous> (/UT/baseline/testpilot/node_modules/append-transform/index.js:64:4)\n    at Module.load (node:internal/modules/cjs/loader:1427:32)\n    at Module._load (node:internal/modules/cjs/loader:1250:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at cjsLoader (node:internal/modules/esm/translators:316:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:208:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:370:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async formattedImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:7:14)\n    at async exports.requireOrImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:38:28)\n    at async exports.loadFilesAsync (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:91:20)\n    at async singleRun (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run-helpers.js:125:3)\n    at async exports.handler (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run.js:370:5)\n"
+      },
+      "coveredStatements": [],
+      "duration": 1152.8908819999779
+    },
+    {
+      "testName": "test_16.js",
+      "api": "plural.unmonkeyPatch",
+      "testFile": "test_16.js",
+      "promptIds": [
+        16
+      ],
+      "status": "FAILED",
+      "err": {
+        "message": "\nError: Cannot find module 'jsonfile'\nRequire stack:\n- /path/to/test/test_16.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1369:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1179:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at Module.require (node:internal/modules/cjs/loader:1449:12)\n    at require (node:internal/modules/helpers:135:16)\n    at Object.<anonymous> (/path/to/test/test_16.js:3:16)\n    at Module._compile (node:internal/modules/cjs/loader:1692:14)\n    at Module.replacementCompile (/UT/baseline/testpilot/node_modules/append-transform/index.js:60:13)\n    at node:internal/modules/cjs/loader:1824:10\n    at Object.<anonymous> (/UT/baseline/testpilot/node_modules/append-transform/index.js:64:4)\n    at Module.load (node:internal/modules/cjs/loader:1427:32)\n    at Module._load (node:internal/modules/cjs/loader:1250:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at cjsLoader (node:internal/modules/esm/translators:316:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:208:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:370:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async formattedImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:7:14)\n    at async exports.requireOrImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:38:28)\n    at async exports.loadFilesAsync (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:91:20)\n    at async singleRun (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run-helpers.js:125:3)\n    at async exports.handler (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run.js:370:5)\n"
+      },
+      "coveredStatements": [],
+      "duration": 1241.1517009999952
+    },
+    {
+      "testName": "test_17.js",
+      "api": "plural.unmonkeyPatch",
+      "testFile": "test_17.js",
+      "promptIds": [
+        17
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ null\n- undefined\n\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_17.js:19:12)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ null\n- undefined\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": null,
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1245.0654750000103
+    },
+    {
+      "testName": "test_18.js",
+      "api": "plural.unmonkeyPatch",
+      "testFile": "test_18.js",
+      "promptIds": [
+        18
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'object'\n- 'undefined'\n\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_18.js:22:14)\n    at callFnAsync (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:394:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:338:7)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'object'\n- 'undefined'\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "object",
+        "expected": "undefined",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1272.8310509999865
+    },
+    {
+      "testName": "test_19.js",
+      "api": "plural.monkeyPatch",
+      "testFile": "test_19.js",
+      "promptIds": [
+        19
+      ],
+      "status": "FAILED",
+      "err": {
+        "message": "\nError: Cannot find module 'jsonfile'\nRequire stack:\n- /path/to/test/test_19.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1369:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1179:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at Module.require (node:internal/modules/cjs/loader:1449:12)\n    at require (node:internal/modules/helpers:135:16)\n    at Object.<anonymous> (/path/to/test/test_19.js:3:16)\n    at Module._compile (node:internal/modules/cjs/loader:1692:14)\n    at Module.replacementCompile (/UT/baseline/testpilot/node_modules/append-transform/index.js:60:13)\n    at node:internal/modules/cjs/loader:1824:10\n    at Object.<anonymous> (/UT/baseline/testpilot/node_modules/append-transform/index.js:64:4)\n    at Module.load (node:internal/modules/cjs/loader:1427:32)\n    at Module._load (node:internal/modules/cjs/loader:1250:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at cjsLoader (node:internal/modules/esm/translators:316:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:208:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:370:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async formattedImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:7:14)\n    at async exports.requireOrImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:38:28)\n    at async exports.loadFilesAsync (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:91:20)\n    at async singleRun (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run-helpers.js:125:3)\n    at async exports.handler (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run.js:370:5)\n"
+      },
+      "coveredStatements": [],
+      "duration": 1157.7226089999895
+    },
+    {
+      "testName": "test_20.js",
+      "api": "plural.monkeyPatch",
+      "testFile": "test_20.js",
+      "promptIds": [
+        20
+      ],
+      "status": "PASSED",
+      "err": {},
+      "coveredStatements": [
+        "index.js@3:12-3:14",
+        "index.js@6:2-6:57",
+        "index.js@10:2-10:32",
+        "index.js@11:2-11:15",
+        "index.js@16:0-16:85",
+        "index.js@19:0-19:54",
+        "index.js@22:0-22:105",
+        "index.js@23:0-23:83",
+        "index.js@24:0-24:86",
+        "index.js@27:0-27:55",
+        "index.js@28:0-28:57",
+        "index.js@32:0-37:2",
+        "index.js@39:0-39:32",
+        "index.js@40:0-40:32",
+        "index.js@41:0-41:24",
+        "index.js@42:0-42:26",
+        "index.js@43:0-43:22",
+        "index.js@44:0-44:25",
+        "index.js@45:0-45:24",
+        "index.js@46:0-46:27",
+        "index.js@47:0-47:29",
+        "index.js@49:0-49:68",
+        "index.js@52:0-52:85",
+        "index.js@55:12-55:61",
+        "index.js@56:14-56:53",
+        "index.js@57:12-57:70",
+        "index.js@58:16-58:75",
+        "index.js@59:11-62:1",
+        "index.js@63:0-63:127",
+        "index.js@67:0-67:42",
+        "index.js@70:0-70:134",
+        "index.js@76:2-90:3",
+        "index.js@77:4-87:5",
+        "index.js@78:6-78:21",
+        "index.js@80:6-82:7",
+        "index.js@83:6-85:7",
+        "index.js@89:4-89:21",
+        "index.js@94:0-94:23",
+        "index.js@96:0-96:32",
+        "index.js@98:0-100:1",
+        "index.js@102:0-111:1",
+        "index.js@103:2-110:3",
+        "index.js@104:4-106:5",
+        "index.js@105:6-105:30",
+        "index.js@113:0-113:58"
+      ],
+      "duration": 1301.8168029999943
+    },
+    {
+      "testName": "test_21.js",
+      "api": "plural.monkeyPatch",
+      "testFile": "test_21.js",
+      "promptIds": [
+        21
+      ],
+      "status": "PASSED",
+      "err": {},
+      "coveredStatements": [
+        "index.js@3:12-3:14",
+        "index.js@6:2-6:57",
+        "index.js@10:2-10:32",
+        "index.js@11:2-11:15",
+        "index.js@16:0-16:85",
+        "index.js@19:0-19:54",
+        "index.js@22:0-22:105",
+        "index.js@23:0-23:83",
+        "index.js@24:0-24:86",
+        "index.js@27:0-27:55",
+        "index.js@28:0-28:57",
+        "index.js@32:0-37:2",
+        "index.js@39:0-39:32",
+        "index.js@40:0-40:32",
+        "index.js@41:0-41:24",
+        "index.js@42:0-42:26",
+        "index.js@43:0-43:22",
+        "index.js@44:0-44:25",
+        "index.js@45:0-45:24",
+        "index.js@46:0-46:27",
+        "index.js@47:0-47:29",
+        "index.js@49:0-49:68",
+        "index.js@52:0-52:85",
+        "index.js@55:12-55:61",
+        "index.js@56:14-56:53",
+        "index.js@57:12-57:70",
+        "index.js@58:16-58:75",
+        "index.js@59:11-62:1",
+        "index.js@63:0-63:127",
+        "index.js@67:0-67:42",
+        "index.js@70:0-70:134",
+        "index.js@76:2-90:3",
+        "index.js@77:4-87:5",
+        "index.js@78:6-78:21",
+        "index.js@80:6-82:7",
+        "index.js@83:6-85:7",
+        "index.js@84:8-84:69",
+        "index.js@89:4-89:21",
+        "index.js@91:2-91:13",
+        "index.js@94:0-94:23",
+        "index.js@96:0-96:32",
+        "index.js@98:0-100:1",
+        "index.js@102:0-111:1",
+        "index.js@103:2-110:3",
+        "index.js@104:4-106:5",
+        "index.js@105:6-105:30",
+        "index.js@113:0-113:58"
+      ],
+      "duration": 1217.7725109999883
+    },
+    {
+      "testName": "test_22.js",
+      "api": "plural.monkeyPatch",
+      "testFile": "test_22.js",
+      "promptIds": [
+        22
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_22.js:16:16)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "undefined",
+        "expected": "function",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 997.8497349999961
+    },
+    {
+      "testName": "test_23.js",
+      "api": "plural.monkeyPatch",
+      "testFile": "test_23.js",
+      "promptIds": [
+        23
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'childs'\n- 'children'\n        ^\n\n    at Context.<anonymous> (/UT/baseline/dataset/plural/test-Ha6mKZ/test_23.js:21:16)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'childs'\n- 'children'\n        ^\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "childs",
+        "expected": "children",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1449.3534939999809
+    },
+    {
+      "testName": "test_24.js",
+      "api": "plural.monkeyPatch",
+      "testFile": "test_24.js",
+      "promptIds": [
+        24
+      ],
+      "status": "PASSED",
+      "err": {},
+      "coveredStatements": [
+        "index.js@3:12-3:14",
+        "index.js@6:2-6:57",
+        "index.js@10:2-10:32",
+        "index.js@11:2-11:15",
+        "index.js@16:0-16:85",
+        "index.js@19:0-19:54",
+        "index.js@19:36-19:51",
+        "index.js@22:0-22:105",
+        "index.js@23:0-23:83",
+        "index.js@24:0-24:86",
+        "index.js@27:0-27:55",
+        "index.js@28:0-28:57",
+        "index.js@32:0-37:2",
+        "index.js@39:0-39:32",
+        "index.js@40:0-40:32",
+        "index.js@41:0-41:24",
+        "index.js@42:0-42:26",
+        "index.js@43:0-43:22",
+        "index.js@44:0-44:25",
+        "index.js@45:0-45:24",
+        "index.js@46:0-46:27",
+        "index.js@47:0-47:29",
+        "index.js@49:0-49:68",
+        "index.js@52:0-52:85",
+        "index.js@55:12-55:61",
+        "index.js@56:14-56:53",
+        "index.js@57:12-57:70",
+        "index.js@58:16-58:75",
+        "index.js@59:11-62:1",
+        "index.js@63:0-63:127",
+        "index.js@67:0-67:42",
+        "index.js@70:0-70:134",
+        "index.js@76:2-90:3",
+        "index.js@77:4-87:5",
+        "index.js@78:6-78:21",
+        "index.js@80:6-82:7",
+        "index.js@81:8-81:78",
+        "index.js@83:6-85:7",
+        "index.js@89:4-89:21",
+        "index.js@91:2-91:13",
+        "index.js@94:0-94:23",
+        "index.js@96:0-96:32",
+        "index.js@98:0-100:1",
+        "index.js@102:0-111:1",
+        "index.js@103:2-110:3",
+        "index.js@104:4-106:5",
+        "index.js@105:6-105:30",
+        "index.js@113:0-113:58"
+      ]
+    }
+  ],
+  "coverage": {
+    "total": {
+      "lines": {
+        "total": 53,
+        "covered": 48,
+        "skipped": 0,
+        "pct": 90.56
+      },
+      "statements": {
+        "total": 65,
+        "covered": 50,
+        "skipped": 0,
+        "pct": 76.92
+      },
+      "functions": {
+        "total": 19,
+        "covered": 7,
+        "skipped": 0,
+        "pct": 36.84
+      },
+      "branches": {
+        "total": 22,
+        "covered": 15,
+        "skipped": 0,
+        "pct": 68.18
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": "Unknown"
+      }
+    },
+    "/UT/baseline/dataset/plural/index.js": {
+      "lines": {
+        "total": 53,
+        "covered": 48,
+        "skipped": 0,
+        "pct": 90.56
+      },
+      "functions": {
+        "total": 19,
+        "covered": 7,
+        "skipped": 0,
+        "pct": 36.84
+      },
+      "statements": {
+        "total": 65,
+        "covered": 50,
+        "skipped": 0,
+        "pct": 76.92
+      },
+      "branches": {
+        "total": 22,
+        "covered": 15,
+        "skipped": 0,
+        "pct": 68.18
+      }
+    }
+  }
+}

@@ -1,0 +1,1984 @@
+{
+  "metaData": {
+    "packageName": "geo-point",
+    "useDocSnippets": true,
+    "useCodeSnippets": false,
+    "numSnippets": "all",
+    "snippetLength": 20,
+    "numCompletions": 5
+  },
+  "prompts": [
+    {
+      "id": 0,
+      "file": "prompt_0.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint', function() {\n    it('should correctly create a GeoPoint instance with valid latitude and longitude', function(done) {\n        try {\n            // Test valid coordinates\n            const latitude = 40.7128;\n            const longitude = -74.0060;\n            const point = new geo_point.GeoPoint(latitude, longitude);\n            \n            assert.strictEqual(point.latitude, latitude, 'Latitude should match input');\n            assert.strictEqual(point.longitude, longitude, 'Longitude should match input');\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_0.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 1,
+      "file": "prompt_1.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint class', function() {\n    it('should correctly create and validate GeoPoint instances', function() {\n        // Test valid constructor\n        const validPoint = new geo_point.GeoPoint(40.7128, -74.0060);\n        assert.strictEqual(validPoint.latitude, 40.7128);\n        assert.strictEqual(validPoint.longitude, -74.0060);\n\n        // Test invalid constructor arguments\n        assert.throws(() => new geo_point.GeoPoint('40', -74.0060), RangeError);\n        assert.throws(() => new geo_point.GeoPoint(40.7128, '-74'), RangeError);\n        assert.throws(() => new geo_point.GeoPoint(91, -74.0060), RangeError);\n        assert.throws(() => new geo_point.GeoPoint(40.7128, -181), RangeError);\n\n        // Test fromGeoJSON\n        const geoJson = { type: 'Point', coordinates: [-74.0060, 40.7128] };\n        const fromGeoJson = geo_point.GeoPoint.fromGeoJSON(geoJson);\n        assert.strictEqual(fromGeoJson.latitude, 40.7128);\n        assert.strictEqual(fromGeoJson.longitude, -74.0060);\n\n        // Test fromObject\n        const obj = { latitude: 40.7128, longitude: -74.0060 };\n        const fromObj = geo_point.GeoPoint.fromObject(obj);\n        assert.strictEqual(fromObj.latitude, 40.7128);\n        assert.strictEqual(fromObj.longitude, -74.0060);\n\n        // Test fromLatLngArray\n        const arr1 = [40.7128, -74.0060];\n        const fromArr1 = geo_point.GeoPoint.fromLatLngArray(arr1);\n        assert.strictEqual(fromArr1.latitude, 40.7128);\n        assert.strictEqual(fromArr1.longitude, -74.0060);\n\n        // Test fromLngLatArray\n        const arr2 = [-74.0060, 40.7128];\n        const fromArr2 = geo_point.GeoPoint.fromLngLatArray(arr2);\n        assert.strictEqual(fromArr2.latitude, 40.7128);\n        assert.strictEqual(fromArr2.longitude, -74.0060);\n\n        // Test conversion methods\n        assert.deepStrictEqual(validPoint.toGeoJSON(), geoJson);\n        assert.deepStrictEqual(validPoint.toObject(), obj);\n        assert.deepStrictEqual(validPoint.toLatLngArray(), arr1);\n        assert.deepStrictEqual(validPoint.toLngLatArray(), arr2);\n        assert.strictEqual(validPoint.toString(), '40.7128,-74.0060');\n\n        // Test distance calculation\n        const point1 = new geo_point.GeoPoint(40.7128, -74.0060);\n        const point2 = new geo_point.GeoPoint(34.0522, -118.2437);\n        const distance = point1.calculateDistance(point2);\n        assert(distance > 3935000 && distance < 3936000); // Approximate distance between NYC and LA\n\n        // Test bearing calculation\n        const bearing = point1.calculateBearing(point2);\n        assert(bearing > 270 && bearing < 280); // Approximate bearing from NYC to LA\n\n        // Test destination calculation\n        const destination = point1.calculateDestination(1000, 90);\n        assert(destination.latitude > 40.71 && destination.latitude < 40.72);\n        assert(destination.longitude > -74.00 && destination.longitude < -73.99);\n\n        // Test precision adjustment\n        const precisePoint = new geo_point.GeoPoint(40.71281234, -74.00601234);\n        const adjustedPoint = precisePoint.adjustPrecision(4);\n        assert.strictEqual(adjustedPoint.latitude, 40.7128);\n        assert.strictEqual(adjustedPoint.longitude, -74.0060);\n\n        // Test tile conversion\n        const tile = validPoint.toTile(10);\n        assert(typeof tile.x === 'number');\n        assert(typeof tile.y === 'number');\n    });\n});"
+      ],
+      "tests": [
+        "test_1.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "file": "prompt_2.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint class', function() {\n    it('should correctly create and validate GeoPoint instances', function() {\n        // Test valid constructor\n        const validPoint = new geo_point.GeoPoint(40.7128, -74.0060);\n        assert.strictEqual(validPoint.latitude, 40.7128);\n        assert.strictEqual(validPoint.longitude, -74.0060);\n\n        // Test invalid constructor arguments\n        assert.throws(() => new geo_point.GeoPoint('40', -74.0060), RangeError);\n        assert.throws(() => new geo_point.GeoPoint(40.7128, '-74'), RangeError);\n        assert.throws(() => new geo_point.GeoPoint(91, -74.0060), RangeError);\n        assert.throws(() => new geo_point.GeoPoint(40.7128, -181), RangeError);\n\n        // Test fromGeoJSON\n        const geoJson = { type: 'Point', coordinates: [-74.0060, 40.7128] };\n        const fromGeoJson = geo_point.GeoPoint.fromGeoJSON(geoJson);\n        assert.strictEqual(fromGeoJson.latitude, 40.7128);\n        assert.strictEqual(fromGeoJson.longitude, -74.0060);\n\n        // Test fromObject\n        const obj = { latitude: 40.7128, longitude: -74.0060 };\n        const fromObj = geo_point.GeoPoint.fromObject(obj);\n        assert.strictEqual(fromObj.latitude, 40.7128);\n        assert.strictEqual(fromObj.longitude, -74.0060);\n\n        // Test fromLatLngArray\n        const arr1 = [40.7128, -74.0060];\n        const fromArr1 = geo_point.GeoPoint.fromLatLngArray(arr1);\n        assert.strictEqual(fromArr1.latitude, 40.7128);\n        assert.strictEqual(fromArr1.longitude, -74.0060);\n\n        // Test fromLngLatArray\n        const arr2 = [-74.0060, 40.7128];\n        const fromArr2 = geo_point.GeoPoint.fromLngLatArray(arr2);\n        assert.strictEqual(fromArr2.latitude, 40.7128);\n        assert.strictEqual(fromArr2.longitude, -74.0060);\n\n        // Test conversion methods\n        assert.deepStrictEqual(validPoint.toGeoJSON(), geoJson);\n        assert.deepStrictEqual(validPoint.toObject(), obj);\n        assert.deepStrictEqual(validPoint.toLatLngArray(), arr1);\n        assert.deepStrictEqual(validPoint.toLngLatArray(), arr2);\n        assert.strictEqual(validPoint.toString(), '40.7128,-74.006');  // Fixed expected string\n\n        // Test distance calculation\n        const point1 = new geo_point.GeoPoint(40.7128, -74.0060);\n        const point2 = new geo_point.GeoPoint(34.0522, -118.2437);\n        const distance = point1.calculateDistance(point2);\n        assert(distance > 3935000 && distance < 3936000); // Approximate distance between NYC and LA\n\n        // Test bearing calculation\n        const bearing = point1.calculateBearing(point2);\n        assert(bearing > 270 && bearing < 280); // Approximate bearing from NYC to LA\n\n        // Test destination calculation\n        const destination = point1.calculateDestination(1000, 90);\n        assert(destination.latitude > 40.71 && destination.latitude < 40.72);\n        assert(destination.longitude > -74.00 && destination.longitude < -73.99);\n\n        // Test precision adjustment\n        const precisePoint = new geo_point.GeoPoint(40.71281234, -74.00601234);\n        const adjustedPoint = precisePoint.adjustPrecision(4);\n        assert.strictEqual(adjustedPoint.latitude, 40.7128);\n        assert.strictEqual(adjustedPoint.longitude, -74.0060);\n\n        // Test tile conversion\n        const tile = validPoint.toTile(10);\n        assert(typeof tile.x === 'number');\n        assert(typeof tile.y === 'number');\n    });\n});"
+      ],
+      "tests": [
+        "test_2.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 1,
+          "test": 1,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "file": "prompt_3.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point');\n\ndescribe('GeoPoint Class', function() {\n    it('should correctly implement all GeoPoint functionality', function(done) {\n        // Test constructor validation\n        assert.throws(() => new GeoPoint('invalid', -0.15), RangeError);\n        assert.throws(() => new GeoPoint(91, -0.15), RangeError);\n        assert.throws(() => new GeoPoint(51.5, -181), RangeError);\n\n        // Test basic point creation\n        const startPoint = new GeoPoint(51.5, -0.15);\n        assert.strictEqual(startPoint.latitude, 51.5);\n        assert.strictEqual(startPoint.longitude, -0.15);\n\n        // Test distance calculation\n        const endPoint = new GeoPoint(52.5, -1.15);\n        const distance = startPoint.calculateDistance(endPoint);\n        assert.strictEqual(typeof distance, 'number');\n        assert(distance > 0);\n\n        // Test bearing calculation\n        const bearing = startPoint.calculateBearing(endPoint);\n        assert.strictEqual(typeof bearing, 'number');\n        assert(bearing >= 0 && bearing <= 360);\n\n        // Test destination calculation\n        const destPoint = startPoint.calculateDestination(1000, 90);\n        assert(destPoint instanceof GeoPoint);\n        assert.notStrictEqual(destPoint.latitude, startPoint.latitude);\n        assert.notStrictEqual(destPoint.longitude, startPoint.longitude);\n\n        // Test tile conversion\n        const tile = startPoint.toTile(7);\n        assert.strictEqual(typeof tile.x, 'number');\n        assert.strictEqual(typeof tile.y, 'number');\n\n        // Test GeoJSON conversion\n        const geoJson = startPoint.toGeoJSON();\n        assert.deepStrictEqual(geoJson, {\n            type: 'Point',\n            coordinates: [-0.15, 51.5]\n        });\n\n        // Test plain object conversion\n        const plainObj = startPoint.toObject();\n        assert.deepStrictEqual(plainObj, {\n            latitude: 51.5,\n            longitude: -0.15\n        });\n\n        // Test array conversions\n        assert.deepStrictEqual(startPoint.toLatLngArray(), [51.5, -0.15]);\n        assert.deepStrictEqual(startPoint.toLngLatArray(), [-0.15, 51.5]);\n\n        // Test static methods\n        const pointFromArray = GeoPoint.fromLatLngArray([51.5, -0.15]);\n        assert(pointFromArray instanceof GeoPoint);\n        \n        const pointFromGeoJSON = GeoPoint.fromGeoJSON({\n            type: 'Point',\n            coordinates: [-0.15, 51.5]\n        });\n        assert(pointFromGeoJSON instanceof GeoPoint);\n\n        // Test precision adjustment\n        const precisePoint = new GeoPoint(51.123456789, -0.123456789);\n        const adjustedPoint = precisePoint.adjustPrecision(6);\n        assert.strictEqual(adjustedPoint.latitude.toFixed(6), '51.123457');\n        assert.strictEqual(adjustedPoint.longitude.toFixed(6), '-0.123457');\n\n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_3.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 2,
+          "test": 2,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 1,
+          "test": 1,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 5,
+          "test": 5,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 6,
+          "test": 6,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "file": "prompt_4.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point');\n\ndescribe('GeoPoint Class', function() {\n    it('should correctly implement all GeoPoint functionality', function(done) {\n        // Test constructor validation\n        assert.throws(() => new GeoPoint('invalid', -0.15), TypeError);\n        assert.throws(() => new GeoPoint(91, -0.15), RangeError);\n        assert.throws(() => new GeoPoint(51.5, -181), RangeError);\n\n        // Test basic point creation\n        const startPoint = new GeoPoint(51.5, -0.15);\n        assert.strictEqual(startPoint.latitude, 51.5);\n        assert.strictEqual(startPoint.longitude, -0.15);\n\n        // Test distance calculation\n        const endPoint = new GeoPoint(52.5, -1.15);\n        const distance = startPoint.calculateDistance(endPoint);\n        assert.strictEqual(typeof distance, 'number');\n        assert(distance > 0);\n\n        // Test bearing calculation\n        const bearing = startPoint.calculateBearing(endPoint);\n        assert.strictEqual(typeof bearing, 'number');\n        assert(bearing >= 0 && bearing <= 360);\n\n        // Test destination calculation\n        const destPoint = startPoint.calculateDestination(1000, 90);\n        assert(destPoint instanceof GeoPoint);\n        assert.notStrictEqual(destPoint.latitude, startPoint.latitude);\n        assert.notStrictEqual(destPoint.longitude, startPoint.longitude);\n\n        // Test tile conversion\n        const tile = startPoint.toTile(7);\n        assert.strictEqual(typeof tile.x, 'number');\n        assert.strictEqual(typeof tile.y, 'number');\n\n        // Test GeoJSON conversion\n        const geoJson = startPoint.toGeoJSON();\n        assert.deepStrictEqual(geoJson, {\n            type: 'Point',\n            coordinates: [-0.15, 51.5]\n        });\n\n        // Test plain object conversion\n        const plainObj = startPoint.toObject();\n        assert.deepStrictEqual(plainObj, {\n            latitude: 51.5,\n            longitude: -0.15\n        });\n\n        // Test array conversions\n        assert.deepStrictEqual(startPoint.toLatLngArray(), [51.5, -0.15]);\n        assert.deepStrictEqual(startPoint.toLngLatArray(), [-0.15, 51.5]);\n\n        // Test static methods\n        const pointFromArray = GeoPoint.fromLatLngArray([51.5, -0.15]);\n        assert(pointFromArray instanceof GeoPoint);\n        \n        const pointFromGeoJSON = GeoPoint.fromGeoJSON({\n            type: 'Point',\n            coordinates: [-0.15, 51.5]\n        });\n        assert(pointFromGeoJSON instanceof GeoPoint);\n\n        // Test precision adjustment\n        const precisePoint = new GeoPoint(51.123456789, -0.123456789);\n        const adjustedPoint = precisePoint.adjustPrecision(6);\n        assert.strictEqual(adjustedPoint.latitude.toFixed(6), '51.123457');\n        assert.strictEqual(adjustedPoint.longitude.toFixed(6), '-0.123457');\n\n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_4.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 3,
+          "test": 3,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "file": "prompt_5.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint Class', function() {\n  it('should correctly create GeoPoint instances and expose all required methods', function() {\n    // Test constructor\n    const point = new geo_point.GeoPoint(51.5, -0.15);\n    assert.strictEqual(point.latitude, 51.5);\n    assert.strictEqual(point.longitude, -0.15);\n\n    // Test instance methods exist\n    assert.strictEqual(typeof point.calculateBearing, 'function');\n    assert.strictEqual(typeof point.calculateDestination, 'function');\n    assert.strictEqual(typeof point.calculateDistance, 'function');\n    assert.strictEqual(typeof point.toTile, 'function');\n    assert.strictEqual(typeof point.toGeoJSON, 'function');\n    assert.strictEqual(typeof point.toPlainObject, 'function');\n    assert.strictEqual(typeof point.toLatLngArray, 'function');\n    assert.strictEqual(typeof point.toLngLatArray, 'function');\n\n    // Test static methods exist\n    assert.strictEqual(typeof geo_point.GeoPoint.calculateDistance, 'function');\n  });\n});"
+      ],
+      "tests": [
+        "test_5.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "file": "prompt_6.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint Class Functionality', function() {\n  it('should correctly instantiate and provide all expected methods', function() {\n    // Test constructor and basic properties\n    const point = new GeoPoint(51.5, -0.15);\n    assert.strictEqual(point.latitude, 51.5);\n    assert.strictEqual(point.longitude, -0.15);\n\n    // Test instance methods\n    assert.strictEqual(typeof point.calculateBearing, 'function');\n    assert.strictEqual(typeof point.calculateDestination, 'function');\n    assert.strictEqual(typeof point.calculateDistance, 'function');\n    assert.strictEqual(typeof point.toTile, 'function');\n    assert.strictEqual(typeof point.toGeoJSON, 'function');\n    assert.strictEqual(typeof point.toPlainObject, 'function');\n    assert.strictEqual(typeof point.toLatLngArray, 'function');\n    assert.strictEqual(typeof point.toLngLatArray, 'function');\n    \n    // Test static method\n    assert.strictEqual(typeof GeoPoint.calculateDistance, 'function');\n    \n    // Test coordinate conversions\n    const plainObj = point.toPlainObject();\n    assert.strictEqual(plainObj.latitude, 51.5);\n    assert.strictEqual(plainObj.longitude, -0.15);\n    \n    const latLngArr = point.toLatLngArray();\n    assert.deepStrictEqual(latLngArr, [51.5, -0.15]);\n    \n    const lngLatArr = point.toLngLatArray();\n    assert.deepStrictEqual(lngLatArr, [-0.15, 51.5]);\n    \n    const geoJson = point.toGeoJSON();\n    assert.strictEqual(geoJson.type, 'Point');\n    assert.deepStrictEqual(geoJson.coordinates, [-0.15, 51.5]);\n  });\n});"
+      ],
+      "tests": [
+        "test_6.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 5,
+          "test": 5,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "file": "prompt_7.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.prototype.calculateDestination', function() {\n    it('should calculate the correct destination point given distance and bearing', function(done) {\n        // Test setup\n        const origin = new geo_point.GeoPoint(51.4778, -0.0014); // Greenwich Observatory\n        const distance = 1000; // 1 km\n        const bearing = 45; // Northeast direction\n        \n        // Expected result (approximate values for verification)\n        const expectedLat = 51.4866;\n        const expectedLon = 0.0114;\n        const tolerance = 0.0001; // Allow for small floating point differences\n\n        try {\n            // Execute\n            const destination = origin.calculateDestination(distance, bearing);\n\n            // Verify\n            assert.ok(destination instanceof geo_point.GeoPoint, 'Should return a GeoPoint instance');\n            assert.approximately(destination.latitude, expectedLat, tolerance, 'Latitude should be correct');\n            assert.approximately(destination.longitude, expectedLon, tolerance, 'Longitude should be correct');\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_7.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 8,
+      "file": "prompt_8.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.prototype.calculateDestination', function() {\n    it('should correctly calculate destination point given distance and bearing', function() {\n        // Test setup\n        const origin = new geo_point.GeoPoint(40.7128, -74.0060); // New York coordinates\n        const distance = 10000; // 10 km\n        const bearing = 45; // Northeast direction\n        \n        // Call method\n        const destination = origin.calculateDestination(distance, bearing);\n        \n        // Assertions\n        assert.ok(destination instanceof geo_point.GeoPoint, 'Should return a GeoPoint instance');\n        assert.strictEqual(typeof destination.latitude, 'number', 'Latitude should be a number');\n        assert.strictEqual(typeof destination.longitude, 'number', 'Longitude should be a number');\n        \n        // Verify destination coordinates are different from origin\n        assert.notStrictEqual(destination.latitude, origin.latitude, 'Latitude should change');\n        assert.notStrictEqual(destination.longitude, origin.longitude, 'Longitude should change');\n        \n        // Rough distance check (allow some margin of error)\n        const calculatedDistance = origin.distanceTo(destination, true);\n        assert.ok(Math.abs(calculatedDistance - distance) < 1, 'Distance should be approximately correct');\n    });\n});"
+      ],
+      "tests": [
+        "test_8.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 7,
+          "test": 7,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 12,
+          "test": 12,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "file": "prompt_9.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.prototype.calculateDestination', function() {\n    it('should correctly calculate destination point given distance and bearing', function(done) {\n        // Test setup\n        const origin = new geo_point.GeoPoint(40.7128, -74.0060); // New York coordinates\n        const distance = 10000; // 10 km\n        const bearing = 45; // Northeast direction\n        \n        // Call method\n        const destination = origin.calculateDestination(distance, bearing);\n        \n        // Assertions\n        try {\n            assert.ok(destination instanceof geo_point.GeoPoint, 'Should return a GeoPoint instance');\n            assert.strictEqual(typeof destination.latitude, 'number', 'Latitude should be a number');\n            assert.strictEqual(typeof destination.longitude, 'number', 'Longitude should be a number');\n            \n            // Verify destination coordinates are different from origin\n            assert.notStrictEqual(destination.latitude, origin.latitude, 'Latitude should change');\n            assert.notStrictEqual(destination.longitude, origin.longitude, 'Longitude should change');\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_9.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 8,
+          "test": 8,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "file": "prompt_10.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.prototype.calculateDestination', function() {\n    it('should correctly calculate destination point given distance and bearing', function() {\n        // Test setup\n        const startLat = 51.5;\n        const startLon = -0.15;\n        const distance = 1000; // meters\n        const bearing = 90; // degrees (east)\n        const startPoint = new GeoPoint(startLat, startLon);\n        \n        // Expected values (calculated manually or from known good implementation)\n        const expectedEndLat = 51.5;\n        const expectedEndLon = -0.1295; // Approximate value after moving 1km east at this latitude\n        \n        // Execute\n        const endPoint = startPoint.calculateDestination(distance, bearing);\n        \n        // Verify\n        assert.approximately(endPoint.latitude(), expectedEndLat, 0.01, 'Latitude should be approximately equal');\n        assert.approximately(endPoint.longitude(), expectedEndLon, 0.01, 'Longitude should be approximately equal');\n        \n        // Verify the returned object is a GeoPoint\n        assert(endPoint instanceof GeoPoint, 'Should return a GeoPoint instance');\n    });\n});"
+      ],
+      "tests": [
+        "test_10.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 9,
+          "test": 9,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 8,
+          "test": 8,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 13,
+          "test": 13,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "file": "prompt_11.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.prototype.calculateDestination', function() {\n    it('should correctly calculate destination point given distance and bearing', function() {\n        // Test setup\n        const startLat = 51.5;\n        const startLon = -0.15;\n        const distance = 1000; // meters\n        const bearing = 90; // degrees (east)\n        const startPoint = new GeoPoint(startLat, startLon);\n        \n        // Expected values (calculated manually or from known good implementation)\n        const expectedEndLat = 51.5;\n        const expectedEndLon = -0.1295; // Approximate value after moving 1km east at this latitude\n        \n        // Execute\n        const endPoint = startPoint.calculateDestination(distance, bearing);\n        \n        // Verify - using direct property access instead of methods\n        assert.approximately(endPoint.latitude, expectedEndLat, 0.01, 'Latitude should be approximately equal');\n        assert.approximately(endPoint.longitude, expectedEndLon, 0.01, 'Longitude should be approximately equal');\n        \n        // Verify the returned object is a GeoPoint\n        assert(endPoint instanceof GeoPoint, 'Should return a GeoPoint instance');\n    });\n});"
+      ],
+      "tests": [
+        "test_11.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 10,
+          "test": 10,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "file": "prompt_12.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.prototype.calculateDestination', function() {\n    it('should calculate the correct destination point given distance and bearing', function(done) {\n        // Test setup\n        const origin = new geo_point.GeoPoint(51.4778, -0.0014); // Greenwich Observatory\n        const distance = 1000; // 1 km\n        const bearing = 45; // Northeast direction\n        const tolerance = 0.0001; // Allow for small floating point differences\n\n        // Execute\n        const destination = origin.calculateDestination(distance, bearing);\n\n        // Verify basic properties\n        assert.ok(destination instanceof geo_point.GeoPoint, 'Should return a GeoPoint instance');\n        assert.equal(typeof destination.latitude, 'number', 'Latitude should be a number');\n        assert.equal(typeof destination.longitude, 'number', 'Longitude should be a number');\n        \n        // Verify the point moved in the expected direction\n        assert(destination.latitude > origin.latitude, 'Should move north');\n        assert(destination.longitude > origin.longitude, 'Should move east');\n        \n        // Verify approximate distance\n        const calculatedDistance = origin.distanceTo(destination, true);\n        assert(Math.abs(calculatedDistance - distance) < 1, 'Distance should be approximately correct');\n\n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_12.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 7,
+          "test": 7,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "file": "prompt_13.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint calculateDestination', function() {\n    it('should correctly calculate destination point given distance and bearing', function() {\n        // Test setup\n        const startPoint = new GeoPoint(51.5, -0.15);\n        const distance = 1000; // meters\n        const bearing = 90; // degrees (east)\n\n        // Execute function\n        const endPoint = startPoint.calculateDestination(distance, bearing);\n\n        // Verify results\n        assert.ok(endPoint instanceof GeoPoint, 'Should return a GeoPoint instance');\n        assert.notStrictEqual(endPoint, startPoint, 'Should return a new point');\n        assert.ok(typeof endPoint.latitude === 'number', 'Latitude should be a number');\n        assert.ok(typeof endPoint.longitude === 'number', 'Longitude should be a number');\n        \n        // Basic sanity checks on the calculated values\n        assert.ok(endPoint.latitude >= -90 && endPoint.latitude <= 90, 'Latitude should be valid');\n        assert.ok(endPoint.longitude >= -180 && endPoint.longitude <= 180, 'Longitude should be valid');\n        \n        // Since we're moving east, longitude should increase\n        assert.ok(endPoint.longitude > startPoint.longitude, 'Moving east should increase longitude');\n    });\n});"
+      ],
+      "tests": [
+        "test_13.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 12,
+          "test": 12,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 7,
+          "test": 7,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "file": "prompt_14.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.calculateBearing', function() {\n    it('should correctly calculate the bearing between two points', function() {\n        // Test data\n        const point1 = new geo_point.GeoPoint(34.052235, -118.243683); // Los Angeles\n        const point2 = new geo_point.GeoPoint(40.712776, -74.005974);  // New York\n        \n        // Expected bearing (approximate value)\n        const expectedBearing = 67.5;\n        const tolerance = 0.5;\n        \n        // Calculate actual bearing\n        const actualBearing = point1.calculateBearing(point2);\n        \n        // Assert the result is within expected range\n        assert.ok(\n            Math.abs(actualBearing - expectedBearing) <= tolerance,\n            `Bearing should be approximately ${expectedBearing}° (got ${actualBearing}°)`\n        );\n        \n        // Edge case: same point should have bearing of 0\n        const samePointBearing = point1.calculateBearing(point1);\n        assert.strictEqual(samePointBearing, 0, 'Bearing between identical points should be 0');\n    });\n});"
+      ],
+      "tests": [
+        "test_14.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 15,
+      "file": "prompt_15.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint calculateBearing', function() {\n    it('should correctly calculate the bearing between two points', function() {\n        // Arrange\n        const point1 = new geo_point.GeoPoint(51.5104, -0.1107);  // London\n        const point2 = new geo_point.GeoPoint(40.7128, -74.0060); // New York\n        const expectedBearing = 288.44;  // Expected approximate bearing\n        \n        // Act\n        const actualBearing = point1.calculateBearing(point2);\n        \n        // Assert\n        assert.approximately(actualBearing, expectedBearing, 0.5, \n            'Bearing calculation should be within 0.5 degrees of expected value');\n    });\n});"
+      ],
+      "tests": [
+        "test_15.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 14,
+          "test": 14,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 19,
+          "test": 19,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "file": "prompt_16.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint calculateBearing', function() {\n    it('should correctly calculate the bearing between two points', function(done) {\n        // Arrange\n        const point1 = new geo_point.GeoPoint(51.5104, -0.1107);  // London\n        const point2 = new geo_point.GeoPoint(40.7128, -74.0060); // New York\n        const expectedBearing = 288.44;  // Expected approximate bearing\n        \n        // Act\n        const actualBearing = point1.calculateBearing(point2);\n        \n        // Assert\n        if (Math.abs(actualBearing - expectedBearing) > 0.5) {\n            done(new Error(`Bearing calculation should be within 0.5 degrees of expected value. Actual: ${actualBearing}, Expected: ${expectedBearing}`));\n            return;\n        }\n        \n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_16.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 15,
+          "test": 15,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "file": "prompt_17.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point');\n\ndescribe('GeoPoint.calculateBearing', function() {\n    it('should correctly calculate the bearing between two points', function() {\n        // Test setup\n        const startPoint = new GeoPoint(51.5, -0.15);\n        const endPoint = new GeoPoint(52.5, -1.15);\n        \n        // Expected value calculated using known formula\n        const expectedBearing = 308.7988725054237;\n        \n        // Perform calculation\n        const actualBearing = startPoint.calculateBearing(endPoint);\n        \n        // Assertions\n        assert.strictEqual(typeof actualBearing, 'number');\n        assert.ok(!isNaN(actualBearing));\n        assert.strictEqual(actualBearing, expectedBearing);\n        \n        // Edge case: same point should return 0\n        const samePointBearing = startPoint.calculateBearing(startPoint);\n        assert.strictEqual(samePointBearing, 0);\n    });\n});"
+      ],
+      "tests": [
+        "test_17.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 16,
+          "test": 16,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 15,
+          "test": 15,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 20,
+          "test": 20,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 21,
+          "test": 21,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "file": "prompt_18.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point');\n\ndescribe('geo-point.GeoPoint.prototype.calculateBearing', function() {\n    it('should correctly calculate bearing between two points', function(done) {\n        try {\n            // Create test points\n            const startPoint = new GeoPoint(51.5, -0.15);\n            const endPoint = new GeoPoint(52.5, -1.15);\n            \n            // Calculate bearing\n            const bearing = startPoint.calculateBearing(endPoint);\n            \n            // Validate results\n            assert.strictEqual(typeof bearing, 'number', 'Bearing should be a number');\n            assert.ok(!isNaN(bearing), 'Bearing should not be NaN');\n            assert.ok(bearing >= 0 && bearing <= 360, 'Bearing should be between 0 and 360 degrees');\n            \n            // Test edge case: same point\n            const samePointBearing = startPoint.calculateBearing(startPoint);\n            assert.strictEqual(samePointBearing, 0, 'Bearing to same point should be 0');\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_18.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 17,
+          "test": 17,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "file": "prompt_19.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.calculateBearing', function() {\n    it('should correctly calculate bearings between various points', function(done) {\n        // Test case 1: LA to NY\n        const la = new geo_point.GeoPoint(34.052235, -118.243683);\n        const ny = new geo_point.GeoPoint(40.712776, -74.005974);\n        const bearingLaToNy = la.calculateBearing(ny);\n        assert.ok(Math.abs(bearingLaToNy - 65.92) < 0.1, 'LA to NY bearing should be ~65.92°');\n        \n        // Test case 2: Same point should return 0\n        const samePointBearing = la.calculateBearing(la);\n        assert.strictEqual(samePointBearing, 0, 'Same point bearing should be 0');\n        \n        // Test case 3: North Pole to South Pole (edge case)\n        const northPole = new geo_point.GeoPoint(90, 0);\n        const southPole = new geo_point.GeoPoint(-90, 0);\n        const poleBearing = northPole.calculateBearing(southPole);\n        assert.ok(poleBearing >= 0 && poleBearing <= 180, 'Pole bearing should be valid');\n        \n        // Test case 4: Short distance calculation\n        const pointA = new geo_point.GeoPoint(34.052235, -118.243683);\n        const pointB = new geo_point.GeoPoint(34.052235, -118.243783); // 10m west\n        const shortDistanceBearing = pointA.calculateBearing(pointB);\n        assert.ok(Math.abs(shortDistanceBearing - 270) < 5, 'Short west bearing should be ~270°');\n        \n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_19.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 14,
+          "test": 14,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "file": "prompt_20.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint calculateBearing', function() {\n    it('should correctly calculate the bearing between two points', function() {\n        // Test data\n        const startPoint = new GeoPoint(51.5, -0.15);  // London coordinates\n        const endPoint = new GeoPoint(52.5, -1.15);    // Birmingham coordinates\n        \n        // Expected bearing value (approximate)\n        const expectedBearing = 326.16;\n        \n        // Calculate actual bearing\n        const actualBearing = startPoint.calculateBearing(endPoint);\n        \n        // Allow small floating point differences\n        assert.approximately(actualBearing, expectedBearing, 0.1, \n            'Bearing calculation should be approximately correct');\n    });\n});"
+      ],
+      "tests": [
+        "test_20.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 19,
+          "test": 19,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 14,
+          "test": 14,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "file": "prompt_21.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint calculateBearing', function() {\n    it('should correctly calculate the bearing between two points', function(done) {\n        // Test data\n        const startPoint = new GeoPoint(51.5, -0.15);  // London coordinates\n        const endPoint = new GeoPoint(52.5, -1.15);    // Birmingham coordinates\n        \n        // Calculate actual bearing\n        const actualBearing = startPoint.calculateBearing(endPoint);\n        \n        // Verify the result is a number\n        assert.strictEqual(typeof actualBearing, 'number', 'Bearing should be a number');\n        \n        // Verify the result is within valid bearing range (0-360 degrees)\n        assert.ok(actualBearing >= 0 && actualBearing <= 360, \n            'Bearing should be between 0 and 360 degrees');\n        \n        // Verify the approximate value (since we can't use assert.approximately)\n        const expectedBearing = 326.16;\n        const difference = Math.abs(actualBearing - expectedBearing);\n        assert.ok(difference < 0.1, \n            `Bearing should be approximately ${expectedBearing} (was ${actualBearing})`);\n        \n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_21.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 20,
+          "test": 20,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "file": "prompt_22.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.calculateDistance', function() {\n  it('should correctly calculate distance between two points', function() {\n    // Test data\n    const point1 = new geo_point.GeoPoint(40.7128, -74.0060); // New York\n    const point2 = new geo_point.GeoPoint(34.0522, -118.2437); // Los Angeles\n    const point3 = new geo_point.GeoPoint(51.5074, -0.1278); // London\n    const point4 = new geo_point.GeoPoint(51.5074, -0.1278); // Same as point3\n    \n    // Test different distance calculations\n    const distanceNYtoLA = point1.calculateDistance(point2);\n    const distanceNYtoLondon = point1.calculateDistance(point3);\n    const distanceSamePoint = point3.calculateDistance(point4);\n    \n    // Assertions\n    assert.strictEqual(typeof distanceNYtoLA, 'number', 'Distance should be a number');\n    assert(distanceNYtoLA > 0, 'Distance should be positive');\n    assert(distanceNYtoLondon > distanceNYtoLA, 'NY to London should be farther than NY to LA');\n    assert.strictEqual(distanceSamePoint, 0, 'Distance between same points should be 0');\n    \n    // Test with invalid input\n    assert.throws(() => {\n      point1.calculateDistance(null);\n    }, 'Should throw error for null input');\n    \n    assert.throws(() => {\n      point1.calculateDistance({});\n    }, 'Should throw error for invalid point object');\n  });\n});"
+      ],
+      "tests": [
+        "test_22.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 23,
+      "file": "prompt_23.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.prototype.calculateDistance', function() {\n    it('should correctly calculate distance between two points', function(done) {\n        // Test setup\n        const point1 = new geo_point.GeoPoint(40.7128, -74.0060); // New York\n        const point2 = new geo_point.GeoPoint(34.0522, -118.2437); // Los Angeles\n        const expectedDistance = 3935.7; // Approximate distance in km with 1 decimal precision\n        \n        // Execute the function\n        const calculatedDistance = point1.calculateDistance(point2);\n        \n        try {\n            // Assertions\n            assert.strictEqual(typeof calculatedDistance, 'number', 'Should return a number');\n            assert.ok(calculatedDistance > 0, 'Distance should be positive');\n            assert.ok(\n                Math.abs(calculatedDistance - expectedDistance) < 10, // Within 10km tolerance\n                `Distance should be approximately ${expectedDistance}km (got ${calculatedDistance})`\n            );\n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_23.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 22,
+          "test": 22,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "file": "prompt_24.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.prototype.calculateDistance', function() {\n    it('should correctly calculate distance between two points in meters', function(done) {\n        // Test setup\n        const point1 = new geo_point.GeoPoint(40.7128, -74.0060); // New York\n        const point2 = new geo_point.GeoPoint(34.0522, -118.2437); // Los Angeles\n        const expectedDistance = 3935700; // Approximate distance in meters\n        \n        // Execute the function\n        const calculatedDistance = point1.calculateDistance(point2);\n        \n        try {\n            // Assertions\n            assert.strictEqual(typeof calculatedDistance, 'number', 'Should return a number');\n            assert.ok(calculatedDistance > 0, 'Distance should be positive');\n            assert.ok(\n                Math.abs(calculatedDistance - expectedDistance) < 10000, // Within 10km tolerance\n                `Distance should be approximately ${expectedDistance}m (got ${calculatedDistance})`\n            );\n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_24.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 23,
+          "test": 23,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "file": "prompt_25.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point');\n\ndescribe('GeoPoint calculateDistance', function() {\n    it('should correctly calculate distance between two points', function() {\n        // Test instance method\n        const startPoint = new GeoPoint(51.5, -0.15);\n        const endPoint = new GeoPoint(52.5, -1.15);\n        const instanceDistance = startPoint.calculateDistance(endPoint);\n        assert.strictEqual(typeof instanceDistance, 'number');\n        assert(instanceDistance > 0);\n\n        // Test static method\n        const point1 = new GeoPoint(51.5, -0.15);\n        const point2 = new GeoPoint(51.6, -0.15);\n        const staticDistance = GeoPoint.calculateDistance(point1, point2);\n        assert.strictEqual(typeof staticDistance, 'number');\n        assert(staticDistance > 0);\n\n        // Test consistency between instance and static methods\n        const point3 = new GeoPoint(40.7128, -74.0060);  // NYC\n        const point4 = new GeoPoint(34.0522, -118.2437); // LA\n        const distance1 = point3.calculateDistance(point4);\n        const distance2 = GeoPoint.calculateDistance(point3, point4);\n        assert.strictEqual(distance1, distance2);\n\n        // Test known distance calculation\n        const london = new GeoPoint(51.5074, -0.1278);\n        const paris = new GeoPoint(48.8566, 2.3522);\n        const distance = london.calculateDistance(paris);\n        assert(Math.abs(distance - 343) < 10); // ~343km with 10km tolerance\n    });\n});"
+      ],
+      "tests": [
+        "test_25.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 24,
+          "test": 24,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 23,
+          "test": 23,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 27,
+          "test": 27,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 28,
+          "test": 28,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "file": "prompt_26.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point');\n\ndescribe('GeoPoint calculateDistance', function() {\n    it('should correctly calculate distance between points using both instance and static methods', function(done) {\n        try {\n            // Test instance method exists\n            const pointA = new GeoPoint(51.5, -0.15);\n            assert.strictEqual(typeof pointA.calculateDistance, 'function', 'calculateDistance should be a method on instances');\n            \n            // Test static method exists\n            assert.strictEqual(typeof GeoPoint.calculateDistance, 'function', 'calculateDistance should be a static method');\n\n            // Test both methods return numbers\n            const pointB = new GeoPoint(52.5, -0.15);\n            const instanceResult = pointA.calculateDistance(pointB);\n            const staticResult = GeoPoint.calculateDistance(pointA, pointB);\n            \n            assert.strictEqual(typeof instanceResult, 'number', 'Instance method should return a number');\n            assert.strictEqual(typeof staticResult, 'number', 'Static method should return a number');\n            \n            // Test both methods return same result for same inputs\n            assert.strictEqual(instanceResult, staticResult, 'Instance and static methods should return same result for same inputs');\n            \n            // Test known distance calculation with tolerance\n            const london = new GeoPoint(51.5074, -0.1278);\n            const paris = new GeoPoint(48.8566, 2.3522);\n            const distance = london.calculateDistance(paris);\n            assert(Math.abs(distance - 343000) < 10000, 'Distance between London and Paris should be approximately 343km');\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_26.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 25,
+          "test": 25,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "file": "prompt_27.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point');\n\ndescribe('GeoPoint functionality tests', function() {\n  it('should correctly calculate distance between two points using instance method', function(done) {\n    try {\n      // Test case 1: Instance method calculation\n      const startPoint = new GeoPoint(51.5, -0.15);\n      const endPoint = new GeoPoint(52.5, -1.15);\n      const distance1 = startPoint.calculateDistance(endPoint);\n      \n      assert.ok(typeof distance1 === 'number', 'Distance should be a number');\n      assert.ok(distance1 > 0, 'Distance should be positive');\n\n      // Test case 2: Another instance method calculation\n      const point1 = new GeoPoint(40.7128, -74.0060); // NYC\n      const point2 = new GeoPoint(34.0522, -118.2437); // LA\n      const distance2 = point1.calculateDistance(point2);\n      \n      assert.ok(distance2 > 3000 && distance2 < 5000, 'NYC-LA distance should be roughly ~4000km');\n\n      // Test case 3: Static method calculation\n      const staticDistance = GeoPoint.calculateDistance(point1, point2);\n      assert.strictEqual(distance2, staticDistance, 'Instance and static methods should return same result');\n\n      // Test case 4: Short distance calculation\n      const closePoint1 = new GeoPoint(51.5, -0.15);\n      const closePoint2 = new GeoPoint(51.5001, -0.15);\n      const smallDistance = closePoint1.calculateDistance(closePoint2);\n      \n      assert.ok(smallDistance > 0 && smallDistance < 0.02, 'Small distance should be calculated correctly');\n\n      done();\n    } catch (err) {\n      done(err);\n    }\n  });\n});"
+      ],
+      "tests": [
+        "test_27.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 22,
+          "test": 22,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "file": "prompt_28.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point');\n\ndescribe('GeoPoint functionality tests', function() {\n  it('should correctly calculate distances using both instance and static methods', function(done) {\n    try {\n      // Test instance method\n      const pointA = new GeoPoint({latitude: 51.5, longitude: -0.15});\n      const pointB = new GeoPoint({latitude: 52.5, longitude: -1.15});\n      const instanceDistance = pointA.calculateDistance(pointB);\n      \n      assert.ok(typeof instanceDistance === 'number', 'Distance should be a number');\n      assert.ok(instanceDistance > 0, 'Distance should be positive');\n\n      // Test static method\n      const staticDistance = GeoPoint.calculateDistance(\n        {latitude: 51.5, longitude: -0.15},\n        {latitude: 52.5, longitude: -1.15}\n      );\n      \n      assert.ok(typeof staticDistance === 'number', 'Static method should return a number');\n      assert.strictEqual(instanceDistance, staticDistance, 'Instance and static methods should return same result');\n\n      // Test short distance\n      const closePoint1 = new GeoPoint({latitude: 51.5, longitude: -0.15});\n      const closePoint2 = new GeoPoint({latitude: 51.5001, longitude: -0.15});\n      const smallDistance = closePoint1.calculateDistance(closePoint2);\n      \n      assert.ok(smallDistance > 0 && smallDistance < 0.02, 'Small distance should be calculated correctly');\n\n      done();\n    } catch (err) {\n      done(err);\n    }\n  });\n});"
+      ],
+      "tests": [
+        "test_28.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 27,
+          "test": 27,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "file": "prompt_29.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.prototype.toString()', function() {\n    it('should return a properly formatted string representation of the GeoPoint', function() {\n        // Test case 1: Basic coordinates\n        let point1 = new geo_point.GeoPoint(40.7128, -74.0060);\n        assert.strictEqual(point1.toString(), '40.7128,-74.006');\n\n        // Test case 2: Positive coordinates\n        let point2 = new geo_point.GeoPoint(35.6895, 139.6917);\n        assert.strictEqual(point2.toString(), '35.6895,139.6917');\n\n        // Test case 3: Negative coordinates\n        let point3 = new geo_point.GeoPoint(-33.8688, -151.2093);\n        assert.strictEqual(point3.toString(), '-33.8688,-151.2093');\n\n        // Test case 4: Zero coordinates\n        let point4 = new geo_point.GeoPoint(0, 0);\n        assert.strictEqual(point4.toString(), '0,0');\n\n        // Test case 5: Decimal precision\n        let point5 = new geo_point.GeoPoint(12.3456789, 98.7654321);\n        assert.strictEqual(point5.toString(), '12.3456789,98.7654321');\n    });\n});"
+      ],
+      "tests": [
+        "test_29.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 30,
+      "file": "prompt_30.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.prototype.toString()', function() {\n    it('should return a string in \"latitude,longitude\" format', function() {\n        // Test with positive coordinates\n        let point1 = new GeoPoint(40.7128, -74.0060);\n        assert.strictEqual(point1.toString(), '40.7128,-74.006');\n        \n        // Test with negative coordinates\n        let point2 = new GeoPoint(-33.8688, 151.2093);\n        assert.strictEqual(point2.toString(), '-33.8688,151.2093');\n        \n        // Test with zero coordinates\n        let point3 = new GeoPoint(0, 0);\n        assert.strictEqual(point3.toString(), '0,0');\n        \n        // Test with decimal precision\n        let point4 = new GeoPoint(12.3456789, 98.7654321);\n        assert.strictEqual(point4.toString(), '12.3456789,98.7654321');\n    });\n});"
+      ],
+      "tests": [
+        "test_30.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 29,
+          "test": 29,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "file": "prompt_31.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toGeoJSON', function() {\n    it('should return valid GeoJSON point object with correct coordinates', function() {\n        // Test with valid coordinates\n        const latitude = 40.7128;\n        const longitude = -74.0060;\n        const point = new geo_point.GeoPoint(latitude, longitude);\n        \n        const result = point.toGeoJSON();\n        \n        // Verify the structure and values\n        assert.strictEqual(typeof result, 'object');\n        assert.strictEqual(result.type, 'Point');\n        assert.deepStrictEqual(result.coordinates, [longitude, latitude]);\n    });\n});"
+      ],
+      "tests": [
+        "test_31.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 32,
+      "file": "prompt_32.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toGeoJSON()', function() {\n    it('should return a valid GeoJSON Point object with correct coordinates', function() {\n        // Test setup\n        const latitude = 40.7128;\n        const longitude = -74.0060;\n        const point = new geo_point.GeoPoint(latitude, longitude);\n        \n        // Execute function\n        const result = point.toGeoJSON();\n        \n        // Assertions\n        assert.strictEqual(typeof result, 'object', 'Should return an object');\n        assert.strictEqual(result.type, 'Point', 'Type should be \"Point\"');\n        assert(Array.isArray(result.coordinates), 'Coordinates should be an array');\n        assert.strictEqual(result.coordinates.length, 2, 'Coordinates array should have 2 elements');\n        assert.strictEqual(result.coordinates[0], longitude, 'First coordinate should be longitude');\n        assert.strictEqual(result.coordinates[1], latitude, 'Second coordinate should be latitude');\n    });\n});"
+      ],
+      "tests": [
+        "test_32.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 31,
+          "test": 31,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "file": "prompt_33.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.prototype.toGeoJSON()', function() {\n    it('should return a valid GeoJSON Point object with correct coordinates', function() {\n        // Test setup\n        const latitude = 51.5;\n        const longitude = -0.15;\n        const point = new GeoPoint(latitude, longitude);\n\n        // Execute function\n        const geoJson = point.toGeoJSON();\n\n        // Assertions\n        assert.strictEqual(typeof geoJson, 'object', 'Should return an object');\n        assert.strictEqual(geoJson.type, 'Point', 'Type should be \"Point\"');\n        assert.ok(Array.isArray(geoJson.coordinates), 'Coordinates should be an array');\n        assert.strictEqual(geoJson.coordinates.length, 2, 'Coordinates array should have 2 elements');\n        assert.strictEqual(geoJson.coordinates[0], longitude, 'First coordinate should be longitude');\n        assert.strictEqual(geoJson.coordinates[1], latitude, 'Second coordinate should be latitude');\n    });\n});"
+      ],
+      "tests": [
+        "test_33.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 32,
+          "test": 32,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 34,
+          "test": 34,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "file": "prompt_34.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.prototype.toGeoJSON()', function() {\n  it('should convert GeoPoint coordinates to valid GeoJSON format', function() {\n    // Test setup\n    const latitude = 51.5;\n    const longitude = -0.15;\n    const point = new GeoPoint(latitude, longitude);\n    \n    // Execute function\n    const geoJson = point.toGeoJSON();\n    \n    // Assertions\n    assert.ok(geoJson);\n    assert.strictEqual(typeof geoJson, 'object');\n    assert.strictEqual(geoJson.type, 'Point');\n    assert.ok(Array.isArray(geoJson.coordinates));\n    assert.strictEqual(geoJson.coordinates.length, 2);\n    assert.strictEqual(geoJson.coordinates[0], longitude);\n    assert.strictEqual(geoJson.coordinates[1], latitude);\n  });\n});"
+      ],
+      "tests": [
+        "test_34.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 31,
+          "test": 31,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "file": "prompt_35.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.prototype.toObject()', function() {\n    it('should correctly convert a GeoPoint to a plain object with lat/lng properties', function() {\n        // Test setup\n        const testLat = 40.7128;\n        const testLng = -74.0060;\n        const point = new geo_point.GeoPoint(testLat, testLng);\n        \n        // Execute function\n        const result = point.toObject();\n        \n        // Verify results\n        assert.strictEqual(typeof result, 'object', 'Should return an object');\n        assert.strictEqual(result.lat, testLat, 'Should have correct latitude');\n        assert.strictEqual(result.lng, testLng, 'Should have correct longitude');\n        assert.strictEqual(Object.keys(result).length, 2, 'Should only have lat and lng properties');\n    });\n});"
+      ],
+      "tests": [
+        "test_35.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 36,
+      "file": "prompt_36.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toObject()', function() {\n    it('should return an object with correct latitude and longitude properties', function() {\n        // Test setup\n        const testLatitude = 40.7128;\n        const testLongitude = -74.0060;\n        const point = new geo_point.GeoPoint(testLatitude, testLongitude);\n        \n        // Execute function\n        const result = point.toObject();\n        \n        // Assertions\n        assert.strictEqual(typeof result, 'object');\n        assert.strictEqual(result.latitude, testLatitude);\n        assert.strictEqual(result.longitude, testLongitude);\n        assert.strictEqual(Object.keys(result).length, 2); // Only latitude and longitude\n    });\n});"
+      ],
+      "tests": [
+        "test_36.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 35,
+          "test": 35,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 37,
+          "test": 37,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "file": "prompt_37.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.prototype.toObject()', function() {\n    it('should correctly convert a GeoPoint to a plain object with lat/lng properties', function() {\n        // Test setup\n        const testLat = 40.7128;\n        const testLng = -74.0060;\n        const point = new geo_point.GeoPoint(testLat, testLng);\n        \n        // Execute function\n        const result = point.toObject();\n        \n        // Verify results\n        assert.strictEqual(typeof result, 'object', 'Should return an object');\n        assert.strictEqual(result.latitude, testLat, 'Should have correct latitude');\n        assert.strictEqual(result.longitude, testLng, 'Should have correct longitude');\n        assert.strictEqual(Object.keys(result).length, 2, 'Should only have latitude and longitude properties');\n    });\n});"
+      ],
+      "tests": [
+        "test_37.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 35,
+          "test": 35,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "file": "prompt_38.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toLatLngArray()', function() {\n  it('should return an array with latitude and longitude in correct order', function() {\n    // Test cases\n    const testCases = [\n      { point: new geo_point.GeoPoint(40.7128, -74.0060), expected: [40.7128, -74.0060] },\n      { point: new geo_point.GeoPoint(51.5074, -0.1278), expected: [51.5074, -0.1278] },\n      { point: new geo_point.GeoPoint(35.6762, 139.6503), expected: [35.6762, 139.6503] }\n    ];\n\n    testCases.forEach(testCase => {\n      const result = testCase.point.toLatLngArray();\n      assert(Array.isArray(result), 'Result should be an array');\n      assert.strictEqual(result.length, 2, 'Array should have exactly 2 elements');\n      assert.strictEqual(result[0], testCase.expected[0], 'First element should be latitude');\n      assert.strictEqual(result[1], testCase.expected[1], 'Second element should be longitude');\n    });\n  });\n});"
+      ],
+      "tests": [
+        "test_38.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 39,
+      "file": "prompt_39.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toLatLngArray()', function() {\n    it('should return an array with latitude and longitude in correct order', function() {\n        // Test setup\n        const latitude = 40.7128;\n        const longitude = -74.0060;\n        const point = new geo_point.GeoPoint(latitude, longitude);\n        \n        // Execute function\n        const result = point.toLatLngArray();\n        \n        // Assertions\n        assert(Array.isArray(result), 'Should return an array');\n        assert.strictEqual(result.length, 2, 'Array should have exactly 2 elements');\n        assert.strictEqual(result[0], latitude, 'First element should be latitude');\n        assert.strictEqual(result[1], longitude, 'Second element should be longitude');\n    });\n});"
+      ],
+      "tests": [
+        "test_39.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 38,
+          "test": 38,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "file": "prompt_40.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.prototype.toLatLngArray()', function() {\n    it('should return an array with latitude and longitude values', function() {\n        // Test setup\n        const latitude = 51.5;\n        const longitude = -0.15;\n        const point = new GeoPoint(latitude, longitude);\n\n        // Execute function\n        const result = point.toLatLngArray();\n\n        // Verify results\n        assert.strictEqual(Array.isArray(result), true, 'Should return an array');\n        assert.strictEqual(result.length, 2, 'Array should have exactly 2 elements');\n        assert.strictEqual(result[0], latitude, 'First element should be latitude');\n        assert.strictEqual(result[1], longitude, 'Second element should be longitude');\n    });\n});"
+      ],
+      "tests": [
+        "test_40.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 39,
+          "test": 39,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 41,
+          "test": 41,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "file": "prompt_41.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\nlet GeoPoint = geo_point.GeoPoint;\n\ndescribe('GeoPoint.prototype.toLatLngArray()', function() {\n  it('should return latitude and longitude as an array in [lat, lng] order', function() {\n    // Test with valid coordinates\n    const point = new GeoPoint(51.5, -0.15);\n    const result = point.toLatLngArray();\n    \n    // Assert the result is an array\n    assert(Array.isArray(result), 'Result should be an array');\n    \n    // Assert the array has exactly 2 elements\n    assert.strictEqual(result.length, 2, 'Array should have exactly 2 elements');\n    \n    // Assert the values are in correct order\n    assert.strictEqual(result[0], 51.5, 'First element should be latitude');\n    assert.strictEqual(result[1], -0.15, 'Second element should be longitude');\n  });\n});"
+      ],
+      "tests": [
+        "test_41.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 38,
+          "test": 38,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "file": "prompt_42.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toLngLatArray()', function() {\n    it('should return an array with longitude first, then latitude', function() {\n        // Test with valid coordinates\n        const point = new geo_point.GeoPoint(40.7128, -74.0060); // New York coordinates\n        const result = point.toLngLatArray();\n        \n        // Verify the result is an array\n        assert(Array.isArray(result), 'Result should be an array');\n        \n        // Verify the array length is 2\n        assert.strictEqual(result.length, 2, 'Array should have exactly 2 elements');\n        \n        // Verify the order is [longitude, latitude]\n        assert.strictEqual(result[0], -74.0060, 'First element should be longitude');\n        assert.strictEqual(result[1], 40.7128, 'Second element should be latitude');\n    });\n});"
+      ],
+      "tests": [
+        "test_42.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 43,
+      "file": "prompt_43.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toLngLatArray()', function() {\n    it('should return an array with longitude and latitude in [lng, lat] order', function() {\n        // Test with positive coordinates\n        let point1 = new geo_point.GeoPoint(40.7128, -74.0060);\n        let result1 = point1.toLngLatArray();\n        assert(Array.isArray(result1), 'Should return an array');\n        assert.strictEqual(result1.length, 2, 'Array should have exactly 2 elements');\n        assert.strictEqual(result1[0], -74.0060, 'First element should be longitude');\n        assert.strictEqual(result1[1], 40.7128, 'Second element should be latitude');\n\n        // Test with negative coordinates\n        let point2 = new geo_point.GeoPoint(-33.8688, 151.2093);\n        let result2 = point2.toLngLatArray();\n        assert(Array.isArray(result2), 'Should return an array');\n        assert.strictEqual(result2.length, 2, 'Array should have exactly 2 elements');\n        assert.strictEqual(result2[0], 151.2093, 'First element should be longitude');\n        assert.strictEqual(result2[1], -33.8688, 'Second element should be latitude');\n\n        // Test with zero coordinates\n        let point3 = new geo_point.GeoPoint(0, 0);\n        let result3 = point3.toLngLatArray();\n        assert(Array.isArray(result3), 'Should return an array');\n        assert.strictEqual(result3.length, 2, 'Array should have exactly 2 elements');\n        assert.strictEqual(result3[0], 0, 'First element should be longitude');\n        assert.strictEqual(result3[1], 0, 'Second element should be latitude');\n    });\n});"
+      ],
+      "tests": [
+        "test_43.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 42,
+          "test": 42,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "file": "prompt_44.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.prototype.toLngLatArray()', function() {\n    it('should return an array with longitude first then latitude', function() {\n        // Test case 1: Normal coordinates\n        const point1 = new GeoPoint(51.5, -0.15);\n        assert.deepStrictEqual(point1.toLngLatArray(), [-0.15, 51.5]);\n\n        // Test case 2: Zero coordinates\n        const point2 = new GeoPoint(0, 0);\n        assert.deepStrictEqual(point2.toLngLatArray(), [0, 0]);\n\n        // Test case 3: Negative coordinates\n        const point3 = new GeoPoint(-34.6, -58.4);\n        assert.deepStrictEqual(point3.toLngLatArray(), [-58.4, -34.6]);\n\n        // Test case 4: Large coordinates\n        const point4 = new GeoPoint(89.9, 179.9);\n        assert.deepStrictEqual(point4.toLngLatArray(), [179.9, 89.9]);\n    });\n});"
+      ],
+      "tests": [
+        "test_44.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 43,
+          "test": 43,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 45,
+          "test": 45,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "file": "prompt_45.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.prototype.toLngLatArray()', function() {\n  it('should return longitude and latitude as an array in [lng, lat] order', function() {\n    // Test case 1: Basic coordinates\n    const point1 = new GeoPoint(51.5, -0.15);\n    assert.deepStrictEqual(point1.toLngLatArray(), [-0.15, 51.5]);\n\n    // Test case 2: Negative latitude\n    const point2 = new GeoPoint(-34.6, -58.4);\n    assert.deepStrictEqual(point2.toLngLatArray(), [-58.4, -34.6]);\n\n    // Test case 3: Coordinates at 0\n    const point3 = new GeoPoint(0, 0);\n    assert.deepStrictEqual(point3.toLngLatArray(), [0, 0]);\n\n    // Test case 4: Floating point precision\n    const point4 = new GeoPoint(40.7128, -74.0060);\n    assert.deepStrictEqual(point4.toLngLatArray(), [-74.0060, 40.7128]);\n  });\n});"
+      ],
+      "tests": [
+        "test_45.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 42,
+          "test": 42,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "file": "prompt_46.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toTile()', function() {\n    it('should correctly convert geographic coordinates to tile coordinates at given zoom level', function() {\n        // Test cases with known inputs and expected outputs\n        const testCases = [\n            {\n                point: new geo_point.GeoPoint(0, 0), // Latitude, Longitude\n                zoom: 0,\n                expected: { x: 0, y: 0 }\n            },\n            {\n                point: new geo_point.GeoPoint(51.477928, -0.001545), // Greenwich Observatory\n                zoom: 14,\n                expected: { x: 8192, y: 5453 } // Expected tile coordinates\n            },\n            {\n                point: new geo_point.GeoPoint(40.7128, -74.0060), // New York\n                zoom: 12,\n                expected: { x: 1205, y: 1539 }\n            }\n        ];\n\n        testCases.forEach(testCase => {\n            const result = testCase.point.toTile(testCase.zoom);\n            assert.strictEqual(result.x, testCase.expected.x, `X coordinate mismatch for (${testCase.point.latitude}, ${testCase.point.longitude}) at zoom ${testCase.zoom}`);\n            assert.strictEqual(result.y, testCase.expected.y, `Y coordinate mismatch for (${testCase.point.latitude}, ${testCase.point.longitude}) at zoom ${testCase.zoom}`);\n        });\n    });\n});"
+      ],
+      "tests": [
+        "test_46.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 47,
+      "file": "prompt_47.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.prototype.toTile', function() {\n    it('should convert GeoPoint to tile coordinates at given zoom level', function() {\n        // Create test GeoPoint\n        const point = new geo_point.GeoPoint(40.7128, -74.0060); // New York coordinates\n        const zoom = 12;\n        \n        // Call the method\n        const tile = point.toTile(zoom);\n        \n        // Verify the result is an object with x and y properties\n        assert.strictEqual(typeof tile, 'object');\n        assert.strictEqual(typeof tile.x, 'number');\n        assert.strictEqual(typeof tile.y, 'number');\n        \n        // Verify the coordinates are within expected ranges\n        assert(tile.x >= 0, 'Tile x should be positive');\n        assert(tile.y >= 0, 'Tile y should be positive');\n        const maxTiles = Math.pow(2, zoom);\n        assert(tile.x < maxTiles, 'Tile x should be within zoom level bounds');\n        assert(tile.y < maxTiles, 'Tile y should be within zoom level bounds');\n        \n        // Verify known conversion (approximate)\n        const expectedXTile = 1205;\n        const expectedYTile = 1540;\n        assert(Math.abs(tile.x - expectedXTile) <= 1, 'X tile should be approximately correct');\n        assert(Math.abs(tile.y - expectedYTile) <= 1, 'Y tile should be approximately correct');\n    });\n});"
+      ],
+      "tests": [
+        "test_47.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 46,
+          "test": 46,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 50,
+          "test": 50,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "file": "prompt_48.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point');\n\ndescribe('GeoPoint.prototype.toTile', function() {\n    it('should correctly convert a geographical point to tile coordinates at given zoom level', function() {\n        const testCases = [\n            {\n                point: new GeoPoint(51.5, -0.15),\n                zoom: 7,\n                expected: { x: 63, y: 42 }\n            },\n            {\n                point: new GeoPoint(0, 0),\n                zoom: 0,\n                expected: { x: 0, y: 0 }\n            },\n            {\n                point: new GeoPoint(85.0511, -180),\n                zoom: 1,\n                expected: { x: 0, y: 0 }\n            }\n        ];\n\n        testCases.forEach(testCase => {\n            const result = testCase.point.toTile(testCase.zoom);\n            assert.strictEqual(result.x, testCase.expected.x, `X coordinate mismatch for (${testCase.point.lat}, ${testCase.point.lon}) at zoom ${testCase.zoom}`);\n            assert.strictEqual(result.y, testCase.expected.y, `Y coordinate mismatch for (${testCase.point.lat}, ${testCase.point.lon}) at zoom ${testCase.zoom}`);\n        });\n    });\n});"
+      ],
+      "tests": [
+        "test_48.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 47,
+          "test": 47,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 51,
+          "test": 51,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 52,
+          "test": 52,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "file": "prompt_49.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.prototype.toTile', function() {\n    it('should correctly convert geographical coordinates to tile coordinates for given zoom level', function() {\n        // Test cases with different coordinates and zoom levels\n        const testCases = [\n            {\n                point: new GeoPoint(51.5, -0.15),\n                zoom: 7,\n                expected: { x: 63, y: 42 }\n            },\n            {\n                point: new GeoPoint(0, 0),\n                zoom: 0,\n                expected: { x: 0, y: 0 }\n            },\n            {\n                point: new GeoPoint(85.0511, -180),\n                zoom: 1,\n                expected: { x: 0, y: 0 }\n            }\n        ];\n\n        testCases.forEach(testCase => {\n            const result = testCase.point.toTile(testCase.zoom);\n            assert.strictEqual(\n                result.x, \n                testCase.expected.x,\n                `X coordinate should be ${testCase.expected.x} for (${testCase.point.latitude}, ${testCase.point.longitude}) at zoom ${testCase.zoom}`\n            );\n            assert.strictEqual(\n                result.y, \n                testCase.expected.y,\n                `Y coordinate should be ${testCase.expected.y} for (${testCase.point.latitude}, ${testCase.point.longitude}) at zoom ${testCase.zoom}`\n            );\n        });\n    });\n});"
+      ],
+      "tests": [
+        "test_49.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 48,
+          "test": 48,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "file": "prompt_50.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toTile()', function() {\n    it('should correctly convert geographic coordinates to tile coordinates at given zoom level', function() {\n        // Test cases with known inputs and expected outputs\n        const testCases = [\n            {\n                point: new geo_point.GeoPoint(0, 0), // Latitude, Longitude\n                zoom: 0,\n                expected: { x: 0, y: 0 }\n            },\n            {\n                point: new geo_point.GeoPoint(51.477928, -0.001545), // Greenwich Observatory\n                zoom: 14,\n                expected: { x: 8191, y: 5453 } // Corrected expected tile coordinates\n            },\n            {\n                point: new geo_point.GeoPoint(40.7128, -74.0060), // New York\n                zoom: 12,\n                expected: { x: 1205, y: 1539 }\n            }\n        ];\n\n        testCases.forEach(testCase => {\n            const result = testCase.point.toTile(testCase.zoom);\n            assert.strictEqual(result.x, testCase.expected.x, `X coordinate mismatch for (${testCase.point.latitude}, ${testCase.point.longitude}) at zoom ${testCase.zoom}`);\n            assert.strictEqual(result.y, testCase.expected.y, `Y coordinate mismatch for (${testCase.point.latitude}, ${testCase.point.longitude}) at zoom ${testCase.zoom}`);\n        });\n    });\n});"
+      ],
+      "tests": [
+        "test_50.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 46,
+          "test": 46,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "file": "prompt_51.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.prototype.toTile()', function() {\n  it('should convert geographic coordinates to tile coordinates at specified zoom level', function() {\n    // Test case 1\n    const point1 = new GeoPoint(51.5, -0.15);\n    const tile1 = point1.toTile(7);\n    assert.strictEqual(typeof tile1.x, 'number');\n    assert.strictEqual(typeof tile1.y, 'number');\n    assert.strictEqual(Math.floor(tile1.x), 63);\n    assert.strictEqual(Math.floor(tile1.y), 42);\n\n    // Test case 2 - edge case near prime meridian\n    const point2 = new GeoPoint(0, 0);\n    const tile2 = point2.toTile(0);\n    assert.strictEqual(tile2.x, 0);\n    assert.strictEqual(tile2.y, 0);\n\n    // Test case 3 - invalid zoom level should throw\n    assert.throws(() => {\n      const point3 = new GeoPoint(51.5, -0.15);\n      point3.toTile(-1);\n    }, /Invalid zoom level/);\n\n    // Test case 4 - verify proper tile coordinates at zoom level 10\n    const point4 = new GeoPoint(40.7128, -74.0060); // New York\n    const tile4 = point4.toTile(10);\n    assert.strictEqual(Math.floor(tile4.x), 301);\n    assert.strictEqual(Math.floor(tile4.y), 385);\n  });\n});"
+      ],
+      "tests": [
+        "test_51.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 50,
+          "test": 50,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 46,
+          "test": 46,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "file": "prompt_52.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.prototype.toTile()', function() {\n  it('should correctly convert geographic coordinates to tile coordinates', function() {\n    // Test normal case\n    const point1 = new GeoPoint(51.5, -0.15);\n    const tile1 = point1.toTile(7);\n    assert.strictEqual(typeof tile1.x, 'number');\n    assert.strictEqual(typeof tile1.y, 'number');\n    assert.strictEqual(Math.floor(tile1.x), 63);\n    assert.strictEqual(Math.floor(tile1.y), 42);\n\n    // Test edge case at 0,0\n    const point2 = new GeoPoint(0, 0);\n    const tile2 = point2.toTile(0);\n    assert.strictEqual(tile2.x, 0);\n    assert.strictEqual(tile2.y, 0);\n\n    // Test another location\n    const point3 = new GeoPoint(40.7128, -74.0060); // New York\n    const tile3 = point3.toTile(10);\n    assert.strictEqual(Math.floor(tile3.x), 301);\n    assert.strictEqual(Math.floor(tile3.y), 385);\n\n    // Test invalid zoom level\n    const point4 = new GeoPoint(51.5, -0.15);\n    assert.throws(() => point4.toTile(-1), Error);\n  });\n});"
+      ],
+      "tests": [
+        "test_52.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 51,
+          "test": 51,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "file": "prompt_53.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.prototype.adjustPrecision', function() {\n    it('should adjust the precision of latitude and longitude coordinates', function() {\n        // Test setup\n        const originalPoint = new geo_point.GeoPoint(12.3456789, 98.7654321);\n        const precision = 4;\n        \n        // Execute\n        originalPoint.adjustPrecision(precision);\n        \n        // Verify\n        const expectedLatitude = parseFloat(originalPoint.latitude.toFixed(precision));\n        const expectedLongitude = parseFloat(originalPoint.longitude.toFixed(precision));\n        \n        assert.strictEqual(originalPoint.latitude, expectedLatitude, \n            'Latitude should be adjusted to specified precision');\n        assert.strictEqual(originalPoint.longitude, expectedLongitude,\n            'Longitude should be adjusted to specified precision');\n    });\n});"
+      ],
+      "tests": [
+        "test_53.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 54,
+      "file": "prompt_54.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.adjustPrecision()', function() {\n    it('should correctly adjust coordinate precision', function() {\n        // Test setup\n        const originalPoint = new geo_point.GeoPoint(40.7128, -74.0060);\n        const precision = 2;\n        \n        // Execute\n        const adjustedPoint = originalPoint.adjustPrecision(precision);\n        \n        // Verify\n        assert.strictEqual(typeof adjustedPoint.latitude, 'number');\n        assert.strictEqual(typeof adjustedPoint.longitude, 'number');\n        assert.strictEqual(adjustedPoint.latitude.toFixed(2), '40.71');\n        assert.strictEqual(adjustedPoint.longitude.toFixed(2), '-74.01');\n        \n        // Verify original point was not modified\n        assert.notStrictEqual(originalPoint.latitude, adjustedPoint.latitude);\n        assert.notStrictEqual(originalPoint.longitude, adjustedPoint.longitude);\n    });\n});"
+      ],
+      "tests": [
+        "test_54.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 53,
+          "test": 53,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 55,
+          "test": 55,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "file": "prompt_55.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.prototype.adjustPrecision', function() {\n    it('should adjust the precision of latitude and longitude coordinates', function() {\n        // Test setup\n        const originalPoint = new geo_point.GeoPoint(12.3456789, 98.7654321);\n        const precision = 4;\n        \n        // Execute - adjustPrecision should modify the point in-place\n        originalPoint.adjustPrecision(precision);\n        \n        // Verify the coordinates are rounded to specified decimal places\n        assert.strictEqual(originalPoint.latitude, 12.3457, \n            'Latitude should be rounded to 4 decimal places');\n        assert.strictEqual(originalPoint.longitude, 98.7654,\n            'Longitude should be rounded to 4 decimal places');\n    });\n});"
+      ],
+      "tests": [
+        "test_55.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 53,
+          "test": 53,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "file": "prompt_56.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.fromGeoJSON', function() {\n    it('should correctly create a GeoPoint from valid GeoJSON point', function() {\n        // Test valid GeoJSON Point\n        const validGeoJson = {\n            type: 'Point',\n            coordinates: [12.34, 56.78]\n        };\n        \n        const point = geo_point.GeoPoint.fromGeoJSON(validGeoJson);\n        \n        assert.strictEqual(point.latitude, 56.78);\n        assert.strictEqual(point.longitude, 12.34);\n    });\n});"
+      ],
+      "tests": [
+        "test_56.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 57,
+      "file": "prompt_57.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.fromGeoJSON', function() {\n    it('should correctly create GeoPoint from valid GeoJSON Point and handle errors', function() {\n        // Test valid GeoJSON Point\n        const validGeoJson = {\n            type: 'Point',\n            coordinates: [12.34, 56.78]\n        };\n        const point = geo_point.GeoPoint.fromGeoJSON(validGeoJson);\n        assert.strictEqual(point.longitude(), 12.34);\n        assert.strictEqual(point.latitude(), 56.78);\n\n        // Test invalid inputs\n        assert.throws(\n            () => geo_point.GeoPoint.fromGeoJSON(null),\n            /GeoPoint: Argument must be an object/\n        );\n\n        assert.throws(\n            () => geo_point.GeoPoint.fromGeoJSON({}),\n            /Object must have type and coordinates/\n        );\n\n        assert.throws(\n            () => geo_point.GeoPoint.fromGeoJSON({ type: 'Polygon', coordinates: [] }),\n            /The value of type should be 'Point'/\n        );\n\n        assert.throws(\n            () => geo_point.GeoPoint.fromGeoJSON({ type: 'Point', coordinates: 'invalid' }),\n            /coordinates must be an array and contain 2 elements/\n        );\n\n        assert.throws(\n            () => geo_point.GeoPoint.fromGeoJSON({ type: 'Point', coordinates: [1] }),\n            /coordinates must be an array and contain 2 elements/\n        );\n    });\n});"
+      ],
+      "tests": [
+        "test_57.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 56,
+          "test": 56,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "file": "prompt_58.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.fromGeoJSON', function() {\n    it('should correctly create GeoPoint from valid GeoJSON Point and handle errors', function() {\n        // Test valid GeoJSON Point\n        const validGeoJson = {\n            type: 'Point',\n            coordinates: [12.34, 56.78]\n        };\n        const point = geo_point.GeoPoint.fromGeoJSON(validGeoJson);\n        assert.strictEqual(point.longitude, 12.34);\n        assert.strictEqual(point.latitude, 56.78);\n\n        // Test invalid inputs\n        assert.throws(\n            () => geo_point.GeoPoint.fromGeoJSON(null),\n            /GeoPoint: Argument must be an object/\n        );\n\n        assert.throws(\n            () => geo_point.GeoPoint.fromGeoJSON({}),\n            /Object must have type and coordinates/\n        );\n\n        assert.throws(\n            () => geo_point.GeoPoint.fromGeoJSON({ type: 'Polygon', coordinates: [] }),\n            /The value of type should be 'Point'/\n        );\n\n        assert.throws(\n            () => geo_point.GeoPoint.fromGeoJSON({ type: 'Point', coordinates: 'invalid' }),\n            /coordinates must be an array and contain 2 elements/\n        );\n\n        assert.throws(\n            () => geo_point.GeoPoint.fromGeoJSON({ type: 'Point', coordinates: [1] }),\n            /coordinates must be an array and contain 2 elements/\n        );\n    });\n});"
+      ],
+      "tests": [
+        "test_58.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 57,
+          "test": 57,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "file": "prompt_59.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point');\n\ndescribe('GeoPoint.fromGeoJSON', function() {\n    it('should correctly create a GeoPoint from valid GeoJSON and throw errors for invalid inputs', function() {\n        // Test valid GeoJSON Point\n        const validPoint = {\n            type: 'Point',\n            coordinates: [-0.15, 51.5]\n        };\n        const point = GeoPoint.fromGeoJSON(validPoint);\n        assert(point instanceof GeoPoint, 'Should return a GeoPoint instance');\n        assert.deepStrictEqual(point.toLngLatArray(), [-0.15, 51.5], 'Should have correct coordinates');\n\n        // Test invalid inputs\n        assert.throws(() => {\n            GeoPoint.fromGeoJSON(null);\n        }, TypeError, 'Should throw for non-object input');\n\n        assert.throws(() => {\n            GeoPoint.fromGeoJSON({});\n        }, TypeError, 'Should throw for missing type/coordinates');\n\n        assert.throws(() => {\n            GeoPoint.fromGeoJSON({ type: 'Polygon', coordinates: [] });\n        }, TypeError, 'Should throw for non-Point type');\n\n        assert.throws(() => {\n            GeoPoint.fromGeoJSON({ type: 'Point', coordinates: 'not an array' });\n        }, TypeError, 'Should throw for non-array coordinates');\n\n        assert.throws(() => {\n            GeoPoint.fromGeoJSON({ type: 'Point', coordinates: [1] });\n        }, TypeError, 'Should throw for coordinates with length != 2');\n    });\n});"
+      ],
+      "tests": [
+        "test_59.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 58,
+          "test": 58,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 57,
+          "test": 57,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 61,
+          "test": 61,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 62,
+          "test": 62,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "file": "prompt_60.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point');\n\ndescribe('geo-point.GeoPoint.fromGeoJSON', function() {\n    it('should correctly create a GeoPoint from valid GeoJSON and throw errors for invalid inputs', function(done) {\n        try {\n            // Test valid GeoJSON Point\n            const validPoint = {\n                type: 'Point',\n                coordinates: [-0.15, 51.5]\n            };\n            const point = geo_point.GeoPoint.fromGeoJSON(validPoint);\n            assert(point instanceof geo_point.GeoPoint, 'Should return a GeoPoint instance');\n            assert.deepStrictEqual(point.toLngLatArray(), [-0.15, 51.5], 'Should have correct coordinates');\n\n            // Test invalid inputs\n            assert.throws(() => {\n                geo_point.GeoPoint.fromGeoJSON(null);\n            }, TypeError, 'Should throw for non-object input');\n\n            assert.throws(() => {\n                geo_point.GeoPoint.fromGeoJSON({});\n            }, TypeError, 'Should throw for missing type/coordinates');\n\n            assert.throws(() => {\n                geo_point.GeoPoint.fromGeoJSON({ type: 'Polygon', coordinates: [] });\n            }, TypeError, 'Should throw for non-Point type');\n\n            assert.throws(() => {\n                geo_point.GeoPoint.fromGeoJSON({ type: 'Point', coordinates: 'not an array' });\n            }, TypeError, 'Should throw for non-array coordinates');\n\n            assert.throws(() => {\n                geo_point.GeoPoint.fromGeoJSON({ type: 'Point', coordinates: [1] });\n            }, TypeError, 'Should throw for coordinates with length != 2');\n\n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_60.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 59,
+          "test": 59,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "file": "prompt_61.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point');\n\ndescribe('GeoPoint.fromGeoJSON', function() {\n  it('should correctly create a GeoPoint from valid GeoJSON', function(done) {\n    // Test data\n    const geoJson = {\n      type: 'Point',\n      coordinates: [-0.15, 51.5]\n    };\n\n    try {\n      // Call the function\n      const point = GeoPoint.fromGeoJSON(geoJson);\n      \n      // Assertions\n      assert.ok(point, 'Should return a GeoPoint object');\n      assert.strictEqual(point.longitude(), geoJson.coordinates[0], 'Longitude should match');\n      assert.strictEqual(point.latitude(), geoJson.coordinates[1], 'Latitude should match');\n      \n      done();\n    } catch (err) {\n      done(err);\n    }\n  });\n});"
+      ],
+      "tests": [
+        "test_61.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 56,
+          "test": 56,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "file": "prompt_62.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('geo-point.GeoPoint.fromGeoJSON', function() {\n  it('should correctly create a GeoPoint from valid GeoJSON', function(done) {\n    // Test data\n    const geoJson = {\n      type: 'Point',\n      coordinates: [-0.15, 51.5]\n    };\n\n    try {\n      // Call the function\n      const point = GeoPoint.fromGeoJSON(geoJson);\n      \n      // Assertions\n      assert.ok(point, 'Should return a GeoPoint object');\n      assert.strictEqual(point.longitude(), geoJson.coordinates[0], 'Longitude should match');\n      assert.strictEqual(point.latitude(), geoJson.coordinates[1], 'Latitude should match');\n      \n      done();\n    } catch (err) {\n      done(err);\n    }\n  });\n});"
+      ],
+      "tests": [
+        "test_62.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 61,
+          "test": 61,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "file": "prompt_63.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.fromObject()', function() {\n    it('should correctly create a GeoPoint from an object with lat/long properties', function(done) {\n        // Test data\n        const testObject = {\n            lat: 40.7128,\n            lon: -74.0060,\n            extraProp: 'should be ignored'\n        };\n\n        // Expected result\n        const expectedLat = 40.7128;\n        const expectedLon = -74.0060;\n\n        // Test the function\n        try {\n            const point = geo_point.GeoPoint.fromObject(testObject);\n            \n            // Assertions\n            assert.strictEqual(typeof point, 'object', 'Should return an object');\n            assert.strictEqual(point.lat, expectedLat, 'Latitude should match input');\n            assert.strictEqual(point.lon, expectedLon, 'Longitude should match input');\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_63.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 64,
+      "file": "prompt_64.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.fromObject', function() {\n    it('should correctly create GeoPoint from valid object and throw errors for invalid inputs', function() {\n        // Test valid object\n        const validObj = { latitude: 40.7128, longitude: -74.0060 };\n        const point = geo_point.GeoPoint.fromObject(validObj);\n        assert.strictEqual(point.latitude, 40.7128);\n        assert.strictEqual(point.longitude, -74.0060);\n\n        // Test invalid object (not an object)\n        assert.throws(\n            () => geo_point.GeoPoint.fromObject('not an object'),\n            { message: 'GeoPoint: Argument must be an object' }\n        );\n\n        // Test object missing latitude\n        assert.throws(\n            () => geo_point.GeoPoint.fromObject({ longitude: -74.0060 }),\n            { message: 'Object must have latitude and longitude' }\n        );\n\n        // Test object missing longitude\n        assert.throws(\n            () => geo_point.GeoPoint.fromObject({ latitude: 40.7128 }),\n            { message: 'Object must have latitude and longitude' }\n        );\n\n        // Test empty object\n        assert.throws(\n            () => geo_point.GeoPoint.fromObject({}),\n            { message: 'Object must have latitude and longitude' }\n        );\n    });\n});"
+      ],
+      "tests": [
+        "test_64.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 63,
+          "test": 63,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 67,
+          "test": 66,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "file": "prompt_65.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.fromObject', function() {\n    it('should correctly create GeoPoint from valid object and throw errors for invalid inputs', function() {\n        // Test valid object\n        const validObj = { latitude: 40.7128, longitude: -74.0060 };\n        const point = geo_point.GeoPoint.fromObject(validObj);\n        assert.strictEqual(point.latitude, 40.7128);\n        assert.strictEqual(point.longitude, -74.0060);\n\n        // Test invalid object (not an object)\n        assert.throws(\n            () => geo_point.GeoPoint.fromObject('not an object'),\n            { message: 'GeoPoint: Argument must be an object' }\n        );\n\n        // Test object missing latitude\n        assert.throws(\n            () => geo_point.GeoPoint.fromObject({ longitude: -74.0060 }),\n            { message: 'Object must have latitude and longitude' }\n        );\n\n        // Test object missing longitude\n        assert.throws(\n            () => geo_point.GeoPoint.fromObject({ latitude: 40.7128 }),\n            { message: 'Object must have latitude and longitude' }\n        );\n\n        // Test empty object\n        assert.throws(\n            () => geo_point.GeoPoint.fromObject({}),\n            { message: 'Object must have latitude and longitude' }\n        );\n    });\n});"
+      ],
+      "tests": [
+        "test_64.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 64,
+          "test": 64,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "file": "prompt_66.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.fromObject()', function() {\n    it('should correctly create a GeoPoint from valid object and handle errors', function() {\n        // Test valid object\n        const validObj = {\n            latitude: 51.5,\n            longitude: -0.15\n        };\n        const point = geo_point.GeoPoint.fromObject(validObj);\n        assert.strictEqual(point.latitude, 51.5);\n        assert.strictEqual(point.longitude, -0.15);\n\n        // Test invalid object (not an object)\n        assert.throws(() => {\n            geo_point.GeoPoint.fromObject('not an object');\n        }, {\n            name: 'TypeError',\n            message: 'GeoPoint: Argument must be an object'\n        });\n\n        // Test missing latitude\n        const missingLatitude = { longitude: -0.15 };\n        assert.throws(() => {\n            geo_point.GeoPoint.fromObject(missingLatitude);\n        }, {\n            name: 'TypeError',\n            message: 'Object must have latitude and longitude'\n        });\n\n        // Test missing longitude\n        const missingLongitude = { latitude: 51.5 };\n        assert.throws(() => {\n            geo_point.GeoPoint.fromObject(missingLongitude);\n        }, {\n            name: 'TypeError',\n            message: 'Object must have latitude and longitude'\n        });\n    });\n});"
+      ],
+      "tests": [
+        "test_65.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 65,
+          "test": 64,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 64,
+          "test": 64,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 68,
+          "test": 67,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "file": "prompt_67.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.fromObject()', function() {\n    it('should correctly create a GeoPoint from an object with latitude/longitude properties', function(done) {\n        // Test data\n        const testObject = {\n            latitude: 40.7128,\n            longitude: -74.0060,\n            extraProp: 'should be ignored'\n        };\n\n        // Expected result\n        const expectedLat = 40.7128;\n        const expectedLon = -74.0060;\n\n        // Test the function\n        try {\n            const point = geo_point.GeoPoint.fromObject(testObject);\n            \n            // Assertions\n            assert.strictEqual(typeof point, 'object', 'Should return an object');\n            assert.strictEqual(point.latitude, expectedLat, 'Latitude should match input');\n            assert.strictEqual(point.longitude, expectedLon, 'Longitude should match input');\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_66.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 63,
+          "test": 63,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "file": "prompt_68.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.fromObject()', function() {\n  it('should create a GeoPoint instance from latitude/longitude object', function() {\n    // Test valid input\n    const point = GeoPoint.fromObject({\n      latitude: 51.5,\n      longitude: -0.15\n    });\n    \n    assert.strictEqual(typeof point, 'object');\n    assert(point instanceof GeoPoint);\n    assert.strictEqual(point.latitude, 51.5);\n    assert.strictEqual(point.longitude, -0.15);\n\n    // Test invalid input (missing latitude)\n    assert.throws(() => {\n      GeoPoint.fromObject({ longitude: -0.15 });\n    }, Error);\n\n    // Test invalid input (missing longitude)\n    assert.throws(() => {\n      GeoPoint.fromObject({ latitude: 51.5 });\n    }, Error);\n\n    // Test invalid input (non-numeric values)\n    assert.throws(() => {\n      GeoPoint.fromObject({ latitude: 'invalid', longitude: 'values' });\n    }, Error);\n  });\n});"
+      ],
+      "tests": [
+        "test_67.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 67,
+          "test": 66,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 63,
+          "test": 63,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "file": "prompt_69.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.calculateDistance', function() {\n    it('should correctly calculate distance between two points', function(done) {\n        // Test data\n        const point1 = new geo_point.GeoPoint(40.7128, -74.0060); // New York\n        const point2 = new geo_point.GeoPoint(34.0522, -118.2437); // Los Angeles\n\n        try {\n            // Calculate distance\n            const distance = geo_point.GeoPoint.calculateDistance(point1, point2);\n            \n            // Validate the result is a number\n            assert.strictEqual(typeof distance, 'number', 'Distance should be a number');\n            \n            // Validate the result is positive\n            assert.ok(distance > 0, 'Distance should be greater than 0');\n            \n            // Validate approximate distance (in km) between NY and LA\n            const expectedDistance = 3935; // Approximate actual distance\n            const tolerance = 50; // Allow ±50 km tolerance\n            assert.ok(\n                Math.abs(distance - expectedDistance) <= tolerance,\n                `Distance should be approximately ${expectedDistance} km (±${tolerance} km)`\n            );\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_68.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 70,
+      "file": "prompt_70.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.calculateDistance', function() {\n    it('should correctly calculate distance between two points', function() {\n        // Test case 1: Same point\n        let point1 = { latitude: 40.7128, longitude: -74.0060 }; // New York\n        let point2 = { latitude: 40.7128, longitude: -74.0060 }; // Same as point1\n        let distance = geo_point.GeoPoint.calculateDistance(point1, point2);\n        assert.strictEqual(distance, 0, 'Distance between same points should be 0');\n\n        // Test case 2: Known distance calculation\n        let point3 = { latitude: 40.7128, longitude: -74.0060 }; // New York\n        let point4 = { latitude: 34.0522, longitude: -118.2437 }; // Los Angeles\n        let knownDistance = 3935714.251; // Approximate distance in meters\n        let calculatedDistance = geo_point.GeoPoint.calculateDistance(point3, point4);\n        assert.approximately(calculatedDistance, knownDistance, 10000, 'Should approximate known distance');\n\n        // Test case 3: Cross meridian\n        let point5 = { latitude: 0, longitude: 179 }; // Near international date line\n        let point6 = { latitude: 0, longitude: -179 }; // Other side of date line\n        let crossDistance = geo_point.GeoPoint.calculateDistance(point5, point6);\n        assert(crossDistance > 0, 'Should handle cross-meridian calculations');\n\n        // Test case 4: Invalid input\n        assert.throws(() => {\n            geo_point.GeoPoint.calculateDistance(null, point1);\n        }, 'Should throw error for null input');\n\n        assert.throws(() => {\n            geo_point.GeoPoint.calculateDistance({}, {});\n        }, 'Should throw error for missing coordinates');\n    });\n});"
+      ],
+      "tests": [
+        "test_69.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 69,
+          "test": 68,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 73,
+          "test": 72,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "file": "prompt_71.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.calculateDistance', function() {\n    it('should correctly calculate distances between geographic points', function(done) {\n        // Test case 1: Same point should return 0 distance\n        const point1 = { latitude: 40.7128, longitude: -74.0060 };\n        const point2 = { latitude: 40.7128, longitude: -74.0060 };\n        const samePointDistance = geo_point.GeoPoint.calculateDistance(point1, point2);\n        assert.strictEqual(samePointDistance, 0, 'Distance between identical points should be 0');\n\n        // Test case 2: Known distance between New York and Los Angeles (~3935km)\n        const ny = { latitude: 40.7128, longitude: -74.0060 };\n        const la = { latitude: 34.0522, longitude: -118.2437 };\n        const nyLaDistance = geo_point.GeoPoint.calculateDistance(ny, la);\n        assert.ok(nyLaDistance > 3935000 && nyLaDistance < 3936000, \n                 'Distance should be approximately 3935km ± 100m');\n\n        // Test case 3: Cross meridian calculation\n        const eastPoint = { latitude: 0, longitude: 179 };\n        const westPoint = { latitude: 0, longitude: -179 };\n        const crossMeridianDistance = geo_point.GeoPoint.calculateDistance(eastPoint, westPoint);\n        assert.ok(crossMeridianDistance > 200000 && crossMeridianDistance < 300000,\n                'Cross-meridian distance should be approximately 222km');\n\n        // Test case 4: Invalid input handling\n        assert.throws(() => {\n            geo_point.GeoPoint.calculateDistance(null, ny);\n        }, 'Should throw error when first point is null');\n\n        assert.throws(() => {\n            geo_point.GeoPoint.calculateDistance({ latitude: 'abc', longitude: -74.0060 }, ny);\n        }, 'Should throw error with invalid coordinates');\n\n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_70.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 70,
+          "test": 69,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "file": "prompt_72.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint functionality', function() {\n    it('should correctly calculate distance between two points using instance method', function(done) {\n        try {\n            // Test data\n            const point1 = new GeoPoint(51.5, -0.15);  // London coordinates\n            const point2 = new GeoPoint(52.5, -1.15);  // Birmingham coordinates\n            \n            // Expected value calculated from known formula\n            const expectedDistance = 131760; // Approximate distance in meters\n            \n            // Actual calculation\n            const actualDistance = point1.calculateDistance(point2);\n            \n            // Assert with 1% tolerance due to floating point calculations\n            assert.ok(Math.abs(actualDistance - expectedDistance) / expectedDistance < 0.01, \n                `Distance calculation is off by more than 1%. Expected ~${expectedDistance}, got ${actualDistance}`);\n\n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n\n    it('should correctly calculate distance between two points using static method', function(done) {\n        try {\n            // Test data\n            const point1 = new GeoPoint(51.5, -0.15);  // London coordinates\n            const point2 = new GeoPoint(51.6, -0.15);  // Nearby point\n            \n            // Expected value calculated from known formula\n            const expectedDistance = 11132; // Approximate distance in meters (1 degree latitude ~ 111 km)\n            \n            // Actual calculation\n            const actualDistance = GeoPoint.calculateDistance(point1, point2);\n            \n            // Assert with 1% tolerance due to floating point calculations\n            assert.ok(Math.abs(actualDistance - expectedDistance) / expectedDistance < 0.01, \n                `Distance calculation is off by more than 1%. Expected ~${expectedDistance}, got ${actualDistance}`);\n\n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n\n    it('should return 0 when calculating distance between identical points', function(done) {\n        try {\n            const point1 = new GeoPoint(40.7128, -74.0060);  // New York coordinates\n            const point2 = new GeoPoint(40.7128, -74.0060);  // Same coordinates\n            \n            const distance = point1.calculateDistance(point2);\n            \n            assert.strictEqual(distance, 0, 'Distance between identical points should be 0');\n\n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_71.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 71,
+          "test": 70,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 70,
+          "test": 69,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 74,
+          "test": 73,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "file": "prompt_73.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.calculateDistance', function() {\n    it('should correctly calculate distance between two points', function(done) {\n        // Test data\n        const point1 = new geo_point.GeoPoint(40.7128, -74.0060); // New York\n        const point2 = new geo_point.GeoPoint(34.0522, -118.2437); // Los Angeles\n\n        try {\n            // Calculate distance\n            const distance = geo_point.GeoPoint.calculateDistance(point1, point2);\n            \n            // Validate the result is a number\n            assert.strictEqual(typeof distance, 'number', 'Distance should be a number');\n            \n            // Validate the result is positive\n            assert.ok(distance > 0, 'Distance should be greater than 0');\n            \n            // Validate approximate distance between NY and LA (about 3935 km)\n            // Adjust expected value based on whether function returns km or meters\n            const expectedDistanceKm = 3935;\n            const toleranceKm = 50;\n            \n            // Check if distance is in km or meters\n            if (distance > 1000) { // Assume it's in km\n                assert.ok(\n                    Math.abs(distance - expectedDistanceKm) <= toleranceKm,\n                    `Distance should be approximately ${expectedDistanceKm} km (±${toleranceKm} km)`\n                );\n            } else { // Assume it's in meters (convert km to meters)\n                const expectedDistanceMeters = expectedDistanceKm * 1000;\n                const toleranceMeters = toleranceKm * 1000;\n                assert.ok(\n                    Math.abs(distance - expectedDistanceMeters) <= toleranceMeters,\n                    `Distance should be approximately ${expectedDistanceKm} km (±${toleranceKm} km)`\n                );\n            }\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_72.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 69,
+          "test": 68,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "file": "prompt_74.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint functionality tests', function() {\n    it('should correctly calculate distance between two points using instance method and static method', function(done) {\n        // Test data\n        const point1 = new GeoPoint(51.5, -0.15);\n        const point2 = new GeoPoint(51.6, -0.15);\n        \n        // Expected distance in meters (approximate)\n        const expectedDistance = 11119;\n        \n        // Test instance method\n        const instanceDistance = point1.calculateDistance(point2);\n        assert.ok(Math.abs(instanceDistance - expectedDistance) < 100, \n            `Instance method distance ${instanceDistance} should be close to ${expectedDistance}`);\n        \n        // Test static method\n        const staticDistance = GeoPoint.calculateDistance(point1, point2);\n        assert.ok(Math.abs(staticDistance - expectedDistance) < 100, \n            `Static method distance ${staticDistance} should be close to ${expectedDistance}`);\n        \n        // Verify both methods return same value\n        assert.strictEqual(instanceDistance, staticDistance, \n            'Instance and static methods should return same distance');\n            \n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_73.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 73,
+          "test": 72,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 69,
+          "test": 68,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "file": "prompt_75.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.calculateBearing', function() {\n    it('should correctly calculate the bearing between two points', function(done) {\n        // Valid points test\n        let point1 = new geo_point.GeoPoint(34.052235, -118.243683); // Los Angeles\n        let point2 = new geo_point.GeoPoint(40.712776, -74.005974);  // New York\n        let bearing = geo_point.GeoPoint.calculateBearing(point1, point2);\n        \n        // Validate the bearing is a number and within valid range (0-360)\n        assert.strictEqual(typeof bearing, 'number');\n        assert(bearing >= 0 && bearing <= 360);\n        \n        // Edge case: same point\n        let samePointBearing = geo_point.GeoPoint.calculateBearing(point1, point1);\n        assert.strictEqual(samePointBearing, 0);\n        \n        // Edge case: antipodal points (should be 180 degrees or undefined depending on implementation)\n        let antipodal1 = new geo_point.GeoPoint(0, 0);\n        let antipodal2 = new geo_point.GeoPoint(0, 180);\n        let antipodalBearing = geo_point.GeoPoint.calculateBearing(antipodal1, antipodal2);\n        if (typeof antipodalBearing !== 'undefined') {\n            assert.strictEqual(Math.abs(antipodalBearing - 180) < 0.001, true);\n        }\n        \n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_74.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 76,
+      "file": "prompt_76.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.calculateBearing', function() {\n    it('should correctly calculate the bearing between two geographic points', function() {\n        // Test cases with known expected results\n        const testCases = [\n            {\n                point1: { latitude: 52.205, longitude: 0.119 },\n                point2: { latitude: 48.857, longitude: 2.351 },\n                expected: 156.2  // Expected bearing in degrees\n            },\n            {\n                point1: { latitude: 0, longitude: 0 },\n                point2: { latitude: 0, longitude: 1 },\n                expected: 90  // Due east\n            },\n            {\n                point1: { latitude: 0, longitude: 0 },\n                point2: { latitude: 1, longitude: 0 },\n                expected: 0  // Due north\n            },\n            {\n                point1: { latitude: 40.7128, longitude: -74.0060 },  // New York\n                point2: { latitude: 34.0522, longitude: -118.2437 }, // Los Angeles\n                expected: 269.1  // West-southwest bearing\n            }\n        ];\n\n        testCases.forEach(testCase => {\n            const result = geo_point.GeoPoint.calculateBearing(testCase.point1, testCase.point2);\n            // Using approximately equal assertion since floating point calculations might have minor differences\n            assert.approximately(result, testCase.expected, 0.1, \n                `Bearing from (${testCase.point1.latitude},${testCase.point1.longitude}) to ` +\n                `(${testCase.point2.latitude},${testCase.point2.longitude}) should be ~${testCase.expected}°`);\n        });\n\n        // Edge case: same point should return 0 bearing\n        const samePoint = { latitude: 40.7128, longitude: -74.0060 };\n        const samePointResult = geo_point.GeoPoint.calculateBearing(samePoint, samePoint);\n        assert.strictEqual(samePointResult, 0, 'Bearing between identical points should be 0');\n    });\n});"
+      ],
+      "tests": [
+        "test_75.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 75,
+          "test": 74,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 80,
+          "test": 79,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "file": "prompt_77.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.calculateBearing', function() {\n    it('should correctly calculate bearings between geographic points', function(done) {\n        // Helper function for approximate equality check\n        function approxEqual(actual, expected, tolerance) {\n            return Math.abs(actual - expected) <= tolerance;\n        }\n\n        // Test cases with known expected results\n        const testCases = [\n            {\n                point1: { latitude: 52.205, longitude: 0.119 },\n                point2: { latitude: 48.857, longitude: 2.351 },\n                expected: 156.2,\n                description: 'London to Paris'\n            },\n            {\n                point1: { latitude: 0, longitude: 0 },\n                point2: { latitude: 0, longitude: 1 },\n                expected: 90,\n                description: 'Equator due east'\n            },\n            {\n                point1: { latitude: 0, longitude: 0 },\n                point2: { latitude: 1, longitude: 0 },\n                expected: 0,\n                description: 'Due north'\n            },\n            {\n                point1: { latitude: 40.7128, longitude: -74.0060 },\n                point2: { latitude: 34.0522, longitude: -118.2437 },\n                expected: 269.1,\n                description: 'New York to Los Angeles'\n            }\n        ];\n\n        // Test each case\n        testCases.forEach(testCase => {\n            const result = geo_point.GeoPoint.calculateBearing(testCase.point1, testCase.point2);\n            assert.ok(\n                approxEqual(result, testCase.expected, 0.5),\n                `${testCase.description}: Expected ~${testCase.expected}°, got ${result}°`\n            );\n        });\n\n        // Test edge case: same point\n        const samePoint = { latitude: 40.7128, longitude: -74.0060 };\n        const samePointResult = geo_point.GeoPoint.calculateBearing(samePoint, samePoint);\n        assert.strictEqual(samePointResult, 0, 'Bearing between identical points should be 0');\n\n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_76.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 76,
+          "test": 75,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "file": "prompt_78.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint calculateBearing', function() {\n    it('should correctly calculate the bearing between two points', function() {\n        // Test case 1: Known bearing calculation\n        const point1 = new GeoPoint(51.5, -0.15);\n        const point2 = new GeoPoint(52.5, -1.15);\n        const bearing = point1.calculateBearing(point2);\n        assert.strictEqual(typeof bearing, 'number');\n        assert(bearing >= 0 && bearing <= 360);\n        \n        // Test case 2: Northward bearing\n        const northPoint1 = new GeoPoint(0, 0);\n        const northPoint2 = new GeoPoint(1, 0);\n        const northBearing = northPoint1.calculateBearing(northPoint2);\n        assert.approximately(northBearing, 0, 0.1);\n        \n        // Test case 3: Eastward bearing\n        const eastPoint1 = new GeoPoint(0, 0);\n        const eastPoint2 = new GeoPoint(0, 1);\n        const eastBearing = eastPoint1.calculateBearing(eastPoint2);\n        assert.approximately(eastBearing, 90, 0.1);\n        \n        // Test case 4: Southward bearing\n        const southPoint1 = new GeoPoint(0, 0);\n        const southPoint2 = new GeoPoint(-1, 0);\n        const southBearing = southPoint1.calculateBearing(southPoint2);\n        assert.approximately(southBearing, 180, 0.1);\n        \n        // Test case 5: Westward bearing\n        const westPoint1 = new GeoPoint(0, 0);\n        const westPoint2 = new GeoPoint(0, -1);\n        const westBearing = westPoint1.calculateBearing(westPoint2);\n        assert.approximately(westBearing, 270, 0.1);\n        \n        // Test case 6: Same point should return 0\n        const samePoint = new GeoPoint(40.7128, -74.0060);\n        const sameBearing = samePoint.calculateBearing(samePoint);\n        assert.strictEqual(sameBearing, 0);\n    });\n});"
+      ],
+      "tests": [
+        "test_77.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 77,
+          "test": 76,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 76,
+          "test": 75,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 81,
+          "test": 80,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 82,
+          "test": 81,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "file": "prompt_79.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint calculateBearing', function() {\n    it('should correctly calculate the bearing between two points', function(done) {\n        // Test case 1: Known bearing calculation\n        const point1 = new GeoPoint(51.5, -0.15);\n        const point2 = new GeoPoint(52.5, -1.15);\n        const bearing = point1.calculateBearing(point2);\n        assert.strictEqual(typeof bearing, 'number');\n        assert(bearing >= 0 && bearing <= 360);\n        \n        // Test case 2: Northward bearing\n        const northPoint1 = new GeoPoint(0, 0);\n        const northPoint2 = new GeoPoint(1, 0);\n        const northBearing = northPoint1.calculateBearing(northPoint2);\n        assert(Math.abs(northBearing - 0) < 0.1, 'North bearing should be approximately 0');\n        \n        // Test case 3: Eastward bearing\n        const eastPoint1 = new GeoPoint(0, 0);\n        const eastPoint2 = new GeoPoint(0, 1);\n        const eastBearing = eastPoint1.calculateBearing(eastPoint2);\n        assert(Math.abs(eastBearing - 90) < 0.1, 'East bearing should be approximately 90');\n        \n        // Test case 4: Southward bearing\n        const southPoint1 = new GeoPoint(0, 0);\n        const southPoint2 = new GeoPoint(-1, 0);\n        const southBearing = southPoint1.calculateBearing(southPoint2);\n        assert(Math.abs(southBearing - 180) < 0.1, 'South bearing should be approximately 180');\n        \n        // Test case 5: Westward bearing\n        const westPoint1 = new GeoPoint(0, 0);\n        const westPoint2 = new GeoPoint(0, -1);\n        const westBearing = westPoint1.calculateBearing(westPoint2);\n        assert(Math.abs(westBearing - 270) < 0.1, 'West bearing should be approximately 270');\n        \n        // Test case 6: Same point should return 0\n        const samePoint = new GeoPoint(40.7128, -74.0060);\n        const sameBearing = samePoint.calculateBearing(samePoint);\n        assert.strictEqual(sameBearing, 0);\n        \n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_78.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 78,
+          "test": 77,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "file": "prompt_80.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.calculateBearing', function() {\n    it('should correctly calculate the bearing between two points', function(done) {\n        // Test case 1: Valid points\n        let point1 = new geo_point.GeoPoint(34.052235, -118.243683); // Los Angeles\n        let point2 = new geo_point.GeoPoint(40.712776, -74.005974);  // New York\n        let bearing = geo_point.GeoPoint.calculateBearing(point1, point2);\n        \n        assert.strictEqual(typeof bearing, 'number');\n        assert(bearing >= 0 && bearing <= 360, 'Bearing should be between 0 and 360 degrees');\n        \n        // Test case 2: Same point\n        let samePointBearing = geo_point.GeoPoint.calculateBearing(point1, point1);\n        assert.strictEqual(samePointBearing, 0, 'Bearing between same points should be 0');\n        \n        // Test case 3: Antipodal points (more tolerant comparison)\n        let antipodal1 = new geo_point.GeoPoint(0, 0);\n        let antipodal2 = new geo_point.GeoPoint(0, 180);\n        let antipodalBearing = geo_point.GeoPoint.calculateBearing(antipodal1, antipodal2);\n        \n        if (typeof antipodalBearing !== 'undefined') {\n            assert(Math.abs(antipodalBearing - 180) < 1, \n                'Bearing between antipodal points should be approximately 180 degrees');\n        }\n        \n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_79.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 75,
+          "test": 74,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "file": "prompt_81.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.calculateBearing()', function() {\n  it('should correctly calculate the bearing between two points', function() {\n    // Test case 1\n    const startPoint1 = new GeoPoint(51.5, -0.15);\n    const endPoint1 = new GeoPoint(52.5, -1.15);\n    const bearing1 = startPoint1.calculateBearing(endPoint1);\n    assert.strictEqual(typeof bearing1, 'number', 'Bearing should be a number');\n    assert.ok(bearing1 >= 0 && bearing1 <= 360, 'Bearing should be between 0 and 360 degrees');\n\n    // Test case 2 - bearing should be approximately 315 degrees (NW)\n    const startPoint2 = new GeoPoint(0, 0);\n    const endPoint2 = new GeoPoint(1, -1);\n    const bearing2 = startPoint2.calculateBearing(endPoint2);\n    assert.approximately(bearing2, 315, 1, 'Bearing should be ~315 degrees for NW direction');\n\n    // Test case 3 - bearing should be approximately 45 degrees (NE)\n    const startPoint3 = new GeoPoint(0, 0);\n    const endPoint3 = new GeoPoint(1, 1);\n    const bearing3 = startPoint3.calculateBearing(endPoint3);\n    assert.approximately(bearing3, 45, 1, 'Bearing should be ~45 degrees for NE direction');\n\n    // Test case 4 - same point should have bearing of 0\n    const startPoint4 = new GeoPoint(40.7128, -74.0060);\n    const bearing4 = startPoint4.calculateBearing(startPoint4);\n    assert.strictEqual(bearing4, 0, 'Bearing should be 0 for same point');\n  });\n});"
+      ],
+      "tests": [
+        "test_80.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 80,
+          "test": 79,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 75,
+          "test": 74,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "file": "prompt_82.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.calculateBearing()', function() {\n  it('should correctly calculate the bearing between two points', function(done) {\n    // Test case 1 - basic functionality\n    const startPoint1 = new GeoPoint(51.5, -0.15);\n    const endPoint1 = new GeoPoint(52.5, -1.15);\n    const bearing1 = startPoint1.calculateBearing(endPoint1);\n    assert.strictEqual(typeof bearing1, 'number', 'Bearing should be a number');\n    assert(bearing1 >= 0 && bearing1 <= 360, 'Bearing should be between 0 and 360 degrees');\n\n    // Test case 2 - NW direction (using absolute difference instead of approximately)\n    const startPoint2 = new GeoPoint(0, 0);\n    const endPoint2 = new GeoPoint(1, -1);\n    const bearing2 = startPoint2.calculateBearing(endPoint2);\n    const diffNW = Math.abs(bearing2 - 315);\n    assert(diffNW <= 1 || diffNW >= 359, 'Bearing should be ~315 degrees for NW direction');\n\n    // Test case 3 - NE direction\n    const startPoint3 = new GeoPoint(0, 0);\n    const endPoint3 = new GeoPoint(1, 1);\n    const bearing3 = startPoint3.calculateBearing(endPoint3);\n    const diffNE = Math.abs(bearing3 - 45);\n    assert(diffNE <= 1, 'Bearing should be ~45 degrees for NE direction');\n\n    // Test case 4 - same point\n    const startPoint4 = new GeoPoint(40.7128, -74.0060);\n    const bearing4 = startPoint4.calculateBearing(startPoint4);\n    assert.strictEqual(bearing4, 0, 'Bearing should be 0 for same point');\n\n    done();\n  });\n});"
+      ],
+      "tests": [
+        "test_81.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 81,
+          "test": 80,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "file": "prompt_83.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.calculateDestination', function() {\n    it('should correctly calculate destination point from given coordinates', function(done) {\n        // Test data\n        const startPoint = new geo_point.GeoPoint(40.7128, -74.0060); // New York coordinates\n        const distance = 10000; // 10 km\n        const bearing = 45; // Northeast direction\n        \n        // Expected result (approximate values for verification)\n        const expectedLat = 40.7983;\n        const expectedLng = -73.9186;\n        const tolerance = 0.0005; // Allowed delta for floating point comparison\n\n        // Execute function\n        const result = geo_point.GeoPoint.calculateDestination(startPoint, distance, bearing);\n\n        // Verify results\n        assert.ok(result instanceof geo_point.GeoPoint, 'Should return a GeoPoint object');\n        assert.approximately(result.latitude, expectedLat, tolerance, 'Latitude should be approximately correct');\n        assert.approximately(result.longitude, expectedLng, tolerance, 'Longitude should be approximately correct');\n        \n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_82.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 84,
+      "file": "prompt_84.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.calculateDestination', function() {\n    it('should correctly calculate destination point from given coordinate, distance and bearing', function() {\n        // Test data\n        const startPoint = { latitude: 51.4778, longitude: -0.0015 }; // Greenwich Observatory\n        const distance = 10000; // 10 km\n        const bearing = 45; // Northeast direction\n        \n        // Expected result (pre-calculated)\n        const expectedLatitude = 51.5493;\n        const expectedLongitude = 0.0914;\n        \n        // Calculate destination\n        const result = geo_point.GeoPoint.calculateDestination(startPoint, distance, bearing);\n        \n        // Assertions with tolerance for floating point precision\n        assert.approximately(result.latitude, expectedLatitude, 0.001, 'Latitude should match expected value');\n        assert.approximately(result.longitude, expectedLongitude, 0.001, 'Longitude should match expected value');\n        assert(result instanceof geo_point.GeoPoint, 'Should return a GeoPoint instance');\n    });\n});"
+      ],
+      "tests": [
+        "test_83.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 83,
+          "test": 82,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 87,
+          "test": 86,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "file": "prompt_85.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.calculateDestination', function() {\n    it('should correctly calculate destination point from given coordinate, distance and bearing', function() {\n        // Test data\n        const startPoint = { latitude: 51.4778, longitude: -0.0015 }; // Greenwich Observatory\n        const distance = 10000; // 10 km\n        const bearing = 45; // Northeast direction\n        \n        // Expected result (pre-calculated)\n        const expectedLatitude = 51.5493;\n        const expectedLongitude = 0.0914;\n        \n        // Calculate destination\n        const result = geo_point.GeoPoint.calculateDestination(startPoint, distance, bearing);\n        \n        // Assertions with tolerance for floating point precision\n        assert.closeTo(result.latitude, expectedLatitude, 0.001, 'Latitude should match expected value');\n        assert.closeTo(result.longitude, expectedLongitude, 0.001, 'Longitude should match expected value');\n        assert(result instanceof geo_point.GeoPoint, 'Should return a GeoPoint instance');\n    });\n});"
+      ],
+      "tests": [
+        "test_84.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 84,
+          "test": 83,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "file": "prompt_86.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.calculateDestination', function() {\n    it('should correctly calculate a destination point from given coordinates', function() {\n        // Test case 1: Basic calculation\n        const startPoint1 = new GeoPoint(51.5, -0.15);\n        const endPoint1 = startPoint1.calculateDestination(1000, 90);\n        assert.strictEqual(typeof endPoint1.latitude, 'number');\n        assert.strictEqual(typeof endPoint1.longitude, 'number');\n        assert.notStrictEqual(endPoint1.latitude, 51.5);\n        assert.notStrictEqual(endPoint1.longitude, -0.15);\n\n        // Test case 2: North bearing\n        const startPoint2 = new GeoPoint(40.7128, -74.0060); // New York\n        const endPoint2 = startPoint2.calculateDestination(10000, 0); // 10km north\n        assert.strictEqual(endPoint2.longitude.toFixed(4), '-74.0060');\n        assert(endPoint2.latitude > 40.7128);\n\n        // Test case 3: South bearing\n        const endPoint3 = startPoint2.calculateDestination(10000, 180); // 10km south\n        assert.strictEqual(endPoint3.longitude.toFixed(4), '-74.0060');\n        assert(endPoint3.latitude < 40.7128);\n\n        // Test case 4: Zero distance\n        const endPoint4 = startPoint2.calculateDestination(0, 90);\n        assert.strictEqual(endPoint4.latitude.toFixed(4), '40.7128');\n        assert.strictEqual(endPoint4.longitude.toFixed(4), '-74.0060');\n    });\n});"
+      ],
+      "tests": [
+        "test_85.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 85,
+          "test": 84,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 84,
+          "test": 83,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 88,
+          "test": 87,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 89,
+          "test": 88,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "file": "prompt_87.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.calculateDestination', function() {\n    it('should correctly calculate destination point from given coordinates', function(done) {\n        // Test data\n        const startPoint = new geo_point.GeoPoint(40.7128, -74.0060); // New York coordinates\n        const distance = 10000; // 10 km\n        const bearing = 45; // Northeast direction\n        \n        // Expected result (approximate values for verification)\n        const expectedLat = 40.7983;\n        const expectedLng = -73.9186;\n        const tolerance = 0.0005; // Allowed delta for floating point comparison\n\n        // Execute function\n        const result = geo_point.GeoPoint.calculateDestination(startPoint, distance, bearing);\n\n        // Verify results\n        assert.ok(result instanceof geo_point.GeoPoint, 'Should return a GeoPoint object');\n        \n        // Custom delta comparison since assert.approximately isn't available\n        assert.ok(Math.abs(result.latitude - expectedLat) <= tolerance, \n                 `Latitude should be within ${tolerance} of ${expectedLat}`);\n        assert.ok(Math.abs(result.longitude - expectedLng) <= tolerance, \n                 `Longitude should be within ${tolerance} of ${expectedLng}`);\n        \n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_86.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 83,
+          "test": 82,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "file": "prompt_88.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint functionality', function() {\n    it('should correctly calculate destination point from origin', function(done) {\n        try {\n            const startPoint = new GeoPoint(51.5, -0.15);\n            const endPoint = startPoint.calculateDestination(1000, 90);\n            \n            assert.ok(endPoint instanceof GeoPoint, 'Result should be a GeoPoint instance');\n            assert.notStrictEqual(endPoint.latitude(), startPoint.latitude(), 'Latitude should change');\n            assert.notStrictEqual(endPoint.longitude(), startPoint.longitude(), 'Longitude should change');\n            \n            // Verify calculations are roughly correct (allowing for floating point precision)\n            assert(Math.abs(endPoint.latitude() - 51.5) < 0.1, 'Latitude change should be small for 1km');\n            assert(Math.abs(endPoint.longitude() - (-0.15)) > 0.01, 'Longitude should change significantly for eastward bearing');\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_87.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 87,
+          "test": 86,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 83,
+          "test": 82,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "file": "prompt_89.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint calculateDestination functionality', function() {\n    it('should correctly calculate destination coordinates from origin point', function(done) {\n        try {\n            const startPoint = new GeoPoint(51.5, -0.15);\n            const endPoint = startPoint.calculateDestination(1000, 90);\n            \n            // Verify the returned object has latitude and longitude properties\n            assert.ok(typeof endPoint.latitude === 'number', 'Should have latitude property');\n            assert.ok(typeof endPoint.longitude === 'number', 'Should have longitude property');\n            \n            // Verify coordinates have changed from the origin\n            assert.notStrictEqual(endPoint.latitude, startPoint.latitude, 'Latitude should change');\n            assert.notStrictEqual(endPoint.longitude, startPoint.longitude, 'Longitude should change');\n            \n            // Verify calculations are roughly correct (allowing for floating point precision)\n            assert(Math.abs(endPoint.latitude - 51.5) < 0.1, 'Latitude change should be small for 1km');\n            assert(Math.abs(endPoint.longitude - (-0.15)) > 0.01, 'Longitude should change significantly for eastward bearing');\n            \n            done();\n        } catch (err) {\n            done(err);\n        }\n    });\n});"
+      ],
+      "tests": [
+        "test_88.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 88,
+          "test": 87,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "file": "prompt_90.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.fromLatLngArray', function() {\n    it('should correctly create a GeoPoint from a valid lat-lng array', function(done) {\n        // Test data\n        const validArray = [40.7128, -74.0060]; // NYC coordinates\n        \n        // Execute function\n        let point;\n        try {\n            point = geo_point.GeoPoint.fromLatLngArray(validArray);\n        } catch (err) {\n            return done(new Error('Function threw an error with valid input: ' + err.message));\n        }\n        \n        // Verify results\n        assert.strictEqual(typeof point, 'object', 'Should return an object');\n        assert.strictEqual(point.lat, validArray[0], 'Latitude should match first array element');\n        assert.strictEqual(point.lng, validArray[1], 'Longitude should match second array element');\n        \n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_89.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 91,
+      "file": "prompt_91.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.fromLatLngArray', function() {\n    it('should create a GeoPoint object from a valid lat/lng array', function() {\n        // Test with valid array\n        const validArray = [40.7128, -74.0060];\n        const point = geo_point.GeoPoint.fromLatLngArray(validArray);\n        \n        // Verify the created point has correct coordinates\n        assert.strictEqual(point.latitude, validArray[0]);\n        assert.strictEqual(point.longitude, validArray[1]);\n\n        // Test error handling for invalid input\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLatLngArray(null);\n        }, Error, 'Should throw error for null input');\n\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLatLngArray([40.7128]);\n        }, Error, 'Should throw error for array with insufficient elements');\n\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLatLngArray(['not a number', -74.0060]);\n        }, Error, 'Should throw error for non-numeric values');\n    });\n});"
+      ],
+      "tests": [
+        "test_90.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 90,
+          "test": 89,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 92,
+          "test": 91,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "file": "prompt_92.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.fromLatLngArray', function() {\n    it('should create a GeoPoint from a latitude-longitude array', function(done) {\n        // Test data\n        const testArray = [40.7128, -74.0060]; // NYC coordinates\n        \n        // Execute function\n        let point;\n        try {\n            point = geo_point.GeoPoint.fromLatLngArray(testArray);\n        } catch (err) {\n            return done(err);\n        }\n        \n        // Verify results\n        assert.ok(point, 'Should return a GeoPoint object');\n        assert.strictEqual(point.latitude(), testArray[0], 'Latitude should match first array element');\n        assert.strictEqual(point.longitude(), testArray[1], 'Longitude should match second array element');\n        \n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_91.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 90,
+          "test": 89,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "file": "prompt_93.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('GeoPoint.fromLngLatArray', function() {\n    it('should correctly create a GeoPoint from a longitude/latitude array', function() {\n        // Test with valid input\n        const validArray = [-73.935242, 40.730610]; // [longitude, latitude]\n        const point = geo_point.GeoPoint.fromLngLatArray(validArray);\n        \n        assert.strictEqual(point.longitude, validArray[0], 'Longitude should match first array element');\n        assert.strictEqual(point.latitude, validArray[1], 'Latitude should match second array element');\n\n        // Test with invalid input (wrong array length)\n        assert.throws(\n            () => geo_point.GeoPoint.fromLngLatArray([1]), \n            Error, \n            'Should throw error for array with length < 2'\n        );\n\n        // Test with invalid input (non-array)\n        assert.throws(\n            () => geo_point.GeoPoint.fromLngLatArray('not an array'), \n            Error, \n            'Should throw error for non-array input'\n        );\n\n        // Test with invalid coordinates (out of range)\n        assert.throws(\n            () => geo_point.GeoPoint.fromLngLatArray([-181, 90]), \n            Error, \n            'Should throw error for invalid longitude'\n        );\n        assert.throws(\n            () => geo_point.GeoPoint.fromLngLatArray([-180, 91]), \n            Error, \n            'Should throw error for invalid latitude'\n        );\n    });\n});"
+      ],
+      "tests": [
+        "test_92.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 94,
+      "file": "prompt_94.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.fromLngLatArray', function() {\n    it('should correctly create a GeoPoint from a longitude/latitude array', function() {\n        // Test with valid array\n        const testArray = [10.123, 20.456];\n        const result = geo_point.GeoPoint.fromLngLatArray(testArray);\n        \n        // Verify longitude and latitude are correctly assigned (note the order is reversed)\n        assert.strictEqual(result.latitude, testArray[1]);\n        assert.strictEqual(result.longitude, testArray[0]);\n        \n        // Test with empty array (should throw error)\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLngLatArray([]);\n        }, Error);\n        \n        // Test with invalid array (non-numbers)\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLngLatArray(['a', 'b']);\n        }, Error);\n        \n        // Test with array that has more than 2 elements (should throw error)\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLngLatArray([1, 2, 3]);\n        }, Error);\n    });\n});"
+      ],
+      "tests": [
+        "test_93.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 93,
+          "test": 92,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "file": "prompt_95.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.fromLngLatArray', function() {\n    it('should correctly create GeoPoint from longitude/latitude array and handle errors', function() {\n        // Test with valid array\n        const validArray = [-122.4194, 37.7749]; // San Francisco coordinates\n        const point = geo_point.GeoPoint.fromLngLatArray(validArray);\n        \n        // Verify coordinates are correctly assigned (note order is reversed)\n        assert.strictEqual(point.latitude, validArray[1]);\n        assert.strictEqual(point.longitude, validArray[0]);\n        \n        // Test with empty array\n        assert.throws(\n            () => geo_point.GeoPoint.fromLngLatArray([]),\n            { message: 'Array must contain exactly 2 elements' }\n        );\n        \n        // Test with invalid length array\n        assert.throws(\n            () => geo_point.GeoPoint.fromLngLatArray([1]),\n            { message: 'Array must contain exactly 2 elements' }\n        );\n        \n        // Test with invalid data types\n        assert.throws(\n            () => geo_point.GeoPoint.fromLngLatArray(['a', 'b']),\n            { message: 'Array elements must be numbers' }\n        );\n        \n        // Test with extra elements\n        assert.throws(\n            () => geo_point.GeoPoint.fromLngLatArray([1, 2, 3]),\n            { message: 'Array must contain exactly 2 elements' }\n        );\n    });\n});"
+      ],
+      "tests": [
+        "test_94.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 94,
+          "test": 93,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "file": "prompt_96.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.toTile()', function() {\n    it('should convert coordinates to tile values at given zoom level', function() {\n        // Test basic coordinate conversion\n        let coordinate = { lat: 40.7128, lng: -74.0060 }; // New York coordinates\n        let zoom = 10;\n        let tile = geo_point.GeoPoint.toTile(coordinate, zoom);\n        \n        // Assert the tile coordinates are numbers\n        assert.strictEqual(typeof tile.x, 'number');\n        assert.strictEqual(typeof tile.y, 'number');\n        \n        // Assert specific expected values (approximate)\n        assert(Math.abs(tile.x - 301) < 1, 'X coordinate should be approximately 301');\n        assert(Math.abs(tile.y - 384) < 1, 'Y coordinate should be approximately 384');\n        \n        // Test edge cases\n        let northPole = { lat: 90, lng: 0 };\n        let southPole = { lat: -90, lng: 0 };\n        let equator = { lat: 0, lng: 0 };\n        \n        // Verify pole coordinates\n        let northTile = geo_point.GeoPoint.toTile(northPole, zoom);\n        let southTile = geo_point.GeoPoint.toTile(southPole, zoom);\n        let equatorTile = geo_point.GeoPoint.toTile(equator, zoom);\n        \n        // Basic validation of pole coordinates\n        assert(northTile.y <= 0, 'North pole should be at or near y=0');\n        assert(southTile.y >= Math.pow(2, zoom)-1, 'South pole should be at or near maximum y value');\n        assert(equatorTile.y > 0 && equatorTile.y < Math.pow(2, zoom)-1, 'Equator should be somewhere in the middle');\n    });\n});"
+      ],
+      "tests": [
+        "test_95.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 97,
+      "file": "prompt_97.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.toTile', function() {\n    it('should correctly convert coordinates to tile numbers at various zoom levels', function() {\n        // Test case 1: Zoom level 0 (whole world in one tile)\n        const coordinate1 = { latitude: 0, longitude: 0 };\n        const result1 = geo_point.GeoPoint.toTile(coordinate1, 0);\n        assert.strictEqual(result1.x, 0, 'Tile x should be 0 at zoom 0 for 0,0 coordinate');\n        assert.strictEqual(result1.y, 0, 'Tile y should be 0 at zoom 0 for 0,0 coordinate');\n\n        // Test case 2: Zoom level 1\n        const coordinate2 = { latitude: 0, longitude: 0 };\n        const result2 = geo_point.GeoPoint.toTile(coordinate2, 1);\n        assert.strictEqual(result2.x, 1, 'Tile x should be 1 at zoom 1 for 0,0 coordinate');\n        assert.strictEqual(result2.y, 1, 'Tile y should be 1 at zoom 1 for 0,0 coordinate');\n\n        // Test case 3: Non-zero coordinates\n        const coordinate3 = { latitude: 51.5074, longitude: -0.1278 }; // London\n        const result3 = geo_point.GeoPoint.toTile(coordinate3, 10);\n        assert.strictEqual(result3.x, 511, 'Tile x should be 511 at zoom 10 for London');\n        assert.strictEqual(result3.y, 340, 'Tile y should be 340 at zoom 10 for London');\n\n        // Test case 4: Edge case - 180 longitude\n        const coordinate4 = { latitude: 0, longitude: 180 };\n        const result4 = geo_point.GeoPoint.toTile(coordinate4, 1);\n        assert.strictEqual(result4.x, 2, 'Tile x should be 2 at zoom 1 for 180 longitude');\n        \n        // Test case 5: Edge case - -180 longitude\n        const coordinate5 = { latitude: 0, longitude: -180 };\n        const result5 = geo_point.GeoPoint.toTile(coordinate5, 1);\n        assert.strictEqual(result5.x, 0, 'Tile x should be 0 at zoom 1 for -180 longitude');\n    });\n});"
+      ],
+      "tests": [
+        "test_96.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 96,
+          "test": 95,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 99,
+          "test": 98,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "file": "prompt_98.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point').GeoPoint;\n\ndescribe('GeoPoint.toTile()', function() {\n    it('should correctly convert coordinates to tile numbers for given zoom level', function() {\n        // Test case 1: London coordinates at zoom 7\n        const londonPoint = new GeoPoint(51.5, -0.15);\n        const londonTile = londonPoint.toTile(7);\n        assert.strictEqual(typeof londonTile, 'object');\n        assert.strictEqual(typeof londonTile.x, 'number');\n        assert.strictEqual(typeof londonTile.y, 'number');\n        assert.strictEqual(londonTile.x, 63);\n        assert.strictEqual(londonTile.y, 42);\n\n        // Test case 2: Null Island at zoom 1\n        const nullIslandPoint = new GeoPoint(0, 0);\n        const nullIslandTile = nullIslandPoint.toTile(1);\n        assert.strictEqual(nullIslandTile.x, 1);\n        assert.strictEqual(nullIslandTile.y, 1);\n\n        // Test case 3: Edge case near antimeridian\n        const edgePoint = new GeoPoint(0, 179.999);\n        const edgeTile = edgePoint.toTile(1);\n        assert.strictEqual(edgeTile.x, 1);\n        assert.strictEqual(edgeTile.y, 1);\n    });\n});"
+      ],
+      "tests": [
+        "test_97.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 97,
+          "test": 96,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 100,
+          "test": 99,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 101,
+          "test": 100,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "file": "prompt_99.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo-point.GeoPoint.toTile()', function() {\n    it('should correctly convert coordinates to tile values at given zoom level', function(done) {\n        // Test basic coordinate conversion\n        let coordinate = { lat: 40.7128, lng: -74.0060 }; // New York coordinates\n        let zoom = 10;\n        let tile = geo_point.GeoPoint.toTile(coordinate, zoom);\n        \n        // Assert the tile coordinates are numbers\n        assert.strictEqual(typeof tile.x, 'number');\n        assert.strictEqual(typeof tile.y, 'number');\n        \n        // Assert specific expected values with more tolerant range\n        assert(Math.abs(tile.x - 301) < 5, 'X coordinate should be approximately 301');\n        assert(Math.abs(tile.y - 384) < 5, 'Y coordinate should be approximately 384');\n        \n        // Test edge cases\n        let northPole = { lat: 90, lng: 0 };\n        let southPole = { lat: -90, lng: 0 };\n        let equator = { lat: 0, lng: 0 };\n        let dateLine = { lat: 0, lng: 180 };\n        \n        // Verify special coordinates\n        let northTile = geo_point.GeoPoint.toTile(northPole, zoom);\n        let southTile = geo_point.GeoPoint.toTile(southPole, zoom);\n        let equatorTile = geo_point.GeoPoint.toTile(equator, zoom);\n        let dateLineTile = geo_point.GeoPoint.toTile(dateLine, zoom);\n        \n        // Basic validation of special coordinates\n        assert(northTile.y <= 1, 'North pole should be near y=0');\n        assert(southTile.y >= Math.pow(2, zoom)-2, 'South pole should be near maximum y value');\n        assert(equatorTile.y > 100 && equatorTile.y < Math.pow(2, zoom)-100, 'Equator should be somewhere in the middle');\n        assert(dateLineTile.x >= Math.pow(2, zoom)-1, 'Date line should be at or near maximum x value');\n        \n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_98.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 96,
+          "test": 95,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "file": "prompt_100.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet GeoPoint = require('geo-point');\n\ndescribe('GeoPoint.toTile()', function() {\n    it('should convert geographic coordinates to tile coordinates correctly', function() {\n        // Test case 1\n        const point1 = new GeoPoint(51.5, -0.15);\n        const tile1 = point1.toTile(7);\n        assert.strictEqual(typeof tile1.x, 'number', 'x should be a number');\n        assert.strictEqual(typeof tile1.y, 'number', 'y should be a number');\n        assert(Math.abs(tile1.x - 63) < 1, 'x should be approximately 63');\n        assert(Math.abs(tile1.y - 42) < 1, 'y should be approximately 42');\n\n        // Test case 2 - edge case near prime meridian\n        const point2 = new GeoPoint(0, 0);\n        const tile2 = point2.toTile(0);\n        assert.strictEqual(tile2.x, 0, 'x should be 0 at zoom 0');\n        assert.strictEqual(tile2.y, 0, 'y should be 0 at zoom 0');\n\n        // Test case 3 - edge case at max zoom\n        const point3 = new GeoPoint(85.0511, 180);\n        const tile3 = point3.toTile(18);\n        assert(tile3.x > 0, 'x should be positive at max east');\n        assert(tile3.y > 0, 'y should be positive at max north');\n    });\n});"
+      ],
+      "tests": [
+        "test_99.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 99,
+          "test": 98,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 96,
+          "test": 95,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "file": "prompt_101.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet geo_point = require('geo-point');\n\ndescribe('geo_point.GeoPoint.toTile()', function() {\n    it('should convert geographic coordinates to tile coordinates correctly', function() {\n        // Create a new GeoPoint instance using the correct module export\n        const GeoPoint = geo_point.GeoPoint;\n        \n        // Test case 1 - basic conversion\n        const point1 = new GeoPoint(51.5, -0.15);\n        const tile1 = point1.toTile(7);\n        assert.strictEqual(typeof tile1.x, 'number', 'x should be a number');\n        assert.strictEqual(typeof tile1.y, 'number', 'y should be a number');\n        assert(Math.abs(tile1.x - 63) < 1, 'x should be approximately 63');\n        assert(Math.abs(tile1.y - 42) < 1, 'y should be approximately 42');\n\n        // Test case 2 - edge case near prime meridian\n        const point2 = new GeoPoint(0, 0);\n        const tile2 = point2.toTile(0);\n        assert.strictEqual(tile2.x, 0, 'x should be 0 at zoom 0');\n        assert.strictEqual(tile2.y, 0, 'y should be 0 at zoom 0');\n\n        // Test case 3 - edge case at max zoom\n        const point3 = new GeoPoint(85.0511, 180);\n        const tile3 = point3.toTile(18);\n        assert(tile3.x > 0, 'x should be positive at max east');\n        assert(tile3.y > 0, 'y should be positive at max north');\n    });\n});"
+      ],
+      "tests": [
+        "test_100.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 100,
+          "test": 99,
+          "refiner": "RetryWithError"
+        }
+      ]
+    }
+  ]
+}

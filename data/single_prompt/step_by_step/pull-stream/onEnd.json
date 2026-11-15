@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "onEnd",
+  "tp_access_path": "pull-stream.onEnd",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.onEnd` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction onEnd (done) {\n  return drain(null, done)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 136,
+    "completion_tokens": 872,
+    "total_tokens": 1008,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 136
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:28:02+00:00",
+  "response": {
+    "id": "01a19224e9f241664725ad6300035a49",
+    "object": "chat.completion",
+    "created": 1793453255,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.onEnd` function step by step before writing the tests:\n\n1. **Function Purpose**: \n   - `onEnd` creates a pull-stream sink that runs a callback when the stream ends\n   - It's essentially a convenience wrapper around `drain` that discards data and only cares about the end/error cases\n\n2. **Key Behaviors to Test**:\n   - The callback should be called when the stream ends normally\n   - The callback should receive an error if the stream errors\n   - The callback should be called exactly once\n   - The function should handle cases where the callback throws an error\n   - The returned sink should properly handle the pull-stream protocol\n\n3. **Edge Cases**:\n   - Passing non-function callbacks\n   - Stream ending with no data\n   - Stream ending with data (should be discarded)\n   - Stream ending with error\n\n4. **Output Expectations**:\n   - Should return a pull-stream sink (function)\n   - Callback should receive null for successful end\n   - Callback should receive error for failed end\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull = require('pull-stream');\nconst onEnd = require('pull-stream/onEnd');\n\ndescribe('pull-stream.onEnd', () => {\n  it('should call done when stream ends successfully', (done) => {\n    let called = false;\n    const streamEndCb = (err) => {\n      called = true;\n      assert.strictEqual(err, null);\n    };\n\n    pull(\n      pull.values([1, 2, 3]),\n      onEnd(streamEndCb)\n    );\n\n    setTimeout(() => {\n      assert(called, 'callback should be called');\n      done();\n    }, 20);\n  });\n\n  it('should call done with error when stream errors', (done) => {\n    const testError = new Error('test error');\n    const streamEndCb = (err) => {\n      assert.strictEqual(err, testError);\n      done();\n    };\n\n    pull(\n      pull.values([1, 2, 3]),\n      pull.map((n) => {\n        if (n === 2) throw testError;\n        return n;\n      }),\n      onEnd(streamEndCb)\n    );\n  });\n\n  it('should work with empty streams', (done) => {\n    const streamEndCb = (err) => {\n      assert.strictEqual(err, null);\n      done();\n    };\n\n    pull(\n      pull.values([]),\n      onEnd(streamEndCb)\n    );\n  });\n\n  it('should handle callback throwing error', (done) => {\n    const testError = new Error('callback error');\n    const streamEndCb = () => {\n      throw testError;\n    };\n\n    // This is testing that the stream still completes even if callback throws\n    pull(\n      pull.values([1]),\n      onEnd(streamEndCb),\n      pull.drain(null, (err) => {\n        assert.strictEqual(err, testError);\n        done();\n      })\n    );\n  });\n\n  it('should throw if done is not a function', () => {\n    assert.throws(() => {\n      onEnd('not a function');\n    }, /TypeError: must pass function to onEnd/);\n  });\n\n  it('should discard all data', (done) => {\n    let dataSeen = false;\n    const streamEndCb = () => {\n      assert(!dataSeen, 'should not have seen data in sink');\n      done();\n    };\n\n    pull(\n      pull.values([1, 2, 3]),\n      pull.through(() => {\n        dataSeen = true;\n      }),\n      onEnd(streamEndCb)\n    );\n  });\n});\n```\n\nThe tests cover:\n1. Normal stream completion\n2. Error propagation\n3. Empty stream case\n4. Error handling in callback\n5. Input validation\n6. Data discarding behavior\n\nEach test verifies a specific aspect of the function's behavior while maintaining isolation. The tests use mocha's async support (done callback) since we're dealing with streams."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 136,
+      "completion_tokens": 872,
+      "total_tokens": 1008,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 136
+    },
+    "system_fingerprint": ""
+  }
+}

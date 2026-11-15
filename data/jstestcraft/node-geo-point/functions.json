@@ -1,0 +1,212 @@
+[
+  {
+    "name": "GeoPoint",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 28,
+      "column": 7,
+      "index": 528
+    },
+    "end": {
+      "line": 301,
+      "column": 1,
+      "index": 9808
+    }
+  },
+  {
+    "name": "fromGeoJSON",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 59,
+      "column": 2,
+      "index": 1224
+    },
+    "end": {
+      "line": 77,
+      "column": 3,
+      "index": 1859
+    }
+  },
+  {
+    "name": "fromObject",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 84,
+      "column": 2,
+      "index": 1964
+    },
+    "end": {
+      "line": 94,
+      "column": 3,
+      "index": 2338
+    }
+  },
+  {
+    "name": "calculateDistance",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 102,
+      "column": 2,
+      "index": 2420
+    },
+    "end": {
+      "line": 111,
+      "column": 3,
+      "index": 2830
+    }
+  },
+  {
+    "name": "calculateBearing",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 119,
+      "column": 2,
+      "index": 2934
+    },
+    "end": {
+      "line": 129,
+      "column": 3,
+      "index": 3365
+    }
+  },
+  {
+    "name": "calculateDestination",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 138,
+      "column": 2,
+      "index": 3542
+    },
+    "end": {
+      "line": 163,
+      "column": 3,
+      "index": 4470
+    }
+  },
+  {
+    "name": "fromLatLngArray",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 170,
+      "column": 2,
+      "index": 4534
+    },
+    "end": {
+      "line": 172,
+      "column": 3,
+      "index": 4663
+    }
+  },
+  {
+    "name": "fromLngLatArray",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 179,
+      "column": 2,
+      "index": 4727
+    },
+    "end": {
+      "line": 181,
+      "column": 3,
+      "index": 4856
+    }
+  },
+  {
+    "name": "toTile",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 183,
+      "column": 2,
+      "index": 4860
+    },
+    "end": {
+      "line": 192,
+      "column": 3,
+      "index": 5348
+    }
+  },
+  {
+    "name": "toString",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 226,
+      "column": 2,
+      "index": 6095
+    },
+    "end": {
+      "line": 228,
+      "column": 3,
+      "index": 6172
+    }
+  },
+  {
+    "name": "toGeoJSON",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 234,
+      "column": 2,
+      "index": 6242
+    },
+    "end": {
+      "line": 242,
+      "column": 3,
+      "index": 6384
+    }
+  },
+  {
+    "name": "toObject",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 248,
+      "column": 2,
+      "index": 6449
+    },
+    "end": {
+      "line": 253,
+      "column": 3,
+      "index": 6557
+    }
+  },
+  {
+    "name": "toLatLngArray",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 259,
+      "column": 2,
+      "index": 6598
+    },
+    "end": {
+      "line": 261,
+      "column": 3,
+      "index": 6702
+    }
+  },
+  {
+    "name": "toLngLatArray",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 267,
+      "column": 2,
+      "index": 6743
+    },
+    "end": {
+      "line": 269,
+      "column": 3,
+      "index": 6847
+    }
+  },
+  {
+    "name": "adjustPrecision",
+    "filePath": "/UT/dataset/node-geo-point/src/geo-point.ts",
+    "start": {
+      "line": 296,
+      "column": 2,
+      "index": 9617
+    },
+    "end": {
+      "line": 300,
+      "column": 3,
+      "index": 9806
+    }
+  }
+]

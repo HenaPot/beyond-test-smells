@@ -1,0 +1,175 @@
+{
+  "metaData": {
+    "packageName": "uneval",
+    "useDocSnippets": true,
+    "useCodeSnippets": false,
+    "numSnippets": "all",
+    "snippetLength": 20,
+    "numCompletions": 5
+  },
+  "prompts": [
+    {
+      "id": 0,
+      "file": "prompt_0.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet uneval = require('uneval');\n\ndescribe('uneval function', function() {\n    it('should correctly convert various objects to their string representations', function() {\n        // Test basic types\n        assert.strictEqual(uneval(123), '123');\n        assert.strictEqual(uneval('hello'), '\"hello\"');\n        assert.strictEqual(uneval(true), 'true');\n        assert.strictEqual(uneval(null), 'null');\n        assert.strictEqual(uneval(undefined), 'undefined');\n        \n        // Test arrays\n        assert.strictEqual(uneval([1, 2, 3]), '[1,2,3]');\n        assert.strictEqual(uneval(['a', 'b', 'c']), '[\"a\",\"b\",\"c\"]');\n        \n        // Test objects\n        assert.strictEqual(uneval({a: 1, b: 2}), '{a:1,b:2}');\n        assert.strictEqual(uneval({x: 'test', y: true}), '{x:\"test\",y:true}');\n        \n        // Test with known parameter\n        const known = new Map();\n        const obj = {a: 1};\n        known.set(obj, 'myObj');\n        assert.strictEqual(uneval(obj, known), 'myObj');\n        \n        // Test circular reference\n        const circular = {a: 1};\n        circular.self = circular;\n        assert.throws(() => uneval(circular), Error);\n    });\n});"
+      ],
+      "tests": [
+        "test_0.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 1,
+      "file": "prompt_1.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet uneval = require('uneval');\n\ndescribe('uneval function', function() {\n  it('should correctly convert various JavaScript values to their string representations', function() {\n    // Test null\n    assert.strictEqual(uneval(null), 'null');\n    \n    // Test undefined\n    assert.strictEqual(uneval(undefined), 'undefined');\n    \n    // Test NaN\n    assert.strictEqual(uneval(NaN), 'NaN');\n    \n    // Test Infinity\n    assert.strictEqual(uneval(Infinity), 'Infinity');\n    assert.strictEqual(uneval(-Infinity), '-Infinity');\n    \n    // Test primitives\n    assert.strictEqual(uneval('test'), \"'test'\");\n    assert.strictEqual(uneval(42), '42');\n    assert.strictEqual(uneval(true), 'true');\n    \n    // Test function\n    function testFunc() { return 42; }\n    assert.strictEqual(uneval(testFunc), '(function testFunc() { return 42; })');\n    \n    // Test array\n    assert.strictEqual(uneval([1, 'two', false]), \"[1,'two',false]\");\n    \n    // Test object\n    assert.strictEqual(uneval({a: 1, b: 'two'}), \"{'a':1,'b':'two'}\");\n    \n    // Test date\n    const testDate = new Date('2023-01-01');\n    assert.strictEqual(uneval(testDate), \"(new Date('\" + testDate.toString() + \"'))\");\n    \n    // Test circular reference detection\n    const circularObj = {};\n    circularObj.self = circularObj;\n    assert.throws(() => uneval(circularObj), Error, 'Circular references detected while uneval()-ing.');\n  });\n});"
+      ],
+      "tests": [
+        "test_1.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 5,
+          "test": 5,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "file": "prompt_2.js",
+      "temperature": 0.7,
+      "completions": [
+        "const assert = require('assert');\nconst uneval = require('uneval');\n\ndescribe('uneval function', function() {\n  it('should correctly convert various JavaScript values to their string representations', function() {\n    // Test null\n    assert.strictEqual(uneval(null), 'null');\n    \n    // Test undefined\n    assert.strictEqual(uneval(undefined), 'undefined');\n    \n    // Test NaN\n    assert.strictEqual(uneval(NaN), 'NaN');\n    \n    // Test Infinity\n    assert.strictEqual(uneval(Infinity), 'Infinity');\n    assert.strictEqual(uneval(-Infinity), '-Infinity');\n    \n    // Test primitives\n    assert.strictEqual(uneval('test'), \"'test'\");\n    assert.strictEqual(uneval(42), '42');\n    assert.strictEqual(uneval(true), 'true');\n    \n    // Test function\n    function testFunc() { return 42; }\n    assert.strictEqual(uneval(testFunc), '(function testFunc() { return 42; })');\n    \n    // Test array\n    assert.strictEqual(uneval([1, 'two', false]), \"[1,'two',false]\");\n    \n    // Test object\n    assert.strictEqual(uneval({a: 1, b: 'two'}), \"{'a':1,'b':'two'}\");\n    \n    // Test date\n    const testDate = new Date('2023-01-01');\n    assert.strictEqual(uneval(testDate), \"(new Date('\" + testDate.toString() + \"'))\");\n    \n    // Test circular reference detection\n    const circularObj = {};\n    circularObj.self = circularObj;\n    assert.throws(() => uneval(circularObj), Error, 'Circular references detected while uneval()-ing.');\n  });\n});"
+      ],
+      "tests": [
+        "test_2.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 1,
+          "test": 1,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "file": "prompt_3.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet uneval = require('uneval');\n\ndescribe('uneval function', function() {\n  it('should correctly convert various JavaScript values to their string representations', function() {\n    // Test null\n    assert.strictEqual(uneval(null), 'null');\n    \n    // Test undefined\n    assert.strictEqual(uneval(undefined), 'undefined');\n    \n    // Test NaN\n    assert.strictEqual(uneval(NaN), 'NaN');\n    \n    // Test Infinity\n    assert.strictEqual(uneval(Infinity), 'Infinity');\n    \n    // Test -Infinity\n    assert.strictEqual(uneval(-Infinity), '-Infinity');\n    \n    // Test strings\n    assert.strictEqual(uneval('test'), \"'test'\");\n    \n    // Test numbers\n    assert.strictEqual(uneval(42), '42');\n    \n    // Test booleans\n    assert.strictEqual(uneval(true), 'true');\n    assert.strictEqual(uneval(false), 'false');\n    \n    // Test functions\n    function testFunc() { return 42; }\n    assert.strictEqual(uneval(testFunc), '(function testFunc() { return 42; })');\n    \n    // Test arrays\n    assert.strictEqual(uneval([1, 2, 3]), '[1,2,3]');\n    \n    // Test objects\n    assert.strictEqual(uneval({a: 1, b: 'test'}), '({a:1,b:\\'test\\'})');\n    \n    // Test Date objects\n    const testDate = new Date('2020-01-01T00:00:00Z');\n    assert.strictEqual(uneval(testDate), '(new Date(\\'' + testDate.toString() + '\\'))');\n    \n    // Test circular references throw error\n    const circularObj = {};\n    circularObj.self = circularObj;\n    assert.throws(() => uneval(circularObj), Error);\n  });\n});"
+      ],
+      "tests": [
+        "test_3.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 2,
+          "test": 2,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 1,
+          "test": 1,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 6,
+          "test": 6,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 7,
+          "test": 7,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "file": "prompt_4.js",
+      "temperature": 0.7,
+      "completions": [
+        "const assert = require('assert');\nconst uneval = require('uneval');\n\ndescribe('uneval function', function() {\n  it('should correctly convert various JavaScript values to their string representations', function() {\n    // Test null\n    assert.strictEqual(uneval(null), 'null');\n    \n    // Test undefined\n    assert.strictEqual(uneval(undefined), 'undefined');\n    \n    // Test NaN\n    assert.strictEqual(uneval(NaN), 'NaN');\n    \n    // Test Infinity\n    assert.strictEqual(uneval(Infinity), 'Infinity');\n    \n    // Test -Infinity\n    assert.strictEqual(uneval(-Infinity), '-Infinity');\n    \n    // Test strings\n    assert.strictEqual(uneval('test'), \"'test'\");\n    \n    // Test numbers\n    assert.strictEqual(uneval(42), '42');\n    \n    // Test booleans\n    assert.strictEqual(uneval(true), 'true');\n    assert.strictEqual(uneval(false), 'false');\n    \n    // Test functions\n    function testFunc() { return 42; }\n    assert.strictEqual(uneval(testFunc), '(function testFunc() { return 42; })');\n    \n    // Test arrays\n    assert.strictEqual(uneval([1, 2, 3]), '[1,2,3]');\n    \n    // Test objects\n    assert.strictEqual(uneval({a: 1, b: 'test'}), '({a:1,b:\\'test\\'})');\n    \n    // Test Date objects\n    const testDate = new Date('2020-01-01T00:00:00Z');\n    assert.strictEqual(uneval(testDate), '(new Date(\\'' + testDate.toString() + '\\'))');\n    \n    // Test circular references throw error\n    const circularObj = {};\n    circularObj.self = circularObj;\n    assert.throws(() => uneval(circularObj), Error);\n  });\n});"
+      ],
+      "tests": [
+        "test_4.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 3,
+          "test": 3,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "file": "prompt_5.js",
+      "temperature": 0.7,
+      "completions": [
+        "let assert = require('assert');\nlet uneval = require('uneval');\n\ndescribe('uneval function', function() {\n    it('should correctly convert various objects to their string representations', function() {\n        // Test basic types\n        assert.strictEqual(uneval(123), '123');\n        assert.strictEqual(uneval('hello'), '\"hello\"');\n        assert.strictEqual(uneval(true), 'true');\n        assert.strictEqual(uneval(null), 'null');\n        assert.strictEqual(uneval(undefined), 'undefined');\n        \n        // Test arrays\n        assert.strictEqual(uneval([1, 2, 3]), '[1,2,3]');\n        assert.strictEqual(uneval(['a', 'b', 'c']), '[\"a\",\"b\",\"c\"]');\n        \n        // Test objects\n        assert.strictEqual(uneval({a: 1, b: 2}), '{a:1,b:2}');\n        assert.strictEqual(uneval({x: 'test', y: true}), '{x:\"test\",y:true}');\n        \n        // Test with known parameter\n        const known = new Map();\n        const obj = {a: 1};\n        known.set(obj, 'myObj');\n        assert.strictEqual(uneval(obj, known), 'myObj');\n        \n        // Test circular reference\n        const circular = {a: 1};\n        circular.self = circular;\n        assert.throws(() => uneval(circular), Error);\n    });\n});"
+      ],
+      "tests": [
+        "test_5.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "file": "prompt_6.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet uneval = require('uneval');\n\ndescribe('uneval function', function() {\n    it('should correctly convert objects to their string representation', function() {\n        // Test basic object\n        assert.strictEqual(uneval({ a: 1 }), '({a:1})');\n        \n        // Test array\n        assert.strictEqual(uneval([1, 2, 3]), '[1,2,3]');\n        \n        // Test string\n        assert.strictEqual(uneval('test'), '\"test\"');\n        \n        // Test number\n        assert.strictEqual(uneval(42), '42');\n        \n        // Test boolean\n        assert.strictEqual(uneval(true), 'true');\n        \n        // Test null\n        assert.strictEqual(uneval(null), 'null');\n        \n        // Test undefined\n        assert.strictEqual(uneval(undefined), 'undefined');\n        \n        // Test nested objects\n        assert.strictEqual(uneval({ a: { b: 2 } }), '({a:({b:2})})');\n        \n        // Test function (should be converted to string representation)\n        const testFn = function() { return 1; };\n        assert.strictEqual(uneval(testFn), testFn.toString());\n    });\n});"
+      ],
+      "tests": [
+        "test_6.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 5,
+          "test": 5,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "file": "prompt_7.js",
+      "temperature": 0.7,
+      "completions": [
+        "const assert = require('assert');\nconst uneval = require('uneval');\n\ndescribe('uneval function', function() {\n    it('should correctly serialize various JavaScript values to their string representations', function() {\n        // Test basic object\n        assert.strictEqual(uneval({ a: 1 }), '({a:1})');\n        \n        // Test array\n        assert.strictEqual(uneval([1, 2, 3]), '[1,2,3]');\n        \n        // Test string\n        assert.strictEqual(uneval('test'), '\"test\"');\n        \n        // Test number\n        assert.strictEqual(uneval(42), '42');\n        \n        // Test boolean\n        assert.strictEqual(uneval(true), 'true');\n        \n        // Test null\n        assert.strictEqual(uneval(null), 'null');\n        \n        // Test undefined\n        assert.strictEqual(uneval(undefined), 'undefined');\n        \n        // Test nested objects\n        assert.strictEqual(uneval({ a: { b: 2 } }), '({a:({b:2})})');\n        \n        // Test function serialization\n        const testFn = function() { return 1; };\n        assert.strictEqual(uneval(testFn), testFn.toString());\n        \n        // Test Date object (should be converted to string representation)\n        const testDate = new Date('2023-01-01');\n        assert.strictEqual(uneval(testDate), '(new Date(\"' + testDate.toISOString() + '\"))');\n        \n        // Test regex\n        const testRegex = /test/g;\n        assert.strictEqual(uneval(testRegex), '/test/g');\n    });\n});"
+      ],
+      "tests": [
+        "test_7.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 6,
+          "test": 6,
+          "refiner": "RetryWithError"
+        }
+      ]
+    }
+  ]
+}

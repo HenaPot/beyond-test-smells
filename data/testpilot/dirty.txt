@@ -1,0 +1,181 @@
+nohup: ignoring input
+[dotenv@17.2.0] injecting env (2) from .env (tip: ⚙️  enable debug logging with { debug: true })
+[15.07.2025 07:21.55.031] [WARN]  Warning: --strictResponses has no effect when not using --responses
+[15.07.2025 07:21.55.033] [LOG]   Using GPT API at https://api.siliconflow.cn/v1/chat/completions
+[15.07.2025 07:21.55.036] [LOG]   Running experiment for dirty
+[15.07.2025 07:21.55.036] [LOG]   Exploring API
+[15.07.2025 07:21.55.138] [LOG]   Extracting snippets
+[15.07.2025 07:21.55.173] [LOG]   Generating tests
+[15.07.2025 07:22.11.056] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorBRA8oz/report.json'
+[15.07.2025 07:22.11.058] [LOG]   test_0.js (for dirty at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:22.11.062] [ERROR] (node:20950) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }) will be removed. Use fs.rm(path, { recursive: true }) instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[15.07.2025 07:22.25.097] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator9FUAvC/report.json'
+[15.07.2025 07:22.25.098] [LOG]   test_1.js (for dirty at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:22.40.082] [LOG]   test_2.js (for dirty at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:22.54.870] [LOG]   test_3.js (for dirty at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:23.14.353] [LOG]   test_4.js (for dirty.Dirty at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:23.39.325] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorFDLBZZ/report.json'
+[15.07.2025 07:23.39.326] [LOG]   test_5.js (for dirty.Dirty at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:24.03.856] [LOG]   test_6.js (for dirty.Dirty at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:24.33.909] [LOG]   test_7.js (for dirty.Dirty at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:25.13.586] [LOG]   test_8.js (for dirty.Dirty at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:25.35.418] [LOG]   test_9.js (for dirty.Dirty at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:25.55.187] [LOG]   test_10.js (for dirty.Dirty at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:26.14.233] [LOG]   test_11.js (for dirty.Dirty at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:26.31.077] [LOG]   test_12.js (for dirty.Dirty.addAbortListener at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:26.49.363] [LOG]   test_13.js (for dirty.Dirty.addAbortListener at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:27.13.893] [LOG]   test_14.js (for dirty.Dirty.addAbortListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:27.33.274] [LOG]   test_15.js (for dirty.Dirty.addAbortListener at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:27.48.302] [LOG]   test_16.js (for dirty.Dirty.once at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:28.01.465] [LOG]   test_17.js (for dirty.Dirty.once at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:28.19.742] [LOG]   test_18.js (for dirty.Dirty.once at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:28.32.673] [LOG]   test_19.js (for dirty.Dirty.on at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:28.49.974] [LOG]   test_20.js (for dirty.Dirty.on at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:29.13.606] [LOG]   test_21.js (for dirty.Dirty.on at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:29.38.554] [LOG]   test_22.js (for dirty.Dirty.on at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:30.13.942] [LOG]   test_23.js (for dirty.Dirty.on at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:30.34.690] [LOG]   test_24.js (for dirty.Dirty.on at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:30.54.290] [LOG]   test_25.js (for dirty.Dirty.on at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:31.11.757] [LOG]   test_26.js (for dirty.Dirty.getEventListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:31.31.173] [LOG]   test_27.js (for dirty.Dirty.getEventListeners at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:31.46.988] [LOG]   test_28.js (for dirty.Dirty.getEventListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:32.04.225] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqsZUBr/report.json'
+[15.07.2025 07:32.04.226] [LOG]   test_29.js (for dirty.Dirty.getMaxListeners at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:32.18.461] [LOG]   test_30.js (for dirty.Dirty.getMaxListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:32.31.249] [LOG]   test_31.js (for dirty.Dirty.getMaxListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:32.45.537] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorpX5kyd/report.json'
+[15.07.2025 07:32.45.538] [LOG]   test_32.js (for dirty.Dirty.EventEmitter at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:32.59.037] [LOG]   test_33.js (for dirty.Dirty.EventEmitter at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:33.15.165] [LOG]   test_34.js (for dirty.Dirty.EventEmitter at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:33.30.354] [LOG]   test_35.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:33.45.823] [LOG]   test_36.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:34.01.920] [LOG]   test_37.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:34.17.447] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorhxE9NG/report.json'
+[15.07.2025 07:34.17.448] [LOG]   test_38.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.setMaxListeners at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:34.34.406] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoryG01qW/report.json'
+[15.07.2025 07:34.34.407] [LOG]   test_39.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.setMaxListeners at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:34.53.276] [LOG]   test_40.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.setMaxListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:35.12.673] [LOG]   test_41.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.setMaxListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:35.28.013] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorT6JxMg/report.json'
+[15.07.2025 07:35.28.014] [LOG]   test_42.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.init at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:35.43.596] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator5dZqrW/report.json'
+[15.07.2025 07:35.43.598] [LOG]   test_43.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.init at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:36.02.038] [LOG]   test_44.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.init at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:36.17.073] [LOG]   test_45.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.init at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:36.33.157] [LOG]   test_46.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.listenerCount at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:36.53.370] [LOG]   test_47.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.listenerCount at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:37.06.569] [LOG]   test_48.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.setMaxListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:37.21.993] [LOG]   test_49.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.setMaxListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:37.35.126] [LOG]   test_50.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.getMaxListeners at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:37.49.306] [LOG]   test_51.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.getMaxListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:38.04.862] [LOG]   test_52.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.getMaxListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:38.21.457] [LOG]   test_53.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.addListener at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:38.36.679] [LOG]   test_54.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.addListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:38.55.218] [LOG]   test_55.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.addListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:39.12.922] [LOG]   test_56.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.prependListener at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:39.29.071] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorwY6eqf/report.json'
+[15.07.2025 07:39.29.082] [LOG]   test_57.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.prependListener at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:39.48.469] [LOG]   test_58.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.prependListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:40.06.561] [LOG]   test_59.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.prependListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:40.22.659] [LOG]   test_60.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.once at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:40.39.305] [LOG]   test_61.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.once at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:40.56.757] [LOG]   test_62.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.prependOnceListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:41.12.881] [LOG]   test_63.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.prependOnceListener at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:41.31.233] [LOG]   test_64.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.prependOnceListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:41.44.517] [LOG]   test_65.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.removeListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:42.08.997] [LOG]   test_66.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.removeListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:42.25.108] [LOG]   test_67.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.removeAllListeners at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:42.44.119] [LOG]   test_68.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.removeAllListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:43.00.543] [LOG]   test_69.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.removeAllListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:43.18.750] [LOG]   test_70.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.listeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:43.35.714] [LOG]   test_71.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.listeners at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:43.52.334] [LOG]   test_72.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.listeners at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:44.07.673] [LOG]   test_73.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.rawListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:44.25.894] [LOG]   test_74.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.rawListeners at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:44.45.309] [LOG]   test_75.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.rawListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:45.01.696] [LOG]   test_76.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.listenerCount at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:45.23.489] [LOG]   test_77.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.listenerCount at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:45.40.314] [LOG]   test_78.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.eventNames at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:45.58.085] [LOG]   test_79.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.eventNames at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:46.17.225] [LOG]   test_80.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.eventNames at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:46.34.137] [LOG]   test_81.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.eventNames at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:46.51.406] [LOG]   test_82.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.emit at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:47.06.734] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator8FE1Uy/report.json'
+[15.07.2025 07:47.06.735] [LOG]   test_83.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.emit at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:47.27.041] [LOG]   test_84.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.emit at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:47.43.771] [LOG]   test_85.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.emit at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:47.57.194] [LOG]   test_86.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.emitDestroy at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:48.09.553] [LOG]   test_87.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.emitDestroy at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:48.22.613] [LOG]   test_88.js (for dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.emitDestroy at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:48.38.145] [LOG]   test_89.js (for dirty.Dirty.EventEmitter.prototype.emit at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:48.59.142] [LOG]   test_90.js (for dirty.Dirty.EventEmitter.prototype.emit at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:49.23.356] [LOG]   test_91.js (for dirty.Dirty.EventEmitter.prototype.emit at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:49.35.841] [LOG]   test_92.js (for dirty.Dirty.prototype.set at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:49.53.332] [LOG]   test_93.js (for dirty.Dirty.prototype.set at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:50.12.299] [LOG]   test_94.js (for dirty.Dirty.prototype.set at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:50.32.630] [LOG]   test_95.js (for dirty.Dirty.prototype.set at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:50.49.246] [LOG]   test_96.js (for dirty.Dirty.prototype.get at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:51.04.577] [LOG]   test_97.js (for dirty.Dirty.prototype.get at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:51.21.277] [LOG]   test_98.js (for dirty.Dirty.prototype.get at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:51.36.574] [LOG]   test_99.js (for dirty.Dirty.prototype.get at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:51.52.777] [LOG]   test_100.js (for dirty.Dirty.prototype.get at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:52.07.865] [LOG]   test_101.js (for dirty.Dirty.prototype.size at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:52.20.497] [LOG]   test_102.js (for dirty.Dirty.prototype.size at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:52.36.625] [LOG]   test_103.js (for dirty.Dirty.prototype.size at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:52.50.908] [LOG]   test_104.js (for dirty.Dirty.prototype.rm at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:53.08.026] [LOG]   test_105.js (for dirty.Dirty.prototype.rm at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:53.23.798] [LOG]   test_106.js (for dirty.Dirty.prototype.rm at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:53.43.454] [LOG]   test_107.js (for dirty.Dirty.prototype.rm at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:53.56.826] [LOG]   test_108.js (for dirty.Dirty.prototype.forEach at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:54.15.290] [LOG]   test_109.js (for dirty.Dirty.prototype.forEach at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:54.35.018] [LOG]   test_110.js (for dirty.Dirty.prototype.forEach at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:54.54.230] [LOG]   test_111.js (for dirty.Dirty.prototype.forEach at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:55.14.194] [LOG]   test_112.js (for dirty.Dirty.prototype.forEach at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:55.34.653] [LOG]   test_113.js (for dirty.Dirty.prototype.forEach at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:55.52.998] [LOG]   test_114.js (for dirty.Dirty.prototype.forEach at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:56.16.481] [LOG]   test_115.js (for dirty.Dirty.prototype.forEach at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:56.38.429] [LOG]   test_116.js (for dirty.Dirty.prototype.update at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:56.53.285] [LOG]   test_117.js (for dirty.Dirty.prototype.update at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:57.14.354] [LOG]   test_118.js (for dirty.Dirty.prototype.update at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:57.29.181] [LOG]   test_119.js (for dirty.Dirty.prototype.close at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:57.44.410] [LOG]   test_120.js (for dirty.Dirty.prototype.close at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:58.03.098] [LOG]   test_121.js (for dirty.Dirty.prototype.close at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:58.18.672] [LOG]   test_122.js (for dirty.Dirty.prototype.close at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:58.20.990] [LOG]   57 passed, 66 failed, 0 pending, 0 other
+[15.07.2025 07:58.20.991] [LOG]   API coverage:
+[15.07.2025 07:58.20.991] [LOG]     dirty: [31m✗test_0.js[0m, [31m✗test_1.js[0m, [32m✓test_2.js[0m, [31m✗test_3.js[0m
+[15.07.2025 07:58.20.992] [LOG]     dirty.Dirty: [31m✗test_4.js[0m, [31m✗test_5.js[0m, [32m✓test_6.js[0m, [31m✗test_7.js[0m, [31m✗test_8.js[0m, [31m✗test_9.js[0m, [31m✗test_10.js[0m, [32m✓test_11.js[0m
+[15.07.2025 07:58.20.992] [LOG]     dirty.Dirty.addAbortListener: [31m✗test_12.js[0m, [31m✗test_13.js[0m, [32m✓test_14.js[0m, [31m✗test_15.js[0m
+[15.07.2025 07:58.20.993] [LOG]     dirty.Dirty.once: [31m✗test_16.js[0m, [32m✓test_17.js[0m, [31m✗test_18.js[0m
+[15.07.2025 07:58.20.993] [LOG]     dirty.Dirty.on: [32m✓test_19.js[0m, [31m✗test_20.js[0m, [31m✗test_21.js[0m, [31m✗test_22.js[0m, [31m✗test_23.js[0m, [31m✗test_24.js[0m, [31m✗test_25.js[0m
+[15.07.2025 07:58.20.994] [LOG]     dirty.Dirty.getEventListeners: [32m✓test_26.js[0m, [31m✗test_27.js[0m, [32m✓test_28.js[0m
+[15.07.2025 07:58.20.994] [LOG]     dirty.Dirty.getMaxListeners: [31m✗test_29.js[0m, [32m✓test_30.js[0m, [32m✓test_31.js[0m
+[15.07.2025 07:58.20.994] [LOG]     dirty.Dirty.EventEmitter: [31m✗test_32.js[0m, [32m✓test_33.js[0m, [32m✓test_34.js[0m
+[15.07.2025 07:58.20.994] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource: [31m✗test_35.js[0m, [32m✓test_36.js[0m, [32m✓test_37.js[0m
+[15.07.2025 07:58.20.994] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.setMaxListeners: [31m✗test_38.js[0m, [31m✗test_39.js[0m, [32m✓test_40.js[0m, [32m✓test_41.js[0m
+[15.07.2025 07:58.20.996] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.init: [31m✗test_42.js[0m, [31m✗test_43.js[0m, [31m✗test_44.js[0m, [31m✗test_45.js[0m
+[15.07.2025 07:58.20.996] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.listenerCount: [32m✓test_46.js[0m, [32m✓test_47.js[0m
+[15.07.2025 07:58.20.996] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.setMaxListeners: [32m✓test_48.js[0m, [32m✓test_49.js[0m
+[15.07.2025 07:58.20.996] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.getMaxListeners: [31m✗test_50.js[0m, [32m✓test_51.js[0m, [32m✓test_52.js[0m
+[15.07.2025 07:58.20.996] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.addListener: [31m✗test_53.js[0m, [32m✓test_54.js[0m, [32m✓test_55.js[0m
+[15.07.2025 07:58.20.996] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.prependListener: [31m✗test_56.js[0m, [31m✗test_57.js[0m, [32m✓test_58.js[0m, [32m✓test_59.js[0m
+[15.07.2025 07:58.20.996] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.once: [32m✓test_60.js[0m, [32m✓test_61.js[0m
+[15.07.2025 07:58.20.996] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.prependOnceListener: [32m✓test_62.js[0m, [31m✗test_63.js[0m, [32m✓test_64.js[0m
+[15.07.2025 07:58.20.997] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.removeListener: [32m✓test_65.js[0m, [32m✓test_66.js[0m
+[15.07.2025 07:58.20.997] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.removeAllListeners: [31m✗test_67.js[0m, [32m✓test_68.js[0m, [32m✓test_69.js[0m
+[15.07.2025 07:58.20.997] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.listeners: [32m✓test_70.js[0m, [31m✗test_71.js[0m, [31m✗test_72.js[0m
+[15.07.2025 07:58.20.997] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.rawListeners: [32m✓test_73.js[0m, [31m✗test_74.js[0m, [32m✓test_75.js[0m
+[15.07.2025 07:58.20.997] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.listenerCount: [32m✓test_76.js[0m, [32m✓test_77.js[0m
+[15.07.2025 07:58.20.997] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.eventNames: [31m✗test_78.js[0m, [31m✗test_79.js[0m, [32m✓test_80.js[0m, [32m✓test_81.js[0m
+[15.07.2025 07:58.20.997] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.emit: [31m✗test_82.js[0m, [31m✗test_83.js[0m, [32m✓test_84.js[0m, [32m✓test_85.js[0m
+[15.07.2025 07:58.20.997] [LOG]     dirty.Dirty.EventEmitter.EventEmitterAsyncResource.prototype.emitDestroy: [31m✗test_86.js[0m, [32m✓test_87.js[0m, [31m✗test_88.js[0m
+[15.07.2025 07:58.20.997] [LOG]     dirty.Dirty.EventEmitter.prototype.emit: [32m✓test_89.js[0m, [31m✗test_90.js[0m, [31m✗test_91.js[0m
+[15.07.2025 07:58.20.997] [LOG]     dirty.Dirty.prototype.set: [32m✓test_92.js[0m, [32m✓test_93.js[0m, [32m✓test_94.js[0m, [32m✓test_95.js[0m
+[15.07.2025 07:58.20.998] [LOG]     dirty.Dirty.prototype.get: [31m✗test_96.js[0m, [32m✓test_97.js[0m, [32m✓test_98.js[0m, [31m✗test_99.js[0m, [32m✓test_100.js[0m
+[15.07.2025 07:58.20.998] [LOG]     dirty.Dirty.prototype.size: [31m✗test_101.js[0m, [32m✓test_102.js[0m, [32m✓test_103.js[0m
+[15.07.2025 07:58.20.998] [LOG]     dirty.Dirty.prototype.rm: [31m✗test_104.js[0m, [31m✗test_105.js[0m, [31m✗test_106.js[0m, [31m✗test_107.js[0m
+[15.07.2025 07:58.20.998] [LOG]     dirty.Dirty.prototype.forEach: [31m✗test_108.js[0m, [31m✗test_109.js[0m, [32m✓test_110.js[0m, [31m✗test_111.js[0m, [31m✗test_112.js[0m, [31m✗test_113.js[0m, [31m✗test_114.js[0m, [32m✓test_115.js[0m
+[15.07.2025 07:58.20.998] [LOG]     dirty.Dirty.prototype.update: [31m✗test_116.js[0m, [32m✓test_117.js[0m, [31m✗test_118.js[0m
+[15.07.2025 07:58.20.998] [LOG]     dirty.Dirty.prototype.close: [31m✗test_119.js[0m, [31m✗test_120.js[0m, [31m✗test_121.js[0m, [31m✗test_122.js[0m
+[15.07.2025 07:58.21.042] [LOG]   83.96% statement coverage

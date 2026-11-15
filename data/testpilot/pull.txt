@@ -1,0 +1,242 @@
+nohup: ignoring input
+[dotenv@17.2.0] injecting env (2) from .env (tip: ⚙️  override existing env vars with { override: true })
+[15.07.2025 08:36.12.660] [WARN]  Warning: --strictResponses has no effect when not using --responses
+[15.07.2025 08:36.12.662] [LOG]   Using GPT API at https://api.siliconflow.cn/v1/chat/completions
+[15.07.2025 08:36.12.666] [LOG]   Running experiment for pull-stream
+[15.07.2025 08:36.12.666] [LOG]   Exploring API
+[15.07.2025 08:36.12.773] [LOG]   Extracting snippets
+[15.07.2025 08:36.12.801] [LOG]   Generating tests
+[15.07.2025 08:36.29.105] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorbt5jDY/report.json'
+[15.07.2025 08:36.29.107] [LOG]   test_0.js (for pull-stream at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:36.29.110] [ERROR] (node:34736) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }) will be removed. Use fs.rm(path, { recursive: true }) instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[15.07.2025 08:36.52.069] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoroiwL7q/report.json'
+[15.07.2025 08:36.52.071] [LOG]   test_1.js (for pull-stream at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:37.18.868] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqnz3lw/report.json'
+[15.07.2025 08:37.18.869] [LOG]   test_2.js (for pull-stream at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:37.35.509] [LOG]   test_3.js (for pull-stream at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:37.50.521] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorOgcC5E/report.json'
+[15.07.2025 08:37.50.522] [LOG]   test_4.js (for pull-stream.keys at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:38.04.078] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorLI0c6k/report.json'
+[15.07.2025 08:38.04.080] [LOG]   test_5.js (for pull-stream.keys at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:38.17.161] [LOG]   test_6.js (for pull-stream.keys at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:38.31.578] [LOG]   test_7.js (for pull-stream.keys at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:38.46.787] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorcU19PQ/report.json'
+[15.07.2025 08:38.46.789] [LOG]   test_8.js (for pull-stream.once at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:39.01.401] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorYgmAe5/report.json'
+[15.07.2025 08:39.01.402] [LOG]   test_9.js (for pull-stream.once at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:39.18.597] [LOG]   test_10.js (for pull-stream.once at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:39.36.671] [LOG]   test_11.js (for pull-stream.once at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:39.47.781] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorjXPHVl/report.json'
+[15.07.2025 08:39.47.782] [LOG]   test_12.js (for pull-stream.values at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 08:40.10.909] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorHDr6gU/report.json'
+[15.07.2025 08:40.10.910] [LOG]   test_13.js (for pull-stream.values at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 08:40.34.222] [LOG]   test_14.js (for pull-stream.values at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 08:40.49.786] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator027M9q/report.json'
+[15.07.2025 08:40.49.787] [LOG]   test_15.js (for pull-stream.values at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 08:41.08.280] [LOG]   test_16.js (for pull-stream.values at temperature 0.7, 7 snippets available): PASSED
+[15.07.2025 08:41.20.394] [LOG]   test_17.js (for pull-stream.values at temperature 0.7, 7 snippets available): PASSED
+[15.07.2025 08:41.46.529] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorZc1Irp/report.json'
+[15.07.2025 08:41.46.531] [LOG]   test_18.js (for pull-stream.values at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 08:42.02.325] [LOG]   test_19.js (for pull-stream.values at temperature 0.7, 7 snippets available): PASSED
+[15.07.2025 08:42.13.961] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorDT68uB/report.json'
+[15.07.2025 08:42.13.962] [LOG]   test_20.js (for pull-stream.count at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:42.27.233] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorGWmrob/report.json'
+[15.07.2025 08:42.27.234] [LOG]   test_21.js (for pull-stream.count at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:42.41.541] [LOG]   test_22.js (for pull-stream.count at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:42.54.774] [LOG]   test_23.js (for pull-stream.count at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:43.09.363] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator55YWPV/report.json'
+[15.07.2025 08:43.09.364] [LOG]   test_24.js (for pull-stream.infinite at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:43.24.791] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorQPxM9H/report.json'
+[15.07.2025 08:43.24.792] [LOG]   test_25.js (for pull-stream.infinite at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:43.41.053] [LOG]   test_26.js (for pull-stream.infinite at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:43.56.610] [LOG]   test_27.js (for pull-stream.infinite at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:44.06.645] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorrmhfrH/report.json'
+[15.07.2025 08:44.06.646] [LOG]   test_28.js (for pull-stream.empty at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:44.19.317] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator00sUAA/report.json'
+[15.07.2025 08:44.19.318] [LOG]   test_29.js (for pull-stream.empty at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:44.33.409] [LOG]   test_30.js (for pull-stream.empty at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:44.47.007] [LOG]   test_31.js (for pull-stream.empty at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:45.00.930] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorBdKifz/report.json'
+[15.07.2025 08:45.00.931] [LOG]   test_32.js (for pull-stream.error at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:45.11.925] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorQvNhat/report.json'
+[15.07.2025 08:45.11.933] [LOG]   test_33.js (for pull-stream.error at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:45.25.853] [LOG]   test_34.js (for pull-stream.error at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:45.41.033] [LOG]   test_35.js (for pull-stream.error at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:45.55.709] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorGQAcs4/report.json'
+[15.07.2025 08:45.55.710] [LOG]   test_36.js (for pull-stream.map at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:46.14.237] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorVdJyrU/report.json'
+[15.07.2025 08:46.14.238] [LOG]   test_37.js (for pull-stream.map at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:46.34.806] [LOG]   test_38.js (for pull-stream.map at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:46.48.758] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator6eZBbV/report.json'
+[15.07.2025 08:46.48.759] [LOG]   test_39.js (for pull-stream.map at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:47.04.339] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorH0TIF1/report.json'
+[15.07.2025 08:47.04.341] [LOG]   test_40.js (for pull-stream.map at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:47.19.089] [LOG]   test_41.js (for pull-stream.map at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:47.32.508] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorEPxGN8/report.json'
+[15.07.2025 08:47.32.509] [LOG]   test_42.js (for pull-stream.map at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:47.45.369] [LOG]   test_43.js (for pull-stream.map at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:47.59.265] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoruKgbVZ/report.json'
+[15.07.2025 08:47.59.266] [LOG]   test_44.js (for pull-stream.asyncMap at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:48.13.157] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorItiD3V/report.json'
+[15.07.2025 08:48.13.158] [LOG]   test_45.js (for pull-stream.asyncMap at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:48.27.700] [LOG]   test_46.js (for pull-stream.asyncMap at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:48.42.658] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorIc6lMh/report.json'
+[15.07.2025 08:48.42.659] [LOG]   test_47.js (for pull-stream.asyncMap at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:49.00.009] [LOG]   test_48.js (for pull-stream.asyncMap at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:49.14.853] [LOG]   test_49.js (for pull-stream.asyncMap at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:49.29.510] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoru66N9I/report.json'
+[15.07.2025 08:49.29.511] [LOG]   test_50.js (for pull-stream.asyncMap at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:49.48.077] [LOG]   test_51.js (for pull-stream.asyncMap at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:50.00.795] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorIzEvpT/report.json'
+[15.07.2025 08:50.00.796] [LOG]   test_52.js (for pull-stream.filter at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:50.14.407] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorRAGdnq/report.json'
+[15.07.2025 08:50.14.411] [LOG]   test_53.js (for pull-stream.filter at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:50.29.684] [LOG]   test_54.js (for pull-stream.filter at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:50.42.937] [LOG]   test_55.js (for pull-stream.filter at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:50.56.477] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorkZrhYT/report.json'
+[15.07.2025 08:50.56.478] [LOG]   test_56.js (for pull-stream.filterNot at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:51.09.653] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorST5xiT/report.json'
+[15.07.2025 08:51.09.654] [LOG]   test_57.js (for pull-stream.filterNot at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:51.24.615] [LOG]   test_58.js (for pull-stream.filterNot at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:51.38.036] [LOG]   test_59.js (for pull-stream.filterNot at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:51.52.357] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorKn9g4E/report.json'
+[15.07.2025 08:51.52.358] [LOG]   test_60.js (for pull-stream.through at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:52.09.837] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorbmc4VZ/report.json'
+[15.07.2025 08:52.09.838] [LOG]   test_61.js (for pull-stream.through at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:52.28.133] [LOG]   test_62.js (for pull-stream.through at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:52.44.417] [LOG]   test_63.js (for pull-stream.through at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:52.59.213] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator4FTmJG/report.json'
+[15.07.2025 08:52.59.214] [LOG]   test_64.js (for pull-stream.take at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 08:53.14.473] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoruaGFx1/report.json'
+[15.07.2025 08:53.14.474] [LOG]   test_65.js (for pull-stream.take at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 08:53.28.084] [LOG]   test_66.js (for pull-stream.take at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 08:53.48.381] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoroQVM96/report.json'
+[15.07.2025 08:53.48.382] [LOG]   test_67.js (for pull-stream.take at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 08:54.12.049] [LOG]   test_68.js (for pull-stream.take at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 08:54.29.313] [LOG]   test_69.js (for pull-stream.take at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 08:54.49.489] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorHmRS3z/report.json'
+[15.07.2025 08:54.49.490] [LOG]   test_70.js (for pull-stream.take at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 08:55.10.277] [LOG]   test_71.js (for pull-stream.take at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 08:55.22.612] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorZtvIEi/report.json'
+[15.07.2025 08:55.22.613] [LOG]   test_72.js (for pull-stream.unique at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:55.44.697] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorsKavy1/report.json'
+[15.07.2025 08:55.44.698] [LOG]   test_73.js (for pull-stream.unique at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:56.08.201] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorMcfoaD/report.json'
+[15.07.2025 08:56.08.202] [LOG]   test_74.js (for pull-stream.unique at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:56.23.557] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator5QQZGb/report.json'
+[15.07.2025 08:56.23.558] [LOG]   test_75.js (for pull-stream.unique at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:56.38.239] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatordzYrW4/report.json'
+[15.07.2025 08:56.38.240] [LOG]   test_76.js (for pull-stream.nonUnique at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:56.52.617] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator2gHkr3/report.json'
+[15.07.2025 08:56.52.618] [LOG]   test_77.js (for pull-stream.nonUnique at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:57.07.822] [LOG]   test_78.js (for pull-stream.nonUnique at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:57.26.905] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorxEqaZG/report.json'
+[15.07.2025 08:57.26.906] [LOG]   test_79.js (for pull-stream.nonUnique at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:57.39.133] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorLMnovB/report.json'
+[15.07.2025 08:57.39.134] [LOG]   test_80.js (for pull-stream.flatten at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:57.55.533] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorEDeefI/report.json'
+[15.07.2025 08:57.55.533] [LOG]   test_81.js (for pull-stream.flatten at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:58.11.865] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorR44OYO/report.json'
+[15.07.2025 08:58.11.866] [LOG]   test_82.js (for pull-stream.flatten at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:58.25.469] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorWOw6Il/report.json'
+[15.07.2025 08:58.25.470] [LOG]   test_83.js (for pull-stream.flatten at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:58.45.161] [LOG]   test_84.js (for pull-stream.flatten at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:59.01.401] [LOG]   test_85.js (for pull-stream.flatten at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:59.19.081] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorzMcYWm/report.json'
+[15.07.2025 08:59.19.082] [LOG]   test_86.js (for pull-stream.flatten at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:59.39.005] [LOG]   test_87.js (for pull-stream.flatten at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:59.53.714] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqCEJJO/report.json'
+[15.07.2025 08:59.53.715] [LOG]   test_88.js (for pull-stream.drain at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:00.10.600] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPmJtKf/report.json'
+[15.07.2025 09:00.10.601] [LOG]   test_89.js (for pull-stream.drain at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:00.26.250] [LOG]   test_90.js (for pull-stream.drain at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:00.41.197] [LOG]   test_91.js (for pull-stream.drain at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:00.56.602] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorU2x1Qk/report.json'
+[15.07.2025 09:00.56.603] [LOG]   test_92.js (for pull-stream.onEnd at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:01.12.449] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorG6Cu33/report.json'
+[15.07.2025 09:01.12.450] [LOG]   test_93.js (for pull-stream.onEnd at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:01.29.024] [LOG]   test_94.js (for pull-stream.onEnd at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:01.45.470] [LOG]   test_95.js (for pull-stream.onEnd at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:02.01.917] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorLJtdXW/report.json'
+[15.07.2025 09:02.01.918] [LOG]   test_96.js (for pull-stream.log at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 09:02.17.485] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorH4NSLB/report.json'
+[15.07.2025 09:02.17.486] [LOG]   test_97.js (for pull-stream.log at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 09:02.40.465] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorjkpcRu/report.json'
+[15.07.2025 09:02.40.468] [LOG]   test_98.js (for pull-stream.log at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 09:03.08.141] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validators7bqp4/report.json'
+[15.07.2025 09:03.08.142] [LOG]   test_99.js (for pull-stream.log at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 09:03.30.495] [LOG]   test_100.js (for pull-stream.log at temperature 0.7, 7 snippets available): PASSED
+[15.07.2025 09:03.46.062] [LOG]   test_101.js (for pull-stream.log at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 09:04.06.637] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorVEyXvx/report.json'
+[15.07.2025 09:04.06.638] [LOG]   test_102.js (for pull-stream.log at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 09:04.23.601] [LOG]   test_103.js (for pull-stream.log at temperature 0.7, 7 snippets available): PASSED
+[15.07.2025 09:04.35.738] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatormzrMcR/report.json'
+[15.07.2025 09:04.35.739] [LOG]   test_104.js (for pull-stream.find at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:04.47.837] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorC0qUfA/report.json'
+[15.07.2025 09:04.47.838] [LOG]   test_105.js (for pull-stream.find at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:05.01.630] [LOG]   test_106.js (for pull-stream.find at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:05.15.077] [LOG]   test_107.js (for pull-stream.find at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:05.27.941] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorcm50Pf/report.json'
+[15.07.2025 09:05.27.942] [LOG]   test_108.js (for pull-stream.reduce at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:05.41.026] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorQswi92/report.json'
+[15.07.2025 09:05.41.028] [LOG]   test_109.js (for pull-stream.reduce at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:05.54.614] [LOG]   test_110.js (for pull-stream.reduce at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:06.09.065] [LOG]   test_111.js (for pull-stream.reduce at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:06.21.201] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorejNNqz/report.json'
+[15.07.2025 09:06.21.202] [LOG]   test_112.js (for pull-stream.collect at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 09:06.31.705] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorswk82v/report.json'
+[15.07.2025 09:06.31.706] [LOG]   test_113.js (for pull-stream.collect at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 09:06.43.165] [LOG]   test_114.js (for pull-stream.collect at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 09:06.54.286] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator7BPhM0/report.json'
+[15.07.2025 09:06.54.287] [LOG]   test_115.js (for pull-stream.collect at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 09:07.06.514] [LOG]   test_116.js (for pull-stream.collect at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 09:07.20.897] [LOG]   test_117.js (for pull-stream.collect at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 09:07.32.266] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorpSjepi/report.json'
+[15.07.2025 09:07.32.267] [LOG]   test_118.js (for pull-stream.collect at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 09:07.46.153] [LOG]   test_119.js (for pull-stream.collect at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 09:07.59.181] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorbKq8t2/report.json'
+[15.07.2025 09:07.59.182] [LOG]   test_120.js (for pull-stream.collectAsPromise at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 09:08.15.168] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorx1Gyyk/report.json'
+[15.07.2025 09:08.15.169] [LOG]   test_121.js (for pull-stream.collectAsPromise at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 09:08.30.978] [LOG]   test_122.js (for pull-stream.collectAsPromise at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 09:08.41.804] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorORhgv5/report.json'
+[15.07.2025 09:08.41.805] [LOG]   test_123.js (for pull-stream.collectAsPromise at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 09:08.57.281] [LOG]   test_124.js (for pull-stream.collectAsPromise at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 09:09.20.749] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorZMdV79/report.json'
+[15.07.2025 09:09.20.750] [LOG]   test_125.js (for pull-stream.collectAsPromise at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 09:09.35.493] [LOG]   test_126.js (for pull-stream.collectAsPromise at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 09:09.48.496] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorAPpA9v/report.json'
+[15.07.2025 09:09.48.504] [LOG]   test_127.js (for pull-stream.concat at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:10.00.173] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorZnJsb2/report.json'
+[15.07.2025 09:10.00.174] [LOG]   test_128.js (for pull-stream.concat at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:10.12.615] [LOG]   test_129.js (for pull-stream.concat at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:10.27.662] [LOG]   test_130.js (for pull-stream.concat at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:10.30.252] [LOG]   47 passed, 84 failed, 0 pending, 0 other
+[15.07.2025 09:10.30.252] [LOG]   API coverage:
+[15.07.2025 09:10.30.253] [LOG]     pull-stream: [31m✗test_0.js[0m, [31m✗test_1.js[0m, [31m✗test_2.js[0m, [32m✓test_3.js[0m
+[15.07.2025 09:10.30.253] [LOG]     pull-stream.keys: [31m✗test_4.js[0m, [31m✗test_5.js[0m, [32m✓test_6.js[0m, [31m✗test_7.js[0m
+[15.07.2025 09:10.30.253] [LOG]     pull-stream.once: [31m✗test_8.js[0m, [31m✗test_9.js[0m, [32m✓test_10.js[0m, [32m✓test_11.js[0m
+[15.07.2025 09:10.30.253] [LOG]     pull-stream.values: [31m✗test_12.js[0m, [31m✗test_13.js[0m, [31m✗test_14.js[0m, [31m✗test_15.js[0m, [32m✓test_16.js[0m, [32m✓test_17.js[0m, [31m✗test_18.js[0m, [32m✓test_19.js[0m
+[15.07.2025 09:10.30.253] [LOG]     pull-stream.count: [31m✗test_20.js[0m, [31m✗test_21.js[0m, [32m✓test_22.js[0m, [31m✗test_23.js[0m
+[15.07.2025 09:10.30.253] [LOG]     pull-stream.infinite: [31m✗test_24.js[0m, [31m✗test_25.js[0m, [32m✓test_26.js[0m, [32m✓test_27.js[0m
+[15.07.2025 09:10.30.253] [LOG]     pull-stream.empty: [31m✗test_28.js[0m, [31m✗test_29.js[0m, [32m✓test_30.js[0m, [32m✓test_31.js[0m
+[15.07.2025 09:10.30.254] [LOG]     pull-stream.error: [31m✗test_32.js[0m, [31m✗test_33.js[0m, [32m✓test_34.js[0m, [32m✓test_35.js[0m
+[15.07.2025 09:10.30.254] [LOG]     pull-stream.map: [31m✗test_36.js[0m, [31m✗test_37.js[0m, [31m✗test_38.js[0m, [31m✗test_39.js[0m, [31m✗test_40.js[0m, [32m✓test_41.js[0m, [31m✗test_42.js[0m, [32m✓test_43.js[0m
+[15.07.2025 09:10.30.254] [LOG]     pull-stream.asyncMap: [31m✗test_44.js[0m, [31m✗test_45.js[0m, [31m✗test_46.js[0m, [31m✗test_47.js[0m, [32m✓test_48.js[0m, [32m✓test_49.js[0m, [31m✗test_50.js[0m, [32m✓test_51.js[0m
+[15.07.2025 09:10.30.254] [LOG]     pull-stream.filter: [31m✗test_52.js[0m, [31m✗test_53.js[0m, [32m✓test_54.js[0m, [32m✓test_55.js[0m
+[15.07.2025 09:10.30.254] [LOG]     pull-stream.filterNot: [31m✗test_56.js[0m, [31m✗test_57.js[0m, [32m✓test_58.js[0m, [32m✓test_59.js[0m
+[15.07.2025 09:10.30.254] [LOG]     pull-stream.through: [31m✗test_60.js[0m, [31m✗test_61.js[0m, [32m✓test_62.js[0m, [31m✗test_63.js[0m
+[15.07.2025 09:10.30.254] [LOG]     pull-stream.take: [31m✗test_64.js[0m, [31m✗test_65.js[0m, [32m✓test_66.js[0m, [31m✗test_67.js[0m, [32m✓test_68.js[0m, [32m✓test_69.js[0m, [31m✗test_70.js[0m, [32m✓test_71.js[0m
+[15.07.2025 09:10.30.254] [LOG]     pull-stream.unique: [31m✗test_72.js[0m, [31m✗test_73.js[0m, [31m✗test_74.js[0m, [31m✗test_75.js[0m
+[15.07.2025 09:10.30.254] [LOG]     pull-stream.nonUnique: [31m✗test_76.js[0m, [31m✗test_77.js[0m, [31m✗test_78.js[0m, [31m✗test_79.js[0m
+[15.07.2025 09:10.30.254] [LOG]     pull-stream.flatten: [31m✗test_80.js[0m, [31m✗test_81.js[0m, [31m✗test_82.js[0m, [31m✗test_83.js[0m, [32m✓test_84.js[0m, [32m✓test_85.js[0m, [31m✗test_86.js[0m, [32m✓test_87.js[0m
+[15.07.2025 09:10.30.254] [LOG]     pull-stream.drain: [31m✗test_88.js[0m, [31m✗test_89.js[0m, [32m✓test_90.js[0m, [32m✓test_91.js[0m
+[15.07.2025 09:10.30.255] [LOG]     pull-stream.onEnd: [31m✗test_92.js[0m, [31m✗test_93.js[0m, [31m✗test_94.js[0m, [31m✗test_95.js[0m
+[15.07.2025 09:10.30.255] [LOG]     pull-stream.log: [31m✗test_96.js[0m, [31m✗test_97.js[0m, [31m✗test_98.js[0m, [31m✗test_99.js[0m, [32m✓test_100.js[0m, [31m✗test_101.js[0m, [31m✗test_102.js[0m, [32m✓test_103.js[0m
+[15.07.2025 09:10.30.255] [LOG]     pull-stream.find: [31m✗test_104.js[0m, [31m✗test_105.js[0m, [32m✓test_106.js[0m, [32m✓test_107.js[0m
+[15.07.2025 09:10.30.255] [LOG]     pull-stream.reduce: [31m✗test_108.js[0m, [31m✗test_109.js[0m, [32m✓test_110.js[0m, [32m✓test_111.js[0m
+[15.07.2025 09:10.30.255] [LOG]     pull-stream.collect: [31m✗test_112.js[0m, [31m✗test_113.js[0m, [32m✓test_114.js[0m, [31m✗test_115.js[0m, [32m✓test_116.js[0m, [32m✓test_117.js[0m, [31m✗test_118.js[0m, [32m✓test_119.js[0m
+[15.07.2025 09:10.30.255] [LOG]     pull-stream.collectAsPromise: [31m✗test_120.js[0m, [31m✗test_121.js[0m, [32m✓test_122.js[0m, [31m✗test_123.js[0m, [32m✓test_124.js[0m, [31m✗test_125.js[0m, [32m✓test_126.js[0m
+[15.07.2025 09:10.30.255] [LOG]     pull-stream.concat: [31m✗test_127.js[0m, [31m✗test_128.js[0m, [32m✓test_129.js[0m, [31m✗test_130.js[0m
+[15.07.2025 09:10.30.455] [LOG]   73.72% statement coverage

@@ -1,0 +1,884 @@
+nohup: ignoring input
+[dotenv@17.2.0] injecting env (2) from .env (tip: ⚙️  enable debug logging with { debug: true })
+[15.07.2025 07:20.57.358] [WARN]  Warning: --strictResponses has no effect when not using --responses
+[15.07.2025 07:20.57.359] [LOG]   Using GPT API at https://api.siliconflow.cn/v1/chat/completions
+[15.07.2025 07:20.57.362] [LOG]   Running experiment for fs-extra
+[15.07.2025 07:20.57.362] [LOG]   Exploring API
+[15.07.2025 07:20.57.569] [LOG]   Extracting snippets
+[15.07.2025 07:20.57.614] [LOG]   Generating tests
+[15.07.2025 07:20.57.703] [ERROR] (node:20837) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }) will be removed. Use fs.rm(path, { recursive: true }) instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[15.07.2025 07:21.14.579] [LOG]   test_0.js (for fs-extra.appendFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:21.33.579] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorRMcmwW/report.json'
+[15.07.2025 07:21.33.581] [LOG]   test_1.js (for fs-extra.appendFile at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:21.51.249] [LOG]   test_2.js (for fs-extra.appendFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:22.06.400] [LOG]   test_3.js (for fs-extra.appendFileSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:22.23.397] [LOG]   test_4.js (for fs-extra.appendFileSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:22.38.809] [LOG]   test_5.js (for fs-extra.access at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:22.57.789] [LOG]   test_6.js (for fs-extra.access at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:23.15.037] [LOG]   test_7.js (for fs-extra.accessSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:23.34.575] [LOG]   test_8.js (for fs-extra.accessSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:23.47.309] [LOG]   test_9.js (for fs-extra.chown at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:24.07.415] [LOG]   test_10.js (for fs-extra.chown at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:24.25.208] [LOG]   test_11.js (for fs-extra.chownSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:24.41.336] [LOG]   test_12.js (for fs-extra.chownSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:24.57.533] [LOG]   test_13.js (for fs-extra.chmod at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:25.16.046] [LOG]   test_14.js (for fs-extra.chmod at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:25.31.293] [LOG]   test_15.js (for fs-extra.chmodSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:25.49.241] [LOG]   test_16.js (for fs-extra.chmodSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:26.05.228] [LOG]   test_17.js (for fs-extra.close at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:26.26.354] [LOG]   test_18.js (for fs-extra.close at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:26.41.671] [LOG]   test_19.js (for fs-extra.closeSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:26.58.405] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorCDgAi2/report.json'
+[15.07.2025 07:26.58.406] [LOG]   test_20.js (for fs-extra.closeSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:27.18.700] [LOG]   test_21.js (for fs-extra.closeSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:27.38.257] [LOG]   test_22.js (for fs-extra.copyFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:27.56.204] [LOG]   test_23.js (for fs-extra.copyFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:28.12.385] [LOG]   test_24.js (for fs-extra.copyFileSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:28.29.433] [LOG]   test_25.js (for fs-extra.copyFileSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:28.46.298] [LOG]   test_26.js (for fs-extra.cp at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:29.18.005] [LOG]   test_27.js (for fs-extra.cp at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:29.38.469] [LOG]   test_28.js (for fs-extra.cp at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:29.59.728] [LOG]   test_29.js (for fs-extra.cpSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:30.17.178] [LOG]   test_30.js (for fs-extra.cpSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:30.38.874] [LOG]   test_31.js (for fs-extra.cpSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:30.55.457] [LOG]   test_32.js (for fs-extra.createReadStream at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:31.12.481] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorvvlnaR/report.json'
+[15.07.2025 07:31.12.483] [LOG]   test_33.js (for fs-extra.createReadStream at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:31.28.173] [LOG]   test_34.js (for fs-extra.createReadStream at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:31.47.233] [LOG]   test_35.js (for fs-extra.createWriteStream at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:32.04.417] [LOG]   test_36.js (for fs-extra.createWriteStream at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:32.20.425] [LOG]   test_37.js (for fs-extra.exists at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:32.34.541] [LOG]   test_38.js (for fs-extra.exists at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:32.49.537] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorLhrtQK/report.json'
+[15.07.2025 07:32.49.538] [LOG]   test_39.js (for fs-extra.existsSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:33.05.610] [LOG]   test_40.js (for fs-extra.existsSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:33.23.684] [LOG]   test_41.js (for fs-extra.existsSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:33.40.019] [LOG]   test_42.js (for fs-extra.fchown at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:33.57.270] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorR2wqa2/report.json'
+[15.07.2025 07:33.57.271] [LOG]   test_43.js (for fs-extra.fchown at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:34.20.261] [LOG]   test_44.js (for fs-extra.fchown at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:34.42.577] [LOG]   test_45.js (for fs-extra.fchown at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:34.59.234] [LOG]   test_46.js (for fs-extra.fchownSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:35.17.537] [LOG]   test_47.js (for fs-extra.fchownSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:35.33.412] [LOG]   test_48.js (for fs-extra.fchmod at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:35.53.966] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorr2ku8Y/report.json'
+[15.07.2025 07:35.53.967] [LOG]   test_49.js (for fs-extra.fchmod at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:36.15.513] [LOG]   test_50.js (for fs-extra.fchmod at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:36.30.592] [LOG]   test_51.js (for fs-extra.fchmodSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:36.48.437] [LOG]   test_52.js (for fs-extra.fchmodSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:37.05.685] [LOG]   test_53.js (for fs-extra.fdatasync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:37.25.046] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoruqM8lF/report.json'
+[15.07.2025 07:37.25.048] [LOG]   test_54.js (for fs-extra.fdatasync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:37.45.551] [LOG]   test_55.js (for fs-extra.fdatasync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:38.05.361] [LOG]   test_56.js (for fs-extra.fdatasyncSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:38.20.905] [LOG]   test_57.js (for fs-extra.fdatasyncSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:38.37.235] [LOG]   test_58.js (for fs-extra.fstat at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:38.53.909] [LOG]   test_59.js (for fs-extra.fstat at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:39.17.061] [LOG]   test_60.js (for fs-extra.fstatSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:39.34.077] [LOG]   test_61.js (for fs-extra.fstatSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:39.51.577] [LOG]   test_62.js (for fs-extra.fsync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:40.12.089] [LOG]   test_63.js (for fs-extra.fsync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:40.26.821] [LOG]   test_64.js (for fs-extra.fsyncSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:40.43.089] [LOG]   test_65.js (for fs-extra.fsyncSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:41.00.191] [LOG]   test_66.js (for fs-extra.ftruncate at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:41.23.568] [LOG]   test_67.js (for fs-extra.ftruncate at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:41.38.249] [LOG]   test_68.js (for fs-extra.ftruncateSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:41.58.889] [LOG]   test_69.js (for fs-extra.ftruncateSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:42.12.025] [LOG]   test_70.js (for fs-extra.futimes at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:42.32.938] [LOG]   test_71.js (for fs-extra.futimes at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:43.02.607] [LOG]   test_72.js (for fs-extra.futimes at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:43.20.716] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator9BW42K/report.json'
+[15.07.2025 07:43.20.718] [LOG]   test_73.js (for fs-extra.futimesSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:43.44.559] [LOG]   test_74.js (for fs-extra.futimesSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:44.06.527] [LOG]   test_75.js (for fs-extra.futimesSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:44.22.921] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoryoHo0h/report.json'
+[15.07.2025 07:44.22.922] [LOG]   test_76.js (for fs-extra.glob at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:44.38.273] [LOG]   test_77.js (for fs-extra.glob at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:44.59.549] [LOG]   test_78.js (for fs-extra.glob at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:45.18.261] [LOG]   test_79.js (for fs-extra.glob at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:45.35.083] [LOG]   test_80.js (for fs-extra.globSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:45.53.661] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator57HBKM/report.json'
+[15.07.2025 07:45.53.662] [LOG]   test_81.js (for fs-extra.globSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:46.11.377] [LOG]   test_82.js (for fs-extra.globSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:46.31.273] [LOG]   test_83.js (for fs-extra.lchown at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:46.54.549] [LOG]   test_84.js (for fs-extra.lchown at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:47.08.873] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorTEjun0/report.json'
+[15.07.2025 07:47.08.874] [LOG]   test_85.js (for fs-extra.lchownSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:47.26.137] [LOG]   test_86.js (for fs-extra.lchownSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:47.46.117] [LOG]   test_87.js (for fs-extra.lchownSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:48.00.749] [LOG]   test_88.js (for fs-extra.lchmod at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:48.17.549] [LOG]   test_89.js (for fs-extra.lchmod at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:48.32.482] [LOG]   test_90.js (for fs-extra.lchmodSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:48.48.041] [LOG]   test_91.js (for fs-extra.lchmodSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:49.06.832] [LOG]   test_92.js (for fs-extra.link at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:49.29.366] [LOG]   test_93.js (for fs-extra.link at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:49.47.389] [LOG]   test_94.js (for fs-extra.linkSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:50.04.897] [LOG]   test_95.js (for fs-extra.linkSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:50.21.093] [LOG]   test_96.js (for fs-extra.lstat at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:50.43.513] [LOG]   test_97.js (for fs-extra.lstat at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:50.58.525] [LOG]   test_98.js (for fs-extra.lstatSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:51.14.445] [LOG]   test_99.js (for fs-extra.lstatSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:51.31.581] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorYwbjmX/report.json'
+[15.07.2025 07:51.31.583] [LOG]   test_100.js (for fs-extra.lutimes at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:51.49.437] [LOG]   test_101.js (for fs-extra.lutimes at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:52.07.589] [LOG]   test_102.js (for fs-extra.lutimes at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:52.23.957] [LOG]   test_103.js (for fs-extra.lutimesSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:52.51.273] [LOG]   test_104.js (for fs-extra.lutimesSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:53.05.635] [LOG]   test_105.js (for fs-extra.mkdir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:53.22.681] [LOG]   test_106.js (for fs-extra.mkdir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:53.36.802] [LOG]   test_107.js (for fs-extra.mkdirSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:53.56.625] [LOG]   test_108.js (for fs-extra.mkdirSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:54.13.817] [LOG]   test_109.js (for fs-extra.mkdtemp at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:54.31.474] [LOG]   test_110.js (for fs-extra.mkdtemp at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:54.48.117] [LOG]   test_111.js (for fs-extra.mkdtemp at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:55.03.198] [LOG]   test_112.js (for fs-extra.mkdtempSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:55.16.004] [LOG]   test_113.js (for fs-extra.mkdtempSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:55.29.642] [LOG]   test_114.js (for fs-extra.mkdtempDisposableSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:55.42.041] [LOG]   test_115.js (for fs-extra.mkdtempDisposableSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:55.57.289] [LOG]   test_116.js (for fs-extra.mkdtempDisposableSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:56.12.633] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorsgkSss/report.json'
+[15.07.2025 07:56.12.634] [LOG]   test_117.js (for fs-extra.open at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:56.28.249] [LOG]   test_118.js (for fs-extra.open at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:56.46.529] [LOG]   test_119.js (for fs-extra.open at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:57.02.402] [LOG]   test_120.js (for fs-extra.openSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:57.27.789] [LOG]   test_121.js (for fs-extra.openSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:57.44.040] [LOG]   test_122.js (for fs-extra.openAsBlob at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:58.03.762] [LOG]   test_123.js (for fs-extra.openAsBlob at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 07:58.26.509] [LOG]   test_124.js (for fs-extra.openAsBlob at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:58.45.777] [LOG]   test_125.js (for fs-extra.readdir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:59.05.761] [LOG]   test_126.js (for fs-extra.readdir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:59.23.640] [LOG]   test_127.js (for fs-extra.readdirSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 07:59.47.421] [LOG]   test_128.js (for fs-extra.readdirSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:00.05.126] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorVFi1o6/report.json'
+[15.07.2025 08:00.05.127] [LOG]   test_129.js (for fs-extra.read at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 08:00.21.109] [LOG]   test_130.js (for fs-extra.read at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 08:00.43.733] [LOG]   test_131.js (for fs-extra.read at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 08:01.02.191] [LOG]   test_132.js (for fs-extra.read at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 08:01.19.025] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorf7vWwj/report.json'
+[15.07.2025 08:01.19.026] [LOG]   test_133.js (for fs-extra.read at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 08:01.38.457] [LOG]   test_134.js (for fs-extra.read at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 08:01.54.370] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator6qLRFd/report.json'
+[15.07.2025 08:01.54.372] [LOG]   test_135.js (for fs-extra.readSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:02.11.661] [LOG]   test_136.js (for fs-extra.readSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:02.29.253] [LOG]   test_137.js (for fs-extra.readSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:02.45.839] [LOG]   test_138.js (for fs-extra.readv at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:03.03.317] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorf3m12N/report.json'
+[15.07.2025 08:03.03.318] [LOG]   test_139.js (for fs-extra.readv at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:03.24.437] [LOG]   test_140.js (for fs-extra.readv at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:03.40.785] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorDYuzy4/report.json'
+[15.07.2025 08:03.40.787] [LOG]   test_141.js (for fs-extra.readvSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:03.56.821] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator1iCeOh/report.json'
+[15.07.2025 08:03.56.822] [LOG]   test_142.js (for fs-extra.readvSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:04.19.729] [LOG]   test_143.js (for fs-extra.readvSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:04.42.528] [LOG]   test_144.js (for fs-extra.readvSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:04.58.052] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorng3b5I/report.json'
+[15.07.2025 08:04.58.053] [LOG]   test_145.js (for fs-extra.readFile at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 08:05.13.206] [LOG]   test_146.js (for fs-extra.readFile at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 08:05.29.200] [LOG]   test_147.js (for fs-extra.readFile at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 08:05.45.857] [LOG]   test_148.js (for fs-extra.readFile at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 08:06.00.669] [LOG]   test_149.js (for fs-extra.readFile at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 08:06.18.479] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorq0IyfT/report.json'
+[15.07.2025 08:06.18.480] [LOG]   test_150.js (for fs-extra.readFileSync at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:06.39.561] [LOG]   test_151.js (for fs-extra.readFileSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:07.05.271] [LOG]   test_152.js (for fs-extra.readFileSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:07.27.021] [LOG]   test_153.js (for fs-extra.readFileSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:07.40.861] [LOG]   test_154.js (for fs-extra.readFileSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:07.58.333] [LOG]   test_155.js (for fs-extra.readlink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:08.15.244] [LOG]   test_156.js (for fs-extra.readlink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:08.34.805] [LOG]   test_157.js (for fs-extra.readlinkSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:08.55.941] [LOG]   test_158.js (for fs-extra.readlinkSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:09.12.671] [LOG]   test_159.js (for fs-extra.realpath at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:09.30.091] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorWnWI5R/report.json'
+[15.07.2025 08:09.30.093] [LOG]   test_160.js (for fs-extra.realpath at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:09.47.521] [LOG]   test_161.js (for fs-extra.realpath at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:10.05.469] [LOG]   test_162.js (for fs-extra.realpath.native at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:10.19.329] [LOG]   test_163.js (for fs-extra.realpath.native at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:10.33.797] [LOG]   test_164.js (for fs-extra.realpathSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:10.55.794] [LOG]   test_165.js (for fs-extra.realpathSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:11.20.670] [LOG]   test_166.js (for fs-extra.realpathSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:11.40.637] [LOG]   test_167.js (for fs-extra.realpathSync.native at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:12.00.821] [LOG]   test_168.js (for fs-extra.realpathSync.native at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:12.16.865] [LOG]   test_169.js (for fs-extra.rename at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:12.34.650] [LOG]   test_170.js (for fs-extra.rename at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:12.49.897] [LOG]   test_171.js (for fs-extra.renameSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:13.07.069] [LOG]   test_172.js (for fs-extra.renameSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:13.23.001] [LOG]   test_173.js (for fs-extra.rm at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:13.43.488] [LOG]   test_174.js (for fs-extra.rm at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:14.00.551] [LOG]   test_175.js (for fs-extra.rmSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:14.19.616] [LOG]   test_176.js (for fs-extra.rmSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:14.43.126] [LOG]   test_177.js (for fs-extra.rmSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:15.07.289] [LOG]   test_178.js (for fs-extra.rmSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:15.24.165] [LOG]   test_179.js (for fs-extra.rmdir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:15.40.839] [LOG]   test_180.js (for fs-extra.rmdir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:15.59.532] [LOG]   test_181.js (for fs-extra.rmdirSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:16.19.345] [LOG]   test_182.js (for fs-extra.rmdirSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:16.35.865] [LOG]   test_183.js (for fs-extra.stat at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:16.54.569] [LOG]   test_184.js (for fs-extra.stat at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:17.10.009] [LOG]   test_185.js (for fs-extra.statfs at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:17.23.929] [LOG]   test_186.js (for fs-extra.statfs at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:17.42.874] [LOG]   test_187.js (for fs-extra.statSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:18.01.209] [LOG]   test_188.js (for fs-extra.statSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:18.23.389] [LOG]   test_189.js (for fs-extra.statfsSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:18.41.913] [LOG]   test_190.js (for fs-extra.statfsSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:18.58.521] [LOG]   test_191.js (for fs-extra.symlink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:19.17.125] [LOG]   test_192.js (for fs-extra.symlink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:19.32.905] [LOG]   test_193.js (for fs-extra.symlinkSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:19.46.461] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorq5iWJ9/report.json'
+[15.07.2025 08:19.46.462] [LOG]   test_194.js (for fs-extra.symlinkSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:20.03.672] [LOG]   test_195.js (for fs-extra.symlinkSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:20.19.493] [LOG]   test_196.js (for fs-extra.truncate at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:20.34.841] [LOG]   test_197.js (for fs-extra.truncate at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:20.51.017] [LOG]   test_198.js (for fs-extra.truncateSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:21.10.718] [LOG]   test_199.js (for fs-extra.truncateSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:21.29.501] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatory0vMKN/report.json'
+[15.07.2025 08:21.29.502] [LOG]   test_200.js (for fs-extra.unwatchFile at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:21.46.709] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorNXheki/report.json'
+[15.07.2025 08:21.46.710] [LOG]   test_201.js (for fs-extra.unwatchFile at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:22.06.170] [LOG]   test_202.js (for fs-extra.unwatchFile at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:22.28.129] [LOG]   test_203.js (for fs-extra.unwatchFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:22.42.661] [LOG]   test_204.js (for fs-extra.unlink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:22.58.653] [LOG]   test_205.js (for fs-extra.unlink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:23.12.753] [LOG]   test_206.js (for fs-extra.unlinkSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:23.27.796] [LOG]   test_207.js (for fs-extra.unlinkSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:23.44.477] [LOG]   test_208.js (for fs-extra.utimes at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:23.58.710] [LOG]   test_209.js (for fs-extra.utimes at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:24.15.433] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorub9fXy/report.json'
+[15.07.2025 08:24.15.434] [LOG]   test_210.js (for fs-extra.utimes at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:24.30.274] [LOG]   test_211.js (for fs-extra.utimesSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:24.52.673] [LOG]   test_212.js (for fs-extra.utimesSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:25.11.013] [LOG]   test_213.js (for fs-extra.utimesSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:25.31.849] [LOG]   test_214.js (for fs-extra.watch at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:25.47.085] [LOG]   test_215.js (for fs-extra.watch at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:26.10.537] [LOG]   test_216.js (for fs-extra.watchFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:26.36.950] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorGSfg9D/report.json'
+[15.07.2025 08:26.36.951] [LOG]   test_217.js (for fs-extra.watchFile at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:27.03.021] [LOG]   test_218.js (for fs-extra.watchFile at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:27.18.185] [LOG]   test_219.js (for fs-extra.writeFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:27.33.229] [LOG]   test_220.js (for fs-extra.writeFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:27.44.563] [LOG]   test_221.js (for fs-extra.writeFileSync at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 08:28.00.357] [LOG]   test_222.js (for fs-extra.writeFileSync at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 08:28.15.917] [LOG]   test_223.js (for fs-extra.writeFileSync at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 08:28.42.649] [LOG]   test_224.js (for fs-extra.writeFileSync at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 08:28.57.413] [LOG]   test_225.js (for fs-extra.write at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 08:29.15.885] [LOG]   test_226.js (for fs-extra.write at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 08:29.33.317] [LOG]   test_227.js (for fs-extra.write at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 08:29.52.309] [LOG]   test_228.js (for fs-extra.write at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 08:30.07.777] [LOG]   test_229.js (for fs-extra.writeSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:30.25.601] [LOG]   test_230.js (for fs-extra.writeSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:30.45.069] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorVeGSAl/report.json'
+[15.07.2025 08:30.45.070] [LOG]   test_231.js (for fs-extra.writev at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 08:31.01.693] [LOG]   test_232.js (for fs-extra.writev at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:31.21.921] [LOG]   test_233.js (for fs-extra.writev at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:31.42.841] [LOG]   test_234.js (for fs-extra.writev at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:32.02.815] [LOG]   test_235.js (for fs-extra.writev at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 08:32.17.105] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator62aiLw/report.json'
+[15.07.2025 08:32.17.106] [LOG]   test_236.js (for fs-extra.writevSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:32.37.137] [LOG]   test_237.js (for fs-extra.writevSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:32.55.953] [LOG]   test_238.js (for fs-extra.writevSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:33.11.085] [LOG]   test_239.js (for fs-extra.Dirent at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:33.28.541] [LOG]   test_240.js (for fs-extra.Dirent at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:33.46.009] [LOG]   test_241.js (for fs-extra.Dirent.prototype.isDirectory at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:34.03.714] [LOG]   test_242.js (for fs-extra.Dirent.prototype.isDirectory at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:34.25.333] [LOG]   test_243.js (for fs-extra.Dirent.prototype.isDirectory at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:34.43.797] [LOG]   test_244.js (for fs-extra.Dirent.prototype.isDirectory at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:35.00.493] [LOG]   test_245.js (for fs-extra.Dirent.prototype.isFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:35.16.189] [LOG]   test_246.js (for fs-extra.Dirent.prototype.isFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:35.30.917] [LOG]   test_247.js (for fs-extra.Dirent.prototype.isBlockDevice at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:35.50.370] [LOG]   test_248.js (for fs-extra.Dirent.prototype.isBlockDevice at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:36.10.185] [LOG]   test_249.js (for fs-extra.Dirent.prototype.isBlockDevice at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:36.22.685] [LOG]   test_250.js (for fs-extra.Dirent.prototype.isCharacterDevice at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:36.41.007] [LOG]   test_251.js (for fs-extra.Dirent.prototype.isCharacterDevice at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:36.58.129] [LOG]   test_252.js (for fs-extra.Dirent.prototype.isSymbolicLink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:37.18.741] [LOG]   test_253.js (for fs-extra.Dirent.prototype.isSymbolicLink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:37.37.009] [LOG]   test_254.js (for fs-extra.Dirent.prototype.isFIFO at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:38.02.034] [LOG]   test_255.js (for fs-extra.Dirent.prototype.isFIFO at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:38.33.197] [LOG]   test_256.js (for fs-extra.Dirent.prototype.isFIFO at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:38.50.565] [LOG]   test_257.js (for fs-extra.Dirent.prototype.isSocket at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:39.13.193] [LOG]   test_258.js (for fs-extra.Dirent.prototype.isSocket at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:39.28.929] [LOG]   test_259.js (for fs-extra.Stats at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:39.45.176] [LOG]   test_260.js (for fs-extra.Stats at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:40.00.759] [LOG]   test_261.js (for fs-extra.Stats.prototype.isDirectory at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:40.17.601] [LOG]   test_262.js (for fs-extra.Stats.prototype.isDirectory at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:40.33.028] [LOG]   test_263.js (for fs-extra.Stats.prototype.isFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:40.45.432] [LOG]   test_264.js (for fs-extra.Stats.prototype.isFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:41.05.053] [LOG]   test_265.js (for fs-extra.Stats.prototype.isBlockDevice at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:41.22.721] [LOG]   test_266.js (for fs-extra.Stats.prototype.isBlockDevice at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:41.41.574] [LOG]   test_267.js (for fs-extra.Stats.prototype.isCharacterDevice at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:41.57.649] [LOG]   test_268.js (for fs-extra.Stats.prototype.isCharacterDevice at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:42.18.496] [LOG]   test_269.js (for fs-extra.Stats.prototype.isCharacterDevice at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:42.36.521] [LOG]   test_270.js (for fs-extra.Stats.prototype.isSymbolicLink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:42.54.449] [LOG]   test_271.js (for fs-extra.Stats.prototype.isSymbolicLink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:43.11.689] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorLkWaL5/report.json'
+[15.07.2025 08:43.11.690] [LOG]   test_272.js (for fs-extra.Stats.prototype.isFIFO at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:43.30.085] [LOG]   test_273.js (for fs-extra.Stats.prototype.isFIFO at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:43.48.081] [LOG]   test_274.js (for fs-extra.Stats.prototype.isFIFO at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:44.03.263] [LOG]   test_275.js (for fs-extra.Stats.prototype.isSocket at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:44.23.453] [LOG]   test_276.js (for fs-extra.Stats.prototype.isSocket at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:44.40.821] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatord3RJP3/report.json'
+[15.07.2025 08:44.40.822] [LOG]   test_277.js (for fs-extra.ReadStream at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:44.57.294] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorAph7Np/report.json'
+[15.07.2025 08:44.57.296] [LOG]   test_278.js (for fs-extra.ReadStream at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:45.13.468] [LOG]   test_279.js (for fs-extra.ReadStream at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:45.31.135] [LOG]   test_280.js (for fs-extra.ReadStream at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:45.49.701] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorMTuD6D/report.json'
+[15.07.2025 08:45.49.702] [LOG]   test_281.js (for fs-extra.ReadStream.prototype.open at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:46.08.209] [LOG]   test_282.js (for fs-extra.ReadStream.prototype.open at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:46.29.708] [LOG]   test_283.js (for fs-extra.ReadStream.prototype.open at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:46.46.445] [LOG]   test_284.js (for fs-extra.ReadStream.prototype.close at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:47.04.045] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqS4CHD/report.json'
+[15.07.2025 08:47.04.047] [LOG]   test_285.js (for fs-extra.ReadStream.prototype.close at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:47.23.121] [LOG]   test_286.js (for fs-extra.ReadStream.prototype.close at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:47.40.285] [LOG]   test_287.js (for fs-extra.ReadStream.prototype.destroy at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:47.58.301] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorI4RWsg/report.json'
+[15.07.2025 08:47.58.302] [LOG]   test_288.js (for fs-extra.ReadStream.prototype.destroy at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:48.16.029] [LOG]   test_289.js (for fs-extra.ReadStream.prototype.destroy at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:48.33.129] [LOG]   test_290.js (for fs-extra.ReadStream.prototype.push at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:48.50.173] [LOG]   test_291.js (for fs-extra.ReadStream.prototype.push at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:49.07.629] [LOG]   test_292.js (for fs-extra.ReadStream.prototype.unshift at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:49.25.261] [LOG]   test_293.js (for fs-extra.ReadStream.prototype.unshift at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:49.40.333] [LOG]   test_294.js (for fs-extra.ReadStream.prototype.isPaused at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:50.01.814] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorFRxuIv/report.json'
+[15.07.2025 08:50.01.815] [LOG]   test_295.js (for fs-extra.ReadStream.prototype.isPaused at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:50.22.109] [LOG]   test_296.js (for fs-extra.ReadStream.prototype.isPaused at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:50.40.821] [LOG]   test_297.js (for fs-extra.ReadStream.prototype.setEncoding at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:50.57.869] [LOG]   test_298.js (for fs-extra.ReadStream.prototype.setEncoding at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:51.19.724] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorN7EZvt/report.json'
+[15.07.2025 08:51.19.725] [LOG]   test_299.js (for fs-extra.ReadStream.prototype.read at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 08:51.35.093] [LOG]   test_300.js (for fs-extra.ReadStream.prototype.read at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 08:51.50.437] [LOG]   test_301.js (for fs-extra.ReadStream.prototype.read at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 08:52.09.933] [LOG]   test_302.js (for fs-extra.ReadStream.prototype.read at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 08:52.26.601] [LOG]   test_303.js (for fs-extra.ReadStream.prototype.read at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 08:52.43.513] [LOG]   test_304.js (for fs-extra.ReadStream.prototype.pipe at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:53.02.457] [LOG]   test_305.js (for fs-extra.ReadStream.prototype.pipe at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:53.21.585] [LOG]   test_306.js (for fs-extra.ReadStream.prototype.unpipe at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:53.38.125] [LOG]   test_307.js (for fs-extra.ReadStream.prototype.unpipe at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:53.56.361] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorrpmLaB/report.json'
+[15.07.2025 08:53.56.362] [LOG]   test_308.js (for fs-extra.ReadStream.prototype.on at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:54.14.849] [LOG]   test_309.js (for fs-extra.ReadStream.prototype.on at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:54.37.214] [LOG]   test_310.js (for fs-extra.ReadStream.prototype.on at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:54.55.213] [LOG]   test_311.js (for fs-extra.ReadStream.prototype.removeListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:55.12.213] [LOG]   test_312.js (for fs-extra.ReadStream.prototype.removeListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:55.27.365] [LOG]   test_313.js (for fs-extra.ReadStream.prototype.removeAllListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:55.46.673] [LOG]   test_314.js (for fs-extra.ReadStream.prototype.removeAllListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:56.05.141] [LOG]   test_315.js (for fs-extra.ReadStream.prototype.resume at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:56.22.918] [LOG]   test_316.js (for fs-extra.ReadStream.prototype.resume at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:56.40.256] [LOG]   test_317.js (for fs-extra.ReadStream.prototype.resume at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:57.00.237] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorgGxJWD/report.json'
+[15.07.2025 08:57.00.238] [LOG]   test_318.js (for fs-extra.ReadStream.prototype.pause at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:57.17.441] [LOG]   test_319.js (for fs-extra.ReadStream.prototype.pause at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:57.39.446] [LOG]   test_320.js (for fs-extra.ReadStream.prototype.pause at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:57.55.621] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatortDuqTL/report.json'
+[15.07.2025 08:57.55.622] [LOG]   test_321.js (for fs-extra.ReadStream.prototype.wrap at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:58.16.504] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorSyD1J4/report.json'
+[15.07.2025 08:58.16.505] [LOG]   test_322.js (for fs-extra.ReadStream.prototype.wrap at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 08:58.35.281] [LOG]   test_323.js (for fs-extra.ReadStream.prototype.wrap at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:58.59.333] [LOG]   test_324.js (for fs-extra.ReadStream.prototype.wrap at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:59.15.877] [LOG]   test_325.js (for fs-extra.ReadStream.prototype.iterator at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:59.33.213] [LOG]   test_326.js (for fs-extra.ReadStream.prototype.iterator at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 08:59.47.985] [LOG]   test_327.js (for fs-extra.ReadStream.prototype.eventNames at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:00.05.661] [LOG]   test_328.js (for fs-extra.ReadStream.prototype.eventNames at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:00.20.213] [LOG]   test_329.js (for fs-extra.ReadStream.prototype.setMaxListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:00.37.665] [LOG]   test_330.js (for fs-extra.ReadStream.prototype.setMaxListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:00.54.053] [LOG]   test_331.js (for fs-extra.ReadStream.prototype.getMaxListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:01.09.457] [LOG]   test_332.js (for fs-extra.ReadStream.prototype.getMaxListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:01.24.109] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorhb3892/report.json'
+[15.07.2025 09:01.24.110] [LOG]   test_333.js (for fs-extra.ReadStream.prototype.emit at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:01.41.837] [LOG]   test_334.js (for fs-extra.ReadStream.prototype.emit at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:02.05.158] [LOG]   test_335.js (for fs-extra.ReadStream.prototype.emit at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:02.17.621] [LOG]   test_336.js (for fs-extra.ReadStream.prototype.prependListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:02.34.557] [LOG]   test_337.js (for fs-extra.ReadStream.prototype.prependListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:02.50.397] [LOG]   test_338.js (for fs-extra.ReadStream.prototype.once at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:03.07.901] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatori5kEoU/report.json'
+[15.07.2025 09:03.07.902] [LOG]   test_339.js (for fs-extra.ReadStream.prototype.once at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:03.29.878] [LOG]   test_340.js (for fs-extra.ReadStream.prototype.once at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:03.46.409] [LOG]   test_341.js (for fs-extra.ReadStream.prototype.prependOnceListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:04.04.185] [LOG]   test_342.js (for fs-extra.ReadStream.prototype.prependOnceListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:04.19.909] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorgvBM1m/report.json'
+[15.07.2025 09:04.19.910] [LOG]   test_343.js (for fs-extra.ReadStream.prototype.listeners at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:04.35.619] [LOG]   test_344.js (for fs-extra.ReadStream.prototype.listeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:04.55.569] [LOG]   test_345.js (for fs-extra.ReadStream.prototype.listeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:05.12.164] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorHKemay/report.json'
+[15.07.2025 09:05.12.165] [LOG]   test_346.js (for fs-extra.ReadStream.prototype.rawListeners at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:05.29.893] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorotKAA0/report.json'
+[15.07.2025 09:05.29.894] [LOG]   test_347.js (for fs-extra.ReadStream.prototype.rawListeners at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:05.51.090] [LOG]   test_348.js (for fs-extra.ReadStream.prototype.rawListeners at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:06.09.865] [LOG]   test_349.js (for fs-extra.ReadStream.prototype.rawListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:06.24.681] [LOG]   test_350.js (for fs-extra.ReadStream.prototype.listenerCount at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:06.39.770] [LOG]   test_351.js (for fs-extra.ReadStream.prototype.listenerCount at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:06.56.397] [LOG]   test_352.js (for fs-extra.WriteStream at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:07.11.501] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPrJQ79/report.json'
+[15.07.2025 09:07.11.502] [LOG]   test_353.js (for fs-extra.WriteStream at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:07.29.459] [LOG]   test_354.js (for fs-extra.WriteStream at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:07.43.614] [LOG]   test_355.js (for fs-extra.WriteStream.prototype.open at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:08.05.714] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorzIe6sL/report.json'
+[15.07.2025 09:08.05.716] [LOG]   test_356.js (for fs-extra.WriteStream.prototype.open at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:08.28.126] [LOG]   test_357.js (for fs-extra.WriteStream.prototype.open at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:08.42.749] [LOG]   test_358.js (for fs-extra.WriteStream.prototype.close at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:08.59.274] [LOG]   test_359.js (for fs-extra.WriteStream.prototype.close at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:09.17.481] [LOG]   test_360.js (for fs-extra.WriteStream.prototype.destroySoon at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:09.35.293] [LOG]   test_361.js (for fs-extra.WriteStream.prototype.destroySoon at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:09.52.913] [LOG]   test_362.js (for fs-extra.WriteStream.prototype.destroySoon at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:10.14.349] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoridPjQx/report.json'
+[15.07.2025 09:10.14.351] [LOG]   test_363.js (for fs-extra.WriteStream.prototype.pipe at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:10.32.369] [LOG]   test_364.js (for fs-extra.WriteStream.prototype.pipe at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:10.58.170] [LOG]   test_365.js (for fs-extra.WriteStream.prototype.pipe at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:11.12.557] [LOG]   test_366.js (for fs-extra.WriteStream.prototype.write at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 09:11.29.369] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorKIltEL/report.json'
+[15.07.2025 09:11.29.387] [LOG]   test_367.js (for fs-extra.WriteStream.prototype.write at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 09:11.48.825] [LOG]   test_368.js (for fs-extra.WriteStream.prototype.write at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 09:12.09.333] [LOG]   test_369.js (for fs-extra.WriteStream.prototype.write at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 09:12.31.385] [LOG]   test_370.js (for fs-extra.WriteStream.prototype.write at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 09:12.49.297] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorSJYI7y/report.json'
+[15.07.2025 09:12.49.298] [LOG]   test_371.js (for fs-extra.WriteStream.prototype.cork at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:13.04.241] [LOG]   test_372.js (for fs-extra.WriteStream.prototype.cork at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:13.27.949] [LOG]   test_373.js (for fs-extra.WriteStream.prototype.cork at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:13.44.881] [LOG]   test_374.js (for fs-extra.WriteStream.prototype.uncork at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:14.01.339] [LOG]   test_375.js (for fs-extra.WriteStream.prototype.uncork at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:14.16.725] [LOG]   test_376.js (for fs-extra.WriteStream.prototype.setDefaultEncoding at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:14.37.421] [LOG]   test_377.js (for fs-extra.WriteStream.prototype.setDefaultEncoding at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:14.53.441] [LOG]   test_378.js (for fs-extra.WriteStream.prototype.destroy at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:15.08.049] [LOG]   test_379.js (for fs-extra.WriteStream.prototype.destroy at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:15.24.337] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorY2saOa/report.json'
+[15.07.2025 09:15.24.338] [LOG]   test_380.js (for fs-extra.WriteStream.prototype.addListener at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:15.43.225] [LOG]   test_381.js (for fs-extra.WriteStream.prototype.addListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:15.59.373] [LOG]   test_382.js (for fs-extra.WriteStream.prototype.addListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:16.16.117] [LOG]   test_383.js (for fs-extra.WriteStream.prototype.removeListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:16.35.397] [LOG]   test_384.js (for fs-extra.WriteStream.prototype.removeListener at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:16.48.646] [LOG]   test_385.js (for fs-extra.WriteStream.prototype.removeAllListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:17.04.470] [LOG]   test_386.js (for fs-extra.WriteStream.prototype.removeAllListeners at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:17.21.205] [LOG]   test_387.js (for fs-extra.Dir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:17.40.020] [LOG]   test_388.js (for fs-extra.Dir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:17.56.770] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorvCXqYb/report.json'
+[15.07.2025 09:17.56.771] [LOG]   test_389.js (for fs-extra.Dir.prototype.read at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 09:18.14.061] [LOG]   test_390.js (for fs-extra.Dir.prototype.read at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 09:18.33.370] [LOG]   test_391.js (for fs-extra.Dir.prototype.read at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 09:18.50.633] [LOG]   test_392.js (for fs-extra.Dir.prototype.read at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 09:19.15.878] [LOG]   test_393.js (for fs-extra.Dir.prototype.read at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 09:19.31.800] [LOG]   test_394.js (for fs-extra.Dir.prototype.read at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 09:19.49.624] [LOG]   test_395.js (for fs-extra.Dir.prototype.processReadResult at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:20.06.233] [LOG]   test_396.js (for fs-extra.Dir.prototype.processReadResult at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:20.25.697] [LOG]   test_397.js (for fs-extra.Dir.prototype.readSyncRecursive at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:20.40.129] [LOG]   test_398.js (for fs-extra.Dir.prototype.readSyncRecursive at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:21.01.449] [LOG]   test_399.js (for fs-extra.Dir.prototype.readSyncRecursive at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:21.18.017] [LOG]   test_400.js (for fs-extra.Dir.prototype.readSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:21.34.246] [LOG]   test_401.js (for fs-extra.Dir.prototype.readSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:21.49.401] [LOG]   test_402.js (for fs-extra.Dir.prototype.close at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:22.05.394] [LOG]   test_403.js (for fs-extra.Dir.prototype.close at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:22.27.250] [LOG]   test_404.js (for fs-extra.Dir.prototype.close at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:22.43.521] [LOG]   test_405.js (for fs-extra.Dir.prototype.closeSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:23.07.938] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorn2TXMP/report.json'
+[15.07.2025 09:23.07.939] [LOG]   test_406.js (for fs-extra.Dir.prototype.closeSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:23.30.254] [LOG]   test_407.js (for fs-extra.Dir.prototype.closeSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:23.45.354] [LOG]   test_408.js (for fs-extra.Dir.prototype.entries at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:24.08.814] [LOG]   test_409.js (for fs-extra.Dir.prototype.entries at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:24.38.653] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator8sXtDk/report.json'
+[15.07.2025 09:24.38.654] [LOG]   test_410.js (for fs-extra.Dir.prototype.entries at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:25.01.662] [LOG]   test_411.js (for fs-extra.Dir.prototype.entries at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:25.17.757] [LOG]   test_412.js (for fs-extra.opendir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:25.35.353] [LOG]   test_413.js (for fs-extra.opendir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:25.51.493] [LOG]   test_414.js (for fs-extra.opendirSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:26.09.121] [LOG]   test_415.js (for fs-extra.opendirSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:26.28.621] [LOG]   test_416.js (for fs-extra.promises.access at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:26.45.701] [LOG]   test_417.js (for fs-extra.promises.access at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:27.03.460] [LOG]   test_418.js (for fs-extra.promises.copyFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:27.20.726] [LOG]   test_419.js (for fs-extra.promises.copyFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:27.43.509] [LOG]   test_420.js (for fs-extra.promises.cp at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:28.01.777] [LOG]   test_421.js (for fs-extra.promises.cp at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:28.21.372] [LOG]   test_422.js (for fs-extra.promises.glob at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:28.39.987] [LOG]   test_423.js (for fs-extra.promises.glob at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:29.02.785] [LOG]   test_424.js (for fs-extra.promises.glob at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:29.22.748] [LOG]   test_425.js (for fs-extra.promises.open at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:29.43.213] [LOG]   test_426.js (for fs-extra.promises.open at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:30.02.438] [LOG]   test_427.js (for fs-extra.promises.opendir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:30.18.245] [LOG]   test_428.js (for fs-extra.promises.opendir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:30.38.545] [LOG]   test_429.js (for fs-extra.promises.rename at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:30.57.893] [LOG]   test_430.js (for fs-extra.promises.rename at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:31.13.321] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorJ8kYX3/report.json'
+[15.07.2025 09:31.13.322] [LOG]   test_431.js (for fs-extra.promises.truncate at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:31.29.593] [LOG]   test_432.js (for fs-extra.promises.truncate at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:31.45.865] [LOG]   test_433.js (for fs-extra.promises.truncate at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:32.00.890] [LOG]   test_434.js (for fs-extra.promises.rm at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:32.19.292] [LOG]   test_435.js (for fs-extra.promises.rm at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:32.41.799] [LOG]   test_436.js (for fs-extra.promises.rm at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:32.52.101] [LOG]   test_437.js (for fs-extra.promises.rmdir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:33.07.017] [LOG]   test_438.js (for fs-extra.promises.rmdir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:33.22.217] [LOG]   test_439.js (for fs-extra.promises.mkdir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:33.38.033] [LOG]   test_440.js (for fs-extra.promises.mkdir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:33.57.873] [LOG]   test_441.js (for fs-extra.promises.readdir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:34.20.469] [LOG]   test_442.js (for fs-extra.promises.readdir at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:34.40.145] [LOG]   test_443.js (for fs-extra.promises.readlink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:34.57.477] [LOG]   test_444.js (for fs-extra.promises.readlink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:35.16.994] [LOG]   test_445.js (for fs-extra.promises.symlink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:35.37.251] [LOG]   test_446.js (for fs-extra.promises.symlink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:35.54.374] [LOG]   test_447.js (for fs-extra.promises.lstat at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:36.10.357] [LOG]   test_448.js (for fs-extra.promises.lstat at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:36.26.840] [LOG]   test_449.js (for fs-extra.promises.stat at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:36.42.261] [LOG]   test_450.js (for fs-extra.promises.stat at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:36.58.077] [LOG]   test_451.js (for fs-extra.promises.statfs at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:37.16.949] [LOG]   test_452.js (for fs-extra.promises.statfs at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:37.36.385] [LOG]   test_453.js (for fs-extra.promises.link at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:37.53.521] [LOG]   test_454.js (for fs-extra.promises.link at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:38.11.347] [LOG]   test_455.js (for fs-extra.promises.unlink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:38.27.209] [LOG]   test_456.js (for fs-extra.promises.unlink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:38.43.857] [LOG]   test_457.js (for fs-extra.promises.chmod at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:39.04.341] [LOG]   test_458.js (for fs-extra.promises.chmod at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:39.24.465] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorthNS6J/report.json'
+[15.07.2025 09:39.24.466] [LOG]   test_459.js (for fs-extra.promises.lchmod at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:39.46.809] [LOG]   test_460.js (for fs-extra.promises.lchmod at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:40.09.954] [LOG]   test_461.js (for fs-extra.promises.lchmod at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:40.26.649] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorNzxsGz/report.json'
+[15.07.2025 09:40.26.650] [LOG]   test_462.js (for fs-extra.promises.lchown at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:40.47.890] [LOG]   test_463.js (for fs-extra.promises.lchown at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:41.09.035] [LOG]   test_464.js (for fs-extra.promises.lchown at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:41.27.525] [LOG]   test_465.js (for fs-extra.promises.chown at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:41.46.829] [LOG]   test_466.js (for fs-extra.promises.chown at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:42.05.646] [LOG]   test_467.js (for fs-extra.promises.utimes at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:42.22.629] [LOG]   test_468.js (for fs-extra.promises.utimes at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:42.36.885] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorgfw90i/report.json'
+[15.07.2025 09:42.36.886] [LOG]   test_469.js (for fs-extra.promises.lutimes at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:42.59.203] [LOG]   test_470.js (for fs-extra.promises.lutimes at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:43.17.609] [LOG]   test_471.js (for fs-extra.promises.lutimes at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:43.30.689] [LOG]   test_472.js (for fs-extra.promises.realpath at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:43.43.617] [LOG]   test_473.js (for fs-extra.promises.realpath at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:43.55.980] [LOG]   test_474.js (for fs-extra.promises.mkdtemp at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:44.13.713] [LOG]   test_475.js (for fs-extra.promises.mkdtemp at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:44.26.025] [LOG]   test_476.js (for fs-extra.promises.mkdtemp at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:44.46.373] [LOG]   test_477.js (for fs-extra.promises.mkdtempDisposable at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:45.05.197] [LOG]   test_478.js (for fs-extra.promises.mkdtempDisposable at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:45.25.033] [LOG]   test_479.js (for fs-extra.promises.mkdtempDisposable at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:45.39.285] [LOG]   test_480.js (for fs-extra.promises.writeFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:45.56.520] [LOG]   test_481.js (for fs-extra.promises.writeFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:46.13.838] [LOG]   test_482.js (for fs-extra.promises.appendFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:46.34.585] [LOG]   test_483.js (for fs-extra.promises.appendFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:46.50.885] [LOG]   test_484.js (for fs-extra.promises.readFile at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 09:47.10.129] [LOG]   test_485.js (for fs-extra.promises.readFile at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 09:47.24.519] [LOG]   test_486.js (for fs-extra.promises.readFile at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 09:47.38.877] [LOG]   test_487.js (for fs-extra.promises.readFile at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 09:47.57.471] [LOG]   test_488.js (for fs-extra.promises.watch at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:48.18.778] [LOG]   test_489.js (for fs-extra.promises.watch at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:48.44.322] [LOG]   test_490.js (for fs-extra.promises.watch at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:49.00.701] [LOG]   test_491.js (for fs-extra.gracefulify at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:49.18.141] [LOG]   test_492.js (for fs-extra.gracefulify at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:49.36.709] [LOG]   test_493.js (for fs-extra.copy at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 09:49.55.897] [LOG]   test_494.js (for fs-extra.copy at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 09:50.23.373] [LOG]   test_495.js (for fs-extra.copy at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 09:51.05.038] [LOG]   test_496.js (for fs-extra.copy at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 09:51.30.960] [LOG]   test_497.js (for fs-extra.copy at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 09:51.50.195] [LOG]   test_498.js (for fs-extra.copySync at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 09:52.09.300] [LOG]   test_499.js (for fs-extra.copySync at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 09:52.29.389] [LOG]   test_500.js (for fs-extra.copySync at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 09:52.53.129] [LOG]   test_501.js (for fs-extra.copySync at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 09:53.09.817] [LOG]   test_502.js (for fs-extra.emptyDirSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 09:53.27.959] [LOG]   test_503.js (for fs-extra.emptyDirSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 09:53.47.897] [LOG]   test_504.js (for fs-extra.emptyDirSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 09:54.09.217] [LOG]   test_505.js (for fs-extra.emptyDirSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 09:54.26.992] [LOG]   test_506.js (for fs-extra.emptyDir at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 09:54.43.572] [LOG]   test_507.js (for fs-extra.emptyDir at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 09:55.11.958] [LOG]   test_508.js (for fs-extra.emptyDir at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 09:55.35.088] [LOG]   test_509.js (for fs-extra.emptyDir at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 09:55.52.441] [LOG]   test_510.js (for fs-extra.createFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:56.08.757] [LOG]   test_511.js (for fs-extra.createFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:56.22.049] [LOG]   test_512.js (for fs-extra.createFileSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:56.37.853] [LOG]   test_513.js (for fs-extra.createFileSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:56.53.825] [LOG]   test_514.js (for fs-extra.createLink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:57.16.382] [LOG]   test_515.js (for fs-extra.createLink at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:57.38.487] [LOG]   test_516.js (for fs-extra.createLink at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:57.56.758] [LOG]   test_517.js (for fs-extra.createLinkSync at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 09:58.15.929] [LOG]   test_518.js (for fs-extra.createLinkSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:58.39.345] [LOG]   test_519.js (for fs-extra.createLinkSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:58.59.493] [LOG]   test_520.js (for fs-extra.createSymlink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:59.19.045] [LOG]   test_521.js (for fs-extra.createSymlink at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:59.35.766] [LOG]   test_522.js (for fs-extra.createSymlinkSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 09:59.54.009] [LOG]   test_523.js (for fs-extra.createSymlinkSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 10:00.10.873] [LOG]   test_524.js (for fs-extra.readJson at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 10:00.28.013] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorCBd57u/report.json'
+[15.07.2025 10:00.28.015] [LOG]   test_525.js (for fs-extra.readJson at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 10:00.45.405] [LOG]   test_526.js (for fs-extra.readJson at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 10:01.06.269] [LOG]   test_527.js (for fs-extra.readJson at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 10:01.24.545] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorngQfiu/report.json'
+[15.07.2025 10:01.24.546] [LOG]   test_528.js (for fs-extra.readJson at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 10:01.46.729] [LOG]   test_529.js (for fs-extra.readJson at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 10:02.02.873] [LOG]   test_530.js (for fs-extra.readJsonSync at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 10:02.24.782] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorBUX5mY/report.json'
+[15.07.2025 10:02.24.783] [LOG]   test_531.js (for fs-extra.readJsonSync at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 10:02.47.977] [LOG]   test_532.js (for fs-extra.readJsonSync at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 10:03.10.357] [LOG]   test_533.js (for fs-extra.readJsonSync at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 10:03.32.190] [LOG]   test_534.js (for fs-extra.readJsonSync at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 10:03.53.093] [LOG]   test_535.js (for fs-extra.writeJson at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:04.09.041] [LOG]   test_536.js (for fs-extra.writeJson at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:04.27.395] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorp461JL/report.json'
+[15.07.2025 10:04.27.396] [LOG]   test_537.js (for fs-extra.writeJson at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 10:04.47.186] [LOG]   test_538.js (for fs-extra.writeJson at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:05.03.917] [LOG]   test_539.js (for fs-extra.writeJson at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:05.18.309] [LOG]   test_540.js (for fs-extra.writeJsonSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:05.35.834] [LOG]   test_541.js (for fs-extra.writeJsonSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:05.53.644] [LOG]   test_542.js (for fs-extra.writeJsonSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:06.10.217] [LOG]   test_543.js (for fs-extra.writeJsonSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:06.28.573] [LOG]   test_544.js (for fs-extra.outputJson at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:06.46.192] [LOG]   test_545.js (for fs-extra.outputJson at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:07.15.277] [LOG]   test_546.js (for fs-extra.outputJson at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:07.32.849] [LOG]   test_547.js (for fs-extra.outputJson at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:07.47.877] [LOG]   test_548.js (for fs-extra.outputJsonSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:08.03.081] [LOG]   test_549.js (for fs-extra.outputJsonSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:08.19.409] [LOG]   test_550.js (for fs-extra.outputJsonSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:08.34.845] [LOG]   test_551.js (for fs-extra.outputJsonSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:08.48.593] [LOG]   test_552.js (for fs-extra.mkdirs at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 10:09.07.337] [LOG]   test_553.js (for fs-extra.mkdirs at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 10:09.25.197] [LOG]   test_554.js (for fs-extra.mkdirsSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 10:09.43.335] [LOG]   test_555.js (for fs-extra.mkdirsSync at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 10:09.55.713] [LOG]   test_556.js (for fs-extra.move at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 10:10.13.356] [LOG]   test_557.js (for fs-extra.move at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 10:10.33.825] [LOG]   test_558.js (for fs-extra.move at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 10:11.03.693] [LOG]   test_559.js (for fs-extra.move at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 10:11.22.929] [LOG]   test_560.js (for fs-extra.move at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 10:11.44.113] [LOG]   test_561.js (for fs-extra.move at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 10:12.01.701] [LOG]   test_562.js (for fs-extra.moveSync at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 10:12.24.629] [LOG]   test_563.js (for fs-extra.moveSync at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 10:12.47.561] [LOG]   test_564.js (for fs-extra.moveSync at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 10:13.11.469] [LOG]   test_565.js (for fs-extra.moveSync at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 10:13.33.749] [LOG]   test_566.js (for fs-extra.moveSync at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 10:13.54.341] [LOG]   test_567.js (for fs-extra.moveSync at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 10:14.10.601] [LOG]   test_568.js (for fs-extra.outputFile at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:14.25.609] [LOG]   test_569.js (for fs-extra.outputFile at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:14.41.556] [LOG]   test_570.js (for fs-extra.outputFile at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:14.59.253] [LOG]   test_571.js (for fs-extra.outputFile at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:15.16.529] [LOG]   test_572.js (for fs-extra.outputFileSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:15.33.464] [LOG]   test_573.js (for fs-extra.outputFileSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:15.48.577] [LOG]   test_574.js (for fs-extra.outputFileSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:16.03.293] [LOG]   test_575.js (for fs-extra.outputFileSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:16.20.178] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoroF8dVj/report.json'
+[15.07.2025 10:16.20.179] [LOG]   test_576.js (for fs-extra.pathExists at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 10:16.34.601] [LOG]   test_577.js (for fs-extra.pathExists at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:16.49.588] [LOG]   test_578.js (for fs-extra.pathExists at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:17.08.289] [LOG]   test_579.js (for fs-extra.pathExists at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:17.25.948] [LOG]   test_580.js (for fs-extra.pathExists at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:17.43.545] [LOG]   test_581.js (for fs-extra.remove at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:17.58.965] [LOG]   test_582.js (for fs-extra.remove at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:18.15.661] [LOG]   test_583.js (for fs-extra.remove at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:18.32.072] [LOG]   test_584.js (for fs-extra.remove at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:18.47.360] [LOG]   test_585.js (for fs-extra.removeSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:19.02.905] [LOG]   test_586.js (for fs-extra.removeSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:19.19.397] [LOG]   test_587.js (for fs-extra.removeSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:19.36.513] [LOG]   test_588.js (for fs-extra.removeSync at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 10:19.59.936] [LOG]   467 passed, 122 failed, 0 pending, 0 other
+[15.07.2025 10:19.59.937] [LOG]   API coverage:
+[15.07.2025 10:19.59.938] [LOG]     fs-extra.appendFile: [32m✓test_0.js[0m, [31m✗test_1.js[0m, [32m✓test_2.js[0m
+[15.07.2025 10:19.59.938] [LOG]     fs-extra.appendFileSync: [32m✓test_3.js[0m, [32m✓test_4.js[0m
+[15.07.2025 10:19.59.938] [LOG]     fs-extra.access: [32m✓test_5.js[0m, [32m✓test_6.js[0m
+[15.07.2025 10:19.59.938] [LOG]     fs-extra.accessSync: [32m✓test_7.js[0m, [32m✓test_8.js[0m
+[15.07.2025 10:19.59.938] [LOG]     fs-extra.chown: [32m✓test_9.js[0m, [32m✓test_10.js[0m
+[15.07.2025 10:19.59.938] [LOG]     fs-extra.chownSync: [32m✓test_11.js[0m, [32m✓test_12.js[0m
+[15.07.2025 10:19.59.938] [LOG]     fs-extra.chmod: [32m✓test_13.js[0m, [32m✓test_14.js[0m
+[15.07.2025 10:19.59.938] [LOG]     fs-extra.chmodSync: [32m✓test_15.js[0m, [32m✓test_16.js[0m
+[15.07.2025 10:19.59.938] [LOG]     fs-extra.close: [32m✓test_17.js[0m, [32m✓test_18.js[0m
+[15.07.2025 10:19.59.938] [LOG]     fs-extra.closeSync: [32m✓test_19.js[0m, [31m✗test_20.js[0m, [32m✓test_21.js[0m
+[15.07.2025 10:19.59.939] [LOG]     fs-extra.copyFile: [32m✓test_22.js[0m, [32m✓test_23.js[0m
+[15.07.2025 10:19.59.939] [LOG]     fs-extra.copyFileSync: [32m✓test_24.js[0m, [32m✓test_25.js[0m
+[15.07.2025 10:19.59.939] [LOG]     fs-extra.cp: [31m✗test_26.js[0m, [32m✓test_27.js[0m, [32m✓test_28.js[0m
+[15.07.2025 10:19.59.939] [LOG]     fs-extra.cpSync: [32m✓test_29.js[0m, [31m✗test_30.js[0m, [31m✗test_31.js[0m
+[15.07.2025 10:19.59.939] [LOG]     fs-extra.createReadStream: [32m✓test_32.js[0m, [31m✗test_33.js[0m, [32m✓test_34.js[0m
+[15.07.2025 10:19.59.939] [LOG]     fs-extra.createWriteStream: [32m✓test_35.js[0m, [32m✓test_36.js[0m
+[15.07.2025 10:19.59.939] [LOG]     fs-extra.exists: [32m✓test_37.js[0m, [32m✓test_38.js[0m
+[15.07.2025 10:19.59.939] [LOG]     fs-extra.existsSync: [31m✗test_39.js[0m, [32m✓test_40.js[0m, [32m✓test_41.js[0m
+[15.07.2025 10:19.59.939] [LOG]     fs-extra.fchown: [31m✗test_42.js[0m, [31m✗test_43.js[0m, [32m✓test_44.js[0m, [32m✓test_45.js[0m
+[15.07.2025 10:19.59.939] [LOG]     fs-extra.fchownSync: [32m✓test_46.js[0m, [32m✓test_47.js[0m
+[15.07.2025 10:19.59.940] [LOG]     fs-extra.fchmod: [32m✓test_48.js[0m, [31m✗test_49.js[0m, [32m✓test_50.js[0m
+[15.07.2025 10:19.59.940] [LOG]     fs-extra.fchmodSync: [32m✓test_51.js[0m, [32m✓test_52.js[0m
+[15.07.2025 10:19.59.940] [LOG]     fs-extra.fdatasync: [32m✓test_53.js[0m, [31m✗test_54.js[0m, [32m✓test_55.js[0m
+[15.07.2025 10:19.59.940] [LOG]     fs-extra.fdatasyncSync: [32m✓test_56.js[0m, [32m✓test_57.js[0m
+[15.07.2025 10:19.59.940] [LOG]     fs-extra.fstat: [32m✓test_58.js[0m, [32m✓test_59.js[0m
+[15.07.2025 10:19.59.940] [LOG]     fs-extra.fstatSync: [32m✓test_60.js[0m, [32m✓test_61.js[0m
+[15.07.2025 10:19.59.940] [LOG]     fs-extra.fsync: [32m✓test_62.js[0m, [32m✓test_63.js[0m
+[15.07.2025 10:19.59.940] [LOG]     fs-extra.fsyncSync: [32m✓test_64.js[0m, [32m✓test_65.js[0m
+[15.07.2025 10:19.59.940] [LOG]     fs-extra.ftruncate: [32m✓test_66.js[0m, [32m✓test_67.js[0m
+[15.07.2025 10:19.59.940] [LOG]     fs-extra.ftruncateSync: [32m✓test_68.js[0m, [32m✓test_69.js[0m
+[15.07.2025 10:19.59.941] [LOG]     fs-extra.futimes: [32m✓test_70.js[0m, [31m✗test_71.js[0m, [32m✓test_72.js[0m
+[15.07.2025 10:19.59.941] [LOG]     fs-extra.futimesSync: [31m✗test_73.js[0m, [32m✓test_74.js[0m, [32m✓test_75.js[0m
+[15.07.2025 10:19.59.941] [LOG]     fs-extra.glob: [31m✗test_76.js[0m, [31m✗test_77.js[0m, [32m✓test_78.js[0m, [32m✓test_79.js[0m
+[15.07.2025 10:19.59.941] [LOG]     fs-extra.globSync: [32m✓test_80.js[0m, [31m✗test_81.js[0m, [32m✓test_82.js[0m
+[15.07.2025 10:19.59.941] [LOG]     fs-extra.lchown: [32m✓test_83.js[0m, [32m✓test_84.js[0m
+[15.07.2025 10:19.59.941] [LOG]     fs-extra.lchownSync: [31m✗test_85.js[0m, [32m✓test_86.js[0m, [32m✓test_87.js[0m
+[15.07.2025 10:19.59.941] [LOG]     fs-extra.lchmod: [32m✓test_88.js[0m, [32m✓test_89.js[0m
+[15.07.2025 10:19.59.941] [LOG]     fs-extra.lchmodSync: [32m✓test_90.js[0m, [32m✓test_91.js[0m
+[15.07.2025 10:19.59.941] [LOG]     fs-extra.link: [32m✓test_92.js[0m, [32m✓test_93.js[0m
+[15.07.2025 10:19.59.941] [LOG]     fs-extra.linkSync: [32m✓test_94.js[0m, [32m✓test_95.js[0m
+[15.07.2025 10:19.59.942] [LOG]     fs-extra.lstat: [32m✓test_96.js[0m, [32m✓test_97.js[0m
+[15.07.2025 10:19.59.942] [LOG]     fs-extra.lstatSync: [32m✓test_98.js[0m, [32m✓test_99.js[0m
+[15.07.2025 10:19.59.942] [LOG]     fs-extra.lutimes: [31m✗test_100.js[0m, [32m✓test_101.js[0m, [32m✓test_102.js[0m
+[15.07.2025 10:19.59.942] [LOG]     fs-extra.lutimesSync: [32m✓test_103.js[0m, [32m✓test_104.js[0m
+[15.07.2025 10:19.59.942] [LOG]     fs-extra.mkdir: [32m✓test_105.js[0m, [32m✓test_106.js[0m
+[15.07.2025 10:19.59.942] [LOG]     fs-extra.mkdirSync: [32m✓test_107.js[0m, [32m✓test_108.js[0m
+[15.07.2025 10:19.59.942] [LOG]     fs-extra.mkdtemp: [32m✓test_109.js[0m, [31m✗test_110.js[0m, [32m✓test_111.js[0m
+[15.07.2025 10:19.59.942] [LOG]     fs-extra.mkdtempSync: [32m✓test_112.js[0m, [32m✓test_113.js[0m
+[15.07.2025 10:19.59.942] [LOG]     fs-extra.mkdtempDisposableSync: [31m✗test_114.js[0m, [32m✓test_115.js[0m, [31m✗test_116.js[0m
+[15.07.2025 10:19.59.942] [LOG]     fs-extra.open: [31m✗test_117.js[0m, [32m✓test_118.js[0m, [32m✓test_119.js[0m
+[15.07.2025 10:19.59.943] [LOG]     fs-extra.openSync: [32m✓test_120.js[0m, [32m✓test_121.js[0m
+[15.07.2025 10:19.59.943] [LOG]     fs-extra.openAsBlob: [32m✓test_122.js[0m, [31m✗test_123.js[0m, [32m✓test_124.js[0m
+[15.07.2025 10:19.59.943] [LOG]     fs-extra.readdir: [32m✓test_125.js[0m, [32m✓test_126.js[0m
+[15.07.2025 10:19.59.943] [LOG]     fs-extra.readdirSync: [32m✓test_127.js[0m, [32m✓test_128.js[0m
+[15.07.2025 10:19.59.943] [LOG]     fs-extra.read: [31m✗test_129.js[0m, [32m✓test_130.js[0m, [32m✓test_131.js[0m, [32m✓test_132.js[0m, [31m✗test_133.js[0m, [32m✓test_134.js[0m
+[15.07.2025 10:19.59.943] [LOG]     fs-extra.readSync: [31m✗test_135.js[0m, [32m✓test_136.js[0m, [32m✓test_137.js[0m
+[15.07.2025 10:19.59.943] [LOG]     fs-extra.readv: [32m✓test_138.js[0m, [31m✗test_139.js[0m, [32m✓test_140.js[0m
+[15.07.2025 10:19.59.943] [LOG]     fs-extra.readvSync: [31m✗test_141.js[0m, [31m✗test_142.js[0m, [32m✓test_143.js[0m, [31m✗test_144.js[0m
+[15.07.2025 10:19.59.943] [LOG]     fs-extra.readFile: [31m✗test_145.js[0m, [32m✓test_146.js[0m, [32m✓test_147.js[0m, [32m✓test_148.js[0m, [32m✓test_149.js[0m
+[15.07.2025 10:19.59.943] [LOG]     fs-extra.readFileSync: [31m✗test_150.js[0m, [32m✓test_151.js[0m, [32m✓test_152.js[0m, [32m✓test_153.js[0m, [32m✓test_154.js[0m
+[15.07.2025 10:19.59.944] [LOG]     fs-extra.readlink: [32m✓test_155.js[0m, [32m✓test_156.js[0m
+[15.07.2025 10:19.59.944] [LOG]     fs-extra.readlinkSync: [32m✓test_157.js[0m, [32m✓test_158.js[0m
+[15.07.2025 10:19.59.944] [LOG]     fs-extra.realpath: [32m✓test_159.js[0m, [31m✗test_160.js[0m, [32m✓test_161.js[0m
+[15.07.2025 10:19.59.944] [LOG]     fs-extra.realpath.native: [32m✓test_162.js[0m, [32m✓test_163.js[0m
+[15.07.2025 10:19.59.944] [LOG]     fs-extra.realpathSync: [32m✓test_164.js[0m, [31m✗test_165.js[0m, [31m✗test_166.js[0m
+[15.07.2025 10:19.59.944] [LOG]     fs-extra.realpathSync.native: [32m✓test_167.js[0m, [32m✓test_168.js[0m
+[15.07.2025 10:19.59.944] [LOG]     fs-extra.rename: [32m✓test_169.js[0m, [32m✓test_170.js[0m
+[15.07.2025 10:19.59.944] [LOG]     fs-extra.renameSync: [32m✓test_171.js[0m, [32m✓test_172.js[0m
+[15.07.2025 10:19.59.944] [LOG]     fs-extra.rm: [32m✓test_173.js[0m, [32m✓test_174.js[0m
+[15.07.2025 10:19.59.944] [LOG]     fs-extra.rmSync: [31m✗test_175.js[0m, [31m✗test_176.js[0m, [31m✗test_177.js[0m, [32m✓test_178.js[0m
+[15.07.2025 10:19.59.945] [LOG]     fs-extra.rmdir: [32m✓test_179.js[0m, [32m✓test_180.js[0m
+[15.07.2025 10:19.59.945] [LOG]     fs-extra.rmdirSync: [32m✓test_181.js[0m, [32m✓test_182.js[0m
+[15.07.2025 10:19.59.945] [LOG]     fs-extra.stat: [32m✓test_183.js[0m, [32m✓test_184.js[0m
+[15.07.2025 10:19.59.945] [LOG]     fs-extra.statfs: [32m✓test_185.js[0m, [32m✓test_186.js[0m
+[15.07.2025 10:19.59.945] [LOG]     fs-extra.statSync: [32m✓test_187.js[0m, [32m✓test_188.js[0m
+[15.07.2025 10:19.59.945] [LOG]     fs-extra.statfsSync: [32m✓test_189.js[0m, [32m✓test_190.js[0m
+[15.07.2025 10:19.59.945] [LOG]     fs-extra.symlink: [32m✓test_191.js[0m, [32m✓test_192.js[0m
+[15.07.2025 10:19.59.945] [LOG]     fs-extra.symlinkSync: [32m✓test_193.js[0m, [31m✗test_194.js[0m, [32m✓test_195.js[0m
+[15.07.2025 10:19.59.945] [LOG]     fs-extra.truncate: [32m✓test_196.js[0m, [32m✓test_197.js[0m
+[15.07.2025 10:19.59.945] [LOG]     fs-extra.truncateSync: [32m✓test_198.js[0m, [32m✓test_199.js[0m
+[15.07.2025 10:19.59.946] [LOG]     fs-extra.unwatchFile: [31m✗test_200.js[0m, [31m✗test_201.js[0m, [31m✗test_202.js[0m, [32m✓test_203.js[0m
+[15.07.2025 10:19.59.946] [LOG]     fs-extra.unlink: [32m✓test_204.js[0m, [32m✓test_205.js[0m
+[15.07.2025 10:19.59.946] [LOG]     fs-extra.unlinkSync: [32m✓test_206.js[0m, [32m✓test_207.js[0m
+[15.07.2025 10:19.59.946] [LOG]     fs-extra.utimes: [32m✓test_208.js[0m, [31m✗test_209.js[0m, [31m✗test_210.js[0m
+[15.07.2025 10:19.59.946] [LOG]     fs-extra.utimesSync: [31m✗test_211.js[0m, [32m✓test_212.js[0m, [32m✓test_213.js[0m
+[15.07.2025 10:19.59.946] [LOG]     fs-extra.watch: [32m✓test_214.js[0m, [32m✓test_215.js[0m
+[15.07.2025 10:19.59.946] [LOG]     fs-extra.watchFile: [32m✓test_216.js[0m, [31m✗test_217.js[0m, [31m✗test_218.js[0m
+[15.07.2025 10:19.59.946] [LOG]     fs-extra.writeFile: [32m✓test_219.js[0m, [32m✓test_220.js[0m
+[15.07.2025 10:19.59.946] [LOG]     fs-extra.writeFileSync: [32m✓test_221.js[0m, [32m✓test_222.js[0m, [32m✓test_223.js[0m, [32m✓test_224.js[0m
+[15.07.2025 10:19.59.946] [LOG]     fs-extra.write: [32m✓test_225.js[0m, [32m✓test_226.js[0m, [32m✓test_227.js[0m, [32m✓test_228.js[0m
+[15.07.2025 10:19.59.947] [LOG]     fs-extra.writeSync: [32m✓test_229.js[0m, [32m✓test_230.js[0m
+[15.07.2025 10:19.59.947] [LOG]     fs-extra.writev: [31m✗test_231.js[0m, [32m✓test_232.js[0m, [32m✓test_233.js[0m, [32m✓test_234.js[0m, [32m✓test_235.js[0m
+[15.07.2025 10:19.59.947] [LOG]     fs-extra.writevSync: [31m✗test_236.js[0m, [32m✓test_237.js[0m, [32m✓test_238.js[0m
+[15.07.2025 10:19.59.947] [LOG]     fs-extra.Dirent: [32m✓test_239.js[0m, [32m✓test_240.js[0m
+[15.07.2025 10:19.59.947] [LOG]     fs-extra.Dirent.prototype.isDirectory: [31m✗test_241.js[0m, [31m✗test_242.js[0m, [32m✓test_243.js[0m, [32m✓test_244.js[0m
+[15.07.2025 10:19.59.947] [LOG]     fs-extra.Dirent.prototype.isFile: [32m✓test_245.js[0m, [32m✓test_246.js[0m
+[15.07.2025 10:19.59.947] [LOG]     fs-extra.Dirent.prototype.isBlockDevice: [32m✓test_247.js[0m, [31m✗test_248.js[0m, [32m✓test_249.js[0m
+[15.07.2025 10:19.59.947] [LOG]     fs-extra.Dirent.prototype.isCharacterDevice: [32m✓test_250.js[0m, [32m✓test_251.js[0m
+[15.07.2025 10:19.59.947] [LOG]     fs-extra.Dirent.prototype.isSymbolicLink: [32m✓test_252.js[0m, [32m✓test_253.js[0m
+[15.07.2025 10:19.59.947] [LOG]     fs-extra.Dirent.prototype.isFIFO: [32m✓test_254.js[0m, [31m✗test_255.js[0m, [32m✓test_256.js[0m
+[15.07.2025 10:19.59.948] [LOG]     fs-extra.Dirent.prototype.isSocket: [32m✓test_257.js[0m, [32m✓test_258.js[0m
+[15.07.2025 10:19.59.948] [LOG]     fs-extra.Stats: [32m✓test_259.js[0m, [32m✓test_260.js[0m
+[15.07.2025 10:19.59.948] [LOG]     fs-extra.Stats.prototype.isDirectory: [32m✓test_261.js[0m, [32m✓test_262.js[0m
+[15.07.2025 10:19.59.948] [LOG]     fs-extra.Stats.prototype.isFile: [32m✓test_263.js[0m, [32m✓test_264.js[0m
+[15.07.2025 10:19.59.948] [LOG]     fs-extra.Stats.prototype.isBlockDevice: [32m✓test_265.js[0m, [32m✓test_266.js[0m
+[15.07.2025 10:19.59.948] [LOG]     fs-extra.Stats.prototype.isCharacterDevice: [31m✗test_267.js[0m, [32m✓test_268.js[0m, [32m✓test_269.js[0m
+[15.07.2025 10:19.59.948] [LOG]     fs-extra.Stats.prototype.isSymbolicLink: [32m✓test_270.js[0m, [32m✓test_271.js[0m
+[15.07.2025 10:19.59.948] [LOG]     fs-extra.Stats.prototype.isFIFO: [31m✗test_272.js[0m, [32m✓test_273.js[0m, [32m✓test_274.js[0m
+[15.07.2025 10:19.59.948] [LOG]     fs-extra.Stats.prototype.isSocket: [32m✓test_275.js[0m, [32m✓test_276.js[0m
+[15.07.2025 10:19.59.948] [LOG]     fs-extra.ReadStream: [31m✗test_277.js[0m, [31m✗test_278.js[0m, [32m✓test_279.js[0m, [32m✓test_280.js[0m
+[15.07.2025 10:19.59.948] [LOG]     fs-extra.ReadStream.prototype.open: [31m✗test_281.js[0m, [32m✓test_282.js[0m, [32m✓test_283.js[0m
+[15.07.2025 10:19.59.949] [LOG]     fs-extra.ReadStream.prototype.close: [32m✓test_284.js[0m, [31m✗test_285.js[0m, [32m✓test_286.js[0m
+[15.07.2025 10:19.59.949] [LOG]     fs-extra.ReadStream.prototype.destroy: [32m✓test_287.js[0m, [31m✗test_288.js[0m, [32m✓test_289.js[0m
+[15.07.2025 10:19.59.949] [LOG]     fs-extra.ReadStream.prototype.push: [32m✓test_290.js[0m, [32m✓test_291.js[0m
+[15.07.2025 10:19.59.949] [LOG]     fs-extra.ReadStream.prototype.unshift: [32m✓test_292.js[0m, [32m✓test_293.js[0m
+[15.07.2025 10:19.59.949] [LOG]     fs-extra.ReadStream.prototype.isPaused: [32m✓test_294.js[0m, [31m✗test_295.js[0m, [32m✓test_296.js[0m
+[15.07.2025 10:19.59.949] [LOG]     fs-extra.ReadStream.prototype.setEncoding: [32m✓test_297.js[0m, [32m✓test_298.js[0m
+[15.07.2025 10:19.59.949] [LOG]     fs-extra.ReadStream.prototype.read: [31m✗test_299.js[0m, [32m✓test_300.js[0m, [32m✓test_301.js[0m, [32m✓test_302.js[0m, [32m✓test_303.js[0m
+[15.07.2025 10:19.59.949] [LOG]     fs-extra.ReadStream.prototype.pipe: [32m✓test_304.js[0m, [32m✓test_305.js[0m
+[15.07.2025 10:19.59.949] [LOG]     fs-extra.ReadStream.prototype.unpipe: [32m✓test_306.js[0m, [32m✓test_307.js[0m
+[15.07.2025 10:19.59.949] [LOG]     fs-extra.ReadStream.prototype.on: [31m✗test_308.js[0m, [32m✓test_309.js[0m, [32m✓test_310.js[0m
+[15.07.2025 10:19.59.950] [LOG]     fs-extra.ReadStream.prototype.removeListener: [32m✓test_311.js[0m, [32m✓test_312.js[0m
+[15.07.2025 10:19.59.950] [LOG]     fs-extra.ReadStream.prototype.removeAllListeners: [32m✓test_313.js[0m, [32m✓test_314.js[0m
+[15.07.2025 10:19.59.950] [LOG]     fs-extra.ReadStream.prototype.resume: [32m✓test_315.js[0m, [31m✗test_316.js[0m, [32m✓test_317.js[0m
+[15.07.2025 10:19.59.950] [LOG]     fs-extra.ReadStream.prototype.pause: [31m✗test_318.js[0m, [32m✓test_319.js[0m, [31m✗test_320.js[0m
+[15.07.2025 10:19.59.950] [LOG]     fs-extra.ReadStream.prototype.wrap: [31m✗test_321.js[0m, [31m✗test_322.js[0m, [32m✓test_323.js[0m, [32m✓test_324.js[0m
+[15.07.2025 10:19.59.950] [LOG]     fs-extra.ReadStream.prototype.iterator: [32m✓test_325.js[0m, [32m✓test_326.js[0m
+[15.07.2025 10:19.59.950] [LOG]     fs-extra.ReadStream.prototype.eventNames: [32m✓test_327.js[0m, [32m✓test_328.js[0m
+[15.07.2025 10:19.59.950] [LOG]     fs-extra.ReadStream.prototype.setMaxListeners: [32m✓test_329.js[0m, [32m✓test_330.js[0m
+[15.07.2025 10:19.59.950] [LOG]     fs-extra.ReadStream.prototype.getMaxListeners: [32m✓test_331.js[0m, [32m✓test_332.js[0m
+[15.07.2025 10:19.59.950] [LOG]     fs-extra.ReadStream.prototype.emit: [31m✗test_333.js[0m, [32m✓test_334.js[0m, [32m✓test_335.js[0m
+[15.07.2025 10:19.59.950] [LOG]     fs-extra.ReadStream.prototype.prependListener: [32m✓test_336.js[0m, [32m✓test_337.js[0m
+[15.07.2025 10:19.59.951] [LOG]     fs-extra.ReadStream.prototype.once: [32m✓test_338.js[0m, [31m✗test_339.js[0m, [31m✗test_340.js[0m
+[15.07.2025 10:19.59.951] [LOG]     fs-extra.ReadStream.prototype.prependOnceListener: [32m✓test_341.js[0m, [32m✓test_342.js[0m
+[15.07.2025 10:19.59.951] [LOG]     fs-extra.ReadStream.prototype.listeners: [31m✗test_343.js[0m, [32m✓test_344.js[0m, [32m✓test_345.js[0m
+[15.07.2025 10:19.59.951] [LOG]     fs-extra.ReadStream.prototype.rawListeners: [31m✗test_346.js[0m, [31m✗test_347.js[0m, [31m✗test_348.js[0m, [32m✓test_349.js[0m
+[15.07.2025 10:19.59.951] [LOG]     fs-extra.ReadStream.prototype.listenerCount: [32m✓test_350.js[0m, [32m✓test_351.js[0m
+[15.07.2025 10:19.59.951] [LOG]     fs-extra.WriteStream: [32m✓test_352.js[0m, [31m✗test_353.js[0m, [32m✓test_354.js[0m
+[15.07.2025 10:19.59.951] [LOG]     fs-extra.WriteStream.prototype.open: [32m✓test_355.js[0m, [31m✗test_356.js[0m, [31m✗test_357.js[0m
+[15.07.2025 10:19.59.951] [LOG]     fs-extra.WriteStream.prototype.close: [32m✓test_358.js[0m, [32m✓test_359.js[0m
+[15.07.2025 10:19.59.951] [LOG]     fs-extra.WriteStream.prototype.destroySoon: [31m✗test_360.js[0m, [32m✓test_361.js[0m, [32m✓test_362.js[0m
+[15.07.2025 10:19.59.951] [LOG]     fs-extra.WriteStream.prototype.pipe: [31m✗test_363.js[0m, [32m✓test_364.js[0m, [31m✗test_365.js[0m
+[15.07.2025 10:19.59.952] [LOG]     fs-extra.WriteStream.prototype.write: [32m✓test_366.js[0m, [31m✗test_367.js[0m, [32m✓test_368.js[0m, [32m✓test_369.js[0m, [32m✓test_370.js[0m
+[15.07.2025 10:19.59.952] [LOG]     fs-extra.WriteStream.prototype.cork: [31m✗test_371.js[0m, [32m✓test_372.js[0m, [32m✓test_373.js[0m
+[15.07.2025 10:19.59.952] [LOG]     fs-extra.WriteStream.prototype.uncork: [32m✓test_374.js[0m, [32m✓test_375.js[0m
+[15.07.2025 10:19.59.952] [LOG]     fs-extra.WriteStream.prototype.setDefaultEncoding: [32m✓test_376.js[0m, [32m✓test_377.js[0m
+[15.07.2025 10:19.59.952] [LOG]     fs-extra.WriteStream.prototype.destroy: [32m✓test_378.js[0m, [32m✓test_379.js[0m
+[15.07.2025 10:19.59.952] [LOG]     fs-extra.WriteStream.prototype.addListener: [31m✗test_380.js[0m, [32m✓test_381.js[0m, [32m✓test_382.js[0m
+[15.07.2025 10:19.59.952] [LOG]     fs-extra.WriteStream.prototype.removeListener: [32m✓test_383.js[0m, [32m✓test_384.js[0m
+[15.07.2025 10:19.59.952] [LOG]     fs-extra.WriteStream.prototype.removeAllListeners: [32m✓test_385.js[0m, [32m✓test_386.js[0m
+[15.07.2025 10:19.59.952] [LOG]     fs-extra.Dir: [32m✓test_387.js[0m, [32m✓test_388.js[0m
+[15.07.2025 10:19.59.952] [LOG]     fs-extra.Dir.prototype.read: [31m✗test_389.js[0m, [31m✗test_390.js[0m, [31m✗test_391.js[0m, [32m✓test_392.js[0m, [31m✗test_393.js[0m, [32m✓test_394.js[0m
+[15.07.2025 10:19.59.953] [LOG]     fs-extra.Dir.prototype.processReadResult: [32m✓test_395.js[0m, [32m✓test_396.js[0m
+[15.07.2025 10:19.59.953] [LOG]     fs-extra.Dir.prototype.readSyncRecursive: [32m✓test_397.js[0m, [31m✗test_398.js[0m, [32m✓test_399.js[0m
+[15.07.2025 10:19.59.953] [LOG]     fs-extra.Dir.prototype.readSync: [32m✓test_400.js[0m, [32m✓test_401.js[0m
+[15.07.2025 10:19.59.953] [LOG]     fs-extra.Dir.prototype.close: [32m✓test_402.js[0m, [31m✗test_403.js[0m, [31m✗test_404.js[0m
+[15.07.2025 10:19.59.953] [LOG]     fs-extra.Dir.prototype.closeSync: [32m✓test_405.js[0m, [31m✗test_406.js[0m, [31m✗test_407.js[0m
+[15.07.2025 10:19.59.953] [LOG]     fs-extra.Dir.prototype.entries: [31m✗test_408.js[0m, [31m✗test_409.js[0m, [31m✗test_410.js[0m, [31m✗test_411.js[0m
+[15.07.2025 10:19.59.953] [LOG]     fs-extra.opendir: [32m✓test_412.js[0m, [32m✓test_413.js[0m
+[15.07.2025 10:19.59.953] [LOG]     fs-extra.opendirSync: [32m✓test_414.js[0m, [32m✓test_415.js[0m
+[15.07.2025 10:19.59.953] [LOG]     fs-extra.promises.access: [32m✓test_416.js[0m, [32m✓test_417.js[0m
+[15.07.2025 10:19.59.953] [LOG]     fs-extra.promises.copyFile: [32m✓test_418.js[0m, [32m✓test_419.js[0m
+[15.07.2025 10:19.59.954] [LOG]     fs-extra.promises.cp: [32m✓test_420.js[0m, [32m✓test_421.js[0m
+[15.07.2025 10:19.59.954] [LOG]     fs-extra.promises.glob: [32m✓test_422.js[0m, [31m✗test_423.js[0m, [32m✓test_424.js[0m
+[15.07.2025 10:19.59.954] [LOG]     fs-extra.promises.open: [32m✓test_425.js[0m, [32m✓test_426.js[0m
+[15.07.2025 10:19.59.954] [LOG]     fs-extra.promises.opendir: [32m✓test_427.js[0m, [32m✓test_428.js[0m
+[15.07.2025 10:19.59.954] [LOG]     fs-extra.promises.rename: [32m✓test_429.js[0m, [32m✓test_430.js[0m
+[15.07.2025 10:19.59.954] [LOG]     fs-extra.promises.truncate: [31m✗test_431.js[0m, [32m✓test_432.js[0m, [32m✓test_433.js[0m
+[15.07.2025 10:19.59.954] [LOG]     fs-extra.promises.rm: [31m✗test_434.js[0m, [32m✓test_435.js[0m, [32m✓test_436.js[0m
+[15.07.2025 10:19.59.954] [LOG]     fs-extra.promises.rmdir: [32m✓test_437.js[0m, [32m✓test_438.js[0m
+[15.07.2025 10:19.59.954] [LOG]     fs-extra.promises.mkdir: [32m✓test_439.js[0m, [32m✓test_440.js[0m
+[15.07.2025 10:19.59.954] [LOG]     fs-extra.promises.readdir: [32m✓test_441.js[0m, [32m✓test_442.js[0m
+[15.07.2025 10:19.59.955] [LOG]     fs-extra.promises.readlink: [32m✓test_443.js[0m, [32m✓test_444.js[0m
+[15.07.2025 10:19.59.955] [LOG]     fs-extra.promises.symlink: [32m✓test_445.js[0m, [32m✓test_446.js[0m
+[15.07.2025 10:19.59.955] [LOG]     fs-extra.promises.lstat: [32m✓test_447.js[0m, [32m✓test_448.js[0m
+[15.07.2025 10:19.59.955] [LOG]     fs-extra.promises.stat: [32m✓test_449.js[0m, [32m✓test_450.js[0m
+[15.07.2025 10:19.59.955] [LOG]     fs-extra.promises.statfs: [32m✓test_451.js[0m, [32m✓test_452.js[0m
+[15.07.2025 10:19.59.955] [LOG]     fs-extra.promises.link: [32m✓test_453.js[0m, [32m✓test_454.js[0m
+[15.07.2025 10:19.59.955] [LOG]     fs-extra.promises.unlink: [32m✓test_455.js[0m, [32m✓test_456.js[0m
+[15.07.2025 10:19.59.955] [LOG]     fs-extra.promises.chmod: [32m✓test_457.js[0m, [32m✓test_458.js[0m
+[15.07.2025 10:19.59.955] [LOG]     fs-extra.promises.lchmod: [31m✗test_459.js[0m, [32m✓test_460.js[0m, [31m✗test_461.js[0m
+[15.07.2025 10:19.59.956] [LOG]     fs-extra.promises.lchown: [31m✗test_462.js[0m, [32m✓test_463.js[0m, [32m✓test_464.js[0m
+[15.07.2025 10:19.59.956] [LOG]     fs-extra.promises.chown: [32m✓test_465.js[0m, [32m✓test_466.js[0m
+[15.07.2025 10:19.59.956] [LOG]     fs-extra.promises.utimes: [32m✓test_467.js[0m, [32m✓test_468.js[0m
+[15.07.2025 10:19.59.956] [LOG]     fs-extra.promises.lutimes: [31m✗test_469.js[0m, [32m✓test_470.js[0m, [32m✓test_471.js[0m
+[15.07.2025 10:19.59.956] [LOG]     fs-extra.promises.realpath: [32m✓test_472.js[0m, [32m✓test_473.js[0m
+[15.07.2025 10:19.59.956] [LOG]     fs-extra.promises.mkdtemp: [31m✗test_474.js[0m, [32m✓test_475.js[0m, [32m✓test_476.js[0m
+[15.07.2025 10:19.59.956] [LOG]     fs-extra.promises.mkdtempDisposable: [32m✓test_477.js[0m, [31m✗test_478.js[0m, [32m✓test_479.js[0m
+[15.07.2025 10:19.59.956] [LOG]     fs-extra.promises.writeFile: [32m✓test_480.js[0m, [32m✓test_481.js[0m
+[15.07.2025 10:19.59.956] [LOG]     fs-extra.promises.appendFile: [32m✓test_482.js[0m, [32m✓test_483.js[0m
+[15.07.2025 10:19.59.956] [LOG]     fs-extra.promises.readFile: [32m✓test_484.js[0m, [32m✓test_485.js[0m, [32m✓test_486.js[0m, [32m✓test_487.js[0m
+[15.07.2025 10:19.59.957] [LOG]     fs-extra.promises.watch: [32m✓test_488.js[0m, [31m✗test_489.js[0m, [31m✗test_490.js[0m
+[15.07.2025 10:19.59.957] [LOG]     fs-extra.gracefulify: [32m✓test_491.js[0m, [32m✓test_492.js[0m
+[15.07.2025 10:19.59.957] [LOG]     fs-extra.copy: [32m✓test_493.js[0m, [32m✓test_494.js[0m, [32m✓test_495.js[0m, [31m✗test_496.js[0m, [31m✗test_497.js[0m
+[15.07.2025 10:19.59.957] [LOG]     fs-extra.copySync: [32m✓test_498.js[0m, [32m✓test_499.js[0m, [32m✓test_500.js[0m, [32m✓test_501.js[0m
+[15.07.2025 10:19.59.957] [LOG]     fs-extra.emptyDirSync: [32m✓test_502.js[0m, [32m✓test_503.js[0m, [32m✓test_504.js[0m, [32m✓test_505.js[0m
+[15.07.2025 10:19.59.957] [LOG]     fs-extra.emptyDir: [32m✓test_506.js[0m, [32m✓test_507.js[0m, [32m✓test_508.js[0m, [32m✓test_509.js[0m
+[15.07.2025 10:19.59.957] [LOG]     fs-extra.createFile: [32m✓test_510.js[0m, [32m✓test_511.js[0m
+[15.07.2025 10:19.59.957] [LOG]     fs-extra.createFileSync: [32m✓test_512.js[0m, [32m✓test_513.js[0m
+[15.07.2025 10:19.59.957] [LOG]     fs-extra.createLink: [32m✓test_514.js[0m, [31m✗test_515.js[0m, [31m✗test_516.js[0m
+[15.07.2025 10:19.59.958] [LOG]     fs-extra.createLinkSync: [31m✗test_517.js[0m, [32m✓test_518.js[0m, [32m✓test_519.js[0m
+[15.07.2025 10:19.59.958] [LOG]     fs-extra.createSymlink: [32m✓test_520.js[0m, [32m✓test_521.js[0m
+[15.07.2025 10:19.59.958] [LOG]     fs-extra.createSymlinkSync: [32m✓test_522.js[0m, [32m✓test_523.js[0m
+[15.07.2025 10:19.59.958] [LOG]     fs-extra.readJson: [32m✓test_524.js[0m, [31m✗test_525.js[0m, [32m✓test_526.js[0m, [32m✓test_527.js[0m, [31m✗test_528.js[0m, [32m✓test_529.js[0m
+[15.07.2025 10:19.59.958] [LOG]     fs-extra.readJsonSync: [32m✓test_530.js[0m, [31m✗test_531.js[0m, [32m✓test_532.js[0m, [32m✓test_533.js[0m, [32m✓test_534.js[0m
+[15.07.2025 10:19.59.958] [LOG]     fs-extra.writeJson: [32m✓test_535.js[0m, [32m✓test_536.js[0m, [31m✗test_537.js[0m, [32m✓test_538.js[0m, [32m✓test_539.js[0m
+[15.07.2025 10:19.59.958] [LOG]     fs-extra.writeJsonSync: [32m✓test_540.js[0m, [32m✓test_541.js[0m, [32m✓test_542.js[0m, [32m✓test_543.js[0m
+[15.07.2025 10:19.59.958] [LOG]     fs-extra.outputJson: [32m✓test_544.js[0m, [32m✓test_545.js[0m, [32m✓test_546.js[0m, [32m✓test_547.js[0m
+[15.07.2025 10:19.59.958] [LOG]     fs-extra.outputJsonSync: [32m✓test_548.js[0m, [32m✓test_549.js[0m, [32m✓test_550.js[0m, [32m✓test_551.js[0m
+[15.07.2025 10:19.59.958] [LOG]     fs-extra.mkdirs: [32m✓test_552.js[0m, [32m✓test_553.js[0m
+[15.07.2025 10:19.59.959] [LOG]     fs-extra.mkdirsSync: [32m✓test_554.js[0m, [32m✓test_555.js[0m
+[15.07.2025 10:19.59.959] [LOG]     fs-extra.move: [31m✗test_556.js[0m, [31m✗test_557.js[0m, [32m✓test_558.js[0m, [32m✓test_559.js[0m, [32m✓test_560.js[0m, [32m✓test_561.js[0m
+[15.07.2025 10:19.59.959] [LOG]     fs-extra.moveSync: [32m✓test_562.js[0m, [31m✗test_563.js[0m, [32m✓test_564.js[0m, [31m✗test_565.js[0m, [32m✓test_566.js[0m, [32m✓test_567.js[0m
+[15.07.2025 10:19.59.959] [LOG]     fs-extra.outputFile: [32m✓test_568.js[0m, [32m✓test_569.js[0m, [32m✓test_570.js[0m, [32m✓test_571.js[0m
+[15.07.2025 10:19.59.959] [LOG]     fs-extra.outputFileSync: [32m✓test_572.js[0m, [32m✓test_573.js[0m, [32m✓test_574.js[0m, [32m✓test_575.js[0m
+[15.07.2025 10:19.59.959] [LOG]     fs-extra.pathExists: [31m✗test_576.js[0m, [32m✓test_577.js[0m, [32m✓test_578.js[0m, [32m✓test_579.js[0m, [32m✓test_580.js[0m
+[15.07.2025 10:19.59.959] [LOG]     fs-extra.remove: [32m✓test_581.js[0m, [32m✓test_582.js[0m, [32m✓test_583.js[0m, [32m✓test_584.js[0m
+[15.07.2025 10:19.59.959] [LOG]     fs-extra.removeSync: [32m✓test_585.js[0m, [32m✓test_586.js[0m, [32m✓test_587.js[0m, [32m✓test_588.js[0m
+[15.07.2025 10:20.01.352] [LOG]   66.25% statement coverage

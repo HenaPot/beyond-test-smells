@@ -1,0 +1,43 @@
+file,expected_tests,snuts_should_fire,aromadr_should_fire,note
+chai/assertion-roulette.test.js,1,none,AssertionRoulette,
+chai/clean.test.js,1,none,none,
+chai/conditional-test-logic.test.js,1,ConditionalTestLogic,ConditionalTest,
+chai/duplicate-assert.test.js,1,none,DuplicateAssert,
+chai/empty-test.test.js,1,CommentsOnlyTest,EmptyTest,2026-11-01: only Empty Test (not UnknownTest; the empty callback isn't a NonFunctionalStatement)
+chai/exception-handling.test.js,1,none,ExceptionHandling,
+chai/magic-number.test.js,1,none,MagicNumberTest,
+chai/no-assertion.test.js,1,none,UnknownTest,
+chai/sensitive-equality.test.js,1,SensitiveEquality,none,
+chai/should-assertion-roulette.test.js,1,none,AssertionRoulette,
+chai/should-clean.test.js,1,none,none,
+chai/verify-in-setup.test.js,1,VerifyInSetup,none,
+jest/assertion-roulette.test.js,1,none,AssertionRoulette,
+jest/clean.test.js,1,none,none,
+jest/conditional-test-logic.test.js,1,ConditionalTestLogic,ConditionalTest,
+jest/duplicate-assert.test.js,1,none,DuplicateAssert,2026-11-01: not AssertionRoulette (two identical assertions; the failing line is shown)
+jest/empty-test.test.js,1,CommentsOnlyTest,EmptyTest,2026-11-01: only Empty Test (not UnknownTest; the empty callback isn't a NonFunctionalStatement)
+jest/exception-handling.test.js,1,none,ExceptionHandling,
+jest/magic-number.test.js,1,none,MagicNumberTest,
+jest/no-assertion.test.js,1,none,UnknownTest,
+jest/sensitive-equality.test.js,1,SensitiveEquality,none,
+jest/verify-in-setup.test.js,1,VerifyInSetup,none,
+mocha-assert/assertion-roulette.test.js,1,none,AssertionRoulette,
+mocha-assert/clean.test.js,1,none,none,
+mocha-assert/conditional-test-logic.test.js,1,ConditionalTestLogic,ConditionalTest,
+mocha-assert/duplicate-assert.test.js,1,none,DuplicateAssert,
+mocha-assert/empty-test.test.js,1,CommentsOnlyTest,EmptyTest,2026-11-01: only Empty Test (not UnknownTest; the empty callback isn't a NonFunctionalStatement)
+mocha-assert/exception-handling.test.js,1,none,ExceptionHandling,
+mocha-assert/magic-number.test.js,1,none,MagicNumberTest,
+mocha-assert/no-assertion.test.js,1,none,UnknownTest,
+mocha-assert/sensitive-equality.test.js,1,SensitiveEquality,none,
+mocha-assert/verify-in-setup.test.js,1,VerifyInSetup,none,
+tape/assertion-roulette.test.js,1,none,AssertionRoulette,
+tape/clean.test.js,1,none,none,
+tape/conditional-test-logic.test.js,1,ConditionalTestLogic,ConditionalTest,
+tape/duplicate-assert.test.js,1,none,DuplicateAssert,
+tape/empty-test.test.js,1,CommentsOnlyTest,EmptyTest,2026-11-01: only Empty Test (not UnknownTest; the empty callback isn't a NonFunctionalStatement)
+tape/exception-handling.test.js,1,none,ExceptionHandling,
+tape/magic-number.test.js,1,none,MagicNumberTest,
+tape/no-assertion.test.js,1,none,UnknownTest,
+tape/sensitive-equality.test.js,1,SensitiveEquality,none,
+tape/tape-named-clean.test.js,1,none,none,"2026-11-01: same test as tape/clean, only the test function is named tape (as in pull-stream)"

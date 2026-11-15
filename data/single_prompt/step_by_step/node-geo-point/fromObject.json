@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "fromObject",
+  "tp_access_path": "geo-point.GeoPoint.fromObject",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.fromObject` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\nfromObject(object) {\n        if (!isObject(object)) {\n            throw new TypeError('GeoPoint: Argument must be an object');\n        }\n        if (!object.hasOwnProperty('latitude') || !object.hasOwnProperty('longitude')) {\n            throw new TypeError('Object must have latitude and longitude');\n        }\n        return new GeoPoint(object.latitude, object.longitude);\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 204,
+    "completion_tokens": 804,
+    "total_tokens": 1008,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 204
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:01:25+00:00",
+  "response": {
+    "id": "01a1920c74b5a8ffa7c108aeff1f3da3",
+    "object": "chat.completion",
+    "created": 1793451652,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `fromObject` function and determine what tests we need:\n\n1. **Function Purpose**: Creates a GeoPoint instance from an object with latitude/longitude properties.\n\n2. **Input Cases to Test**:\n   - Happy Path: Valid object with both latitude/longitude\n   - Error Cases:\n     - Non-object input (should throw TypeError)\n     - Object missing latitude (should throw TypeError)\n     - Object missing longitude (should throw TypeError)\n     - Edge cases for valid coordinates:\n       - Boundary latitude values (-90, 90)\n       - Boundary longitude values (-180, 180)\n       - 0 values for both\n\n3. **Output Verification**:\n   - Valid cases should return a GeoPoint instance\n   - Error cases should throw TypeErrors with specific messages\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\nconst GeoPoint = geo_point.GeoPoint;\n\ndescribe('GeoPoint.fromObject', function() {\n    it('should create a GeoPoint from valid object', function() {\n        const obj = { latitude: 40.7128, longitude: -74.0060 };\n        const point = GeoPoint.fromObject(obj);\n        assert(point instanceof GeoPoint);\n        assert.strictEqual(point.latitude, obj.latitude);\n        assert.strictEqual(point.longitude, obj.longitude);\n    });\n\n    it('should create a GeoPoint with boundary coordinates', function() {\n        const obj1 = { latitude: 90, longitude: 180 };\n        const obj2 = { latitude: -90, longitude: -180 };\n        const obj3 = { latitude: 0, longitude: 0 };\n        \n        assert.doesNotThrow(() => GeoPoint.fromObject(obj1));\n        assert.doesNotThrow(() => GeoPoint.fromObject(obj2));\n        assert.doesNotThrow(() => GeoPoint.fromObject(obj3));\n    });\n\n    it('should throw TypeError for non-object input', function() {\n        const inputs = [null, undefined, 42, 'string', true, [1, 2]];\n        inputs.forEach(input => {\n            assert.throws(\n                () => GeoPoint.fromObject(input),\n                {\n                    name: 'TypeError',\n                    message: 'GeoPoint: Argument must be an object'\n                }\n            );\n        });\n    });\n\n    it('should throw TypeError for missing latitude', function() {\n        const obj = { longitude: -74.0060 };\n        assert.throws(\n            () => GeoPoint.fromObject(obj),\n            {\n                name: 'TypeError',\n                message: 'Object must have latitude and longitude'\n            }\n        );\n    });\n\n    it('should throw TypeError for missing longitude', function() {\n        const obj = { latitude: 40.7128 };\n        assert.throws(\n            () => GeoPoint.fromObject(obj),\n            {\n                name: 'TypeError',\n                message: 'Object must have latitude and longitude'\n            }\n        );\n    });\n\n    it('should throw TypeError for missing both properties', function() {\n        const obj = {};\n        assert.throws(\n            () => GeoPoint.fromObject(obj),\n            {\n                name: 'TypeError',\n                message: 'Object must have latitude and longitude'\n            }\n        );\n    });\n});\n```\n\nThe test file includes:\n1. A happy path test for normal operation\n2. Tests for valid boundary coordinate cases\n3. Tests for various invalid input types (non-object)\n4. Tests for missing required properties (latitude, longitude, or both)\n5. Verification of exact error messages and types\n\nEach test verifies both the success cases (returning a GeoPoint) and failure cases (throwing appropriate errors with correct messages). The boundary coordinate tests are included since they're common edge cases for geographic coordinates, though the actual validation of coordinate ranges would be handled by the GeoPoint constructor."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 204,
+      "completion_tokens": 804,
+      "total_tokens": 1008,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 204
+    },
+    "system_fingerprint": ""
+  }
+}

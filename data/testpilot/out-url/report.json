@@ -1,0 +1,653 @@
+{
+  "metaData": {
+    "packageName": "crawler-url-parser",
+    "useDocSnippets": true,
+    "useCodeSnippets": false,
+    "numSnippets": "all",
+    "snippetLength": 20,
+    "numCompletions": 5
+  },
+  "nrUniqueSnippets": 4,
+  "stats": {
+    "nrTests": 23,
+    "nrPasses": 2,
+    "nrFailures": 21,
+    "nrPending": 0,
+    "nrOther": 0,
+    "apiExplorationTime": 1311.540058,
+    "docCommentExtractionTime": 81.65874200000002,
+    "snippetExtractionTime": 55.37987599999997,
+    "codexQueryTime": 553908.357305,
+    "totalTime": 619225.1175340001
+  },
+  "tests": [
+    {
+      "testName": "test_0.js",
+      "api": "crawler-url-parser.parse",
+      "testFile": "test_0.js",
+      "promptIds": [
+        0
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Failed for currentUrl: https://example.com/page, baseUrl: https://example.com\n+ actual - expected\n\n+ {\n+   baseurl: null,\n+   domain: 'example.com',\n+   host: 'example.com',\n+   path: '/page',\n+   protocol: 'https:',\n+   querycount: 0,\n+   search: null,\n+   subdomain: null,\n+   url: 'https://example.com/page'\n+ }\n- 'https://example.com/page'\n\n    at /UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_0.js:38:20\n    at Array.forEach (<anonymous>)\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_0.js:36:19)\n    at callFnAsync (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:394:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:338:7)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Failed for currentUrl: https://example.com/page, baseUrl: https://example.com\n+ actual - expected\n\n+ {\n+   baseurl: null,\n+   domain: 'example.com',\n+   host: 'example.com',\n+   path: '/page',\n+   protocol: 'https:',\n+   querycount: 0,\n+   search: null,\n+   subdomain: null,\n+   url: 'https://example.com/page'\n+ }\n- 'https://example.com/page'\n",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": {
+          "url": "https://example.com/page",
+          "baseurl": null,
+          "protocol": "https:",
+          "host": "example.com",
+          "domain": "example.com",
+          "subdomain": null,
+          "path": "/page",
+          "search": null,
+          "querycount": 0
+        },
+        "expected": "https://example.com/page",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1838.812614999999
+    },
+    {
+      "testName": "test_1.js",
+      "api": "crawler-url-parser.parse",
+      "testFile": "test_1.js",
+      "promptIds": [
+        1
+      ],
+      "status": "PASSED",
+      "err": {},
+      "coveredStatements": [
+        "crawler-url-parser.js@1:12-1:26",
+        "crawler-url-parser.js@2:12-2:26",
+        "crawler-url-parser.js@3:16-3:34",
+        "crawler-url-parser.js@5:33-13:1",
+        "crawler-url-parser.js@16:1-16:77",
+        "crawler-url-parser.js@20:11-30:2",
+        "crawler-url-parser.js@31:1-31:55",
+        "crawler-url-parser.js@32:1-32:69",
+        "crawler-url-parser.js@32:57-32:69",
+        "crawler-url-parser.js@33:1-33:63",
+        "crawler-url-parser.js@35:1-35:59",
+        "crawler-url-parser.js@36:1-36:51",
+        "crawler-url-parser.js@38:1-45:2",
+        "crawler-url-parser.js@39:2-39:54",
+        "crawler-url-parser.js@40:2-40:46",
+        "crawler-url-parser.js@42:2-44:3",
+        "crawler-url-parser.js@47:17-47:53",
+        "crawler-url-parser.js@48:1-48:23",
+        "crawler-url-parser.js@51:1-51:104",
+        "crawler-url-parser.js@51:92-51:104",
+        "crawler-url-parser.js@54:1-61:2",
+        "crawler-url-parser.js@55:22-55:55",
+        "crawler-url-parser.js@56:2-56:24",
+        "crawler-url-parser.js@57:2-57:42",
+        "crawler-url-parser.js@59:20-59:68",
+        "crawler-url-parser.js@60:2-60:42",
+        "crawler-url-parser.js@63:1-63:50",
+        "crawler-url-parser.js@64:1-64:23",
+        "crawler-url-parser.js@66:1-66:33",
+        "crawler-url-parser.js@67:1-67:35",
+        "crawler-url-parser.js@68:1-68:27",
+        "crawler-url-parser.js@69:1-69:31",
+        "crawler-url-parser.js@71:1-75:2",
+        "crawler-url-parser.js@72:19-72:38",
+        "crawler-url-parser.js@73:2-73:33",
+        "crawler-url-parser.js@74:2-74:39",
+        "crawler-url-parser.js@77:1-77:31",
+        "crawler-url-parser.js@78:1-78:80",
+        "crawler-url-parser.js@80:1-80:12",
+        "crawler-url-parser.js@179:0-179:29",
+        "crawler-url-parser.js@180:0-180:33",
+        "crawler-url-parser.js@181:0-181:33",
+        "crawler-url-parser.js@185:0-209:1"
+      ],
+      "duration": 1669.7608729999993
+    },
+    {
+      "testName": "test_2.js",
+      "api": "crawler-url-parser.parse",
+      "testFile": "test_2.js",
+      "promptIds": [
+        2
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2'\n\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_2.js:11:16)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2'\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "expected": "http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1665.1855290000094
+    },
+    {
+      "testName": "test_3.js",
+      "api": "crawler-url-parser.parse",
+      "testFile": "test_3.js",
+      "promptIds": [
+        3
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'http://question.stackoverflow.com/aaa/bbb/ccc/'\n- 'http://question.stackoverflow.com/aaa/bbb/ccc'\n\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_3.js:22:16)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'http://question.stackoverflow.com/aaa/bbb/ccc/'\n- 'http://question.stackoverflow.com/aaa/bbb/ccc'\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "http://question.stackoverflow.com/aaa/bbb/ccc/",
+        "expected": "http://question.stackoverflow.com/aaa/bbb/ccc",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1763.927859000003
+    },
+    {
+      "testName": "test_4.js",
+      "api": "crawler-url-parser.parse",
+      "testFile": "test_4.js",
+      "promptIds": [
+        4
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Failed for currentUrl: https://example.com/page, baseUrl: https://example.com\n+ actual - expected\n\n  {\n+   baseurl: null,\n-   baseurl: 'https://example.com',\n    domain: 'example.com',\n    host: 'example.com',\n    path: '/page',\n    protocol: 'https:',\n    querycount: 0,\n\n    at /UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_4.js:58:20\n    at Array.forEach (<anonymous>)\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_4.js:56:19)\n    at callFnAsync (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:394:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:338:7)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Failed for currentUrl: https://example.com/page, baseUrl: https://example.com\n+ actual - expected\n\n  {\n+   baseurl: null,\n-   baseurl: 'https://example.com',\n    domain: 'example.com',\n    host: 'example.com',\n    path: '/page',\n    protocol: 'https:',\n    querycount: 0,\n",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "{\n  \"baseurl\": [null]\n  \"domain\": \"example.com\"\n  \"host\": \"example.com\"\n  \"path\": \"/page\"\n  \"protocol\": \"https:\"\n  \"querycount\": 0\n  \"search\": [null]\n  \"subdomain\": [null]\n  \"url\": \"https://example.com/page\"\n}",
+        "expected": "{\n  \"baseurl\": \"https://example.com\"\n  \"domain\": \"example.com\"\n  \"host\": \"example.com\"\n  \"path\": \"/page\"\n  \"protocol\": \"https:\"\n  \"querycount\": 0\n  \"search\": [null]\n  \"subdomain\": [null]\n  \"url\": \"https://example.com/page\"\n}",
+        "operator": "deepStrictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1669.759167000011
+    },
+    {
+      "testName": "test_5.js",
+      "api": "crawler-url-parser.parse",
+      "testFile": "test_5.js",
+      "promptIds": [
+        5
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2'\n\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_5.js:11:16)\n    at callFnAsync (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:394:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:338:7)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2'\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "expected": "http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1769.7664670000086
+    },
+    {
+      "testName": "test_6.js",
+      "api": "crawler-url-parser.parse",
+      "testFile": "test_6.js",
+      "promptIds": [
+        6
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Normalized URL should match input for absolute URLs\n+ actual - expected\n\n+ undefined\n- 'http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2'\n\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_6.js:15:16)\n    at callFnAsync (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:394:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:338:7)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Normalized URL should match input for absolute URLs\n+ actual - expected\n\n+ undefined\n- 'http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2'\n",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "expected": "http://question.stackoverflow.com/aaa/bbb/ddd?q1=query1&q2=query2",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1752.1068150000065
+    },
+    {
+      "testName": "test_7.js",
+      "api": "crawler-url-parser.extract",
+      "testFile": "test_7.js",
+      "promptIds": [
+        7
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "TypeError: crawler_url_parser.extract(...).then is not a function\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_7.js:17:8)\n    at callFnAsync (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:394:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:338:7)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "crawler_url_parser.extract(...).then is not a function"
+      },
+      "coveredStatements": [],
+      "duration": 1767.9303049999871
+    },
+    {
+      "testName": "test_8.js",
+      "api": "crawler-url-parser.extract",
+      "testFile": "test_8.js",
+      "promptIds": [
+        8
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Type should match for http://example.com/base/page1.html\n+ actual - expected\n\n+ 'sublevel'\n- 'internal'\n\n    at /UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_8.js:58:24\n    at Array.forEach (<anonymous>)\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_8.js:54:29)\n    at callFnAsync (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:394:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:338:7)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Type should match for http://example.com/base/page1.html\n+ actual - expected\n\n+ 'sublevel'\n- 'internal'\n",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "sublevel",
+        "expected": "internal",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1689.3040359999868
+    },
+    {
+      "testName": "test_9.js",
+      "api": "crawler-url-parser.extract",
+      "testFile": "test_9.js",
+      "promptIds": [
+        9
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Type should match for http://example.com/absolute/path\n+ actual - expected\n\n+ 'internal'\n- 'sublevel'\n\n    at /UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_9.js:58:24\n    at Array.forEach (<anonymous>)\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_9.js:54:29)\n    at callFnAsync (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:394:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:338:7)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Type should match for http://example.com/absolute/path\n+ actual - expected\n\n+ 'internal'\n- 'sublevel'\n",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "internal",
+        "expected": "sublevel",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1789.8560359999829
+    },
+    {
+      "testName": "test_10.js",
+      "api": "crawler-url-parser.extract",
+      "testFile": "test_10.js",
+      "promptIds": [
+        10
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: All should be type subdomain\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_10.js:31:9)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "All should be type subdomain",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "false",
+        "expected": "true",
+        "operator": "=="
+      },
+      "coveredStatements": [],
+      "duration": 1755.9622690000106
+    },
+    {
+      "testName": "test_11.js",
+      "api": "crawler-url-parser.extract",
+      "testFile": "test_11.js",
+      "promptIds": [
+        11
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Should contain subdomain URL\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_11.js:33:13)\n    at callFnAsync (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:394:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:338:7)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Should contain subdomain URL",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "false",
+        "expected": "true",
+        "operator": "=="
+      },
+      "coveredStatements": [],
+      "duration": 1686.7245499999844
+    },
+    {
+      "testName": "test_12.js",
+      "api": "crawler-url-parser.extract",
+      "testFile": "test_12.js",
+      "promptIds": [
+        12
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Extracted URLs should match expected URLs\n+ actual - expected\n\n  [\n+   {\n+     text: 'About',\n+     type: 'sublevel',\n+     url: 'http://example.com/about'\n+   },\n+   {\n+     text: 'Contact',\n+     type: 'sublevel',\n+     url: 'http://example.com/contact'\n+   }\n-   'http://example.com/about',\n-   'http://example.com/contact'\n  ]\n\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_12.js:19:12)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Extracted URLs should match expected URLs\n+ actual - expected\n\n  [\n+   {\n+     text: 'About',\n+     type: 'sublevel',\n+     url: 'http://example.com/about'\n+   },\n+   {\n+     text: 'Contact',\n+     type: 'sublevel',\n+     url: 'http://example.com/contact'\n+   }\n-   'http://example.com/about',\n-   'http://example.com/contact'\n  ]\n",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "[\n  {\n    \"text\": \"About\"\n    \"type\": \"sublevel\"\n    \"url\": \"http://example.com/about\"\n  }\n  {\n    \"text\": \"Contact\"\n    \"type\": \"sublevel\"\n    \"url\": \"http://example.com/contact\"\n  }\n]",
+        "expected": "[\n  \"http://example.com/about\"\n  \"http://example.com/contact\"\n]",
+        "operator": "deepStrictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1682.000515999971
+    },
+    {
+      "testName": "test_13.js",
+      "api": "crawler-url-parser.extract",
+      "testFile": "test_13.js",
+      "promptIds": [
+        13
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: subdomain should be an array\n    at /UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_13.js:30:20\n    at Array.forEach (<anonymous>)\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_13.js:29:95)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "subdomain should be an array",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "false",
+        "expected": "true",
+        "operator": "=="
+      },
+      "coveredStatements": [],
+      "duration": 1713.9799029999995
+    },
+    {
+      "testName": "test_14.js",
+      "api": "crawler-url-parser.extract",
+      "testFile": "test_14.js",
+      "promptIds": [
+        14
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: subdomain should be an array\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_14.js:41:24)\n    at callFnAsync (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:394:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:338:7)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "subdomain should be an array",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "false",
+        "expected": "true",
+        "operator": "=="
+      },
+      "coveredStatements": [],
+      "duration": 2282.0701230000122
+    },
+    {
+      "testName": "test_15.js",
+      "api": "crawler-url-parser.gettype",
+      "testFile": "test_15.js",
+      "promptIds": [
+        15
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Failed for http://example.com/image.jpg. Expected image but got sublevel\n+ actual - expected\n\n+ 'sublevel'\n- 'image'\n\n    at /UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_15.js:39:20\n    at Array.forEach (<anonymous>)\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_15.js:37:19)\n    at callFnAsync (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:394:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:338:7)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Failed for http://example.com/image.jpg. Expected image but got sublevel\n+ actual - expected\n\n+ 'sublevel'\n- 'image'\n",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "sublevel",
+        "expected": "image",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1721.6957079999847
+    },
+    {
+      "testName": "test_16.js",
+      "api": "crawler-url-parser.gettype",
+      "testFile": "test_16.js",
+      "promptIds": [
+        16
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: 'internal' == 'sublevel'\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_16.js:12:16)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "'internal' == 'sublevel'",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "internal",
+        "expected": "sublevel",
+        "operator": "=="
+      },
+      "coveredStatements": [],
+      "duration": 3150.4053909999784
+    },
+    {
+      "testName": "test_17.js",
+      "api": "crawler-url-parser.gettype",
+      "testFile": "test_17.js",
+      "promptIds": [
+        17
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: 'internal' == 'sublevel'\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_17.js:12:16)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "'internal' == 'sublevel'",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "internal",
+        "expected": "sublevel",
+        "operator": "=="
+      },
+      "coveredStatements": [],
+      "duration": 2587.848312999995
+    },
+    {
+      "testName": "test_18.js",
+      "api": "crawler-url-parser.gettype",
+      "testFile": "test_18.js",
+      "promptIds": [
+        18
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'uplevel'\n- 'sublevel'\n\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_18.js:12:12)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'uplevel'\n- 'sublevel'\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "uplevel",
+        "expected": "sublevel",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1690.5127789999824
+    },
+    {
+      "testName": "test_19.js",
+      "api": "crawler-url-parser.gettype",
+      "testFile": "test_19.js",
+      "promptIds": [
+        19
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Should detect sublevel when link is parent directory\n+ actual - expected\n\n+ 'uplevel'\n- 'sublevel'\n\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_19.js:8:12)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Should detect sublevel when link is parent directory\n+ actual - expected\n\n+ 'uplevel'\n- 'sublevel'\n",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "uplevel",
+        "expected": "sublevel",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1681.5197039999766
+    },
+    {
+      "testName": "test_20.js",
+      "api": "crawler-url-parser.gettype",
+      "testFile": "test_20.js",
+      "promptIds": [
+        20
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "TypeError: Cannot read properties of null (reading 'subdomain')\n    at Object.gettype (/UT/baseline/dataset/crawler-url-parser/crawler-url-parser.js:5:875)\n    at /UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_20.js:43:47\n    at Array.forEach (<anonymous>)\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_20.js:42:19)\n    at callFnAsync (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:394:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:338:7)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Cannot read properties of null (reading 'subdomain')"
+      },
+      "coveredStatements": [],
+      "duration": 1705.8725120000308
+    },
+    {
+      "testName": "test_21.js",
+      "api": "crawler-url-parser.gettype",
+      "testFile": "test_21.js",
+      "promptIds": [
+        21
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Should identify sublevel relationship\n+ actual - expected\n\n+ 'uplevel'\n- 'sublevel'\n\n    at Context.<anonymous> (/UT/baseline/dataset/crawler-url-parser/test-BdwYuf/test_21.js:9:16)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Should identify sublevel relationship\n+ actual - expected\n\n+ 'uplevel'\n- 'sublevel'\n",
+        "generatedMessage": false,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "uplevel",
+        "expected": "sublevel",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1683.2147439999972
+    },
+    {
+      "testName": "test_22.js",
+      "api": "crawler-url-parser.gettype",
+      "testFile": "test_22.js",
+      "promptIds": [
+        22
+      ],
+      "status": "PASSED",
+      "err": {},
+      "coveredStatements": [
+        "crawler-url-parser.js@1:12-1:26",
+        "crawler-url-parser.js@2:12-2:26",
+        "crawler-url-parser.js@3:16-3:34",
+        "crawler-url-parser.js@5:33-13:1",
+        "crawler-url-parser.js@16:1-16:77",
+        "crawler-url-parser.js@20:11-30:2",
+        "crawler-url-parser.js@31:1-31:55",
+        "crawler-url-parser.js@32:1-32:69",
+        "crawler-url-parser.js@33:1-33:63",
+        "crawler-url-parser.js@35:1-35:59",
+        "crawler-url-parser.js@36:1-36:51",
+        "crawler-url-parser.js@38:1-45:2",
+        "crawler-url-parser.js@42:2-44:3",
+        "crawler-url-parser.js@43:3-43:74",
+        "crawler-url-parser.js@47:17-47:53",
+        "crawler-url-parser.js@48:1-48:23",
+        "crawler-url-parser.js@51:1-51:104",
+        "crawler-url-parser.js@54:1-61:2",
+        "crawler-url-parser.js@63:1-63:50",
+        "crawler-url-parser.js@64:1-64:23",
+        "crawler-url-parser.js@66:1-66:33",
+        "crawler-url-parser.js@67:1-67:35",
+        "crawler-url-parser.js@68:1-68:27",
+        "crawler-url-parser.js@69:1-69:31",
+        "crawler-url-parser.js@71:1-75:2",
+        "crawler-url-parser.js@72:19-72:38",
+        "crawler-url-parser.js@73:2-73:33",
+        "crawler-url-parser.js@74:2-74:39",
+        "crawler-url-parser.js@77:1-77:31",
+        "crawler-url-parser.js@78:1-78:80",
+        "crawler-url-parser.js@80:1-80:12",
+        "crawler-url-parser.js@138:1-138:58",
+        "crawler-url-parser.js@138:33-138:58",
+        "crawler-url-parser.js@139:1-139:58",
+        "crawler-url-parser.js@139:33-139:58",
+        "crawler-url-parser.js@141:29-141:77",
+        "crawler-url-parser.js@142:29-142:77",
+        "crawler-url-parser.js@144:20-144:52",
+        "crawler-url-parser.js@145:20-145:52",
+        "crawler-url-parser.js@146:1-146:97",
+        "crawler-url-parser.js@147:1-147:97",
+        "crawler-url-parser.js@149:21-151:3",
+        "crawler-url-parser.js@150:2-150:24",
+        "crawler-url-parser.js@152:21-154:3",
+        "crawler-url-parser.js@153:2-153:24",
+        "crawler-url-parser.js@156:1-174:2",
+        "crawler-url-parser.js@158:24-158:67",
+        "crawler-url-parser.js@160:2-168:3",
+        "crawler-url-parser.js@161:35-161:79",
+        "crawler-url-parser.js@162:35-162:79",
+        "crawler-url-parser.js@163:3-163:81",
+        "crawler-url-parser.js@163:63-163:81",
+        "crawler-url-parser.js@164:9-168:3",
+        "crawler-url-parser.js@165:3-165:62",
+        "crawler-url-parser.js@165:44-165:62",
+        "crawler-url-parser.js@166:9-168:3",
+        "crawler-url-parser.js@167:3-167:61",
+        "crawler-url-parser.js@167:44-167:61",
+        "crawler-url-parser.js@171:8-174:2",
+        "crawler-url-parser.js@176:1-176:19",
+        "crawler-url-parser.js@179:0-179:29",
+        "crawler-url-parser.js@180:0-180:33",
+        "crawler-url-parser.js@181:0-181:33",
+        "crawler-url-parser.js@185:0-209:1"
+      ]
+    }
+  ],
+  "coverage": {
+    "total": {
+      "lines": {
+        "total": 100,
+        "covered": 66,
+        "skipped": 0,
+        "pct": 66
+      },
+      "statements": {
+        "total": 111,
+        "covered": 73,
+        "skipped": 0,
+        "pct": 65.76
+      },
+      "functions": {
+        "total": 8,
+        "covered": 5,
+        "skipped": 0,
+        "pct": 62.5
+      },
+      "branches": {
+        "total": 80,
+        "covered": 42,
+        "skipped": 0,
+        "pct": 52.5
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": "Unknown"
+      }
+    },
+    "/UT/baseline/dataset/crawler-url-parser/crawler-url-parser.js": {
+      "lines": {
+        "total": 100,
+        "covered": 66,
+        "skipped": 0,
+        "pct": 66
+      },
+      "functions": {
+        "total": 8,
+        "covered": 5,
+        "skipped": 0,
+        "pct": 62.5
+      },
+      "statements": {
+        "total": 111,
+        "covered": 73,
+        "skipped": 0,
+        "pct": 65.76
+      },
+      "branches": {
+        "total": 80,
+        "covered": 42,
+        "skipped": 0,
+        "pct": 52.5
+      }
+    }
+  }
+}

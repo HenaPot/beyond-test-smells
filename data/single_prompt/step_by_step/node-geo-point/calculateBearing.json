@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "calculateBearing",
+  "tp_access_path": "geo-point.GeoPoint.calculateBearing",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.calculateBearing` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ncalculateBearing(point1, point2) {\n        const φ1 = deg2rad(point1.latitude), φ2 = deg2rad(point2.latitude);\n        const Δλ = deg2rad(point2.longitude - point1.longitude);\n        // see http://mathforum.org/library/drmath/view/55417.html\n        const y = sin(Δλ) * cos(φ2);\n        const x = cos(φ1) * sin(φ2) - sin(φ1) * cos(φ2) * cos(Δλ);\n        const θ = atan2(y, x);\n        return (rad2deg(θ) + 360) % 360;\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 276,
+    "completion_tokens": 1192,
+    "total_tokens": 1468,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 276
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:55:30+00:00",
+  "response": {
+    "id": "01a19206f4234e5a46bb101261dde484",
+    "object": "chat.completion",
+    "created": 1793451291,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `calculateBearing` function step by step before writing the tests:\n\n1. **Function Purpose**: Calculates the initial bearing (azimuth) from point1 to point2 in degrees, measured clockwise from north (0° to 360°).\n\n2. **Key Inputs to Test**:\n   - Points in different hemispheres (N/S, E/W)\n   - Points at same location\n   - Points on exact cardinal directions (N, S, E, W)\n   - Points crossing the antimeridian (180° longitude)\n   - Points at/near poles\n\n3. **Expected Behavior**:\n   - Should return 0° when moving directly north\n   - Should return 90° when moving directly east\n   - Should return 180° when moving directly south\n   - Should return 270° when moving directly west\n   - Should handle wrap-around (361° = 1°)\n   - Should return consistent results for antipodal points\n\n4. **Edge Cases**:\n   - Identical points (should return NaN or 0?)\n   - Points at poles (bearing from North Pole is undefined for most cases)\n   - Invalid inputs (non-point objects, missing coordinates)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\nconst GeoPoint = geo_point.GeoPoint;\n\ndescribe('GeoPoint.calculateBearing', function() {\n    it('should return 0 for bearing due north', function() {\n        const p1 = new GeoPoint(34.052235, -118.243683); // Los Angeles\n        const p2 = new GeoPoint(35.052235, -118.243683); // 1° north of LA\n        assert.strictEqual(p1.calculateBearing(p1, p2), 0);\n    });\n\n    it('should return 90 for bearing due east', function() {\n        const p1 = new GeoPoint(34.052235, -118.243683); // Los Angeles\n        const p2 = new GeoPoint(34.052235, -117.243683); // 1° east of LA\n        assert.strictEqual(p1.calculateBearing(p1, p2), 90);\n    });\n\n    it('should return 180 for bearing due south', function() {\n        const p1 = new GeoPoint(34.052235, -118.243683); // Los Angeles\n        const p2 = new GeoPoint(33.052235, -118.243683); // 1° south of LA\n        assert.strictEqual(p1.calculateBearing(p1, p2), 180);\n    });\n\n    it('should return 270 for bearing due west', function() {\n        const p1 = new GeoPoint(34.052235, -118.243683); // Los Angeles\n        const p2 = new GeoPoint(34.052235, -119.243683); // 1° west of LA\n        assert.strictEqual(p1.calculateBearing(p1, p2), 270);\n    });\n\n    it('should handle northeast bearing correctly', function() {\n        const p1 = new GeoPoint(0, 0);\n        const p2 = new GeoPoint(1, 1);\n        const bearing = p1.calculateBearing(p1, p2);\n        assert.ok(bearing > 0 && bearing < 90);\n    });\n\n    it('should return 360 when bearing wraps around', function() {\n        const p1 = new GeoPoint(0, 0);\n        const p2 = new GeoPoint(0.0001, 0); // Tiny north movement\n        assert.strictEqual(p1.calculateBearing(p1, p2), 0); // Same as 360\n    });\n\n    it('should handle crossing antimeridian', function() {\n        const p1 = new GeoPoint(0, 179);\n        const p2 = new GeoPoint(0, -179);\n        const bearing = p1.calculateBearing(p1, p2);\n        assert.ok(bearing > 270 && bearing < 360); // Should be eastward\n    });\n\n    it('should return 0 for identical points', function() {\n        const p1 = new GeoPoint(34.052235, -118.243683);\n        assert.strictEqual(p1.calculateBearing(p1, p1), 0);\n    });\n\n    it('should handle southern hemisphere points', function() {\n        const p1 = new GeoPoint(-34.052235, 151.209900); // Sydney\n        const p2 = new GeoPoint(-33.052235, 151.209900); // 1° south of Sydney\n        assert.strictEqual(p1.calculateBearing(p1, p2), 0); // Still north\n    });\n\n    it('should handle bearing from near North Pole', function() {\n        const p1 = new GeoPoint(89.9, 0);\n        const p2 = new GeoPoint(89.9, 1); // Moving east near pole\n        assert.strictEqual(p1.calculateBearing(p1, p2), 90);\n    });\n});\n```\n\nNote: For actual production use, you might want to add:\n1. Tests with more precision using approximate equality (assert.approximately)\n2. Tests for invalid inputs (though the original function doesn't show validation)\n3. More edge cases at exact poles\n4. Tests verifying the mathematical correctness against known bearing calculations\n\nThe tests above cover the main functionality and common edge cases while staying within the scope of the visible function implementation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 276,
+      "completion_tokens": 1192,
+      "total_tokens": 1468,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 276
+    },
+    "system_fingerprint": ""
+  }
+}

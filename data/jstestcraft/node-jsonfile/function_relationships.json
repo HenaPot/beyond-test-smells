@@ -1,0 +1,84 @@
+[
+  {
+    "type": "call-dependency",
+    "functions": [
+      {
+        "name": "readFile",
+        "filePath": "/UT/dataset/node-jsonfile/index.js",
+        "start": {
+          "line": 38,
+          "column": 17,
+          "index": 761
+        },
+        "end": {
+          "line": 38,
+          "column": 52,
+          "index": 796
+        }
+      },
+      {
+        "name": "readFileSync",
+        "filePath": "/UT/dataset/node-jsonfile/index.js",
+        "start": {
+          "line": 40,
+          "column": 0,
+          "index": 798
+        },
+        "end": {
+          "line": 61,
+          "column": 1,
+          "index": 1302
+        }
+      },
+      {
+        "name": "writeFileSync",
+        "filePath": "/UT/dataset/node-jsonfile/index.js",
+        "start": {
+          "line": 73,
+          "column": 0,
+          "index": 1556
+        },
+        "end": {
+          "line": 79,
+          "column": 1,
+          "index": 1793
+        }
+      },
+      {
+        "name": "stringify",
+        "filePath": "/UT/dataset/node-jsonfile/utils.js",
+        "start": {
+          "line": 1,
+          "column": 0,
+          "index": 0
+        },
+        "end": {
+          "line": 6,
+          "column": 1,
+          "index": 217
+        }
+      },
+      {
+        "name": "stripBom",
+        "filePath": "/UT/dataset/node-jsonfile/utils.js",
+        "start": {
+          "line": 8,
+          "column": 0,
+          "index": 219
+        },
+        "end": {
+          "line": 12,
+          "column": 1,
+          "index": 455
+        }
+      }
+    ],
+    "hasAsyncVariants": true,
+    "callGraph": [
+      "readFileSync",
+      "writeFileSync",
+      "stringify",
+      "stripBom"
+    ]
+  }
+]

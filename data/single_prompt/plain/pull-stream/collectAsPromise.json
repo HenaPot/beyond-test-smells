@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "collectAsPromise",
+  "tp_access_path": "pull-stream.collectAsPromise",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.collectAsPromise` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction collectAsPromise() {\n  return (source) => {\n    let resolve\n    let reject\n    const promise = new Promise((res, rej) => {\n      resolve = res\n      reject = rej\n    });\n\n    collect((err, ary) => {\n      if (err) reject(err)\n      else resolve(ary)\n    })(source)\n\n    return promise\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 162,
+    "completion_tokens": 607,
+    "total_tokens": 769,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 162
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:13:20+00:00",
+  "response": {
+    "id": "01a192178a7c4cff90c913dc56cc4a82",
+    "object": "chat.completion",
+    "created": 1793452379,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.collectAsPromise` function using Mocha and Node's built-in assert module:\n\n```js\nconst pull_stream = require('pull-stream');\nconst assert = require('assert');\nconst { describe, it } = require('mocha');\n\ndescribe('pull_stream.collectAsPromise', () => {\n  it('should resolve with an array when the stream completes successfully', async () => {\n    const source = pull_stream.values([1, 2, 3]);\n    const promise = pull_stream.collectAsPromise()(source);\n    \n    const result = await promise;\n    assert.deepStrictEqual(result, [1, 2, 3]);\n  });\n\n  it('should resolve with an empty array when the stream is empty', async () => {\n    const source = pull_stream.values([]);\n    const promise = pull_stream.collectAsPromise()(source);\n    \n    const result = await promise;\n    assert.deepStrictEqual(result, []);\n  });\n\n  it('should reject when the stream emits an error', async () => {\n    const error = new Error('Test error');\n    const source = (abort, cb) => {\n      cb(error);\n    };\n    const promise = pull_stream.collectAsPromise()(source);\n    \n    await assert.rejects(promise, error);\n  });\n\n  it('should work with async pull streams', async () => {\n    const source = pull_stream.asyncMap((data, cb) => {\n      process.nextTick(() => cb(null, data * 2));\n    }, pull_stream.values([1, 2, 3]));\n    \n    const result = await pull_stream.collectAsPromise()(source);\n    assert.deepStrictEqual(result, [2, 4, 6]);\n  });\n\n  it('should preserve the order of stream values', async () => {\n    const source = pull_stream.asyncMap((data, cb) => {\n      // Simulate async operations with different delays\n      const delay = data === 2 ? 20 : 10;\n      setTimeout(() => cb(null, data), delay);\n    }, pull_stream.values([1, 2, 3]));\n    \n    const result = await pull_stream.collectAsPromise()(source);\n    assert.deepStrictEqual(result, [1, 2, 3]);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality with a successful stream\n2. Edge case with an empty stream\n3. Error handling when the stream fails\n4. Async operations within the stream\n5. Order preservation of values\n\nThe tests use both synchronous and asynchronous pull streams to verify the behavior of `collectAsPromise` in different scenarios. The tests ensure that:\n- The promise resolves with the correct array of values\n- Empty streams are handled correctly\n- Errors are properly propagated\n- Async operations work as expected\n- The order of values is preserved regardless of timing"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 162,
+      "completion_tokens": 607,
+      "total_tokens": 769,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 162
+    },
+    "system_fingerprint": ""
+  }
+}

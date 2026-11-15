@@ -1,0 +1,2400 @@
+[
+  {
+    "accessPath": "fs-extra.appendFile",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.appendFileSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, data, options)",
+      "implementation": "function appendFileSync(path, data, options) {\n  options = getOptions(options, { encoding: 'utf8', mode: 0o666, flag: 'a' });\n\n  // Don't make changes directly on options object\n  options = copyObject(options);\n\n  // Force append behavior when using a supplied file descriptor\n  if (!options.flag || isFd(path))\n    options.flag = 'a';\n\n  fs.writeFileSync(path, data, options);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.access",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.accessSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, mode)",
+      "implementation": "function accessSync(path, mode) {\n  binding.access(getValidatedPath(path), mode);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.chown",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.chownSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(target, uid, gid)",
+      "implementation": "function (target, uid, gid) {\n      try {\n        return orig.call(fs, target, uid, gid)\n      } catch (er) {\n        if (!chownErOk(er)) throw er\n      }\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.chmod",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.chmodSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(target, mode)",
+      "implementation": "function (target, mode) {\n      try {\n        return orig.call(fs, target, mode)\n      } catch (er) {\n        if (!chownErOk(er)) throw er\n      }\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.close",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.closeSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fd)",
+      "implementation": "function closeSync (fd) {\n      // This function uses the graceful-fs shared queue\n      fs$closeSync.apply(fs, arguments)\n      resetQueue()\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.copyFile",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.copyFileSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(src, dest, mode)",
+      "implementation": "function copyFileSync(src, dest, mode) {\n  binding.copyFile(\n    getValidatedPath(src, 'src'),\n    getValidatedPath(dest, 'dest'),\n    mode,\n  );\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.cp",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.cpSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(src, dest, options)",
+      "implementation": "function cpSync(src, dest, options) {\n  options = validateCpOptions(options);\n  src = getValidatedPath(src, 'src');\n  dest = getValidatedPath(dest, 'dest');\n  lazyLoadCp();\n  cpSyncFn(src, dest, options);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.createReadStream",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "function createReadStream (path, options) {\n    return new fs.ReadStream(path, options)\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.createWriteStream",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "function createWriteStream (path, options) {\n    return new fs.WriteStream(path, options)\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.exists",
+    "descriptor": {
+      "type": "function",
+      "signature": "(filename, callback)",
+      "implementation": "function (filename, callback) {\n  if (typeof callback === 'function') {\n    return fs.exists(filename, callback)\n  }\n  return new Promise(resolve => {\n    return fs.exists(filename, resolve)\n  })\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.existsSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path)",
+      "implementation": "function existsSync(path) {\n  try {\n    path = getValidatedPath(path);\n  } catch (err) {\n    if (showExistsDeprecation && err?.code === 'ERR_INVALID_ARG_TYPE') {\n      process.emitWarning(\n        'Passing invalid argument types to fs.existsSync is deprecated', 'DeprecationWarning', 'DEP0187',\n      );\n      showExistsDeprecation = false;\n    }\n    return false;\n  }\n\n  return binding.existsSync(path);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.fchown",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.fchownSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(target, uid, gid)",
+      "implementation": "function (target, uid, gid) {\n      try {\n        return orig.call(fs, target, uid, gid)\n      } catch (er) {\n        if (!chownErOk(er)) throw er\n      }\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.fchmod",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.fchmodSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(target, mode)",
+      "implementation": "function (target, mode) {\n      try {\n        return orig.call(fs, target, mode)\n      } catch (er) {\n        if (!chownErOk(er)) throw er\n      }\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.fdatasync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.fdatasyncSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fd)",
+      "implementation": "function fdatasyncSync(fd) {\n  binding.fdatasync(fd);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.fstat",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.fstatSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(target, options)",
+      "implementation": "function (target, options) {\n      var stats = options ? orig.call(fs, target, options)\n        : orig.call(fs, target)\n      if (stats) {\n        if (stats.uid < 0) stats.uid += 0x100000000\n        if (stats.gid < 0) stats.gid += 0x100000000\n      }\n      return stats;\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.fsync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.fsyncSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fd)",
+      "implementation": "function fsyncSync(fd) {\n  binding.fsync(fd);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ftruncate",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ftruncateSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fd, len = 0)",
+      "implementation": "function ftruncateSync(fd, len = 0) {\n  validateInteger(len, 'len');\n  binding.ftruncate(fd, len < 0 ? 0 : len);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.futimes",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.futimesSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fd, atime, mtime)",
+      "implementation": "function futimesSync(fd, atime, mtime) {\n  binding.futimes(\n    fd,\n    toUnixTimestamp(atime, 'atime'),\n    toUnixTimestamp(mtime, 'mtime'),\n  );\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.glob",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.globSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(pattern, options)",
+      "implementation": "function globSync(pattern, options) {\n  const Glob = lazyGlob();\n  return new Glob(pattern, options).globSync();\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.lchown",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.lchownSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(target, uid, gid)",
+      "implementation": "function (target, uid, gid) {\n      try {\n        return orig.call(fs, target, uid, gid)\n      } catch (er) {\n        if (!chownErOk(er)) throw er\n      }\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.lchmod",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.lchmodSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function () {}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.link",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.linkSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(existingPath, newPath)",
+      "implementation": "function linkSync(existingPath, newPath) {\n  existingPath = getValidatedPath(existingPath, 'existingPath');\n  newPath = getValidatedPath(newPath, 'newPath');\n\n  binding.link(\n    existingPath,\n    newPath,\n  );\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.lstat",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.lstatSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(target, options)",
+      "implementation": "function (target, options) {\n      var stats = options ? orig.call(fs, target, options)\n        : orig.call(fs, target)\n      if (stats) {\n        if (stats.uid < 0) stats.uid += 0x100000000\n        if (stats.gid < 0) stats.gid += 0x100000000\n      }\n      return stats;\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.lutimes",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.lutimesSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, atime, mtime)",
+      "implementation": "function lutimesSync(path, atime, mtime) {\n  binding.lutimes(\n    getValidatedPath(path),\n    toUnixTimestamp(atime),\n    toUnixTimestamp(mtime),\n  );\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.mkdir",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.mkdirSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "function mkdirSync(path, options) {\n  let mode = 0o777;\n  let recursive = false;\n  if (typeof options === 'number' || typeof options === 'string') {\n    mode = parseFileMode(options, 'mode');\n  } else if (options) {\n    if (options.recursive !== undefined) {\n      recursive = options.recursive;\n      validateBoolean(recursive, 'options.recursive');\n    }\n    if (options.mode !== undefined) {\n      mode = parseFileMode(options.mode, 'options.mode');\n    }\n  }\n\n  const result = binding.mkdir(\n    getValidatedPath(path),\n    mode,\n    recursive,\n  );\n\n  if (recursive) {\n    return result;\n  }\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.mkdtemp",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.mkdtempSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(prefix, options)",
+      "implementation": "function mkdtempSync(prefix, options) {\n  options = getOptions(options);\n\n  prefix = getValidatedPath(prefix, 'prefix');\n  warnOnNonPortableTemplate(prefix);\n  return binding.mkdtemp(prefix, options.encoding);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.mkdtempDisposableSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(prefix, options)",
+      "implementation": "function mkdtempDisposableSync(prefix, options) {\n  options = getOptions(options);\n\n  prefix = getValidatedPath(prefix, 'prefix');\n  warnOnNonPortableTemplate(prefix);\n\n  const path = binding.mkdtemp(prefix, options.encoding);\n  // Stash the full path in case of process.chdir()\n  const fullPath = pathModule.resolve(process.cwd(), path);\n\n  const remove = () => {\n    binding.rmSync(fullPath, 0 /* maxRetries */, true /* recursive */, 100 /* retryDelay */);\n  };\n  return {\n    path,\n    remove,\n    [SymbolDispose]() {\n      remove();\n    },\n  };\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.open",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.openSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, flags, mode)",
+      "implementation": "function openSync(path, flags, mode) {\n  return binding.open(\n    getValidatedPath(path),\n    stringToFlags(flags),\n    parseFileMode(mode, 'mode', 0o666),\n  );\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.openAsBlob",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options = kEmptyObject)",
+      "implementation": "function openAsBlob(path, options = kEmptyObject) {\n  validateObject(options, 'options');\n  const type = options.type || '';\n  validateString(type, 'options.type');\n  // The underlying implementation here returns the Blob synchronously for now.\n  // To give ourselves flexibility to maybe return the Blob asynchronously,\n  // this API returns a Promise.\n  path = getValidatedPath(path);\n  return PromiseResolve(createBlobFromFilePath(path, { type }));\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.readdir",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.readdirSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "function readdirSync(path, options) {\n  options = getOptions(options);\n  path = getValidatedPath(path);\n  if (options.recursive != null) {\n    validateBoolean(options.recursive, 'options.recursive');\n  }\n\n  if (options.recursive) {\n    return readdirSyncRecursive(path, options);\n  }\n\n  const result = binding.readdir(\n    path,\n    options.encoding,\n    !!options.withFileTypes,\n  );\n\n  return result !== undefined && options.withFileTypes ? getDirents(path, result) : result;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.read",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fd, buffer, offset, length, position, callback)",
+      "implementation": "function (fd, buffer, offset, length, position, callback) {\n  if (typeof callback === 'function') {\n    return fs.read(fd, buffer, offset, length, position, callback)\n  }\n  return new Promise((resolve, reject) => {\n    fs.read(fd, buffer, offset, length, position, (err, bytesRead, buffer) => {\n      if (err) return reject(err)\n      resolve({ bytesRead, buffer })\n    })\n  })\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.readSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fd, buffer, offset, length, position)",
+      "implementation": "function (fd, buffer, offset, length, position) {\n    var eagCounter = 0\n    while (true) {\n      try {\n        return fs$readSync.call(fs, fd, buffer, offset, length, position)\n      } catch (er) {\n        if (er.code === 'EAGAIN' && eagCounter < 10) {\n          eagCounter ++\n          continue\n        }\n        throw er\n      }\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.readv",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fd, buffers, ...args)",
+      "implementation": "function (fd, buffers, ...args) {\n  if (typeof args[args.length - 1] === 'function') {\n    return fs.readv(fd, buffers, ...args)\n  }\n\n  return new Promise((resolve, reject) => {\n    fs.readv(fd, buffers, ...args, (err, bytesRead, buffers) => {\n      if (err) return reject(err)\n      resolve({ bytesRead, buffers })\n    })\n  })\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.readvSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fd, buffers, position)",
+      "implementation": "function readvSync(fd, buffers, position) {\n  fd = getValidatedFd(fd);\n  validateBufferArray(buffers);\n\n  if (typeof position !== 'number')\n    position = null;\n\n  return binding.readBuffers(fd, buffers, position);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.readFile",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.readFileSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "function readFileSync(path, options) {\n  options = getOptions(options, { flag: 'r' });\n\n  if (options.encoding === 'utf8' || options.encoding === 'utf-8') {\n    if (!isInt32(path)) {\n      path = getValidatedPath(path);\n    }\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\n  }\n\n  const isUserFd = isFd(path); // File descriptor ownership\n  const fd = isUserFd ? path : fs.openSync(path, options.flag, 0o666);\n\n  const stats = tryStatSync(fd, isUserFd);\n  const size = isFileType(stats, S_IFREG) ? stats[8] : 0;\n  let pos = 0;\n  let buffer; // Single buffer with file data\n  let buffers; // List for when size is unknown\n\n  if (size === 0) {\n    buffers = [];\n  } else {\n    buffer = tryCreateBuffer(size, fd, isUserFd);\n  }\n\n  let bytesRead;\n\n  if (size !== 0) {\n    do {\n      bytesRead = tryReadSync(fd, isUserFd, buffer, pos, size - pos);\n      pos += bytesRead;\n    } while (bytesRead !== 0 && pos < size);\n  } else {\n    do {\n      // The kernel lies about many files.\n      // Go ahead and try to read some bytes.\n      buffer = Buffer.allocUnsafe(8192);\n      bytesRead = tryReadSync(fd, isUserFd, buffer, 0, 8192);\n      if (bytesRead !== 0) {\n        ArrayPrototypePush(buffers, buffer.slice(0, bytesRead));\n      }\n      pos += bytesRead;\n    } while (bytesRead !== 0);\n  }\n\n  if (!isUserFd)\n    fs.closeSync(fd);\n\n  if (size === 0) {\n    // Data was collected into the buffers list.\n    buffer = Buffer.concat(buffers, pos);\n  } else if (pos < size) {\n    buffer = buffer.slice(0, pos);\n  }\n\n  if (options.encoding) buffer = buffer.toString(options.encoding);\n  return buffer;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.readlink",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.readlinkSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "function readlinkSync(path, options) {\n  options = getOptions(options);\n  return binding.readlink(getValidatedPath(path), options.encoding);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.realpath",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.realpath.native",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.realpathSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(p, options)",
+      "implementation": "function realpathSync(p, options) {\n  options = getOptions(options);\n  p = toPathIfFileURL(p);\n  if (typeof p !== 'string') {\n    p += '';\n  }\n  validatePath(p);\n  p = pathModule.resolve(p);\n\n  const cache = options[realpathCacheKey];\n  const maybeCachedResult = cache?.get(p);\n  if (maybeCachedResult) {\n    return maybeCachedResult;\n  }\n\n  const seenLinks = new SafeMap();\n  const knownHard = new SafeSet();\n  const original = p;\n\n  // Current character position in p\n  let pos;\n  // The partial path so far, including a trailing slash if any\n  let current;\n  // The partial path without a trailing slash (except when pointing at a root)\n  let base;\n  // The partial path scanned in the previous round, with slash\n  let previous;\n\n  // Skip over roots\n  current = base = splitRoot(p);\n  pos = current.length;\n\n  // On windows, check that the root exists. On unix there is no need.\n  if (isWindows) {\n    const out = binding.lstat(base, false, undefined, true /* throwIfNoEntry */);\n    if (out === undefined) {\n      return;\n    }\n    knownHard.add(base);\n  }\n\n  // Walk down the path, swapping out linked path parts for their real\n  // values\n  // NB: p.length changes.\n  while (pos < p.length) {\n    // find the next part\n    const result = nextPart(p, pos);\n    previous = current;\n    if (result === -1) {\n      const last = StringPrototypeSlice(p, pos);\n      current += last;\n      base = previous + last;\n      pos = p.length;\n    } else {\n      current += StringPrototypeSlice(p, pos, result + 1);\n      base = previous + StringPrototypeSlice(p, pos, result);\n      pos = result + 1;\n    }\n\n    // Continue if not a symlink, break if a pipe/socket\n    if (knownHard.has(base) || cache?.get(base) === base) {\n      if (isFileType(statValues, S_IFIFO) ||\n          isFileType(statValues, S_IFSOCK)) {\n        break;\n      }\n      continue;\n    }\n\n    let resolvedLink;\n    const maybeCachedResolved = cache?.get(base);\n    if (maybeCachedResolved) {\n      resolvedLink = maybeCachedResolved;\n    } else {\n      // Use stats array directly to avoid creating an fs.Stats instance just\n      // for our internal use.\n\n      const stats = binding.lstat(base, true, undefined, true /* throwIfNoEntry */);\n      if (stats === undefined) {\n        return;\n      }\n\n      if (!isFileType(stats, S_IFLNK)) {\n        knownHard.add(base);\n        cache?.set(base, base);\n        continue;\n      }\n\n      // Read the link if it wasn't read before\n      // dev/ino always return 0 on windows, so skip the check.\n      let linkTarget = null;\n      let id;\n      if (!isWindows) {\n        const dev = BigIntPrototypeToString(stats[0], 32);\n        const ino = BigIntPrototypeToString(stats[7], 32);\n        id = `${dev}:${ino}`;\n        if (seenLinks.has(id)) {\n          linkTarget = seenLinks.get(id);\n        }\n      }\n      if (linkTarget === null) {\n        binding.stat(base, false, undefined, true);\n        linkTarget = binding.readlink(base, undefined);\n      }\n      resolvedLink = pathModule.resolve(previous, linkTarget);\n\n      cache?.set(base, resolvedLink);\n      if (!isWindows) seenLinks.set(id, linkTarget);\n    }\n\n    // Resolve the link, then start over\n    p = pathModule.resolve(resolvedLink, StringPrototypeSlice(p, pos));\n\n    // Skip over roots\n    current = base = splitRoot(p);\n    pos = current.length;\n\n    // On windows, check that the root exists. On unix there is no need.\n    if (isWindows && !knownHard.has(base)) {\n      const out = binding.lstat(base, false, undefined, true /* throwIfNoEntry */);\n      if (out === undefined) {\n        return;\n      }\n      knownHard.add(base);\n    }\n  }\n\n  cache?.set(original, p);\n  return encodeRealpathResult(p, options);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.realpathSync.native",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "(path, options) => {\n  options = getOptions(options);\n  return binding.realpath(\n    getValidatedPath(path),\n    options.encoding,\n  );\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.rename",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.renameSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(oldPath, newPath)",
+      "implementation": "function renameSync(oldPath, newPath) {\n  binding.rename(\n    getValidatedPath(oldPath, 'oldPath'),\n    getValidatedPath(newPath, 'newPath'),\n  );\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.rm",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.rmSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "function rmSync(path, options) {\n  const opts = validateRmOptionsSync(path, options, false);\n  return binding.rmSync(getValidatedPath(path), opts.maxRetries, opts.recursive, opts.retryDelay);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.rmdir",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.rmdirSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "function rmdirSync(path, options) {\n  path = getValidatedPath(path);\n\n  if (options?.recursive) {\n    emitRecursiveRmdirWarning();\n    options = validateRmOptionsSync(path, { ...options, force: false }, true);\n    if (options !== false) {\n      return binding.rmSync(path, options.maxRetries, options.recursive, options.retryDelay);\n    }\n  } else {\n    validateRmdirOptions(options);\n  }\n\n  binding.rmdir(path);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.stat",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.statfs",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.statSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(target, options)",
+      "implementation": "function (target, options) {\n      var stats = options ? orig.call(fs, target, options)\n        : orig.call(fs, target)\n      if (stats) {\n        if (stats.uid < 0) stats.uid += 0x100000000\n        if (stats.gid < 0) stats.gid += 0x100000000\n      }\n      return stats;\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.statfsSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options = { bigint: false })",
+      "implementation": "function statfsSync(path, options = { bigint: false }) {\n  const stats = binding.statfs(getValidatedPath(path), options.bigint);\n  return getStatFsFromBinding(stats);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.symlink",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.symlinkSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(target, path, type)",
+      "implementation": "function symlinkSync(target, path, type) {\n  validateOneOf(type, 'type', ['dir', 'file', 'junction', null, undefined]);\n  if (isWindows && type == null) {\n    const absoluteTarget = pathModule.resolve(`${path}`, '..', `${target}`);\n    if (statSync(absoluteTarget, { throwIfNoEntry: false })?.isDirectory()) {\n      type = 'dir';\n    }\n  }\n\n  if (permission.isEnabled()) {\n    // The permission model's security guarantees fall apart in the presence of\n    // relative symbolic links. Thus, we have to prevent their creation.\n    if (BufferIsBuffer(target)) {\n      if (!isAbsolute(BufferToString(target))) {\n        throw new ERR_ACCESS_DENIED('relative symbolic link target');\n      }\n    } else if (typeof target !== 'string' || !isAbsolute(toPathIfFileURL(target))) {\n      throw new ERR_ACCESS_DENIED('relative symbolic link target');\n    }\n  }\n\n  target = getValidatedPath(target, 'target');\n  path = getValidatedPath(path);\n\n  binding.symlink(\n    preprocessSymlinkDestination(target, type, path),\n    path,\n    stringToSymlinkType(type),\n  );\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.truncate",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.truncateSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, len)",
+      "implementation": "function truncateSync(path, len) {\n  if (len === undefined) {\n    len = 0;\n  }\n  // Allow error to be thrown, but still close fd.\n  const fd = fs.openSync(path, 'r+');\n  try {\n    fs.ftruncateSync(fd, len);\n  } finally {\n    fs.closeSync(fd);\n  }\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.unwatchFile",
+    "descriptor": {
+      "type": "function",
+      "signature": "(filename, listener)",
+      "implementation": "function unwatchFile(filename, listener) {\n  filename = getValidatedPath(filename);\n  filename = pathModule.resolve(filename);\n  const stat = statWatchers.get(filename);\n\n  if (stat === undefined) return;\n  const watchers = require('internal/fs/watchers');\n  if (typeof listener === 'function') {\n    const beforeListenerCount = stat.listenerCount('change');\n    stat.removeListener('change', listener);\n    if (stat.listenerCount('change') < beforeListenerCount)\n      stat[watchers.kFSStatWatcherAddOrCleanRef]('clean');\n  } else {\n    stat.removeAllListeners('change');\n    stat[watchers.kFSStatWatcherAddOrCleanRef]('cleanAll');\n  }\n\n  if (stat.listenerCount('change') === 0) {\n    stat.stop();\n    statWatchers.delete(filename);\n  }\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.unlink",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.unlinkSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path)",
+      "implementation": "function unlinkSync(path) {\n  binding.unlink(getValidatedPath(path));\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.utimes",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.utimesSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, atime, mtime)",
+      "implementation": "function utimesSync(path, atime, mtime) {\n  binding.utimes(\n    getValidatedPath(path),\n    toUnixTimestamp(atime),\n    toUnixTimestamp(mtime),\n  );\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.watch",
+    "descriptor": {
+      "type": "function",
+      "signature": "(filename, options, listener)",
+      "implementation": "function watch(filename, options, listener) {\n  if (typeof options === 'function') {\n    listener = options;\n  }\n  options = getOptions(options);\n\n  // Don't make changes directly on options object\n  options = copyObject(options);\n\n  if (options.persistent === undefined) options.persistent = true;\n  if (options.recursive === undefined) options.recursive = false;\n\n  let watcher;\n  const watchers = require('internal/fs/watchers');\n  const path = getValidatedPath(filename);\n  // TODO(anonrig): Remove non-native watcher when/if libuv supports recursive.\n  // As of November 2022, libuv does not support recursive file watch on all platforms,\n  // e.g. Linux due to the limitations of inotify.\n  if (options.recursive && !isMacOS && !isWindows) {\n    const nonNativeWatcher = require('internal/fs/recursive_watch');\n    watcher = new nonNativeWatcher.FSWatcher(options);\n    watcher[watchers.kFSWatchStart](path);\n  } else {\n    watcher = new watchers.FSWatcher();\n    watcher[watchers.kFSWatchStart](path,\n                                    options.persistent,\n                                    options.recursive,\n                                    options.encoding);\n  }\n\n  if (listener) {\n    watcher.addListener('change', listener);\n  }\n  if (options.signal) {\n    if (options.signal.aborted) {\n      process.nextTick(() => watcher.close());\n    } else {\n      const listener = () => watcher.close();\n      kResistStopPropagation ??= require('internal/event_target').kResistStopPropagation;\n      options.signal.addEventListener('abort', listener, { __proto__: null, [kResistStopPropagation]: true });\n      watcher.once('close', () => {\n        options.signal.removeEventListener('abort', listener);\n      });\n    }\n  }\n\n  return watcher;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.watchFile",
+    "descriptor": {
+      "type": "function",
+      "signature": "(filename, options, listener)",
+      "implementation": "function watchFile(filename, options, listener) {\n  filename = getValidatedPath(filename);\n  filename = pathModule.resolve(filename);\n  let stat;\n\n  if (options === null || typeof options !== 'object') {\n    listener = options;\n    options = null;\n  }\n\n  options = {\n    // Poll interval in milliseconds. 5007 is what libev used to use. It's\n    // a little on the slow side but let's stick with it for now to keep\n    // behavioral changes to a minimum.\n    interval: 5007,\n    persistent: true,\n    ...options,\n  };\n\n  validateFunction(listener, 'listener');\n\n  stat = statWatchers.get(filename);\n  const watchers = require('internal/fs/watchers');\n  if (stat === undefined) {\n    stat = new watchers.StatWatcher(options.bigint);\n    stat[watchers.kFSStatWatcherStart](filename,\n                                       options.persistent, options.interval);\n    statWatchers.set(filename, stat);\n  } else {\n    stat[watchers.kFSStatWatcherAddOrCleanRef]('add');\n  }\n\n  stat.addListener('change', listener);\n  return stat;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.writeFile",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.writeFileSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, data, options)",
+      "implementation": "function writeFileSync(path, data, options) {\n  options = getOptions(options, {\n    encoding: 'utf8',\n    mode: 0o666,\n    flag: 'w',\n    flush: false,\n  });\n\n  const flush = options.flush ?? false;\n\n  validateBoolean(flush, 'options.flush');\n\n  const flag = options.flag || 'w';\n\n  // C++ fast path for string data and UTF8 encoding\n  if (typeof data === 'string' && (options.encoding === 'utf8' || options.encoding === 'utf-8')) {\n    if (!isInt32(path)) {\n      path = getValidatedPath(path);\n    }\n\n    return binding.writeFileUtf8(\n      path,\n      data,\n      stringToFlags(flag),\n      parseFileMode(options.mode, 'mode', 0o666),\n    );\n  }\n\n  if (!isArrayBufferView(data)) {\n    validateStringAfterArrayBufferView(data, 'data');\n    data = Buffer.from(data, options.encoding || 'utf8');\n  }\n\n  const isUserFd = isFd(path); // File descriptor ownership\n  const fd = isUserFd ? path : fs.openSync(path, flag, options.mode);\n\n  let offset = 0;\n  let length = data.byteLength;\n  try {\n    while (length > 0) {\n      const written = fs.writeSync(fd, data, offset, length);\n      offset += written;\n      length -= written;\n    }\n\n    if (flush) {\n      fs.fsyncSync(fd);\n    }\n  } finally {\n    if (!isUserFd) fs.closeSync(fd);\n  }\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.write",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fd, buffer, ...args)",
+      "implementation": "function (fd, buffer, ...args) {\n  if (typeof args[args.length - 1] === 'function') {\n    return fs.write(fd, buffer, ...args)\n  }\n\n  return new Promise((resolve, reject) => {\n    fs.write(fd, buffer, ...args, (err, bytesWritten, buffer) => {\n      if (err) return reject(err)\n      resolve({ bytesWritten, buffer })\n    })\n  })\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.writeSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fd, buffer, offsetOrOptions, length, position)",
+      "implementation": "function writeSync(fd, buffer, offsetOrOptions, length, position) {\n  fd = getValidatedFd(fd);\n  const ctx = {};\n  let result;\n\n  let offset = offsetOrOptions;\n  if (isArrayBufferView(buffer)) {\n    if (typeof offset === 'object') {\n      ({\n        offset = 0,\n        length = buffer.byteLength - offset,\n        position = null,\n      } = offsetOrOptions ?? kEmptyObject);\n    }\n    if (position === undefined)\n      position = null;\n    if (offset == null) {\n      offset = 0;\n    } else {\n      validateInteger(offset, 'offset', 0);\n    }\n    if (typeof length !== 'number')\n      length = buffer.byteLength - offset;\n    validateOffsetLengthWrite(offset, length, buffer.byteLength);\n    result = binding.writeBuffer(fd, buffer, offset, length, position,\n                                 undefined, ctx);\n  } else {\n    validateStringAfterArrayBufferView(buffer, 'buffer');\n    validateEncoding(buffer, length);\n\n    if (offset === undefined)\n      offset = null;\n    result = binding.writeString(fd, buffer, offset, length,\n                                 undefined, ctx);\n  }\n  handleErrorFromBinding(ctx);\n  return result;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.writev",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fd, buffers, ...args)",
+      "implementation": "function (fd, buffers, ...args) {\n  if (typeof args[args.length - 1] === 'function') {\n    return fs.writev(fd, buffers, ...args)\n  }\n\n  return new Promise((resolve, reject) => {\n    fs.writev(fd, buffers, ...args, (err, bytesWritten, buffers) => {\n      if (err) return reject(err)\n      resolve({ bytesWritten, buffers })\n    })\n  })\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.writevSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fd, buffers, position)",
+      "implementation": "function writevSync(fd, buffers, position) {\n  fd = getValidatedFd(fd);\n  validateBufferArray(buffers);\n\n  if (buffers.length === 0) {\n    return 0;\n  }\n\n  if (typeof position !== 'number')\n    position = null;\n\n  return binding.writeBuffers(fd, buffers, position);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dirent",
+    "descriptor": {
+      "type": "function",
+      "signature": "(name, type, path)",
+      "implementation": "class Dirent {\n  constructor(name, type, path) {\n    this.name = name;\n    this.parentPath = path;\n    this[kType] = type;\n  }\n\n  isDirectory() {\n    return this[kType] === UV_DIRENT_DIR;\n  }\n\n  isFile() {\n    return this[kType] === UV_DIRENT_FILE;\n  }\n\n  isBlockDevice() {\n    return this[kType] === UV_DIRENT_BLOCK;\n  }\n\n  isCharacterDevice() {\n    return this[kType] === UV_DIRENT_CHAR;\n  }\n\n  isSymbolicLink() {\n    return this[kType] === UV_DIRENT_LINK;\n  }\n\n  isFIFO() {\n    return this[kType] === UV_DIRENT_FIFO;\n  }\n\n  isSocket() {\n    return this[kType] === UV_DIRENT_SOCKET;\n  }\n}",
+      "isAsync": false,
+      "isConstructor": true
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dirent.prototype.isDirectory",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "isDirectory() {\n    return this[kType] === UV_DIRENT_DIR;\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dirent.prototype.isFile",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "isFile() {\n    return this[kType] === UV_DIRENT_FILE;\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dirent.prototype.isBlockDevice",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "isBlockDevice() {\n    return this[kType] === UV_DIRENT_BLOCK;\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dirent.prototype.isCharacterDevice",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "isCharacterDevice() {\n    return this[kType] === UV_DIRENT_CHAR;\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dirent.prototype.isSymbolicLink",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "isSymbolicLink() {\n    return this[kType] === UV_DIRENT_LINK;\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dirent.prototype.isFIFO",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "isFIFO() {\n    return this[kType] === UV_DIRENT_FIFO;\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dirent.prototype.isSocket",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "isSocket() {\n    return this[kType] === UV_DIRENT_SOCKET;\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Stats",
+    "descriptor": {
+      "type": "function",
+      "signature": "(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14)",
+      "implementation": "function deprecated(...args) {\n    // TODO(joyeecheung): use getOptionValue('--no-deprecation') instead.\n    if (!process.noDeprecation) {\n      emitDeprecationWarning();\n    }\n    if (new.target) {\n      return ReflectConstruct(fn, args, new.target);\n    }\n    return ReflectApply(fn, this, args);\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Stats.prototype.isDirectory",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n  return this._checkModeProperty(S_IFDIR);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Stats.prototype.isFile",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n  return this._checkModeProperty(S_IFREG);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Stats.prototype.isBlockDevice",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n  return this._checkModeProperty(S_IFBLK);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Stats.prototype.isCharacterDevice",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n  return this._checkModeProperty(S_IFCHR);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Stats.prototype.isSymbolicLink",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n  return this._checkModeProperty(S_IFLNK);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Stats.prototype.isFIFO",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n  return this._checkModeProperty(S_IFIFO);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Stats.prototype.isSocket",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n  return this._checkModeProperty(S_IFSOCK);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "function ReadStream (path, options) {\n    if (this instanceof ReadStream)\n      return fs$ReadStream.apply(this, arguments), this\n    else\n      return ReadStream.apply(Object.create(ReadStream.prototype), arguments)\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.open",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function ReadStream$open () {\n    var that = this\n    open(that.path, that.flags, that.mode, function (err, fd) {\n      if (err) {\n        if (that.autoClose)\n          that.destroy()\n\n        that.emit('error', err)\n      } else {\n        that.fd = fd\n        that.emit('open', fd)\n        that.read()\n      }\n    })\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.close",
+    "descriptor": {
+      "type": "function",
+      "signature": "(cb)",
+      "implementation": "function(cb) {\n  if (typeof cb === 'function') finished(this, cb);\n  this.destroy();\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.destroy",
+    "descriptor": {
+      "type": "function",
+      "signature": "(err, cb)",
+      "implementation": "function destroy(err, cb) {\n  const r = this._readableState;\n  const w = this._writableState;\n  // With duplex streams we use the writable side for state.\n  const s = w || r;\n\n  if (\n    (w && (w[kState] & kDestroyed) !== 0) ||\n    (r && (r[kState] & kDestroyed) !== 0)\n  ) {\n    if (typeof cb === 'function') {\n      cb();\n    }\n\n    return this;\n  }\n\n\n  // We set destroyed to true before firing error callbacks in order\n  // to make it re-entrance safe in case destroy() is called within callbacks\n  checkError(err, w, r);\n\n  if (w) {\n    w[kState] |= kDestroyed;\n  }\n  if (r) {\n    r[kState] |= kDestroyed;\n  }\n\n  // If still constructing then defer calling _destroy.\n  if ((s[kState] & kConstructed) === 0) {\n    this.once(kDestroy, function(er) {\n      _destroy(this, aggregateTwoErrors(er, err), cb);\n    });\n  } else {\n    _destroy(this, err, cb);\n  }\n\n  return this;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.push",
+    "descriptor": {
+      "type": "function",
+      "signature": "(chunk, encoding)",
+      "implementation": "function(chunk, encoding) {\n  debug('push', chunk);\n\n  const state = this._readableState;\n  return (state[kState] & kObjectMode) === 0 ?\n    readableAddChunkPushByteMode(this, state, chunk, encoding) :\n    readableAddChunkPushObjectMode(this, state, chunk, encoding);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.unshift",
+    "descriptor": {
+      "type": "function",
+      "signature": "(chunk, encoding)",
+      "implementation": "function(chunk, encoding) {\n  debug('unshift', chunk);\n  const state = this._readableState;\n  return (state[kState] & kObjectMode) === 0 ?\n    readableAddChunkUnshiftByteMode(this, state, chunk, encoding) :\n    readableAddChunkUnshiftObjectMode(this, state, chunk);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.isPaused",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n  const state = this._readableState;\n  return (state[kState] & kPaused) !== 0 || (state[kState] & (kHasFlowing | kFlowing)) === kHasFlowing;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.setEncoding",
+    "descriptor": {
+      "type": "function",
+      "signature": "(enc)",
+      "implementation": "function(enc) {\n  const state = this._readableState;\n\n  const decoder = new StringDecoder(enc);\n  state.decoder = decoder;\n  // If setEncoding(null), decoder.encoding equals utf8.\n  state.encoding = state.decoder.encoding;\n\n  // Iterate over current buffer to convert already stored Buffers:\n  let content = '';\n  for (const data of state.buffer.slice(state.bufferIndex)) {\n    content += decoder.write(data);\n  }\n  state.buffer.length = 0;\n  state.bufferIndex = 0;\n\n  if (content !== '')\n    state.buffer.push(content);\n  state.length = content.length;\n  return this;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.read",
+    "descriptor": {
+      "type": "function",
+      "signature": "(n)",
+      "implementation": "function(n) {\n  debug('read', n);\n  // Same as parseInt(undefined, 10), however V8 7.3 performance regressed\n  // in this scenario, so we are doing it manually.\n  if (n === undefined) {\n    n = NaN;\n  } else if (!NumberIsInteger(n)) {\n    n = NumberParseInt(n, 10);\n  }\n  const state = this._readableState;\n  const nOrig = n;\n\n  // If we're asking for more than the current hwm, then raise the hwm.\n  if (n > state.highWaterMark)\n    state.highWaterMark = computeNewHighWaterMark(n);\n\n  if (n !== 0)\n    state[kState] &= ~kEmittedReadable;\n\n  // If we're doing read(0) to trigger a readable event, but we\n  // already have a bunch of data in the buffer, then just trigger\n  // the 'readable' event and move on.\n  if (n === 0 &&\n      (state[kState] & kNeedReadable) !== 0 &&\n      ((state.highWaterMark !== 0 ?\n        state.length >= state.highWaterMark :\n        state.length > 0) ||\n       (state[kState] & kEnded) !== 0)) {\n    debug('read: emitReadable');\n    if (state.length === 0 && (state[kState] & kEnded) !== 0)\n      endReadable(this);\n    else\n      emitReadable(this);\n    return null;\n  }\n\n  n = howMuchToRead(n, state);\n\n  // If we've ended, and we're now clear, then finish it up.\n  if (n === 0 && (state[kState] & kEnded) !== 0) {\n    if (state.length === 0)\n      endReadable(this);\n    return null;\n  }\n\n  // All the actual chunk generation logic needs to be\n  // *below* the call to _read.  The reason is that in certain\n  // synthetic stream cases, such as passthrough streams, _read\n  // may be a completely synchronous operation which may change\n  // the state of the read buffer, providing enough data when\n  // before there was *not* enough.\n  //\n  // So, the steps are:\n  // 1. Figure out what the state of things will be after we do\n  // a read from the buffer.\n  //\n  // 2. If that resulting state will trigger a _read, then call _read.\n  // Note that this may be asynchronous, or synchronous.  Yes, it is\n  // deeply ugly to write APIs this way, but that still doesn't mean\n  // that the Readable class should behave improperly, as streams are\n  // designed to be sync/async agnostic.\n  // Take note if the _read call is sync or async (ie, if the read call\n  // has returned yet), so that we know whether or not it's safe to emit\n  // 'readable' etc.\n  //\n  // 3. Actually pull the requested chunks out of the buffer and return.\n\n  // if we need a readable event, then we need to do some reading.\n  let doRead = (state[kState] & kNeedReadable) !== 0;\n  debug('need readable', doRead);\n\n  // If we currently have less than the highWaterMark, then also read some.\n  if (state.length === 0 || state.length - n < state.highWaterMark) {\n    doRead = true;\n    debug('length less than watermark', doRead);\n  }\n\n  // However, if we've ended, then there's no point, if we're already\n  // reading, then it's unnecessary, if we're constructing we have to wait,\n  // and if we're destroyed or errored, then it's not allowed,\n  if ((state[kState] & (kReading | kEnded | kDestroyed | kErrored | kConstructed)) !== kConstructed) {\n    doRead = false;\n    debug('reading, ended or constructing', doRead);\n  } else if (doRead) {\n    debug('do read');\n    state[kState] |= kReading | kSync;\n    // If the length is currently zero, then we *need* a readable event.\n    if (state.length === 0)\n      state[kState] |= kNeedReadable;\n\n    // Call internal read method\n    try {\n      this._read(state.highWaterMark);\n    } catch (err) {\n      errorOrDestroy(this, err);\n    }\n    state[kState] &= ~kSync;\n\n    // If _read pushed data synchronously, then `reading` will be false,\n    // and we need to re-evaluate how much data we can return to the user.\n    if ((state[kState] & kReading) === 0)\n      n = howMuchToRead(nOrig, state);\n  }\n\n  let ret;\n  if (n > 0)\n    ret = fromList(n, state);\n  else\n    ret = null;\n\n  if (ret === null) {\n    state[kState] |= state.length <= state.highWaterMark ? kNeedReadable : 0;\n    n = 0;\n  } else {\n    state.length -= n;\n    if ((state[kState] & kMultiAwaitDrain) !== 0) {\n      state.awaitDrainWriters.clear();\n    } else {\n      state.awaitDrainWriters = null;\n    }\n  }\n\n  if (state.length === 0) {\n    // If we have nothing in the buffer, then we want to know\n    // as soon as we *do* get something into the buffer.\n    if ((state[kState] & kEnded) === 0)\n      state[kState] |= kNeedReadable;\n\n    // If we tried to read() past the EOF, then emit end on the next tick.\n    if (nOrig !== n && (state[kState] & kEnded) !== 0)\n      endReadable(this);\n  }\n\n  if (ret !== null && (state[kState] & (kErrorEmitted | kCloseEmitted)) === 0) {\n    state[kState] |= kDataEmitted;\n    this.emit('data', ret);\n  }\n\n  return ret;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.pipe",
+    "descriptor": {
+      "type": "function",
+      "signature": "(dest, pipeOpts)",
+      "implementation": "function(dest, pipeOpts) {\n  const src = this;\n  const state = this._readableState;\n\n  if (state.pipes.length === 1) {\n    if ((state[kState] & kMultiAwaitDrain) === 0) {\n      state[kState] |= kMultiAwaitDrain;\n      state.awaitDrainWriters = new SafeSet(\n        state.awaitDrainWriters ? [state.awaitDrainWriters] : [],\n      );\n    }\n  }\n\n  state.pipes.push(dest);\n  debug('pipe count=%d opts=%j', state.pipes.length, pipeOpts);\n\n  const doEnd = (!pipeOpts || pipeOpts.end !== false) &&\n              dest !== process.stdout &&\n              dest !== process.stderr;\n\n  const endFn = doEnd ? onend : unpipe;\n  if ((state[kState] & kEndEmitted) !== 0)\n    process.nextTick(endFn);\n  else\n    src.once('end', endFn);\n\n  dest.on('unpipe', onunpipe);\n  function onunpipe(readable, unpipeInfo) {\n    debug('onunpipe');\n    if (readable === src) {\n      if (unpipeInfo && unpipeInfo.hasUnpiped === false) {\n        unpipeInfo.hasUnpiped = true;\n        cleanup();\n      }\n    }\n  }\n\n  function onend() {\n    debug('onend');\n    dest.end();\n  }\n\n  let ondrain;\n\n  let cleanedUp = false;\n  function cleanup() {\n    debug('cleanup');\n    // Cleanup event handlers once the pipe is broken.\n    dest.removeListener('close', onclose);\n    dest.removeListener('finish', onfinish);\n    if (ondrain) {\n      dest.removeListener('drain', ondrain);\n    }\n    dest.removeListener('error', onerror);\n    dest.removeListener('unpipe', onunpipe);\n    src.removeListener('end', onend);\n    src.removeListener('end', unpipe);\n    src.removeListener('data', ondata);\n\n    cleanedUp = true;\n\n    // If the reader is waiting for a drain event from this\n    // specific writer, then it would cause it to never start\n    // flowing again.\n    // So, if this is awaiting a drain, then we just call it now.\n    // If we don't know, then assume that we are waiting for one.\n    if (ondrain && state.awaitDrainWriters &&\n        (!dest._writableState || dest._writableState.needDrain))\n      ondrain();\n  }\n\n  function pause() {\n    // If the user unpiped during `dest.write()`, it is possible\n    // to get stuck in a permanently paused state if that write\n    // also returned false.\n    // => Check whether `dest` is still a piping destination.\n    if (!cleanedUp) {\n      if (state.pipes.length === 1 && state.pipes[0] === dest) {\n        debug('false write response, pause', 0);\n        state.awaitDrainWriters = dest;\n        state[kState] &= ~kMultiAwaitDrain;\n      } else if (state.pipes.length > 1 && state.pipes.includes(dest)) {\n        debug('false write response, pause', state.awaitDrainWriters.size);\n        state.awaitDrainWriters.add(dest);\n      }\n      src.pause();\n    }\n    if (!ondrain) {\n      // When the dest drains, it reduces the awaitDrain counter\n      // on the source.  This would be more elegant with a .once()\n      // handler in flow(), but adding and removing repeatedly is\n      // too slow.\n      ondrain = pipeOnDrain(src, dest);\n      dest.on('drain', ondrain);\n    }\n  }\n\n  src.on('data', ondata);\n  function ondata(chunk) {\n    debug('ondata');\n    try {\n      const ret = dest.write(chunk);\n      debug('dest.write', ret);\n\n      if (ret === false) {\n        pause();\n      }\n    } catch (error) {\n      dest.destroy(error);\n    }\n  }\n\n  // If the dest has an error, then stop piping into it.\n  // However, don't suppress the throwing behavior for this.\n  function onerror(er) {\n    debug('onerror', er);\n    unpipe();\n    dest.removeListener('error', onerror);\n    if (dest.listenerCount('error') === 0) {\n      const s = dest._writableState || dest._readableState;\n      if (s && !s.errorEmitted) {\n        // User incorrectly emitted 'error' directly on the stream.\n        errorOrDestroy(dest, er);\n      } else {\n        dest.emit('error', er);\n      }\n    }\n  }\n\n  // Make sure our error handler is attached before userland ones.\n  prependListener(dest, 'error', onerror);\n\n  // Both close and finish should trigger unpipe, but only once.\n  function onclose() {\n    dest.removeListener('finish', onfinish);\n    unpipe();\n  }\n  dest.once('close', onclose);\n  function onfinish() {\n    debug('onfinish');\n    dest.removeListener('close', onclose);\n    unpipe();\n  }\n  dest.once('finish', onfinish);\n\n  function unpipe() {\n    debug('unpipe');\n    src.unpipe(dest);\n  }\n\n  // Tell the dest that it's being piped to.\n  dest.emit('pipe', src);\n\n  // Start the flow if it hasn't been started already.\n\n  if (dest.writableNeedDrain === true) {\n    pause();\n  } else if ((state[kState] & kFlowing) === 0) {\n    debug('pipe resume');\n    src.resume();\n  }\n\n  return dest;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.unpipe",
+    "descriptor": {
+      "type": "function",
+      "signature": "(dest)",
+      "implementation": "function(dest) {\n  const state = this._readableState;\n  const unpipeInfo = { hasUnpiped: false };\n\n  // If we're not piping anywhere, then do nothing.\n  if (state.pipes.length === 0)\n    return this;\n\n  if (!dest) {\n    // remove all.\n    const dests = state.pipes;\n    state.pipes = [];\n    this.pause();\n\n    for (let i = 0; i < dests.length; i++)\n      dests[i].emit('unpipe', this, { hasUnpiped: false });\n    return this;\n  }\n\n  // Try to find the right one.\n  const index = ArrayPrototypeIndexOf(state.pipes, dest);\n  if (index === -1)\n    return this;\n\n  state.pipes.splice(index, 1);\n  if (state.pipes.length === 0)\n    this.pause();\n\n  dest.emit('unpipe', this, unpipeInfo);\n\n  return this;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.on",
+    "descriptor": {
+      "type": "function",
+      "signature": "(ev, fn)",
+      "implementation": "function(ev, fn) {\n  const res = Stream.prototype.on.call(this, ev, fn);\n  const state = this._readableState;\n\n  if (ev === 'data') {\n    state[kState] |= kDataListening;\n\n    // Update readableListening so that resume() may be a no-op\n    // a few lines down. This is needed to support once('readable').\n    state[kState] |= this.listenerCount('readable') > 0 ? kReadableListening : 0;\n\n    // Try start flowing on next tick if stream isn't explicitly paused.\n    if ((state[kState] & (kHasFlowing | kFlowing)) !== kHasFlowing) {\n      this.resume();\n    }\n  } else if (ev === 'readable') {\n    if ((state[kState] & (kEndEmitted | kReadableListening)) === 0) {\n      state[kState] |= kReadableListening | kNeedReadable | kHasFlowing;\n      state[kState] &= ~(kFlowing | kEmittedReadable);\n      debug('on readable');\n      if (state.length) {\n        emitReadable(this);\n      } else if ((state[kState] & kReading) === 0) {\n        process.nextTick(nReadingNextTick, this);\n      }\n    }\n  }\n\n  return res;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.removeListener",
+    "descriptor": {
+      "type": "function",
+      "signature": "(ev, fn)",
+      "implementation": "function(ev, fn) {\n  const state = this._readableState;\n\n  const res = Stream.prototype.removeListener.call(this,\n                                                   ev, fn);\n\n  if (ev === 'readable') {\n    // We need to check if there is someone still listening to\n    // readable and reset the state. However this needs to happen\n    // after readable has been emitted but before I/O (nextTick) to\n    // support once('readable', fn) cycles. This means that calling\n    // resume within the same tick will have no\n    // effect.\n    process.nextTick(updateReadableListening, this);\n  } else if (ev === 'data' && this.listenerCount('data') === 0) {\n    state[kState] &= ~kDataListening;\n  }\n\n  return res;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.removeAllListeners",
+    "descriptor": {
+      "type": "function",
+      "signature": "(ev)",
+      "implementation": "function(ev) {\n  const res = Stream.prototype.removeAllListeners.apply(this,\n                                                        arguments);\n\n  if (ev === 'readable' || ev === undefined) {\n    // We need to check if there is someone still listening to\n    // readable and reset the state. However this needs to happen\n    // after readable has been emitted but before I/O (nextTick) to\n    // support once('readable', fn) cycles. This means that calling\n    // resume within the same tick will have no\n    // effect.\n    process.nextTick(updateReadableListening, this);\n  }\n\n  return res;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.resume",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n  const state = this._readableState;\n  if ((state[kState] & kFlowing) === 0) {\n    debug('resume');\n    // We flow only if there is no one listening\n    // for readable, but we still have to call\n    // resume().\n    state[kState] |= kHasFlowing;\n    if ((state[kState] & kReadableListening) === 0) {\n      state[kState] |= kFlowing;\n    } else {\n      state[kState] &= ~kFlowing;\n    }\n    resume(this, state);\n  }\n  state[kState] |= kHasPaused;\n  state[kState] &= ~kPaused;\n  return this;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.pause",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n  const state = this._readableState;\n  debug('call pause');\n  if ((state[kState] & (kHasFlowing | kFlowing)) !== kHasFlowing) {\n    debug('pause');\n    state[kState] |= kHasFlowing;\n    state[kState] &= ~kFlowing;\n    this.emit('pause');\n  }\n  state[kState] |= kHasPaused | kPaused;\n  return this;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.wrap",
+    "descriptor": {
+      "type": "function",
+      "signature": "(stream)",
+      "implementation": "function(stream) {\n  let paused = false;\n\n  // TODO (ronag): Should this.destroy(err) emit\n  // 'error' on the wrapped stream? Would require\n  // a static factory method, e.g. Readable.wrap(stream).\n\n  stream.on('data', (chunk) => {\n    if (!this.push(chunk) && stream.pause) {\n      paused = true;\n      stream.pause();\n    }\n  });\n\n  stream.on('end', () => {\n    this.push(null);\n  });\n\n  stream.on('error', (err) => {\n    errorOrDestroy(this, err);\n  });\n\n  stream.on('close', () => {\n    this.destroy();\n  });\n\n  stream.on('destroy', () => {\n    this.destroy();\n  });\n\n  this._read = () => {\n    if (paused && stream.resume) {\n      paused = false;\n      stream.resume();\n    }\n  };\n\n  // Proxy all the other methods. Important when wrapping filters and duplexes.\n  const streamKeys = ObjectKeys(stream);\n  for (let j = 1; j < streamKeys.length; j++) {\n    const i = streamKeys[j];\n    if (this[i] === undefined && typeof stream[i] === 'function') {\n      this[i] = stream[i].bind(stream);\n    }\n  }\n\n  return this;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.iterator",
+    "descriptor": {
+      "type": "function",
+      "signature": "(options)",
+      "implementation": "function(options) {\n  if (options !== undefined) {\n    validateObject(options, 'options');\n  }\n  return streamToAsyncIterator(this, options);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.eventNames",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function eventNames() {\n  const names = [];\n  for (const key of ReflectOwnKeys(this._events)) {\n    if (typeof this._events[key] === 'function' || (ArrayIsArray(this._events[key]) && this._events[key].length > 0)) {\n      names.push(key);\n    }\n  }\n  return names;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.setMaxListeners",
+    "descriptor": {
+      "type": "function",
+      "signature": "(n)",
+      "implementation": "function setMaxListeners(n) {\n  validateNumber(n, 'setMaxListeners', 0);\n  this._maxListeners = n;\n  return this;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.getMaxListeners",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function getMaxListeners() {\n  return _getMaxListeners(this);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.emit",
+    "descriptor": {
+      "type": "function",
+      "signature": "(type, ...args)",
+      "implementation": "function emit(type, ...args) {\n  let doError = (type === 'error');\n\n  const events = this._events;\n  if (events !== undefined) {\n    if (doError && events[kErrorMonitor] !== undefined)\n      this.emit(kErrorMonitor, ...args);\n    doError &&= events.error === undefined;\n  } else if (!doError)\n    return false;\n\n  // If there is no 'error' event listener then throw.\n  if (doError) {\n    let er;\n    if (args.length > 0)\n      er = args[0];\n    if (er instanceof Error) {\n      try {\n        const capture = {};\n        ErrorCaptureStackTrace(capture, EventEmitter.prototype.emit);\n        ObjectDefineProperty(er, kEnhanceStackBeforeInspector, {\n          __proto__: null,\n          value: FunctionPrototypeBind(enhanceStackTrace, this, er, capture),\n          configurable: true,\n        });\n      } catch {\n        // Continue regardless of error.\n      }\n\n      // Note: The comments on the `throw` lines are intentional, they show\n      // up in Node's output if this results in an unhandled exception.\n      throw er; // Unhandled 'error' event\n    }\n\n    let stringifiedEr;\n    try {\n      stringifiedEr = inspect(er);\n    } catch {\n      stringifiedEr = er;\n    }\n\n    // At least give some kind of context to the user\n    const err = new ERR_UNHANDLED_ERROR(stringifiedEr);\n    err.context = er;\n    throw err; // Unhandled 'error' event\n  }\n\n  const handler = events[type];\n\n  if (handler === undefined)\n    return false;\n\n  if (typeof handler === 'function') {\n    const result = handler.apply(this, args);\n\n    // We check if result is undefined first because that\n    // is the most common case so we do not pay any perf\n    // penalty\n    if (result !== undefined && result !== null) {\n      addCatch(this, result, type, args);\n    }\n  } else {\n    const len = handler.length;\n    const listeners = arrayClone(handler);\n    for (let i = 0; i < len; ++i) {\n      const result = listeners[i].apply(this, args);\n\n      // We check if result is undefined first because that\n      // is the most common case so we do not pay any perf\n      // penalty.\n      // This code is duplicated because extracting it away\n      // would make it non-inlineable.\n      if (result !== undefined && result !== null) {\n        addCatch(this, result, type, args);\n      }\n    }\n  }\n\n  return true;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.prependListener",
+    "descriptor": {
+      "type": "function",
+      "signature": "(type, listener)",
+      "implementation": "function prependListener(type, listener) {\n      return _addListener(this, type, listener, true);\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.once",
+    "descriptor": {
+      "type": "function",
+      "signature": "(type, listener)",
+      "implementation": "function once(type, listener) {\n  checkListener(listener);\n\n  this.on(type, _onceWrap(this, type, listener));\n  return this;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.prependOnceListener",
+    "descriptor": {
+      "type": "function",
+      "signature": "(type, listener)",
+      "implementation": "function prependOnceListener(type, listener) {\n      checkListener(listener);\n\n      this.prependListener(type, _onceWrap(this, type, listener));\n      return this;\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.listeners",
+    "descriptor": {
+      "type": "function",
+      "signature": "(type)",
+      "implementation": "function listeners(type) {\n  return _listeners(this, type, true);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.rawListeners",
+    "descriptor": {
+      "type": "function",
+      "signature": "(type)",
+      "implementation": "function rawListeners(type) {\n  return _listeners(this, type, false);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.ReadStream.prototype.listenerCount",
+    "descriptor": {
+      "type": "function",
+      "signature": "(type, listener)",
+      "implementation": "function listenerCount(type, listener) {\n  const events = this._events;\n\n  if (events !== undefined) {\n    const evlistener = events[type];\n\n    if (typeof evlistener === 'function') {\n      if (listener != null) {\n        return listener === evlistener || listener === evlistener.listener ? 1 : 0;\n      }\n\n      return 1;\n    } else if (evlistener !== undefined) {\n      if (listener != null) {\n        let matching = 0;\n\n        for (let i = 0, l = evlistener.length; i < l; i++) {\n          if (evlistener[i] === listener || evlistener[i].listener === listener) {\n            matching++;\n          }\n        }\n\n        return matching;\n      }\n\n      return evlistener.length;\n    }\n  }\n\n  return 0;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.WriteStream",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "function WriteStream (path, options) {\n    if (this instanceof WriteStream)\n      return fs$WriteStream.apply(this, arguments), this\n    else\n      return WriteStream.apply(Object.create(WriteStream.prototype), arguments)\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.WriteStream.prototype.open",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function WriteStream$open () {\n    var that = this\n    open(that.path, that.flags, that.mode, function (err, fd) {\n      if (err) {\n        that.destroy()\n        that.emit('error', err)\n      } else {\n        that.fd = fd\n        that.emit('open', fd)\n      }\n    })\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.WriteStream.prototype.close",
+    "descriptor": {
+      "type": "function",
+      "signature": "(cb)",
+      "implementation": "function(cb) {\n  if (cb) {\n    if (this.closed) {\n      process.nextTick(cb);\n      return;\n    }\n    this.on('close', cb);\n  }\n\n  // If we are not autoClosing, we should call\n  // destroy on 'finish'.\n  if (!this.autoClose) {\n    this.on('finish', this.destroy);\n  }\n\n  // We use end() instead of destroy() because of\n  // https://github.com/nodejs/node/issues/2006\n  this.end();\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.WriteStream.prototype.destroySoon",
+    "descriptor": {
+      "type": "function",
+      "signature": "(chunk, encoding, cb)",
+      "implementation": "function(chunk, encoding, cb) {\n  const state = this._writableState;\n\n  if (typeof chunk === 'function') {\n    cb = chunk;\n    chunk = null;\n    encoding = null;\n  } else if (typeof encoding === 'function') {\n    cb = encoding;\n    encoding = null;\n  }\n\n  let err;\n\n  if (chunk != null) {\n    const ret = _write(this, chunk, encoding);\n    if (ret instanceof Error) {\n      err = ret;\n    }\n  }\n\n  // .end() fully uncorks.\n  if ((state[kState] & kCorked) !== 0) {\n    state.corked = 1;\n    this.uncork();\n  }\n\n  if (err) {\n    // Do nothing...\n  } else if ((state[kState] & (kEnding | kErrored)) === 0) {\n    // This is forgiving in terms of unnecessary calls to end() and can hide\n    // logic errors. However, usually such errors are harmless and causing a\n    // hard error can be disproportionately destructive. It is not always\n    // trivial for the user to determine whether end() needs to be called\n    // or not.\n\n    state[kState] |= kEnding;\n    finishMaybe(this, state, true);\n    state[kState] |= kEnded;\n  } else if ((state[kState] & kFinished) !== 0) {\n    err = new ERR_STREAM_ALREADY_FINISHED('end');\n  } else if ((state[kState] & kDestroyed) !== 0) {\n    err = new ERR_STREAM_DESTROYED('end');\n  }\n\n  if (typeof cb === 'function') {\n    if (err) {\n      process.nextTick(cb, err);\n    } else if ((state[kState] & kErrored) !== 0) {\n      process.nextTick(cb, state[kErroredValue]);\n    } else if ((state[kState] & kFinished) !== 0) {\n      process.nextTick(cb, null);\n    } else {\n      state[kState] |= kOnFinished;\n      state[kOnFinishedValue] ??= [];\n      state[kOnFinishedValue].push(cb);\n    }\n  }\n\n  return this;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.WriteStream.prototype.pipe",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n  errorOrDestroy(this, new ERR_STREAM_CANNOT_PIPE());\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.WriteStream.prototype.write",
+    "descriptor": {
+      "type": "function",
+      "signature": "(chunk, encoding, cb)",
+      "implementation": "function(chunk, encoding, cb) {\n  if (encoding != null && typeof encoding === 'function') {\n    cb = encoding;\n    encoding = null;\n  }\n\n  return _write(this, chunk, encoding, cb) === true;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.WriteStream.prototype.cork",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n  const state = this._writableState;\n\n  state[kState] |= kCorked;\n  state.corked++;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.WriteStream.prototype.uncork",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "function() {\n  const state = this._writableState;\n\n  if (state.corked) {\n    state.corked--;\n\n    if (!state.corked) {\n      state[kState] &= ~kCorked;\n    }\n\n    if ((state[kState] & kWriting) === 0)\n      clearBuffer(this, state);\n  }\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.WriteStream.prototype.setDefaultEncoding",
+    "descriptor": {
+      "type": "function",
+      "signature": "(encoding)",
+      "implementation": "function setDefaultEncoding(encoding) {\n  // node::ParseEncoding() requires lower case.\n  if (typeof encoding === 'string')\n    encoding = StringPrototypeToLowerCase(encoding);\n  if (!Buffer.isEncoding(encoding))\n    throw new ERR_UNKNOWN_ENCODING(encoding);\n  this._writableState.defaultEncoding = encoding;\n  return this;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.WriteStream.prototype.destroy",
+    "descriptor": {
+      "type": "function",
+      "signature": "(err, cb)",
+      "implementation": "function(err, cb) {\n  const state = this._writableState;\n\n  // Invoke pending callbacks.\n  if ((state[kState] & (kBuffered | kOnFinished)) !== 0 && (state[kState] & kDestroyed) === 0) {\n    process.nextTick(errorBuffer, state);\n  }\n\n  destroy.call(this, err, cb);\n  return this;\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.WriteStream.prototype.addListener",
+    "descriptor": {
+      "type": "function",
+      "signature": "(type, listener)",
+      "implementation": "function addListener(type, listener) {\n  return _addListener(this, type, listener, false);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.WriteStream.prototype.removeListener",
+    "descriptor": {
+      "type": "function",
+      "signature": "(type, listener)",
+      "implementation": "function removeListener(type, listener) {\n      checkListener(listener);\n\n      const events = this._events;\n      if (events === undefined)\n        return this;\n\n      const list = events[type];\n      if (list === undefined)\n        return this;\n\n      if (list === listener || list.listener === listener) {\n        this._eventsCount -= 1;\n\n        if (this[kShapeMode]) {\n          events[type] = undefined;\n        } else if (this._eventsCount === 0) {\n          this._events = { __proto__: null };\n        } else {\n          delete events[type];\n          if (events.removeListener)\n            this.emit('removeListener', type, list.listener || listener);\n        }\n      } else if (typeof list !== 'function') {\n        let position = -1;\n\n        for (let i = list.length - 1; i >= 0; i--) {\n          if (list[i] === listener || list[i].listener === listener) {\n            position = i;\n            break;\n          }\n        }\n\n        if (position < 0)\n          return this;\n\n        if (position === 0)\n          list.shift();\n        else {\n          spliceOne(list, position);\n        }\n\n        if (list.length === 1)\n          events[type] = list[0];\n\n        if (events.removeListener !== undefined)\n          this.emit('removeListener', type, listener);\n      }\n\n      return this;\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.WriteStream.prototype.removeAllListeners",
+    "descriptor": {
+      "type": "function",
+      "signature": "(type)",
+      "implementation": "function removeAllListeners(type) {\n      const events = this._events;\n      if (events === undefined)\n        return this;\n\n      // Not listening for removeListener, no need to emit\n      if (events.removeListener === undefined) {\n        if (arguments.length === 0) {\n          this._events = { __proto__: null };\n          this._eventsCount = 0;\n        } else if (events[type] !== undefined) {\n          if (--this._eventsCount === 0)\n            this._events = { __proto__: null };\n          else\n            delete events[type];\n        }\n        this[kShapeMode] = false;\n        return this;\n      }\n\n      // Emit removeListener for all listeners on all events\n      if (arguments.length === 0) {\n        for (const key of ReflectOwnKeys(events)) {\n          if (key === 'removeListener') continue;\n          this.removeAllListeners(key);\n        }\n        this.removeAllListeners('removeListener');\n        this._events = { __proto__: null };\n        this._eventsCount = 0;\n        this[kShapeMode] = false;\n        return this;\n      }\n\n      const listeners = events[type];\n\n      if (typeof listeners === 'function') {\n        this.removeListener(type, listeners);\n      } else if (listeners !== undefined) {\n        // LIFO order\n        for (let i = listeners.length - 1; i >= 0; i--) {\n          this.removeListener(type, listeners[i]);\n        }\n      }\n\n      return this;\n    }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dir",
+    "descriptor": {
+      "type": "function",
+      "signature": "(handle, path, options)",
+      "implementation": "class Dir {\n  #handle;\n  #path;\n  #bufferedEntries = [];\n  #closed = false;\n  #options;\n  #readPromisified;\n  #closePromisified;\n  #operationQueue = null;\n  #handlerQueue = [];\n\n  constructor(handle, path, options) {\n    if (handle == null) throw new ERR_MISSING_ARGS('handle');\n    this.#handle = handle;\n    this.#path = path;\n    this.#options = {\n      bufferSize: 32,\n      ...getOptions(options, {\n        encoding: 'utf8',\n      }),\n    };\n\n    try {\n      validateUint32(this.#options.bufferSize, 'options.bufferSize', true);\n    } catch (validationError) {\n      // Userland won't be able to close handle if we throw, so we close it first\n      this.#handle.close();\n      throw validationError;\n    }\n\n    this.#readPromisified = FunctionPrototypeBind(\n      promisify(this.#readImpl), this, false);\n    this.#closePromisified = FunctionPrototypeBind(\n      promisify(this.close), this);\n  }\n\n  get path() {\n    if (!(#path in this))\n      throw new ERR_INVALID_THIS('Dir');\n    return this.#path;\n  }\n\n  #processHandlerQueue() {\n    while (this.#handlerQueue.length > 0) {\n      const handler = ArrayPrototypeShift(this.#handlerQueue);\n      const { handle, path } = handler;\n\n      const result = handle.read(\n        this.#options.encoding,\n        this.#options.bufferSize,\n      );\n\n      if (result !== null) {\n        this.processReadResult(path, result);\n        if (result.length > 0) {\n          ArrayPrototypePush(this.#handlerQueue, handler);\n        }\n      } else {\n        handle.close();\n      }\n\n      if (this.#bufferedEntries.length > 0) {\n        break;\n      }\n    }\n\n    return this.#bufferedEntries.length > 0;\n  }\n\n  read(callback) {\n    return arguments.length === 0 ? this.#readPromisified() : this.#readImpl(true, callback);\n  }\n\n  #readImpl(maybeSync, callback) {\n    if (this.#closed === true) {\n      throw new ERR_DIR_CLOSED();\n    }\n\n    if (callback === undefined) {\n      return this.#readPromisified();\n    }\n\n    validateFunction(callback, 'callback');\n\n    if (this.#operationQueue !== null) {\n      ArrayPrototypePush(this.#operationQueue, () => {\n        this.#readImpl(maybeSync, callback);\n      });\n      return;\n    }\n\n    if (this.#processHandlerQueue()) {\n      try {\n        const dirent = ArrayPrototypeShift(this.#bufferedEntries);\n\n        if (this.#options.recursive && dirent.isDirectory()) {\n          this.readSyncRecursive(dirent);\n        }\n\n        if (maybeSync)\n          process.nextTick(callback, null, dirent);\n        else\n          callback(null, dirent);\n        return;\n      } catch (error) {\n        return callback(error);\n      }\n    }\n\n    const req = new FSReqCallback();\n    req.oncomplete = (err, result) => {\n      process.nextTick(() => {\n        const queue = this.#operationQueue;\n        this.#operationQueue = null;\n        for (const op of queue) op();\n      });\n\n      if (err || result === null) {\n        return callback(err, result);\n      }\n\n      try {\n        this.processReadResult(this.#path, result);\n        const dirent = ArrayPrototypeShift(this.#bufferedEntries);\n        if (this.#options.recursive && dirent.isDirectory()) {\n          this.readSyncRecursive(dirent);\n        }\n        callback(null, dirent);\n      } catch (error) {\n        callback(error);\n      }\n    };\n\n    this.#operationQueue = [];\n    this.#handle.read(\n      this.#options.encoding,\n      this.#options.bufferSize,\n      req,\n    );\n  }\n\n  processReadResult(path, result) {\n    for (let i = 0; i < result.length; i += 2) {\n      ArrayPrototypePush(\n        this.#bufferedEntries,\n        getDirent(\n          path,\n          result[i],\n          result[i + 1],\n        ),\n      );\n    }\n  }\n\n  readSyncRecursive(dirent) {\n    const path = pathModule.join(dirent.parentPath, dirent.name);\n    const handle = dirBinding.opendir(\n      path,\n      this.#options.encoding,\n    );\n\n    if (handle === undefined) {\n      return;\n    }\n\n    ArrayPrototypePush(this.#handlerQueue, { handle, path });\n  }\n\n  readSync() {\n    if (this.#closed === true) {\n      throw new ERR_DIR_CLOSED();\n    }\n\n    if (this.#operationQueue !== null) {\n      throw new ERR_DIR_CONCURRENT_OPERATION();\n    }\n\n    if (this.#processHandlerQueue()) {\n      const dirent = ArrayPrototypeShift(this.#bufferedEntries);\n      if (this.#options.recursive && dirent.isDirectory()) {\n        this.readSyncRecursive(dirent);\n      }\n      return dirent;\n    }\n\n    const result = this.#handle.read(\n      this.#options.encoding,\n      this.#options.bufferSize,\n    );\n\n    if (result === null) {\n      return result;\n    }\n\n    this.processReadResult(this.#path, result);\n\n    const dirent = ArrayPrototypeShift(this.#bufferedEntries);\n    if (this.#options.recursive && dirent.isDirectory()) {\n      this.readSyncRecursive(dirent);\n    }\n    return dirent;\n  }\n\n  close(callback) {\n    if (callback === undefined) {\n      if (this.#closed === true) {\n        return PromiseReject(new ERR_DIR_CLOSED());\n      }\n      return this.#closePromisified();\n    }\n\n    validateFunction(callback, 'callback');\n\n    if (this.#closed === true) {\n      process.nextTick(callback, new ERR_DIR_CLOSED());\n      return;\n    }\n\n    if (this.#operationQueue !== null) {\n      ArrayPrototypePush(this.#operationQueue, () => {\n        this.close(callback);\n      });\n      return;\n    }\n\n    while (this.#handlerQueue.length > 0) {\n      const handler = ArrayPrototypeShift(this.#handlerQueue);\n      handler.handle.close();\n    }\n\n    this.#closed = true;\n    const req = new FSReqCallback();\n    req.oncomplete = callback;\n    this.#handle.close(req);\n  }\n\n  closeSync() {\n    if (this.#closed === true) {\n      throw new ERR_DIR_CLOSED();\n    }\n\n    if (this.#operationQueue !== null) {\n      throw new ERR_DIR_CONCURRENT_OPERATION();\n    }\n\n    while (this.#handlerQueue.length > 0) {\n      const handler = ArrayPrototypeShift(this.#handlerQueue);\n      handler.handle.close();\n    }\n\n    this.#closed = true;\n    this.#handle.close();\n  }\n\n  async* entries() {\n    try {\n      while (true) {\n        const result = await this.#readPromisified();\n        if (result === null) {\n          break;\n        }\n        yield result;\n      }\n    } finally {\n      await this.#closePromisified();\n    }\n  }\n\n  [SymbolDispose]() {\n    if (this.#closed) return;\n    this.closeSync();\n  }\n\n  async [SymbolAsyncDispose]() {\n    if (this.#closed) return;\n    await this.#closePromisified();\n  }\n}",
+      "isAsync": false,
+      "isConstructor": true
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dir.prototype.read",
+    "descriptor": {
+      "type": "function",
+      "signature": "(callback)",
+      "implementation": "read(callback) {\n    return arguments.length === 0 ? this.#readPromisified() : this.#readImpl(true, callback);\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dir.prototype.processReadResult",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, result)",
+      "implementation": "processReadResult(path, result) {\n    for (let i = 0; i < result.length; i += 2) {\n      ArrayPrototypePush(\n        this.#bufferedEntries,\n        getDirent(\n          path,\n          result[i],\n          result[i + 1],\n        ),\n      );\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dir.prototype.readSyncRecursive",
+    "descriptor": {
+      "type": "function",
+      "signature": "(dirent)",
+      "implementation": "readSyncRecursive(dirent) {\n    const path = pathModule.join(dirent.parentPath, dirent.name);\n    const handle = dirBinding.opendir(\n      path,\n      this.#options.encoding,\n    );\n\n    if (handle === undefined) {\n      return;\n    }\n\n    ArrayPrototypePush(this.#handlerQueue, { handle, path });\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dir.prototype.readSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "readSync() {\n    if (this.#closed === true) {\n      throw new ERR_DIR_CLOSED();\n    }\n\n    if (this.#operationQueue !== null) {\n      throw new ERR_DIR_CONCURRENT_OPERATION();\n    }\n\n    if (this.#processHandlerQueue()) {\n      const dirent = ArrayPrototypeShift(this.#bufferedEntries);\n      if (this.#options.recursive && dirent.isDirectory()) {\n        this.readSyncRecursive(dirent);\n      }\n      return dirent;\n    }\n\n    const result = this.#handle.read(\n      this.#options.encoding,\n      this.#options.bufferSize,\n    );\n\n    if (result === null) {\n      return result;\n    }\n\n    this.processReadResult(this.#path, result);\n\n    const dirent = ArrayPrototypeShift(this.#bufferedEntries);\n    if (this.#options.recursive && dirent.isDirectory()) {\n      this.readSyncRecursive(dirent);\n    }\n    return dirent;\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dir.prototype.close",
+    "descriptor": {
+      "type": "function",
+      "signature": "(callback)",
+      "implementation": "close(callback) {\n    if (callback === undefined) {\n      if (this.#closed === true) {\n        return PromiseReject(new ERR_DIR_CLOSED());\n      }\n      return this.#closePromisified();\n    }\n\n    validateFunction(callback, 'callback');\n\n    if (this.#closed === true) {\n      process.nextTick(callback, new ERR_DIR_CLOSED());\n      return;\n    }\n\n    if (this.#operationQueue !== null) {\n      ArrayPrototypePush(this.#operationQueue, () => {\n        this.close(callback);\n      });\n      return;\n    }\n\n    while (this.#handlerQueue.length > 0) {\n      const handler = ArrayPrototypeShift(this.#handlerQueue);\n      handler.handle.close();\n    }\n\n    this.#closed = true;\n    const req = new FSReqCallback();\n    req.oncomplete = callback;\n    this.#handle.close(req);\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dir.prototype.closeSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "closeSync() {\n    if (this.#closed === true) {\n      throw new ERR_DIR_CLOSED();\n    }\n\n    if (this.#operationQueue !== null) {\n      throw new ERR_DIR_CONCURRENT_OPERATION();\n    }\n\n    while (this.#handlerQueue.length > 0) {\n      const handler = ArrayPrototypeShift(this.#handlerQueue);\n      handler.handle.close();\n    }\n\n    this.#closed = true;\n    this.#handle.close();\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.Dir.prototype.entries",
+    "descriptor": {
+      "type": "function",
+      "signature": "()",
+      "implementation": "async* entries() {\n    try {\n      while (true) {\n        const result = await this.#readPromisified();\n        if (result === null) {\n          break;\n        }\n        yield result;\n      }\n    } finally {\n      await this.#closePromisified();\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.opendir",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.opendirSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "function opendirSync(path, options) {\n  path = getValidatedPath(path);\n  options = getOptions(options, { encoding: 'utf8' });\n\n  const handle = dirBinding.opendirSync(path);\n\n  return new Dir(handle, path, options);\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.access",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, mode = F_OK)",
+      "implementation": "async function access(path, mode = F_OK) {\n  return await PromisePrototypeThen(\n    binding.access(getValidatedPath(path), mode, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.copyFile",
+    "descriptor": {
+      "type": "function",
+      "signature": "(src, dest, mode)",
+      "implementation": "async function copyFile(src, dest, mode) {\n  return await PromisePrototypeThen(\n    binding.copyFile(\n      getValidatedPath(src, 'src'),\n      getValidatedPath(dest, 'dest'),\n      mode,\n      kUsePromises,\n    ),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.cp",
+    "descriptor": {
+      "type": "function",
+      "signature": "(src, dest, options)",
+      "implementation": "async function cp(src, dest, options) {\n  options = validateCpOptions(options);\n  src = getValidatedPath(src, 'src');\n  dest = getValidatedPath(dest, 'dest');\n  return lazyLoadCpPromises()(src, dest, options);\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.glob",
+    "descriptor": {
+      "type": "function",
+      "signature": "(pattern, options)",
+      "implementation": "async function* glob(pattern, options) {\n  const Glob = lazyGlob();\n  yield* new Glob(pattern, options).glob();\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.open",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, flags, mode)",
+      "implementation": "async function open(path, flags, mode) {\n  path = getValidatedPath(path);\n  const flagsNumber = stringToFlags(flags);\n  mode = parseFileMode(mode, 'mode', 0o666);\n  return new FileHandle(await PromisePrototypeThen(\n    binding.openFileHandle(path, flagsNumber, mode, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  ));\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.opendir",
+    "descriptor": {
+      "type": "function",
+      "signature": "(arg1, arg2, arg3)",
+      "implementation": "function fn(...args) {\n    return new Promise((resolve, reject) => {\n      ArrayPrototypePush(args, (err, ...values) => {\n        if (err) {\n          return reject(err);\n        }\n        if (argumentNames !== undefined && values.length > 1) {\n          const obj = {};\n          for (let i = 0; i < argumentNames.length; i++)\n            obj[argumentNames[i]] = values[i];\n          resolve(obj);\n        } else {\n          resolve(values[0]);\n        }\n      });\n      if (isPromise(ReflectApply(original, this, args))) {\n        process.emitWarning('Calling promisify on a function that returns a Promise is likely a mistake.',\n                            'DeprecationWarning', 'DEP0174');\n      }\n    });\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.rename",
+    "descriptor": {
+      "type": "function",
+      "signature": "(oldPath, newPath)",
+      "implementation": "async function rename(oldPath, newPath) {\n  oldPath = getValidatedPath(oldPath, 'oldPath');\n  newPath = getValidatedPath(newPath, 'newPath');\n  return await PromisePrototypeThen(\n    binding.rename(oldPath, newPath, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.truncate",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, len = 0)",
+      "implementation": "async function truncate(path, len = 0) {\n  const fd = await open(path, 'r+');\n  return handleFdClose(ftruncate(fd, len), fd.close);\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.rm",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "async function rm(path, options) {\n  path = getValidatedPath(path);\n  options = await validateRmOptionsPromise(path, options, false);\n  return lazyRimRaf()(path, options);\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.rmdir",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "async function rmdir(path, options) {\n  path = getValidatedPath(path);\n  options = validateRmdirOptions(options);\n\n  if (options.recursive) {\n    emitRecursiveRmdirWarning();\n    const stats = await stat(path);\n    if (stats.isDirectory()) {\n      return lazyRimRaf()(path, options);\n    }\n  }\n\n  return await PromisePrototypeThen(\n    binding.rmdir(path, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.mkdir",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "async function mkdir(path, options) {\n  if (typeof options === 'number' || typeof options === 'string') {\n    options = { mode: options };\n  }\n  const {\n    recursive = false,\n    mode = 0o777,\n  } = options || kEmptyObject;\n  path = getValidatedPath(path);\n  validateBoolean(recursive, 'options.recursive');\n\n  return await PromisePrototypeThen(\n    binding.mkdir(\n      path,\n      parseFileMode(mode, 'mode', 0o777),\n      recursive,\n      kUsePromises,\n    ),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.readdir",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "async function readdir(path, options) {\n  options = getOptions(options);\n\n  // Make shallow copy to prevent mutating options from affecting results\n  options = copyObject(options);\n\n  path = getValidatedPath(path);\n  if (options.recursive) {\n    return readdirRecursive(path, options);\n  }\n  const result = await PromisePrototypeThen(\n    binding.readdir(\n      path,\n      options.encoding,\n      !!options.withFileTypes,\n      kUsePromises,\n    ),\n    undefined,\n    handleErrorFromBinding,\n  );\n  return options.withFileTypes ?\n    getDirectoryEntriesPromise(path, result) :\n    result;\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.readlink",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "async function readlink(path, options) {\n  options = getOptions(options);\n  path = getValidatedPath(path, 'oldPath');\n  return await PromisePrototypeThen(\n    binding.readlink(path, options.encoding, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.symlink",
+    "descriptor": {
+      "type": "function",
+      "signature": "(target, path, type)",
+      "implementation": "async function symlink(target, path, type) {\n  validateOneOf(type, 'type', ['dir', 'file', 'junction', null, undefined]);\n  if (isWindows && type == null) {\n    try {\n      const absoluteTarget = pathModule.resolve(`${path}`, '..', `${target}`);\n      type = (await stat(absoluteTarget)).isDirectory() ? 'dir' : 'file';\n    } catch {\n      // Default to 'file' if path is invalid or file does not exist\n      type = 'file';\n    }\n  }\n\n  if (permission.isEnabled()) {\n    // The permission model's security guarantees fall apart in the presence of\n    // relative symbolic links. Thus, we have to prevent their creation.\n    if (BufferIsBuffer(target)) {\n      if (!isAbsolute(BufferToString(target))) {\n        throw new ERR_ACCESS_DENIED('relative symbolic link target');\n      }\n    } else if (typeof target !== 'string' || !isAbsolute(toPathIfFileURL(target))) {\n      throw new ERR_ACCESS_DENIED('relative symbolic link target');\n    }\n  }\n\n  target = getValidatedPath(target, 'target');\n  path = getValidatedPath(path);\n  return await PromisePrototypeThen(\n    binding.symlink(\n      preprocessSymlinkDestination(target, type, path),\n      path,\n      stringToSymlinkType(type),\n      kUsePromises,\n    ),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.lstat",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options = { bigint: false })",
+      "implementation": "async function lstat(path, options = { bigint: false }) {\n  const result = await PromisePrototypeThen(\n    binding.lstat(getValidatedPath(path), options.bigint, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n  return getStatsFromBinding(result);\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.stat",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options = { bigint: false })",
+      "implementation": "async function stat(path, options = { bigint: false }) {\n  const result = await PromisePrototypeThen(\n    binding.stat(getValidatedPath(path), options.bigint, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n  return getStatsFromBinding(result);\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.statfs",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options = { bigint: false })",
+      "implementation": "async function statfs(path, options = { bigint: false }) {\n  const result = await PromisePrototypeThen(\n    binding.statfs(path, options.bigint, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n  return getStatFsFromBinding(result);\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.link",
+    "descriptor": {
+      "type": "function",
+      "signature": "(existingPath, newPath)",
+      "implementation": "async function link(existingPath, newPath) {\n  existingPath = getValidatedPath(existingPath, 'existingPath');\n  newPath = getValidatedPath(newPath, 'newPath');\n  return await PromisePrototypeThen(\n    binding.link(existingPath, newPath, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.unlink",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path)",
+      "implementation": "async function unlink(path) {\n  return await PromisePrototypeThen(\n    binding.unlink(getValidatedPath(path), kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.chmod",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, mode)",
+      "implementation": "async function chmod(path, mode) {\n  path = getValidatedPath(path);\n  mode = parseFileMode(mode, 'mode');\n  return await PromisePrototypeThen(\n    binding.chmod(path, mode, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.lchmod",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, mode)",
+      "implementation": "async function lchmod(path, mode) {\n  if (O_SYMLINK === undefined)\n    throw new ERR_METHOD_NOT_IMPLEMENTED('lchmod()');\n\n  const fd = await open(path, O_WRONLY | O_SYMLINK);\n  return handleFdClose(fchmod(fd, mode), fd.close);\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.lchown",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, uid, gid)",
+      "implementation": "async function lchown(path, uid, gid) {\n  path = getValidatedPath(path);\n  validateInteger(uid, 'uid', -1, kMaxUserId);\n  validateInteger(gid, 'gid', -1, kMaxUserId);\n  return await PromisePrototypeThen(\n    binding.lchown(path, uid, gid, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.chown",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, uid, gid)",
+      "implementation": "async function chown(path, uid, gid) {\n  path = getValidatedPath(path);\n  validateInteger(uid, 'uid', -1, kMaxUserId);\n  validateInteger(gid, 'gid', -1, kMaxUserId);\n  return await PromisePrototypeThen(\n    binding.chown(path, uid, gid, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.utimes",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, atime, mtime)",
+      "implementation": "async function utimes(path, atime, mtime) {\n  path = getValidatedPath(path);\n  return await PromisePrototypeThen(\n    binding.utimes(\n      path,\n      toUnixTimestamp(atime),\n      toUnixTimestamp(mtime),\n      kUsePromises,\n    ),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.lutimes",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, atime, mtime)",
+      "implementation": "async function lutimes(path, atime, mtime) {\n  return await PromisePrototypeThen(\n    binding.lutimes(\n      getValidatedPath(path),\n      toUnixTimestamp(atime),\n      toUnixTimestamp(mtime),\n      kUsePromises,\n    ),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.realpath",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "async function realpath(path, options) {\n  options = getOptions(options);\n  return await PromisePrototypeThen(\n    binding.realpath(getValidatedPath(path), options.encoding, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.mkdtemp",
+    "descriptor": {
+      "type": "function",
+      "signature": "(prefix, options)",
+      "implementation": "async function mkdtemp(prefix, options) {\n  options = getOptions(options);\n\n  prefix = getValidatedPath(prefix, 'prefix');\n  warnOnNonPortableTemplate(prefix);\n\n  return await PromisePrototypeThen(\n    binding.mkdtemp(prefix, options.encoding, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.mkdtempDisposable",
+    "descriptor": {
+      "type": "function",
+      "signature": "(prefix, options)",
+      "implementation": "async function mkdtempDisposable(prefix, options) {\n  options = getOptions(options);\n\n  prefix = getValidatedPath(prefix, 'prefix');\n  warnOnNonPortableTemplate(prefix);\n\n  const cwd = process.cwd();\n  const path = await PromisePrototypeThen(\n    binding.mkdtemp(prefix, options.encoding, kUsePromises),\n    undefined,\n    handleErrorFromBinding,\n  );\n  // Stash the full path in case of process.chdir()\n  const fullPath = pathModule.resolve(cwd, path);\n\n  const remove = async () => {\n    const rmrf = lazyRimRaf();\n    await rmrf(fullPath, {\n      maxRetries: 0,\n      recursive: true,\n      retryDelay: 0,\n    });\n  };\n  return {\n    __proto__: null,\n    path,\n    remove,\n    async [SymbolAsyncDispose]() {\n      await remove();\n    },\n  };\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.writeFile",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, data, options)",
+      "implementation": "async function writeFile(path, data, options) {\n  options = getOptions(options, {\n    encoding: 'utf8',\n    mode: 0o666,\n    flag: 'w',\n    flush: false,\n  });\n  const flag = options.flag || 'w';\n  const flush = options.flush ?? false;\n\n  validateBoolean(flush, 'options.flush');\n\n  if (!isArrayBufferView(data) && !isCustomIterable(data)) {\n    validateStringAfterArrayBufferView(data, 'data');\n    data = Buffer.from(data, options.encoding || 'utf8');\n  }\n\n  validateAbortSignal(options.signal);\n  if (path instanceof FileHandle)\n    return writeFileHandle(path, data, options.signal, options.encoding);\n\n  checkAborted(options.signal);\n\n  const fd = await open(path, flag, options.mode);\n  let writeOp = writeFileHandle(fd, data, options.signal, options.encoding);\n\n  if (flush) {\n    writeOp = handleFdSync(writeOp, fd);\n  }\n\n  return handleFdClose(writeOp, fd.close);\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.appendFile",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, data, options)",
+      "implementation": "async function appendFile(path, data, options) {\n  options = getOptions(options, { encoding: 'utf8', mode: 0o666, flag: 'a' });\n  options = copyObject(options);\n  options.flag ||= 'a';\n  return writeFile(path, data, options);\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.readFile",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path, options)",
+      "implementation": "async function readFile(path, options) {\n  options = getOptions(options, { flag: 'r' });\n  const flag = options.flag || 'r';\n\n  if (path instanceof FileHandle)\n    return readFileHandle(path, options);\n\n  checkAborted(options.signal);\n\n  const fd = await open(path, flag, 0o666);\n  return handleFdClose(readFileHandle(fd, options), fd.close);\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.promises.watch",
+    "descriptor": {
+      "type": "function",
+      "signature": "(filename, options = kEmptyObject)",
+      "implementation": "async function* _watch(filename, options = kEmptyObject) {\n  validateObject(options, 'options');\n\n  if (options.recursive != null) {\n    validateBoolean(options.recursive, 'options.recursive');\n\n    // TODO(anonrig): Remove non-native watcher when/if libuv supports recursive.\n    // As of November 2022, libuv does not support recursive file watch on all platforms,\n    // e.g. Linux due to the limitations of inotify.\n    if (options.recursive && !isMacOS && !isWindows) {\n      const watcher = new nonNativeWatcher.FSWatcher(options);\n      watcher[kFSWatchStart](filename);\n      yield* watcher;\n      return;\n    }\n  }\n\n  yield* watch(filename, options);\n}",
+      "isAsync": true,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.gracefulify",
+    "descriptor": {
+      "type": "function",
+      "signature": "(fs)",
+      "implementation": "function patch (fs) {\n  // Everything that references the open() function needs to be in here\n  polyfills(fs)\n  fs.gracefulify = patch\n\n  fs.createReadStream = createReadStream\n  fs.createWriteStream = createWriteStream\n  var fs$readFile = fs.readFile\n  fs.readFile = readFile\n  function readFile (path, options, cb) {\n    if (typeof options === 'function')\n      cb = options, options = null\n\n    return go$readFile(path, options, cb)\n\n    function go$readFile (path, options, cb, startTime) {\n      return fs$readFile(path, options, function (err) {\n        if (err && (err.code === 'EMFILE' || err.code === 'ENFILE'))\n          enqueue([go$readFile, [path, options, cb], err, startTime || Date.now(), Date.now()])\n        else {\n          if (typeof cb === 'function')\n            cb.apply(this, arguments)\n        }\n      })\n    }\n  }\n\n  var fs$writeFile = fs.writeFile\n  fs.writeFile = writeFile\n  function writeFile (path, data, options, cb) {\n    if (typeof options === 'function')\n      cb = options, options = null\n\n    return go$writeFile(path, data, options, cb)\n\n    function go$writeFile (path, data, options, cb, startTime) {\n      return fs$writeFile(path, data, options, function (err) {\n        if (err && (err.code === 'EMFILE' || err.code === 'ENFILE'))\n          enqueue([go$writeFile, [path, data, options, cb], err, startTime || Date.now(), Date.now()])\n        else {\n          if (typeof cb === 'function')\n            cb.apply(this, arguments)\n        }\n      })\n    }\n  }\n\n  var fs$appendFile = fs.appendFile\n  if (fs$appendFile)\n    fs.appendFile = appendFile\n  function appendFile (path, data, options, cb) {\n    if (typeof options === 'function')\n      cb = options, options = null\n\n    return go$appendFile(path, data, options, cb)\n\n    function go$appendFile (path, data, options, cb, startTime) {\n      return fs$appendFile(path, data, options, function (err) {\n        if (err && (err.code === 'EMFILE' || err.code === 'ENFILE'))\n          enqueue([go$appendFile, [path, data, options, cb], err, startTime || Date.now(), Date.now()])\n        else {\n          if (typeof cb === 'function')\n            cb.apply(this, arguments)\n        }\n      })\n    }\n  }\n\n  var fs$copyFile = fs.copyFile\n  if (fs$copyFile)\n    fs.copyFile = copyFile\n  function copyFile (src, dest, flags, cb) {\n    if (typeof flags === 'function') {\n      cb = flags\n      flags = 0\n    }\n    return go$copyFile(src, dest, flags, cb)\n\n    function go$copyFile (src, dest, flags, cb, startTime) {\n      return fs$copyFile(src, dest, flags, function (err) {\n        if (err && (err.code === 'EMFILE' || err.code === 'ENFILE'))\n          enqueue([go$copyFile, [src, dest, flags, cb], err, startTime || Date.now(), Date.now()])\n        else {\n          if (typeof cb === 'function')\n            cb.apply(this, arguments)\n        }\n      })\n    }\n  }\n\n  var fs$readdir = fs.readdir\n  fs.readdir = readdir\n  var noReaddirOptionVersions = /^v[0-5]\\./\n  function readdir (path, options, cb) {\n    if (typeof options === 'function')\n      cb = options, options = null\n\n    var go$readdir = noReaddirOptionVersions.test(process.version)\n      ? function go$readdir (path, options, cb, startTime) {\n        return fs$readdir(path, fs$readdirCallback(\n          path, options, cb, startTime\n        ))\n      }\n      : function go$readdir (path, options, cb, startTime) {\n        return fs$readdir(path, options, fs$readdirCallback(\n          path, options, cb, startTime\n        ))\n      }\n\n    return go$readdir(path, options, cb)\n\n    function fs$readdirCallback (path, options, cb, startTime) {\n      return function (err, files) {\n        if (err && (err.code === 'EMFILE' || err.code === 'ENFILE'))\n          enqueue([\n            go$readdir,\n            [path, options, cb],\n            err,\n            startTime || Date.now(),\n            Date.now()\n          ])\n        else {\n          if (files && files.sort)\n            files.sort()\n\n          if (typeof cb === 'function')\n            cb.call(this, err, files)\n        }\n      }\n    }\n  }\n\n  if (process.version.substr(0, 4) === 'v0.8') {\n    var legStreams = legacy(fs)\n    ReadStream = legStreams.ReadStream\n    WriteStream = legStreams.WriteStream\n  }\n\n  var fs$ReadStream = fs.ReadStream\n  if (fs$ReadStream) {\n    ReadStream.prototype = Object.create(fs$ReadStream.prototype)\n    ReadStream.prototype.open = ReadStream$open\n  }\n\n  var fs$WriteStream = fs.WriteStream\n  if (fs$WriteStream) {\n    WriteStream.prototype = Object.create(fs$WriteStream.prototype)\n    WriteStream.prototype.open = WriteStream$open\n  }\n\n  Object.defineProperty(fs, 'ReadStream', {\n    get: function () {\n      return ReadStream\n    },\n    set: function (val) {\n      ReadStream = val\n    },\n    enumerable: true,\n    configurable: true\n  })\n  Object.defineProperty(fs, 'WriteStream', {\n    get: function () {\n      return WriteStream\n    },\n    set: function (val) {\n      WriteStream = val\n    },\n    enumerable: true,\n    configurable: true\n  })\n\n  // legacy names\n  var FileReadStream = ReadStream\n  Object.defineProperty(fs, 'FileReadStream', {\n    get: function () {\n      return FileReadStream\n    },\n    set: function (val) {\n      FileReadStream = val\n    },\n    enumerable: true,\n    configurable: true\n  })\n  var FileWriteStream = WriteStream\n  Object.defineProperty(fs, 'FileWriteStream', {\n    get: function () {\n      return FileWriteStream\n    },\n    set: function (val) {\n      FileWriteStream = val\n    },\n    enumerable: true,\n    configurable: true\n  })\n\n  function ReadStream (path, options) {\n    if (this instanceof ReadStream)\n      return fs$ReadStream.apply(this, arguments), this\n    else\n      return ReadStream.apply(Object.create(ReadStream.prototype), arguments)\n  }\n\n  function ReadStream$open () {\n    var that = this\n    open(that.path, that.flags, that.mode, function (err, fd) {\n      if (err) {\n        if (that.autoClose)\n          that.destroy()\n\n        that.emit('error', err)\n      } else {\n        that.fd = fd\n        that.emit('open', fd)\n        that.read()\n      }\n    })\n  }\n\n  function WriteStream (path, options) {\n    if (this instanceof WriteStream)\n      return fs$WriteStream.apply(this, arguments), this\n    else\n      return WriteStream.apply(Object.create(WriteStream.prototype), arguments)\n  }\n\n  function WriteStream$open () {\n    var that = this\n    open(that.path, that.flags, that.mode, function (err, fd) {\n      if (err) {\n        that.destroy()\n        that.emit('error', err)\n      } else {\n        that.fd = fd\n        that.emit('open', fd)\n      }\n    })\n  }\n\n  function createReadStream (path, options) {\n    return new fs.ReadStream(path, options)\n  }\n\n  function createWriteStream (path, options) {\n    return new fs.WriteStream(path, options)\n  }\n\n  var fs$open = fs.open\n  fs.open = open\n  function open (path, flags, mode, cb) {\n    if (typeof mode === 'function')\n      cb = mode, mode = null\n\n    return go$open(path, flags, mode, cb)\n\n    function go$open (path, flags, mode, cb, startTime) {\n      return fs$open(path, flags, mode, function (err, fd) {\n        if (err && (err.code === 'EMFILE' || err.code === 'ENFILE'))\n          enqueue([go$open, [path, flags, mode, cb], err, startTime || Date.now(), Date.now()])\n        else {\n          if (typeof cb === 'function')\n            cb.apply(this, arguments)\n        }\n      })\n    }\n  }\n\n  return fs\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.copy",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.copySync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(src, dest, opts)",
+      "implementation": "function copySync (src, dest, opts) {\n  if (typeof opts === 'function') {\n    opts = { filter: opts }\n  }\n\n  opts = opts || {}\n  opts.clobber = 'clobber' in opts ? !!opts.clobber : true // default to true for now\n  opts.overwrite = 'overwrite' in opts ? !!opts.overwrite : opts.clobber // overwrite falls back to clobber\n\n  // Warn about using preserveTimestamps on 32-bit node\n  if (opts.preserveTimestamps && process.arch === 'ia32') {\n    process.emitWarning(\n      'Using the preserveTimestamps option in 32-bit node is not recommended;\\n\\n' +\n      '\\tsee https://github.com/jprichardson/node-fs-extra/issues/269',\n      'Warning', 'fs-extra-WARN0002'\n    )\n  }\n\n  const { srcStat, destStat } = stat.checkPathsSync(src, dest, 'copy', opts)\n  stat.checkParentPathsSync(src, srcStat, dest, 'copy')\n  if (opts.filter && !opts.filter(src, dest)) return\n  const destParent = path.dirname(dest)\n  if (!fs.existsSync(destParent)) mkdirsSync(destParent)\n  return getStats(destStat, src, dest, opts)\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.emptyDirSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(dir)",
+      "implementation": "function emptyDirSync (dir) {\n  let items\n  try {\n    items = fs.readdirSync(dir)\n  } catch {\n    return mkdir.mkdirsSync(dir)\n  }\n\n  items.forEach(item => {\n    item = path.join(dir, item)\n    remove.removeSync(item)\n  })\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.emptyDir",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.createFile",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.createFileSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(file)",
+      "implementation": "function createFileSync (file) {\n  let stats\n  try {\n    stats = fs.statSync(file)\n  } catch { }\n  if (stats && stats.isFile()) return\n\n  const dir = path.dirname(file)\n  try {\n    if (!fs.statSync(dir).isDirectory()) {\n      // parent is not a directory\n      // This is just to cause an internal ENOTDIR error to be thrown\n      fs.readdirSync(dir)\n    }\n  } catch (err) {\n    // If the stat call above failed because the directory doesn't exist, create it\n    if (err && err.code === 'ENOENT') mkdir.mkdirsSync(dir)\n    else throw err\n  }\n\n  fs.writeFileSync(file, '')\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.createLink",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.createLinkSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(srcpath, dstpath)",
+      "implementation": "function createLinkSync (srcpath, dstpath) {\n  let dstStat\n  try {\n    dstStat = fs.lstatSync(dstpath)\n  } catch {}\n\n  try {\n    const srcStat = fs.lstatSync(srcpath)\n    if (dstStat && areIdentical(srcStat, dstStat)) return\n  } catch (err) {\n    err.message = err.message.replace('lstat', 'ensureLink')\n    throw err\n  }\n\n  const dir = path.dirname(dstpath)\n  const dirExists = fs.existsSync(dir)\n  if (dirExists) return fs.linkSync(srcpath, dstpath)\n  mkdir.mkdirsSync(dir)\n\n  return fs.linkSync(srcpath, dstpath)\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.createSymlink",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.createSymlinkSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(srcpath, dstpath, type)",
+      "implementation": "function createSymlinkSync (srcpath, dstpath, type) {\n  let stats\n  try {\n    stats = fs.lstatSync(dstpath)\n  } catch { }\n  if (stats && stats.isSymbolicLink()) {\n    const srcStat = fs.statSync(srcpath)\n    const dstStat = fs.statSync(dstpath)\n    if (areIdentical(srcStat, dstStat)) return\n  }\n\n  const relative = symlinkPathsSync(srcpath, dstpath)\n  srcpath = relative.toDst\n  type = symlinkTypeSync(relative.toCwd, type)\n  const dir = path.dirname(dstpath)\n  const exists = fs.existsSync(dir)\n  if (exists) return fs.symlinkSync(srcpath, dstpath, type)\n  mkdirsSync(dir)\n  return fs.symlinkSync(srcpath, dstpath, type)\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.readJson",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.readJsonSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(file, options = {})",
+      "implementation": "function readFileSync (file, options = {}) {\n  if (typeof options === 'string') {\n    options = { encoding: options }\n  }\n\n  const fs = options.fs || _fs\n\n  const shouldThrow = 'throws' in options ? options.throws : true\n\n  try {\n    let content = fs.readFileSync(file, options)\n    content = stripBom(content)\n    return JSON.parse(content, options.reviver)\n  } catch (err) {\n    if (shouldThrow) {\n      err.message = `${file}: ${err.message}`\n      throw err\n    } else {\n      return null\n    }\n  }\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.writeJson",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.writeJsonSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(file, obj, options = {})",
+      "implementation": "function writeFileSync (file, obj, options = {}) {\n  const fs = options.fs || _fs\n\n  const str = stringify(obj, options)\n  // not sure if fs.writeFileSync returns anything, but just in case\n  return fs.writeFileSync(file, str, options)\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.outputJson",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.outputJsonSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(file, data, options)",
+      "implementation": "function outputJsonSync (file, data, options) {\n  const str = stringify(data, options)\n\n  outputFileSync(file, str, options)\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.mkdirs",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.mkdirsSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(dir, options)",
+      "implementation": "(dir, options) => {\n  checkPath(dir)\n\n  return fs.mkdirSync(dir, {\n    mode: getMode(options),\n    recursive: true\n  })\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.move",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.moveSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(src, dest, opts)",
+      "implementation": "function moveSync (src, dest, opts) {\n  opts = opts || {}\n  const overwrite = opts.overwrite || opts.clobber || false\n\n  const { srcStat, isChangingCase = false } = stat.checkPathsSync(src, dest, 'move', opts)\n  stat.checkParentPathsSync(src, srcStat, dest, 'move')\n  if (!isParentRoot(dest)) mkdirpSync(path.dirname(dest))\n  return doRename(src, dest, overwrite, isChangingCase)\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.outputFile",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.outputFileSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(file, ...args)",
+      "implementation": "function outputFileSync (file, ...args) {\n  const dir = path.dirname(file)\n  if (!fs.existsSync(dir)) {\n    mkdir.mkdirsSync(dir)\n  }\n\n  fs.writeFileSync(file, ...args)\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.pathExists",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.remove",
+    "descriptor": {
+      "type": "function",
+      "signature": "(...args)",
+      "implementation": "function (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  },
+  {
+    "accessPath": "fs-extra.removeSync",
+    "descriptor": {
+      "type": "function",
+      "signature": "(path)",
+      "implementation": "function removeSync (path) {\n  fs.rmSync(path, { recursive: true, force: true })\n}",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "fs-extra"
+  }
+]

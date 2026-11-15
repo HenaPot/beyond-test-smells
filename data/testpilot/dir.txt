@@ -1,0 +1,114 @@
+nohup: ignoring input
+[dotenv@17.2.0] injecting env (2) from .env (tip: ⚙️  enable debug logging with { debug: true })
+[15.07.2025 07:21.40.252] [WARN]  Warning: --strictResponses has no effect when not using --responses
+[15.07.2025 07:21.40.253] [LOG]   Using GPT API at https://api.siliconflow.cn/v1/chat/completions
+[15.07.2025 07:21.40.256] [LOG]   Running experiment for node-dir
+[15.07.2025 07:21.40.256] [LOG]   Exploring API
+[15.07.2025 07:21.40.377] [LOG]   Extracting snippets
+[15.07.2025 07:21.40.414] [LOG]   Error: ENOENT: no such file or directory, stat '/UT/baseline/dataset/node-dir//test/fixtures/testdir3/broken_link.txt'
+    at Object.statSync (node:fs:1720:25)
+    at findExampleFiles (/UT/baseline/testpilot/dist/docSnippets.js:212:25)
+    at findExampleFiles (/UT/baseline/testpilot/dist/docSnippets.js:217:69)
+    at findExampleFiles (/UT/baseline/testpilot/dist/docSnippets.js:217:69)
+    at findExampleFiles (/UT/baseline/testpilot/dist/docSnippets.js:217:69)
+    at getDocSnippets (/UT/baseline/testpilot/dist/docSnippets.js:93:39)
+    at /UT/baseline/testpilot/benchmark/run.js:159:54
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: '/UT/baseline/dataset/node-dir//test/fixtures/testdir3/broken_link.txt'
+}
+[15.07.2025 07:21.40.415] [LOG]   Error: ENOENT: no such file or directory, stat '/UT/baseline/dataset/node-dir//test/fixtures/testdir5/testu��es.txt'
+    at Object.statSync (node:fs:1720:25)
+    at findExampleFiles (/UT/baseline/testpilot/dist/docSnippets.js:212:25)
+    at findExampleFiles (/UT/baseline/testpilot/dist/docSnippets.js:217:69)
+    at findExampleFiles (/UT/baseline/testpilot/dist/docSnippets.js:217:69)
+    at findExampleFiles (/UT/baseline/testpilot/dist/docSnippets.js:217:69)
+    at getDocSnippets (/UT/baseline/testpilot/dist/docSnippets.js:93:39)
+    at /UT/baseline/testpilot/benchmark/run.js:159:54
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: '/UT/baseline/dataset/node-dir//test/fixtures/testdir5/testu��es.txt'
+}
+[15.07.2025 07:21.40.418] [LOG]   Generating tests
+[15.07.2025 07:21.40.506] [ERROR] (node:20899) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }) will be removed. Use fs.rm(path, { recursive: true }) instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[15.07.2025 07:21.59.745] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator3DZdwZ/report.json'
+[15.07.2025 07:21.59.747] [LOG]   test_0.js (for node-dir.promiseFiles at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:22.19.317] [LOG]   test_1.js (for node-dir.promiseFiles at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:22.28.141] [LOG]   test_2.js (for node-dir.promiseFiles at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:22.43.065] [LOG]   test_3.js (for node-dir.promiseFiles at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:22.57.245] [LOG]   test_4.js (for node-dir.promiseFiles at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:23.14.921] [LOG]   test_5.js (for node-dir.files at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 07:23.45.185] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorujMNhM/report.json'
+[15.07.2025 07:23.45.186] [LOG]   test_6.js (for node-dir.files at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 07:24.03.535] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorylJYpt/report.json'
+[15.07.2025 07:24.03.546] [LOG]   test_7.js (for node-dir.files at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 07:24.29.299] [LOG]   test_8.js (for node-dir.files at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 07:24.54.373] [LOG]   test_9.js (for node-dir.files at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 07:25.31.574] [LOG]   test_10.js (for node-dir.files at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 07:25.58.537] [LOG]   test_11.js (for node-dir.files at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 07:26.18.241] [LOG]   test_12.js (for node-dir.files at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 07:26.43.946] [LOG]   test_13.js (for node-dir.files at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 07:27.00.534] [LOG]   test_14.js (for node-dir.files at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 07:27.17.092] [LOG]   test_15.js (for node-dir.files at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 07:27.38.205] [LOG]   test_16.js (for node-dir.paths at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:28.08.339] [LOG]   test_17.js (for node-dir.paths at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:28.37.074] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorp24slc/report.json'
+[15.07.2025 07:28.37.076] [LOG]   test_18.js (for node-dir.paths at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:29.09.658] [LOG]   test_19.js (for node-dir.paths at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:29.42.753] [LOG]   test_20.js (for node-dir.paths at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:30.13.633] [LOG]   test_21.js (for node-dir.paths at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:30.43.097] [LOG]   test_22.js (for node-dir.paths at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:31.13.709] [LOG]   test_23.js (for node-dir.paths at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:31.38.062] [LOG]   test_24.js (for node-dir.paths at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 07:31.56.438] [LOG]   test_25.js (for node-dir.paths at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 07:32.20.217] [LOG]   test_26.js (for node-dir.subdirs at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:32.49.697] [LOG]   test_27.js (for node-dir.subdirs at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:33.12.350] [LOG]   test_28.js (for node-dir.subdirs at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:33.37.926] [LOG]   test_29.js (for node-dir.subdirs at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:34.02.144] [LOG]   test_30.js (for node-dir.subdirs at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:34.31.649] [LOG]   test_31.js (for node-dir.subdirs at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:34.54.165] [LOG]   test_32.js (for node-dir.subdirs at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:35.16.959] [LOG]   test_33.js (for node-dir.subdirs at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:35.38.904] [LOG]   test_34.js (for node-dir.subdirs at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:35.59.627] [LOG]   test_35.js (for node-dir.subdirs at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:36.23.599] [LOG]   test_36.js (for node-dir.readFiles at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:36.47.269] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator6gHZRL/report.json'
+[15.07.2025 07:36.47.270] [LOG]   test_37.js (for node-dir.readFiles at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:37.11.671] [LOG]   test_38.js (for node-dir.readFiles at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:37.33.913] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorK6bCMY/report.json'
+[15.07.2025 07:37.33.915] [LOG]   test_39.js (for node-dir.readFiles at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:38.00.030] [LOG]   test_40.js (for node-dir.readFiles at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:38.28.025] [LOG]   test_41.js (for node-dir.readFiles at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:38.53.377] [LOG]   test_42.js (for node-dir.readFiles at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:39.17.649] [LOG]   test_43.js (for node-dir.readFiles at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:39.39.365] [LOG]   test_44.js (for node-dir.readFiles at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:40.00.397] [LOG]   test_45.js (for node-dir.readFiles at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:40.21.601] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorkeqPnP/report.json'
+[15.07.2025 07:40.21.603] [LOG]   test_46.js (for node-dir.readFilesStream at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:40.47.206] [LOG]   test_47.js (for node-dir.readFilesStream at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:41.10.228] [LOG]   test_48.js (for node-dir.readFilesStream at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:41.34.473] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorYdLg5s/report.json'
+[15.07.2025 07:41.34.475] [LOG]   test_49.js (for node-dir.readFilesStream at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:42.07.903] [LOG]   test_50.js (for node-dir.readFilesStream at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:42.34.852] [LOG]   test_51.js (for node-dir.readFilesStream at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:43.00.709] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorld9GSe/report.json'
+[15.07.2025 07:43.00.710] [LOG]   test_52.js (for node-dir.readFilesStream at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:43.31.465] [LOG]   test_53.js (for node-dir.readFilesStream at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:43.55.129] [LOG]   test_54.js (for node-dir.readFilesStream at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:44.16.149] [LOG]   test_55.js (for node-dir.readFilesStream at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:44.40.394] [LOG]   test_56.js (for node-dir.readFilesStream at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 07:45.03.437] [LOG]   test_57.js (for node-dir.readFilesStream at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 07:45.06.082] [LOG]   37 passed, 21 failed, 0 pending, 0 other
+[15.07.2025 07:45.06.082] [LOG]   API coverage:
+[15.07.2025 07:45.06.083] [LOG]     node-dir.promiseFiles: [31m✗test_0.js[0m, [32m✓test_1.js[0m, [32m✓test_2.js[0m, [32m✓test_3.js[0m, [32m✓test_4.js[0m
+[15.07.2025 07:45.06.083] [LOG]     node-dir.files: [32m✓test_5.js[0m, [31m✗test_6.js[0m, [31m✗test_7.js[0m, [32m✓test_8.js[0m, [32m✓test_9.js[0m, [31m✗test_10.js[0m, [32m✓test_11.js[0m, [32m✓test_12.js[0m, [32m✓test_13.js[0m, [31m✗test_14.js[0m, [32m✓test_15.js[0m
+[15.07.2025 07:45.06.083] [LOG]     node-dir.paths: [31m✗test_16.js[0m, [32m✓test_17.js[0m, [31m✗test_18.js[0m, [32m✓test_19.js[0m, [32m✓test_20.js[0m, [32m✓test_21.js[0m, [32m✓test_22.js[0m, [32m✓test_23.js[0m, [31m✗test_24.js[0m, [32m✓test_25.js[0m
+[15.07.2025 07:45.06.083] [LOG]     node-dir.subdirs: [32m✓test_26.js[0m, [31m✗test_27.js[0m, [31m✗test_28.js[0m, [31m✗test_29.js[0m, [32m✓test_30.js[0m, [31m✗test_31.js[0m, [32m✓test_32.js[0m, [32m✓test_33.js[0m, [32m✓test_34.js[0m, [32m✓test_35.js[0m
+[15.07.2025 07:45.06.083] [LOG]     node-dir.readFiles: [32m✓test_36.js[0m, [31m✗test_37.js[0m, [32m✓test_38.js[0m, [31m✗test_39.js[0m, [31m✗test_40.js[0m, [32m✓test_41.js[0m, [32m✓test_42.js[0m, [32m✓test_43.js[0m, [32m✓test_44.js[0m, [32m✓test_45.js[0m
+[15.07.2025 07:45.06.083] [LOG]     node-dir.readFilesStream: [31m✗test_46.js[0m, [31m✗test_47.js[0m, [32m✓test_48.js[0m, [31m✗test_49.js[0m, [31m✗test_50.js[0m, [32m✓test_51.js[0m, [31m✗test_52.js[0m, [32m✓test_53.js[0m, [32m✓test_54.js[0m, [32m✓test_55.js[0m, [31m✗test_56.js[0m, [32m✓test_57.js[0m
+[15.07.2025 07:45.06.159] [LOG]   77.5% statement coverage

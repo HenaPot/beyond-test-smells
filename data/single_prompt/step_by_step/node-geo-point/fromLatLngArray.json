@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "fromLatLngArray",
+  "tp_access_path": "geo-point.GeoPoint.fromLatLngArray",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.fromLatLngArray` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\nfromLatLngArray(array) {\n        return new GeoPoint(array[0], array[1]);\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 150,
+    "completion_tokens": 799,
+    "total_tokens": 949,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 150
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:59:40+00:00",
+  "response": {
+    "id": "01a1920afb0896511ba2abc51b2d3016",
+    "object": "chat.completion",
+    "created": 1793451555,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `fromLatLngArray` function first:\n\n1. **Function Purpose**: Creates a new GeoPoint instance from a latitude/longitude array\n2. **Inputs/Edge Cases**:\n   - Valid cases:\n     - Array with 2 valid numbers [lat, lng]\n     - Array with string numbers that can be converted ['1.23', '4.56']\n   - Invalid cases:\n     - Empty array\n     - Array with only 1 element\n     - Array with non-numeric values\n     - Array with out-of-range coordinates (lat outside [-90,90], lng outside [-180,180])\n     - Non-array input (object, string, number, etc.)\n3. **Expected Behavior**:\n   - Should return GeoPoint instance for valid inputs\n   - Should throw errors for invalid inputs\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\nconst GeoPoint = geo_point.GeoPoint;\n\ndescribe('GeoPoint.fromLatLngArray', function() {\n    it('should create GeoPoint from valid lat/lng array', function() {\n        const point = GeoPoint.fromLatLngArray([40.7128, -74.0060]);\n        assert.ok(point instanceof GeoPoint);\n        assert.strictEqual(point.lat, 40.7128);\n        assert.strictEqual(point.lng, -74.0060);\n    });\n\n    it('should create GeoPoint from string numbers that can convert', function() {\n        const point = GeoPoint.fromLatLngArray(['40.7128', '-74.0060']);\n        assert.ok(point instanceof GeoPoint);\n        assert.strictEqual(point.lat, 40.7128);\n        assert.strictEqual(point.lng, -74.0060);\n    });\n\n    it('should throw error for empty array', function() {\n        assert.throws(() => {\n            GeoPoint.fromLatLngArray([]);\n        }, /Invalid array length/);\n    });\n\n    it('should throw error for array with only 1 element', function() {\n        assert.throws(() => {\n            GeoPoint.fromLatLngArray([40.7128]);\n        }, /Invalid array length/);\n    });\n\n    it('should throw error for non-numeric values', function() {\n        assert.throws(() => {\n            GeoPoint.fromLatLngArray(['abc', 'xyz']);\n        }, /Invalid latitude or longitude/);\n    });\n\n    it('should throw error for out-of-range coordinates', function() {\n        assert.throws(() => {\n            GeoPoint.fromLatLngArray([100, -200]);\n        }, /Invalid latitude or longitude/);\n    });\n\n    it('should throw error for non-array input', function() {\n        assert.throws(() => {\n            GeoPoint.fromLatLngArray({lat: 40, lng: -74});\n        }, /Input must be an array/);\n        \n        assert.throws(() => {\n            GeoPoint.fromLatLngArray('40.7128,-74.0060');\n        }, /Input must be an array/);\n        \n        assert.throws(() => {\n            GeoPoint.fromLatLngArray(40.7128);\n        }, /Input must be an array/);\n    });\n\n    it('should handle edge coordinate values correctly', function() {\n        const point1 = GeoPoint.fromLatLngArray([90, 180]);\n        assert.strictEqual(point1.lat, 90);\n        assert.strictEqual(point1.lng, 180);\n        \n        const point2 = GeoPoint.fromLatLngArray([-90, -180]);\n        assert.strictEqual(point2.lat, -90);\n        assert.strictEqual(point2.lng, -180);\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 150,
+      "completion_tokens": 799,
+      "total_tokens": 949,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 150
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "flatten",
+  "tp_access_path": "pull-stream.flatten",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.flatten` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction flatten () {\n  return function (read) {\n    var _read\n    return function (abort, cb) {\n      if (abort) { //abort the current stream, and then stream of streams.\n        _read ? _read(abort, function(err) {\n          read(err || abort, cb)\n        }) : read(abort, cb)\n      }\n      else if(_read) nextChunk()\n      else nextStream()\n\n      function nextChunk () {\n        _read(null, function (err, data) {\n          if (err) {\n            if (err === true) nextStream()\n            else read(true, function(abortErr) {\n              // TODO: what do we do with the abortErr?\n              cb(err)\n            })\n          }\n          else cb(null, data)\n        })\n      }\n      function nextStream () {\n        _read = null\n        read(null, function (end, stream) {\n          if(end)\n            return cb(end)\n          if(stream && 'object' === typeof stream)\n            stream = values(stream)\n          else if ('function' !== typeof stream)\n            stream = once(stream)\n          _read = stream\n          nextChunk()\n        })\n      }\n    }\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 339,
+    "completion_tokens": 947,
+    "total_tokens": 1286,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 339
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:21:47+00:00",
+  "response": {
+    "id": "01a1921f20afb28ef5a1484959acb236",
+    "object": "chat.completion",
+    "created": 1793452876,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.flatten` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull = require('pull-stream');\nconst { flatten } = require('pull-stream');\n\ndescribe('pull-stream.flatten', () => {\n  it('should flatten a stream of streams into a single stream', (done) => {\n    const source = [\n      [1, 2, 3],\n      [4, 5, 6],\n      [7, 8, 9]\n    ];\n\n    pull(\n      pull.values(source),\n      flatten(),\n      pull.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [1, 2, 3, 4, 5, 6, 7, 8, 9]);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty streams', (done) => {\n    const source = [\n      [],\n      [],\n      []\n    ];\n\n    pull(\n      pull.values(source),\n      flatten(),\n      pull.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, []);\n        done();\n      })\n    );\n  });\n\n  it('should handle mixed empty and non-empty streams', (done) => {\n    const source = [\n      [1, 2],\n      [],\n      [3, 4]\n    ];\n\n    pull(\n      pull.values(source),\n      flatten(),\n      pull.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [1, 2, 3, 4]);\n        done();\n      })\n    );\n  });\n\n  it('should handle stream of values', (done) => {\n    const source = [\n      pull.values([1, 2]),\n      pull.values([3, 4])\n    ];\n\n    pull(\n      pull.values(source),\n      flatten(),\n      pull.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [1, 2, 3, 4]);\n        done();\n      })\n    );\n  });\n\n  it('should propagate errors from inner streams', (done) => {\n    const source = [\n      [1, 2],\n      (abort, cb) => cb(new Error('test error')),\n      [3, 4]\n    ];\n\n    pull(\n      pull.values(source),\n      flatten(),\n      pull.collect((err, results) => {\n        assert(err instanceof Error);\n        assert.strictEqual(err.message, 'test error');\n        done();\n      })\n    );\n  });\n\n  it('should handle abort correctly', (done) => {\n    const source = [\n      [1, 2, 3],\n      [4, 5, 6],\n      [7, 8, 9]\n    ];\n\n    const flattened = flatten()(pull.values(source));\n\n    // Read first two items\n    let count = 0;\n    function readNext() {\n      flattened(null, (err, data) => {\n        if (err) {\n          done(err);\n          return;\n        }\n\n        if (count === 0) {\n          assert.strictEqual(data, 1);\n          count++;\n          readNext();\n        } else if (count === 1) {\n          assert.strictEqual(data, 2);\n          count++;\n          // Now abort\n          flattened(true, (abortErr) => {\n            assert.ifError(abortErr);\n            done();\n          });\n        }\n      });\n    }\n\n    readNext();\n  });\n\n  it('should handle single values in streams', (done) => {\n    const source = [\n      [1],\n      [2],\n      [3]\n    ];\n\n    pull(\n      pull.values(source),\n      flatten(),\n      pull.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [1, 2, 3]);\n        done();\n      })\n    );\n  });\n});\n```\n\nThis test suite covers:\n1. Basic flattening of streams\n2. Empty streams handling\n3. Mixed empty and non-empty streams\n4. Stream of streams (pull-stream sources)\n5. Error propagation\n6. Abort behavior\n7. Single value streams\n\nThe tests use pull-stream's helper functions (`values` and `collect`) to create test sources and verify results. They cover both the happy path and error cases of the `flatten` function."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 339,
+      "completion_tokens": 947,
+      "total_tokens": 1286,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 339
+    },
+    "system_fingerprint": ""
+  }
+}

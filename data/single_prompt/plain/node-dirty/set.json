@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dirty",
+  "target": "set",
+  "tp_access_path": "dirty.Dirty.prototype.set",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.set` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nset(key, val, cb) {\n    if (val === undefined) {\n      this._data.delete(key);\n    } else {\n      this._data.set(key, val);\n    }\n    if (this.path) {\n      const cbs = this._queue.get(key) || [];\n      if (cb) cbs.push(cb);\n      this._queue.set(key, cbs);\n      this._flush();\n    } else {\n      setImmediate(() => { if (cb) cb(); this.emit('drain'); });\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 191,
+    "completion_tokens": 751,
+    "total_tokens": 942,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 191
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:49:10+00:00",
+  "response": {
+    "id": "01a1920164b1094591275981f03388f1",
+    "object": "chat.completion",
+    "created": 1793450927,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `dirty.Dirty.prototype.set` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\nconst { EventEmitter } = require('events');\n\ndescribe('Dirty.prototype.set', function() {\n  let db;\n\n  beforeEach(function() {\n    db = new dirty.Dirty();\n    // Mock _flush to prevent actual file operations\n    db._flush = function() {\n      const key = this._queue.keys().next().value;\n      const cbs = this._queue.get(key) || [];\n      this._queue.delete(key);\n      cbs.forEach(cb => cb());\n      this.emit('drain');\n    };\n  });\n\n  it('should set a key-value pair', function() {\n    db.set('foo', 'bar');\n    assert.strictEqual(db._data.get('foo'), 'bar');\n  });\n\n  it('should delete the key when value is undefined', function() {\n    db._data.set('foo', 'bar');\n    db.set('foo', undefined);\n    assert.strictEqual(db._data.has('foo'), false);\n  });\n\n  it('should execute callback immediately when no path is set', function(done) {\n    const dbNoPath = new dirty.Dirty();\n    dbNoPath.set('foo', 'bar', function() {\n      assert.strictEqual(dbNoPath._data.get('foo'), 'bar');\n      done();\n    });\n  });\n\n  it('should queue and execute callbacks when path is set', function(done) {\n    db.path = '/tmp/test.db'; // Mock path to trigger queue behavior\n    let callbackCalled = false;\n    \n    db.set('foo', 'bar', function() {\n      callbackCalled = true;\n      assert.strictEqual(db._data.get('foo'), 'bar');\n    });\n\n    db.set('foo', 'baz', function() {\n      assert(callbackCalled, 'First callback should have been called');\n      assert.strictEqual(db._data.get('foo'), 'baz');\n      done();\n    });\n  });\n\n  it('should emit drain event after operation', function(done) {\n    db.path = '/tmp/test.db'; // Mock path to trigger queue behavior\n    db.once('drain', function() {\n      done();\n    });\n    db.set('foo', 'bar');\n  });\n\n  it('should handle multiple callbacks for the same key', function(done) {\n    db.path = '/tmp/test.db'; // Mock path to trigger queue behavior\n    let callbackCount = 0;\n    \n    const callback = function() {\n      callbackCount++;\n      if (callbackCount === 2) {\n        done();\n      }\n    };\n\n    db.set('foo', 'bar', callback);\n    db.set('foo', 'baz', callback);\n  });\n\n  it('should work without callback parameter', function() {\n    assert.doesNotThrow(() => {\n      db.set('foo', 'bar');\n      db.set('foo', undefined);\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. Basic key-value setting\n2. Key deletion when value is undefined\n3. Callback behavior without a path (immediate execution)\n4. Callback queuing when path is set\n5. Drain event emission\n6. Multiple callbacks for the same key\n7. No-callback scenarios\n\nThe tests mock the `_flush` method to prevent actual file operations and focus on testing the logic of the `set` function. The EventEmitter behavior is verified through the 'drain' event tests."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 191,
+      "completion_tokens": 751,
+      "total_tokens": 942,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 191
+    },
+    "system_fingerprint": ""
+  }
+}

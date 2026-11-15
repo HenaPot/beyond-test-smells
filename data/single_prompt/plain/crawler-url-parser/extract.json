@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "crawler-url-parser",
+  "target": "extract",
+  "tp_access_path": "crawler-url-parser.extract",
+  "package": "crawler-url-parser",
+  "prompt": "Write unit tests for the function `crawler_url_parser.extract` from the npm package `crawler-url-parser`.\nLoad the package with: const crawler_url_parser = require('crawler-url-parser');\n\nHere is the function's code:\n```js\nfunction extract(data, sourceUrl) {\n\tlet urlMap = new Map();\n\tvar baseUrl = parse(sourceUrl);\n\n\tlet $ = typeof data === \"string\" ? cheerio.load(data) : data;\n\tlet embedBaseUrlStr = $('base').attr('href');\n\tlet embedBaseUrl = parse(embedBaseUrlStr);\n\tbaseUrl = embedBaseUrl ? embedBaseUrl : baseUrl;\n\tlet baseUrlStr = baseUrl ? baseUrl.url : null;\n\n\t$('a').each(function (i, el) {\n\t\tlet href = $(this).attr('href');\n\t\tlet text = $(this).text().trim();\n\t\t//href = href.replace(/;.*$/g,\"\");\n\t\tif (typeof href == \"undefined\" || href.length < 3 || /^(javascript|mailto:|ftp:)/ig.test(href)) return;\n\n\t\tlet currentUrl = parse(href, baseUrlStr);\n\n\t\tif (currentUrl && currentUrl.url) {\n\t\t\tif (urlMap.has(currentUrl.url)) {\n\t\t\t\tlet tmpUrl = urlMap.get(currentUrl.url);\n\t\t\t\tif (!tmpUrl.text.includes(text)) {\n\t\t\t\t\ttmpUrl.text = `${tmpUrl.text} ${text}`;\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tcurrentUrl.text = text == null ? \"\" : text;\n\t\t\t\tcurrentUrl.baseurl = baseUrlStr;\n\t\t\t\turlMap.set(currentUrl.url, currentUrl);\n\t\t\t}\n\t\t}\n\t});\n\n\t//remove base url\n\turlMap.delete(baseUrlStr);\n\n\tfor (let currentUrl of urlMap.values()) {\n\t\tcurrentUrl.type = gettype(currentUrl, baseUrl);\n\t}\n\n\tlet retArr = Array.from(urlMap.values());\n\n\tretArr = retArr.map(function (el) {\n\t\treturn {\n\t\t\turl: el.url,\n\t\t\ttext: el.text,\n\t\t\ttype: el.type\n\t\t}\n\t});\n\n\treturn retArr;\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 486,
+    "completion_tokens": 1274,
+    "total_tokens": 1760,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 486
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-30T16:20:24+00:00",
+  "response": {
+    "id": "01a18d9c3a8345fea91eecfe3a7256c1",
+    "object": "chat.completion",
+    "created": 1793377188,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `crawler_url_parser.extract` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst crawler_url_parser = require('crawler-url-parser');\nconst cheerio = require('cheerio');\n\ndescribe('crawler_url_parser.extract', function() {\n  it('should extract URLs from HTML string with relative paths', function() {\n    const html = `\n      <html>\n        <head><base href=\"https://example.com\"></head>\n        <body>\n          <a href=\"/about\">About Us</a>\n          <a href=\"/contact\">Contact</a>\n        </body>\n      </html>\n    `;\n    const sourceUrl = 'https://example.com';\n    const result = crawler_url_parser.extract(html, sourceUrl);\n\n    assert.strictEqual(result.length, 2);\n    assert.strictEqual(result[0].url, 'https://example.com/about');\n    assert.strictEqual(result[0].text, 'About Us');\n    assert.strictEqual(result[1].url, 'https://example.com/contact');\n    assert.strictEqual(result[1].text, 'Contact');\n  });\n\n  it('should handle absolute URLs in HTML', function() {\n    const html = `\n      <html>\n        <body>\n          <a href=\"https://external.com\">External</a>\n          <a href=\"https://example.com/blog\">Blog</a>\n        </body>\n      </html>\n    `;\n    const sourceUrl = 'https://example.com';\n    const result = crawler_url_parser.extract(html, sourceUrl);\n\n    assert.strictEqual(result.length, 2);\n    assert.strictEqual(result[0].url, 'https://external.com');\n    assert.strictEqual(result[0].text, 'External');\n    assert.strictEqual(result[1].url, 'https://example.com/blog');\n    assert.strictEqual(result[1].text, 'Blog');\n  });\n\n  it('should ignore javascript, mailto, and ftp links', function() {\n    const html = `\n      <html>\n        <body>\n          <a href=\"javascript:void(0)\">JS Link</a>\n          <a href=\"mailto:test@example.com\">Email</a>\n          <a href=\"ftp://example.com\">FTP</a>\n          <a href=\"/valid\">Valid</a>\n        </body>\n      </html>\n    `;\n    const sourceUrl = 'https://example.com';\n    const result = crawler_url_parser.extract(html, sourceUrl);\n\n    assert.strictEqual(result.length, 1);\n    assert.strictEqual(result[0].url, 'https://example.com/valid');\n  });\n\n  it('should merge duplicate URLs with different text', function() {\n    const html = `\n      <html>\n        <body>\n          <a href=\"/same\">First</a>\n          <a href=\"/same\">Second</a>\n        </body>\n      </html>\n    `;\n    const sourceUrl = 'https://example.com';\n    const result = crawler_url_parser.extract(html, sourceUrl);\n\n    assert.strictEqual(result.length, 1);\n    assert.strictEqual(result[0].url, 'https://example.com/same');\n    assert.strictEqual(result[0].text, 'First Second');\n  });\n\n  it('should use embedded base URL when present', function() {\n    const html = `\n      <html>\n        <head><base href=\"https://sub.example.com\"></head>\n        <body>\n          <a href=\"/page\">Page</a>\n        </body>\n      </html>\n    `;\n    const sourceUrl = 'https://example.com';\n    const result = crawler_url_parser.extract(html, sourceUrl);\n\n    assert.strictEqual(result.length, 1);\n    assert.strictEqual(result[0].url, 'https://sub.example.com/page');\n  });\n\n  it('should exclude the base URL from results', function() {\n    const html = `\n      <html>\n        <body>\n          <a href=\"https://example.com\">Home</a>\n          <a href=\"/about\">About</a>\n        </body>\n      </html>\n    `;\n    const sourceUrl = 'https://example.com';\n    const result = crawler_url_parser.extract(html, sourceUrl);\n\n    assert.strictEqual(result.length, 1);\n    assert.strictEqual(result[0].url, 'https://example.com/about');\n  });\n\n  it('should work with cheerio object input', function() {\n    const html = `\n      <html>\n        <body>\n          <a href=\"/test\">Test</a>\n        </body>\n      </html>\n    `;\n    const $ = cheerio.load(html);\n    const sourceUrl = 'https://example.com';\n    const result = crawler_url_parser.extract($, sourceUrl);\n\n    assert.strictEqual(result.length, 1);\n    assert.strictEqual(result[0].url, 'https://example.com/test');\n  });\n\n  it('should handle empty input', function() {\n    const result1 = crawler_url_parser.extract('', 'https://example.com');\n    const result2 = crawler_url_parser.extract('<html></html>', 'https://example.com');\n\n    assert.strictEqual(result1.length, 0);\n    assert.strictEqual(result2.length, 0);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic URL extraction with relative paths\n2. Absolute URL handling\n3. Filtering of javascript/mailto/ftp links\n4. Merging of duplicate URLs\n5. Embedded base URL handling\n6. Exclusion of base URL from results\n7. Cheerio object input handling\n8. Empty input handling\n\nMake sure you have mocha, crawler-url-parser, and cheerio installed as devDependencies to run these tests."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 486,
+      "completion_tokens": 1274,
+      "total_tokens": 1760,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 486
+    },
+    "system_fingerprint": ""
+  }
+}

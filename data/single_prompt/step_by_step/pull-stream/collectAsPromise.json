@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "collectAsPromise",
+  "tp_access_path": "pull-stream.collectAsPromise",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.collectAsPromise` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction collectAsPromise() {\n  return (source) => {\n    let resolve\n    let reject\n    const promise = new Promise((res, rej) => {\n      resolve = res\n      reject = rej\n    });\n\n    collect((err, ary) => {\n      if (err) reject(err)\n      else resolve(ary)\n    })(source)\n\n    return promise\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 206,
+    "completion_tokens": 799,
+    "total_tokens": 1005,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 206
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:13:47+00:00",
+  "response": {
+    "id": "01a19217e360bffcfab0edd4bbc6a366",
+    "object": "chat.completion",
+    "created": 1793452401,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze `pull_stream.collectAsPromise` step by step:\n\n1. **Function Purpose**: \n   - It collects all data from a pull-stream source and returns it as a Promise\n   - Wraps the existing `collect` callback-style function with Promise interface\n\n2. **Key Test Cases**:\n   - Happy path: Resolves with array when stream completes successfully\n   - Error case: Rejects when stream encounters an error\n   - Empty stream: Resolves with empty array\n   - Type checking: Ensures resolved value is an array\n   - Multiple values: Handles streams with multiple chunks\n   - Synchronous values: Handles immediate values\n\n3. **Edge Cases**:\n   - Null/undefined source\n   - Source that never calls back (should timeout in test)\n   - Source that both errors and has data (should prioritize error)\n\n4. **Behavior**:\n   - Returns a function (sink) that takes a source\n   - Returns a Promise immediately\n   - Promise settles based on source completion\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { collectAsPromise } = pull_stream;\n\ndescribe('collectAsPromise', () => {\n  it('should resolve with array for successful stream', async () => {\n    const source = pull_stream.values([1, 2, 3]);\n    const result = await collectAsPromise()(source);\n    assert.deepStrictEqual(result, [1, 2, 3]);\n    assert(Array.isArray(result));\n  });\n\n  it('should reject when stream errors', async () => {\n    const error = new Error('test error');\n    const source = (abort, cb) => cb(error);\n    \n    await assert.rejects(\n      collectAsPromise()(source),\n      error\n    );\n  });\n\n  it('should resolve with empty array for empty stream', async () => {\n    const source = pull_stream.values([]);\n    const result = await collectAsPromise()(source);\n    assert.deepStrictEqual(result, []);\n  });\n\n  it('should handle multiple async values', async () => {\n    let count = 0;\n    const source = (abort, cb) => {\n      if (count >= 3) return cb(true); // end\n      process.nextTick(() => cb(null, count++));\n    };\n\n    const result = await collectAsPromise()(source);\n    assert.deepStrictEqual(result, [0, 1, 2]);\n  });\n\n  it('should immediately reject if source is null', async () => {\n    await assert.rejects(\n      collectAsPromise()(null),\n      { name: 'TypeError' } // Expect some kind of error\n    );\n  });\n\n  it('should handle a source that ends synchronously', async () => {\n    const source = (abort, cb) => cb(true); // end immediately\n    const result = await collectAsPromise()(source);\n    assert.deepStrictEqual(result, []);\n  });\n\n  it('should prioritize error over data if both provided', async () => {\n    const error = new Error('test');\n    const source = (abort, cb) => cb(error, 'data');\n    \n    await assert.rejects(\n      collectAsPromise()(source),\n      error\n    );\n  });\n});\n```\n\nThe tests cover:\n1. Basic functionality (happy path)\n2. Error handling\n3. Edge cases (empty stream, sync end)\n4. Type safety\n5. Multiple value handling\n6. Invalid inputs\n7. Error priority\n\nEach test uses async/await since we're testing Promises, and uses appropriate assertions from Node's assert module. The tests should be run with Mocha's --timeout option or similar since some tests involve async operations."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 206,
+      "completion_tokens": 799,
+      "total_tokens": 1005,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 206
+    },
+    "system_fingerprint": ""
+  }
+}

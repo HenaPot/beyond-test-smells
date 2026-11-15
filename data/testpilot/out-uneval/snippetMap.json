@@ -1,0 +1,8 @@
+[
+  [
+    "uneval",
+    [
+      "var uneval = require('uneval')\n\nuneval({ a: 1 }) == '({a:1})'"
+    ]
+  ]
+]

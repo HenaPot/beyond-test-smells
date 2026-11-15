@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "drain",
+  "tp_access_path": "pull-stream.drain",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.drain` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction drain (op, done) {\n  var read, abort\n\n  // Declared here so that it captures the drain's stack trace\n  var doneLackingErr\n  if (!done) {\n    doneLackingErr = new Error('no done callback supplied')\n  }\n\n  function sink (_read) {\n    read = _read\n    if(abort) return sink.abort()\n    //this function is much simpler to write if you\n    //just use recursion, but by using a while loop\n    //we do not blow the stack if the stream happens to be sync.\n    ;(function next() {\n        var loop = true, cbed = false\n        while(loop) {\n          cbed = false\n          read(null, function (end, data) {\n            cbed = true\n            if(end = end || abort) {\n              loop = false\n              if(done) done(end === true ? null : end)\n              else if(end && end !== true) {\n                console.warn(doneLackingErr)\n                throw end\n              }\n            }\n            else if(op && false === op(data) || abort) {\n              loop = false\n              read(abort || true, done || function () {})\n            }\n            else if(!loop){\n              next()\n            }\n          })\n          if(!cbed) {\n            loop = false\n            return\n          }\n        }\n      })()\n  }\n\n  sink.abort = function (err, cb) {\n    if('function' == typeof err)\n      cb = err, err = true\n    abort = err || true\n    if(read) return read(abort, cb || function () {})\n  }\n\n  return sink\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 479,
+    "completion_tokens": 1099,
+    "total_tokens": 1578,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 479
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:16:38+00:00",
+  "response": {
+    "id": "01a1921a41228f38b4b9e2be20efd464",
+    "object": "chat.completion",
+    "created": 1793452556,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.drain` function and its behavior before writing the tests:\n\n1. **Function Purpose**:\n   - The function creates a sink (consumer) that drains all data from a pull-stream\n   - It processes each chunk with the `op` callback\n   - Calls `done` when the stream ends or errors\n   - Supports aborting the stream\n\n2. **Key Behaviors**:\n   - Handles both sync and async streams safely (avoids stack overflow)\n   - Can abort the stream with an error\n   - Warns/throws if no done callback is provided and stream errors\n   - Stops if `op` returns false\n   - Properly handles end-of-stream signals\n\n3. **Important Test Cases**:\n   - Normal stream consumption\n   - Error handling\n   - Abort functionality\n   - Missing done callback cases\n   - Early termination when op returns false\n   - Both sync and async streams\n   - Edge cases (empty streams, etc.)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst drain = pull_stream.drain;\n\ndescribe('pull-stream.drain', () => {\n  it('should consume all data from a stream', (done) => {\n    const input = [1, 2, 3];\n    const output = [];\n    \n    pull_stream(\n      pull_stream.values(input),\n      drain((data) => {\n        output.push(data);\n        return true;\n      }, (err) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(output, input);\n        done();\n      })\n    );\n  });\n\n  it('should stop when op returns false', (done) => {\n    const input = [1, 2, 3];\n    const output = [];\n    \n    pull_stream(\n      pull_stream.values(input),\n      drain((data) => {\n        output.push(data);\n        return data < 2; // stop after second item\n      }, (err) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(output, [1, 2]);\n        done();\n      })\n    );\n  });\n\n  it('should handle errors', (done) => {\n    const error = new Error('test error');\n    \n    pull_stream(\n      pull_stream.error(error),\n      drain(() => {}, (err) => {\n        assert.strictEqual(err, error);\n        done();\n      })\n    );\n  });\n\n  it('should warn and throw when no done callback is provided and stream errors', (done) => {\n    const error = new Error('test error');\n    const originalWarn = console.warn;\n    let warned = false;\n    \n    console.warn = (msg) => {\n      warned = true;\n      assert.match(msg.message, /no done callback supplied/);\n    };\n    \n    try {\n      pull_stream(\n        pull_stream.error(error),\n        drain(() => {})\n      );\n    } catch (err) {\n      assert.strictEqual(err, error);\n      assert(warned, 'should have warned about missing done callback');\n      console.warn = originalWarn;\n      done();\n    }\n  });\n\n  it('should support aborting the stream', (done) => {\n    const input = [1, 2, 3];\n    const output = [];\n    const abortError = new Error('aborted');\n    \n    const sink = drain((data) => {\n      output.push(data);\n      if (data === 2) {\n        sink.abort(abortError);\n      }\n      return true;\n    }, (err) => {\n      assert.strictEqual(err, abortError);\n      assert.deepStrictEqual(output, [1, 2]);\n      done();\n    });\n    \n    pull_stream(\n      pull_stream.values(input),\n      sink\n    );\n  });\n\n  it('should handle empty streams', (done) => {\n    pull_stream(\n      pull_stream.values([]),\n      drain(() => {}, (err) => {\n        assert.ifError(err);\n        done();\n      })\n    );\n  });\n\n  it('should handle async streams', (done) => {\n    const input = [1, 2, 3];\n    const output = [];\n    \n    // Create an async source\n    function asyncSource() {\n      let i = 0;\n      return function (end, cb) {\n        setTimeout(() => {\n          if (end) return cb(end);\n          if (i >= input.length) return cb(true);\n          cb(null, input[i++]);\n        }, 1);\n      }\n    }\n    \n    pull_stream(\n      asyncSource(),\n      drain((data) => {\n        output.push(data);\n        return true;\n      }, (err) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(output, input);\n        done();\n      })\n    );\n  });\n});\n```\n\nThe test file covers:\n1. Normal stream consumption\n2. Early termination via op returning false\n3. Error handling\n4. Missing done callback scenario\n5. Manual abort functionality\n6. Empty stream edge case\n7. Async stream handling\n\nEach test verifies both the happy path and important edge cases while maintaining clean test isolation. The tests use Node's assert module and follow Mocha's BDD style."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 479,
+      "completion_tokens": 1099,
+      "total_tokens": 1578,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 479
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-jsonfile",
+  "target": "writeFile",
+  "tp_access_path": "jsonfile.writeFile",
+  "package": "jsonfile",
+  "prompt": "Write unit tests for the function `jsonfile.writeFile` from the npm package `jsonfile`.\nLoad the package with: const jsonfile = require('jsonfile');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 138,
+    "completion_tokens": 808,
+    "total_tokens": 946,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 138
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:08:43+00:00",
+  "response": {
+    "id": "01a192133ea3a5a05bf2dba46300db20",
+    "object": "chat.completion",
+    "created": 1793452097,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `jsonfile.writeFile` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst jsonfile = require('jsonfile');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('jsonfile.writeFile', () => {\n  const testFilePath = path.join(__dirname, 'test.json');\n  \n  beforeEach(() => {\n    // Ensure test file doesn't exist before each test\n    if (fs.existsSync(testFilePath)) {\n      fs.unlinkSync(testFilePath);\n    }\n  });\n  \n  afterEach(() => {\n    // Clean up test file after each test\n    if (fs.existsSync(testFilePath)) {\n      fs.unlinkSync(testFilePath);\n    }\n  });\n\n  it('should write JSON to file successfully with callback', (done) => {\n    const testData = { key: 'value' };\n    \n    jsonfile.writeFile(testFilePath, testData, (err) => {\n      assert.ifError(err);\n      \n      // Verify file exists\n      assert.ok(fs.existsSync(testFilePath));\n      \n      // Verify content\n      const content = fs.readFileSync(testFilePath, 'utf8');\n      assert.strictEqual(content, JSON.stringify(testData) + '\\n');\n      done();\n    });\n  });\n\n  it('should write JSON to file successfully with Promise', async () => {\n    const testData = { key: 'value' };\n    \n    await jsonfile.writeFile(testFilePath, testData);\n    \n    // Verify file exists\n    assert.ok(fs.existsSync(testFilePath));\n    \n    // Verify content\n    const content = fs.readFileSync(testFilePath, 'utf8');\n    assert.strictEqual(content, JSON.stringify(testData) + '\\n');\n  });\n\n  it('should handle errors in callback style', (done) => {\n    // Try to write to invalid path\n    const invalidPath = '/non/existent/path.json';\n    const testData = { key: 'value' };\n    \n    jsonfile.writeFile(invalidPath, testData, (err) => {\n      assert.ok(err);\n      assert.strictEqual(err.code, 'ENOENT');\n      done();\n    });\n  });\n\n  it('should handle errors in Promise style', async () => {\n    // Try to write to invalid path\n    const invalidPath = '/non/existent/path.json';\n    const testData = { key: 'value' };\n    \n    try {\n      await jsonfile.writeFile(invalidPath, testData);\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert.ok(err);\n      assert.strictEqual(err.code, 'ENOENT');\n    }\n  });\n\n  it('should support options parameter', (done) => {\n    const testData = { key: 'value' };\n    const options = { spaces: 2 };\n    \n    jsonfile.writeFile(testFilePath, testData, options, (err) => {\n      assert.ifError(err);\n      \n      const content = fs.readFileSync(testFilePath, 'utf8');\n      assert.strictEqual(content, JSON.stringify(testData, null, 2) + '\\n');\n      done();\n    });\n  });\n});\n```\n\nThis test file includes:\n\n1. Setup and teardown (beforeEach/afterEach) to manage the test file\n2. Tests for both callback and Promise styles\n3. Error handling tests for both styles\n4. A test for options parameter support\n5. Verification of file existence and content correctness\n\nThe tests cover:\n- Successful file writing\n- Proper error handling\n- Both callback and Promise interfaces\n- Options parameter functionality\n- File content verification\n\nMake sure to install mocha (`npm install mocha --save-dev`) to run these tests."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 138,
+      "completion_tokens": 808,
+      "total_tokens": 946,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 138
+    },
+    "system_fingerprint": ""
+  }
+}

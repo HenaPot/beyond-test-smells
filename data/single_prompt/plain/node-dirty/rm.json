@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dirty",
+  "target": "rm",
+  "tp_access_path": "dirty.Dirty.prototype.rm",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.rm` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nrm(key, cb) {\n    this.set(key, undefined, cb);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 95,
+    "completion_tokens": 713,
+    "total_tokens": 808,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 95
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:48:20+00:00",
+  "response": {
+    "id": "01a1920088496ea8c24cb5c5b62d1558",
+    "object": "chat.completion",
+    "created": 1793450871,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `dirty.Dirty.prototype.rm` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('dirty.Dirty.prototype.rm', function() {\n  let db;\n\n  beforeEach(function() {\n    db = dirty();\n  });\n\n  afterEach(function(done) {\n    db.close(done);\n  });\n\n  it('should remove an existing key by setting it to undefined', function(done) {\n    const key = 'testKey';\n    const value = 'testValue';\n\n    db.set(key, value, (err) => {\n      assert.ifError(err);\n      \n      db.get(key, (err, val) => {\n        assert.ifError(err);\n        assert.strictEqual(val, value);\n        \n        db.rm(key, (err) => {\n          assert.ifError(err);\n          \n          db.get(key, (err, val) => {\n            assert.ifError(err);\n            assert.strictEqual(val, undefined);\n            done();\n          });\n        });\n      });\n    });\n  });\n\n  it('should call callback when removing non-existent key', function(done) {\n    const nonExistentKey = 'nonExistentKey';\n    \n    db.rm(nonExistentKey, (err) => {\n      assert.ifError(err);\n      \n      db.get(nonExistentKey, (err, val) => {\n        assert.ifError(err);\n        assert.strictEqual(val, undefined);\n        done();\n      });\n    });\n  });\n\n  it('should handle callback errors properly', function(done) {\n    const key = 'testKey';\n    const value = 'testValue';\n    \n    // Force an error by passing a non-function callback\n    assert.throws(() => {\n      db.rm(key, 'not a function');\n    }, {\n      name: 'Error',\n      message: 'Callback must be a function'\n    });\n\n    // Test with actual callback after forced error\n    db.set(key, value, (err) => {\n      assert.ifError(err);\n      \n      db.rm(key, (err) => {\n        assert.ifError(err);\n        done();\n      });\n    });\n  });\n\n  it('should work without a callback', function(done) {\n    const key = 'testKey';\n    const value = 'testValue';\n    \n    db.set(key, value, (err) => {\n      assert.ifError(err);\n      \n      db.rm(key); // No callback provided\n      \n      // Need to give it a moment to process\n      setTimeout(() => {\n        db.get(key, (err, val) => {\n          assert.ifError(err);\n          assert.strictEqual(val, undefined);\n          done();\n        });\n      }, 50);\n    });\n  });\n});\n```\n\nThis test file includes:\n1. Basic setup with Mocha's describe/it structure\n2. Before/after hooks for database setup/cleanup\n3. Tests for:\n   - Removing an existing key\n   - Removing a non-existent key\n   - Error handling in callbacks\n   - Operation without a callback\n4. Proper async handling with callbacks\n5. Assertions for both success and error cases\n\nThe tests verify that `rm()` properly delegates to `set()` with undefined value while maintaining the expected behavior of the dirty database."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 95,
+      "completion_tokens": 713,
+      "total_tokens": 808,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 95
+    },
+    "system_fingerprint": ""
+  }
+}

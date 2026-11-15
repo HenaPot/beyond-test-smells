@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dirty",
+  "target": "update",
+  "tp_access_path": "dirty.Dirty.prototype.update",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.update` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nupdate(key, updater, cb) {\n    this.set(key, updater(this.get(key)), cb);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 102,
+    "completion_tokens": 771,
+    "total_tokens": 873,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 102
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:51:01+00:00",
+  "response": {
+    "id": "01a19202eac525024d05b26908c5e021",
+    "object": "chat.completion",
+    "created": 1793451027,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `dirty.Dirty.prototype.update` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('dirty.Dirty.prototype.update', function() {\n  let db;\n\n  beforeEach(function() {\n    db = dirty();\n  });\n\n  afterEach(function(done) {\n    db.close(done);\n  });\n\n  it('should update an existing value using the updater function', function(done) {\n    const initialValue = { count: 5 };\n    const key = 'testKey';\n    \n    db.set(key, initialValue, (err) => {\n      if (err) return done(err);\n      \n      db.update(key, (value) => {\n        value.count += 1;\n        return value;\n      }, (err) => {\n        if (err) return done(err);\n        \n        db.get(key, (err, updatedValue) => {\n          if (err) return done(err);\n          \n          assert.deepStrictEqual(updatedValue, { count: 6 });\n          done();\n        });\n      });\n    });\n  });\n\n  it('should create and update a new value when key does not exist', function(done) {\n    const key = 'nonExistentKey';\n    \n    db.update(key, (value) => {\n      // When key doesn't exist, value will be undefined\n      return value === undefined ? { initialized: true } : value;\n    }, (err) => {\n      if (err) return done(err);\n      \n      db.get(key, (err, updatedValue) => {\n        if (err) return done(err);\n        \n        assert.deepStrictEqual(updatedValue, { initialized: true });\n        done();\n      });\n    });\n  });\n\n  it('should handle callback errors from the set operation', function(done) {\n    // Force an error by using invalid key (empty string)\n    db.update('', () => 'newValue', (err) => {\n      assert(err instanceof Error);\n      done();\n    });\n  });\n\n  it('should pass through the callback error from set operation', function(done) {\n    // Mock a failing set operation\n    const originalSet = db.set;\n    db.set = (key, value, cb) => cb(new Error('Forced error'));\n    \n    db.update('anyKey', () => 'value', (err) => {\n      assert.strictEqual(err.message, 'Forced error');\n      db.set = originalSet; // Restore original method\n      done();\n    });\n  });\n\n  it('should work with primitive values', function(done) {\n    const key = 'primitiveKey';\n    \n    db.set(key, 10, (err) => {\n      if (err) return done(err);\n      \n      db.update(key, (value) => value * 2, (err) => {\n        if (err) return done(err);\n        \n        db.get(key, (err, updatedValue) => {\n          if (err) return done(err);\n          \n          assert.strictEqual(updatedValue, 20);\n          done();\n        });\n      });\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. Basic updating of existing values\n2. Handling non-existent keys\n3. Error cases\n4. Primitive value updates\n5. Callback behavior\n\nThe tests use beforeEach/afterEach to create and clean up the database for each test. They verify both the update functionality and proper callback behavior. The tests cover different types of values (objects, primitives) and different scenarios (existing keys, non-existent keys, error cases)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 102,
+      "completion_tokens": 771,
+      "total_tokens": 873,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 102
+    },
+    "system_fingerprint": ""
+  }
+}

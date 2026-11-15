@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "calculateDistance",
+  "tp_access_path": "geo-point.GeoPoint.calculateDistance",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.calculateDistance` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ncalculateDistance(point1, point2) {\n        const point1Rad = deg2rad(point1.latitude);\n        const point2Rad = deg2rad(point2.latitude);\n        const a = deg2rad(point2.longitude) - deg2rad(point1.longitude);\n        const b = cos(point1Rad) * cos(point2Rad) * cos(a);\n        const c = sin(point1Rad) * sin(point2Rad);\n        const r = b + c;\n        return acos(r > 1 ? 1 : r) * 6371392.896;\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 251,
+    "completion_tokens": 999,
+    "total_tokens": 1250,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 251
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:57:49+00:00",
+  "response": {
+    "id": "01a19209300689ba3e0557370e0fc979",
+    "object": "chat.completion",
+    "created": 1793451438,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `calculateDistance` function and plan our tests:\n\n1. **Function Purpose**: The function calculates the distance between two geographic points (in meters) using the Haversine formula variation (spherical law of cosines).\n\n2. **Key Inputs/Edge Cases**:\n   - Valid points with known distances\n   - Same point (should return 0 distance)\n   - Points at opposite sides of the globe\n   - Invalid points (missing coordinates, non-numeric values)\n   - Points with boundary coordinate values (poles, equator, international date line)\n   - Points with coordinate values outside normal ranges (-90 to 90 lat, -180 to 180 long)\n\n3. **Expected Behavior**:\n   - Should return correct distance for valid inputs\n   - Should handle edge cases gracefully\n   - Should throw for invalid inputs\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.calculateDistance', function() {\n    it('should calculate distance between two valid points', function() {\n        // Known distance between Paris and Berlin is ~878km\n        const paris = new geo_point.GeoPoint(48.8566, 2.3522);\n        const berlin = new geo_point.GeoPoint(52.5200, 13.4050);\n        const distance = paris.calculateDistance(berlin);\n        assert.ok(Math.abs(distance - 878000) < 10000, 'Distance should be approximately 878km');\n    });\n\n    it('should return 0 for the same point', function() {\n        const point1 = new geo_point.GeoPoint(40.7128, -74.0060);\n        const point2 = new geo_point.GeoPoint(40.7128, -74.0060);\n        assert.strictEqual(point1.calculateDistance(point2), 0);\n    });\n\n    it('should handle points at opposite sides of the globe', function() {\n        const point1 = new geo_point.GeoPoint(0, 0);\n        const point2 = new geo_point.GeoPoint(0, 180);\n        const distance = point1.calculateDistance(point2);\n        const expected = Math.PI * 6371392.896; // Half circumference\n        assert.ok(Math.abs(distance - expected) < 1, 'Should be approximately half Earth circumference');\n    });\n\n    it('should handle polar points', function() {\n        const northPole = new geo_point.GeoPoint(90, 0);\n        const southPole = new geo_point.GeoPoint(-90, 0);\n        const distance = northPole.calculateDistance(southPole);\n        const expected = Math.PI * 6371392.896; // Full polar circumference\n        assert.ok(Math.abs(distance - expected) < 1, 'Should be approximately Earth polar circumference');\n    });\n\n    it('should throw for invalid points (missing coordinates)', function() {\n        const validPoint = new geo_point.GeoPoint(0, 0);\n        const invalidPoint = {latitude: 0}; // missing longitude\n        \n        assert.throws(() => {\n            validPoint.calculateDistance(invalidPoint);\n        }, /Invalid point/);\n    });\n\n    it('should handle coordinate values outside normal ranges', function() {\n        // Longitude beyond 180 should be equivalent to (value % 360)\n        const point1 = new geo_point.GeoPoint(0, 0);\n        const point2 = new geo_point.GeoPoint(0, 185); // equivalent to -175\n        const point3 = new geo_point.GeoPoint(0, -175);\n        \n        const distance1 = point1.calculateDistance(point2);\n        const distance2 = point1.calculateDistance(point3);\n        assert.ok(Math.abs(distance1 - distance2) < 1);\n    });\n\n    it('should throw for non-numeric coordinates', function() {\n        const validPoint = new geo_point.GeoPoint(0, 0);\n        const invalidPoint = {latitude: 'abc', longitude: 'xyz'};\n        \n        assert.throws(() => {\n            validPoint.calculateDistance(invalidPoint);\n        }, /Invalid point/);\n    });\n});\n```\n\nThe test file includes:\n1. A basic validation test with known distances\n2. Edge case for identical points\n3. Edge case for antipodal (opposite side) points\n4. Polar point test\n5. Input validation tests\n6. Coordinate wrapping test\n7. Non-numeric input test\n\nThe tests use both exact assertions (for known cases) and approximate comparisons (for distance calculations where minor variations are acceptable). They cover the main functionality and edge cases while ensuring proper error handling."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 251,
+      "completion_tokens": 999,
+      "total_tokens": 1250,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 251
+    },
+    "system_fingerprint": ""
+  }
+}

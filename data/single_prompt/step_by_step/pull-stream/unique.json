@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "unique",
+  "tp_access_path": "pull-stream.unique",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.unique` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction unique (field, invert) {\n  field = prop(field) || id\n  var seen = {}\n  return filter(function (data) {\n    var key = field(data)\n    if(seen[key]) return !!invert //false, by default\n    else seen[key] = true\n    return !invert //true by default\n  })\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 196,
+    "completion_tokens": 909,
+    "total_tokens": 1105,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 196
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:34:26+00:00",
+  "response": {
+    "id": "01a1922aab7fcbef3f7d091972a6f4fa",
+    "object": "chat.completion",
+    "created": 1793453632,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.unique` function first:\n\n1. **Function Purpose**:\n   - Creates a pull-stream filter that ensures only unique values pass through\n   - Can operate on object properties or direct values\n   - Can optionally invert behavior to return only duplicates\n\n2. **Key Parameters**:\n   - `field`: Optional property name/accessor to determine uniqueness\n   - `invert`: When true, returns duplicates instead of uniques\n\n3. **Behavior**:\n   - Default: Passes first occurrence of each unique value\n   - With `invert`: Passes only subsequent occurrences after first\n   - Uses `prop()` helper (not shown) or identity function to get comparison key\n\n4. **Test Cases Needed**:\n   - Basic uniqueness filtering for primitive values\n   - Object property-based uniqueness\n   - Inverted mode behavior\n   - Edge cases: null/undefined values, empty input\n   - Mixed data types\n\n5. **Expected Outputs**:\n   - Should filter duplicates by default\n   - Should return empty stream for all unique inputs if inverted\n   - Should handle property access errors gracefully\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { read, collect, values } = pull_stream;\n\ndescribe('pull-stream.unique', () => {\n  it('filters duplicate primitive values', (done) => {\n    pull_stream(\n      values([1, 2, 2, 3, 1, 4]),\n      pull_stream.unique(),\n      collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [1, 2, 3, 4]);\n        done();\n      })\n    );\n  });\n\n  it('handles null and undefined values', (done) => {\n    pull_stream(\n      values([null, undefined, null, 'a', undefined]),\n      pull_stream.unique(),\n      collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [null, undefined, 'a']);\n        done();\n      })\n    );\n  });\n\n  it('uses property for uniqueness when field specified', (done) => {\n    const data = [\n      {id: 1, name: 'a'},\n      {id: 2, name: 'b'},\n      {id: 1, name: 'c'},\n      {id: 3, name: 'd'}\n    ];\n    pull_stream(\n      values(data),\n      pull_stream.unique('id'),\n      collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, data.slice(0, 3).filter((_, i) => i !== 2));\n        done();\n      })\n    );\n  });\n\n  it('returns duplicates when invert=true', (done) => {\n    pull_stream(\n      values(['a', 'b', 'a', 'c', 'b', 'd']),\n      pull_stream.unique(null, true),\n      collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, ['a', 'b']);\n        done();\n      })\n    );\n  });\n\n  it('returns empty for all unique when inverted', (done) => {\n    pull_stream(\n      values([1, 2, 3, 4]),\n      pull_stream.unique(null, true),\n      collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, []);\n        done();\n      })\n    );\n  });\n\n  it('handles mixed data types properly', (done) => {\n    pull_stream(\n      values([1, '1', 1, true, 'true', true]),\n      pull_stream.unique(),\n      collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [1, '1', true, 'true']);\n        done();\n      })\n    );\n  });\n\n  it('works with empty stream', (done) => {\n    pull_stream(\n      values([]),\n      pull_stream.unique(),\n      collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, []);\n        done();\n      })\n    );\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 196,
+      "completion_tokens": 909,
+      "total_tokens": 1105,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 196
+    },
+    "system_fingerprint": ""
+  }
+}

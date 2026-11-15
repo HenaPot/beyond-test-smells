@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "error",
+  "tp_access_path": "pull-stream.error",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.error` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction error (err) {\n  return function (abort, cb) {\n    cb(err)\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 143,
+    "completion_tokens": 590,
+    "total_tokens": 733,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 143
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:18:00+00:00",
+  "response": {
+    "id": "01a1921bca249893de1daa54d29cb33b",
+    "object": "chat.completion",
+    "created": 1793452657,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `pull_stream.error` function step by step:\n\nUnderstanding the function:\n1. It's a factory function that creates a pull-stream source\n2. The created source will immediately call back with the provided error\n3. It ignores the `abort` parameter completely\n4. The error is passed synchronously when the source is read\n\nImportant test cases:\n1. Should call back with the provided error immediately\n2. Should ignore the abort flag when provided\n3. Should work with different error types (Error objects, strings, etc.)\n4. Should maintain the same behavior on multiple reads\n\nEdge cases:\n1. What if error is undefined/null?\n2. What if non-error values are passed?\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.error', () => {\n  it('should call back immediately with the provided error', (done) => {\n    const testError = new Error('test error');\n    const source = pull_stream.error(testError);\n    \n    source(null, (err, data) => {\n      assert.strictEqual(err, testError);\n      assert.strictEqual(data, undefined);\n      done();\n    });\n  });\n\n  it('should ignore the abort flag', (done) => {\n    const testError = new Error('abort test');\n    const source = pull_stream.error(testError);\n    \n    // Pass true for abort\n    source(true, (err, data) => {\n      assert.strictEqual(err, testError);\n      assert.strictEqual(data, undefined);\n      done();\n    });\n  });\n\n  it('should work with string errors', (done) => {\n    const errorMsg = 'string error';\n    const source = pull_stream.error(errorMsg);\n    \n    source(null, (err, data) => {\n      assert.strictEqual(err, errorMsg);\n      assert.strictEqual(data, undefined);\n      done();\n    });\n  });\n\n  it('should work with undefined error', (done) => {\n    const source = pull_stream.error(undefined);\n    \n    source(null, (err, data) => {\n      assert.strictEqual(err, undefined);\n      assert.strictEqual(data, undefined);\n      done();\n    });\n  });\n\n  it('should return the same error on multiple reads', (done) => {\n    const testError = new Error('multi-read');\n    const source = pull_stream.error(testError);\n    \n    source(null, (err1, data1) => {\n      assert.strictEqual(err1, testError);\n      assert.strictEqual(data1, undefined);\n      \n      source(null, (err2, data2) => {\n        assert.strictEqual(err2, testError);\n        assert.strictEqual(data2, undefined);\n        done();\n      });\n    });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 143,
+      "completion_tokens": 590,
+      "total_tokens": 733,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 143
+    },
+    "system_fingerprint": ""
+  }
+}

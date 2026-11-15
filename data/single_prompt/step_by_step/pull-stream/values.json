@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "values",
+  "tp_access_path": "pull-stream.values",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.values` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction values (array, onAbort) {\n  if(!array)\n    return function (abort, cb) {\n      if(abort) return abortCb(cb, abort, onAbort)\n      return cb(true)\n    }\n  if(!Array.isArray(array))\n    array = Object.keys(array).map(function (k) {\n      return array[k]\n    })\n  var i = 0\n  return function (abort, cb) {\n    if(abort)\n      return abortCb(cb, abort, onAbort)\n    if(i >= array.length)\n      cb(true)\n    else\n      cb(null, array[i++])\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 261,
+    "completion_tokens": 814,
+    "total_tokens": 1075,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 261
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:35:17+00:00",
+  "response": {
+    "id": "01a1922b9110afde950c7a4b278ce217",
+    "object": "chat.completion",
+    "created": 1793453691,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.values` function first:\n\n1. **Function Purpose**: Creates a pull-stream source that emits each value from an array or object's values sequentially.\n\n2. **Behavior**:\n   - When called without array: returns a source that immediately ends (cb(true))\n   - When given an array: emits each array value in order\n   - When given an object: emits each object value (keys are ignored)\n   - Handles abort signal by calling onAbort callback if provided\n   - Calls cb(true) when done (stream end signal)\n\n3. **Key Test Cases**:\n   - No input (null/undefined)\n   - Empty array\n   - Non-empty array\n   - Object input\n   - Abort handling\n   - Stream ending after last value\n\n4. **Edge Cases**:\n   - Array with mixed types (including null/undefined)\n   - Sparse arrays\n   - Non-array/object input (should probably convert to array?)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst values = pull_stream.values;\n\ndescribe('pull-stream.values', () => {\n  it('should create an ending stream when no input is provided', (done) => {\n    const source = values();\n    source(null, (end, data) => {\n      assert.strictEqual(end, true);\n      assert.strictEqual(data, undefined);\n      done();\n    });\n  });\n\n  it('should work with empty array', (done) => {\n    const source = values([]);\n    source(null, (end, data) => {\n      assert.strictEqual(end, true);\n      done();\n    });\n  });\n\n  it('should emit array values in order', (done) => {\n    const arr = [1, 'a', null, {key: 'value'}];\n    const source = values(arr);\n    let index = 0;\n\n    function next() {\n      source(null, (end, data) => {\n        if (end) {\n          assert.strictEqual(index, arr.length);\n          return done();\n        }\n        assert.deepStrictEqual(data, arr[index++]);\n        next();\n      });\n    }\n\n    next();\n  });\n\n  it('should handle object by emitting values', (done) => {\n    const obj = {a: 1, b: 2};\n    const source = values(obj);\n    const expected = Object.values(obj);\n    let index = 0;\n\n    function next() {\n      source(null, (end, data) => {\n        if (end) {\n          assert.strictEqual(index, expected.length);\n          return done();\n        }\n        assert.strictEqual(data, expected[index++]);\n        next();\n      });\n    }\n\n    next();\n  });\n\n  it('should handle abort signal', (done) => {\n    let aborted = false;\n    const onAbort = (err) => {\n      aborted = true;\n      assert.strictEqual(err.message, 'aborted');\n    };\n\n    const source = values([1, 2, 3], onAbort);\n    source(new Error('aborted'), (end, data) => {\n      assert(aborted, 'onAbort should be called');\n      done();\n    });\n  });\n\n  it('should handle sparse arrays', (done) => {\n    const arr = new Array(3);\n    arr[1] = 'filled';\n    const source = values(arr);\n    let count = 0;\n\n    function next() {\n      source(null, (end, data) => {\n        if (end) {\n          assert.strictEqual(count, 3);\n          return done();\n        }\n        // First and third should be undefined\n        if (count === 1) {\n          assert.strictEqual(data, 'filled');\n        }\n        count++;\n        next();\n      });\n    }\n\n    next();\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 261,
+      "completion_tokens": 814,
+      "total_tokens": 1075,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 261
+    },
+    "system_fingerprint": ""
+  }
+}

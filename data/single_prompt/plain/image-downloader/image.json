@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "image-downloader",
+  "target": "image",
+  "tp_access_path": "image-downloader.image",
+  "package": "image-downloader",
+  "prompt": "Write unit tests for the function `image_downloader.image` from the npm package `image-downloader`.\nLoad the package with: const image_downloader = require('image-downloader');\n\nHere is the function's code:\n```js\n({ extractFilename = true, ...options } = {}) => {\n  if (!options.url) {\n    return Promise.reject(new Error('The options.url is required'));\n  }\n\n  if (!options.dest) {\n    return Promise.reject(new Error('The options.dest is required'));\n  }\n\n  if (extractFilename) {\n    if (!path.extname(options.dest)) {\n      const url = new URL(options.url);\n      const pathname = url.pathname;\n      const basename = path.basename(pathname);\n      const decodedBasename = decodeURIComponent(basename);\n\n      options.dest = path.join(options.dest, decodedBasename);\n    }\n  }\n\n  if (!path.isAbsolute(options.dest)) {\n    options.dest = path.resolve(__dirname, options.dest);\n  }\n\n  return request(options);\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 260,
+    "completion_tokens": 894,
+    "total_tokens": 1154,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 260
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:43:05+00:00",
+  "response": {
+    "id": "01a191fbb7d99ea76b012b76ccde45d1",
+    "object": "chat.completion",
+    "created": 1793450555,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `image_downloader.image` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst path = require('path');\nconst image_downloader = require('image-downloader');\nconst sinon = require('sinon');\nconst { URL } = require('url');\n\n// Mock the request function\nconst request = sinon.stub().resolves({});\nimage_downloader.image.__setRequest(request);\n\ndescribe('image_downloader.image', function() {\n  beforeEach(function() {\n    // Reset the request stub before each test\n    request.reset();\n  });\n\n  it('should reject when options.url is missing', async function() {\n    try {\n      await image_downloader.image({ dest: '/tmp' });\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert.strictEqual(err.message, 'The options.url is required');\n    }\n  });\n\n  it('should reject when options.dest is missing', async function() {\n    try {\n      await image_downloader.image({ url: 'http://example.com/image.jpg' });\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert.strictEqual(err.message, 'The options.dest is required');\n    }\n  });\n\n  it('should handle relative dest paths by making them absolute', async function() {\n    const relativePath = 'downloads/images';\n    const expectedPath = path.resolve(__dirname, relativePath);\n    \n    await image_downloader.image({\n      url: 'http://example.com/image.jpg',\n      dest: relativePath\n    });\n    \n    assert.strictEqual(request.args[0][0].dest, expectedPath);\n  });\n\n  it('should extract filename from URL when dest is a directory (extractFilename=true)', async function() {\n    const url = 'http://example.com/path/to/image.jpg';\n    const destDir = '/tmp/downloads';\n    const expectedDest = path.join(destDir, 'image.jpg');\n    \n    await image_downloader.image({\n      url,\n      dest: destDir\n    });\n    \n    assert.strictEqual(request.args[0][0].dest, expectedDest);\n  });\n\n  it('should not extract filename when extractFilename=false', async function() {\n    const url = 'http://example.com/path/to/image.jpg';\n    const dest = '/tmp/downloads/image.jpg';\n    \n    await image_downloader.image({\n      url,\n      dest,\n      extractFilename: false\n    });\n    \n    assert.strictEqual(request.args[0][0].dest, dest);\n  });\n\n  it('should decode URI-encoded filenames', async function() {\n    const url = 'http://example.com/path/to/image%20with%20spaces.jpg';\n    const destDir = '/tmp/downloads';\n    const expectedDest = path.join(destDir, 'image with spaces.jpg');\n    \n    await image_downloader.image({\n      url,\n      dest: destDir\n    });\n    \n    assert.strictEqual(request.args[0][0].dest, expectedDest);\n  });\n\n  it('should not modify dest when it already has an extension', async function() {\n    const url = 'http://example.com/path/to/image.jpg';\n    const dest = '/tmp/downloads/custom.jpg';\n    \n    await image_downloader.image({\n      url,\n      dest\n    });\n    \n    assert.strictEqual(request.args[0][0].dest, dest);\n  });\n});\n```\n\nNote: This test file assumes that the `image-downloader` package exposes a way to mock the internal `request` function (through `__setRequest`). In a real implementation, you might need to use a different approach to mock the request function, such as dependency injection or a proxyquire setup. If the package doesn't provide this capability, you would need to modify the test setup accordingly.\n\nAlso, you'll need to install sinon for stubbing:\n```bash\nnpm install sinon --save-dev\n```\n\nThe tests cover:\n1. Required parameter validation\n2. Relative path resolution\n3. Filename extraction from URL\n4. URI-decoding of filenames\n5. The extractFilename option\n6. Handling of already complete destination paths"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 260,
+      "completion_tokens": 894,
+      "total_tokens": 1154,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 260
+    },
+    "system_fingerprint": ""
+  }
+}

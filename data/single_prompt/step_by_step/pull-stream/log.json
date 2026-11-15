@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "log",
+  "tp_access_path": "pull-stream.log",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.log` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction log (done) {\n  return drain(function (data) {\n    console.log(data)\n  }, done)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 144,
+    "completion_tokens": 1139,
+    "total_tokens": 1283,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 144
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:25:03+00:00",
+  "response": {
+    "id": "01a192220fcc80cc55a92f48c827fcae",
+    "object": "chat.completion",
+    "created": 1793453068,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me break down the testing approach for `pull_stream.log` first:\n\nAnalysis:\n1. What the function does:\n   - Returns a pull-stream `drain` that logs every incoming data item to console\n   - Calls `done` callback when the stream ends\n   - Essentially a logging passthrough for pull-streams\n\n2. Test cases needed:\n   - Verify it logs all received values to console\n   - Verify it calls the done callback when stream ends\n   - Verify it handles empty streams\n   - Verify it handles error cases\n   - Should test with different data types (primitives, objects)\n\n3. Edge cases:\n   - undefined/null values\n   - Very large objects\n   - Non-stringifiable objects (circular references)\n   - Multiple calls to the same logger\n\n4. Implementation notes:\n   - Need to mock console.log to verify calls\n   - Need async testing for done callback\n   - Should test in a proper pull-stream pipeline\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { Readable } = require('stream');\nconst sinon = require('sinon');\n\ndescribe('pull_stream.log', function() {\n  let consoleStub;\n\n  beforeEach(function() {\n    // Stub console.log before each test\n    consoleStub = sinon.stub(console, 'log');\n  });\n\n  afterEach(function() {\n    // Restore console.log after each test\n    consoleStub.restore();\n  });\n\n  it('should log all received values', function(done) {\n    const values = [1, 'two', { three: 3 }, [4, 4, 4]];\n    \n    pull_stream(\n      pull_stream.values(values),\n      pull_stream.log(function(err) {\n        try {\n          assert.ifError(err);\n          // Verify all values were logged\n          assert.strictEqual(consoleStub.callCount, values.length);\n          values.forEach((val, i) => {\n            assert.deepStrictEqual(consoleStub.args[i][0], val);\n          });\n          done();\n        } catch (assertErr) {\n          done(assertErr);\n        }\n      })\n    );\n  });\n\n  it('should call done callback when stream ends', function(done) {\n    pull_stream(\n      pull_stream.values([]),\n      pull_stream.log(function(err) {\n        try {\n          assert.ifError(err);\n          assert.strictEqual(consoleStub.callCount, 0);\n          done();\n        } catch (assertErr) {\n          done(assertErr);\n        }\n      })\n    );\n  });\n\n  it('should handle empty stream', function(done) {\n    pull_stream(\n      pull_stream.values([]),\n      pull_stream.log(function(err) {\n        try {\n          assert.ifError(err);\n          assert.strictEqual(consoleStub.callCount, 0);\n          done();\n        } catch (assertErr) {\n          done(assertErr);\n        }\n      })\n    );\n  });\n\n  it('should handle error in stream', function(done) {\n    const testError = new Error('Test error');\n    \n    pull_stream(\n      pull_stream.values([1, 2, testError, 3]),\n      pull_stream.log(function(err) {\n        try {\n          assert.strictEqual(err, testError);\n          // Should have logged values before the error\n          assert.strictEqual(consoleStub.callCount, 2);\n          assert.deepStrictEqual(consoleStub.args[0][0], 1);\n          assert.deepStrictEqual(consoleStub.args[1][0], 2);\n          done();\n        } catch (assertErr) {\n          done(assertErr);\n        }\n      })\n    );\n  });\n\n  it('should log undefined and null values', function(done) {\n    pull_stream(\n      pull_stream.values([undefined, null]),\n      pull_stream.log(function(err) {\n        try {\n          assert.ifError(err);\n          assert.strictEqual(consoleStub.callCount, 2);\n          assert.strictEqual(consoleStub.args[0][0], undefined);\n          assert.strictEqual(consoleStub.args[1][0], null);\n          done();\n        } catch (assertErr) {\n          done(assertErr);\n        }\n      })\n    );\n  });\n\n  it('should handle large objects', function(done) {\n    const largeObj = { data: 'x'.repeat(10000) };\n    \n    pull_stream(\n      pull_stream.values([largeObj]),\n      pull_stream.log(function(err) {\n        try {\n          assert.ifError(err);\n          assert.strictEqual(consoleStub.callCount, 1);\n          assert.deepStrictEqual(consoleStub.args[0][0], largeObj);\n          done();\n        } catch (assertErr) {\n          done(assertErr);\n        }\n      })\n    );\n  });\n});\n```\n\nNote: This test file uses `sinon` for stubbing console.log, which is a common testing utility. If you prefer not to use sinon, you could replace the stubbing with a manual mock:\n\n```js\nlet originalConsole;\nlet consoleOutput = [];\n\nbeforeEach(() => {\n  originalConsole = console.log;\n  consoleOutput = [];\n  console.log = (msg) => consoleOutput.push(msg);\n});\n\nafterEach(() => {\n  console.log = originalConsole;\n});\n```\n\nThen check `consoleOutput` array instead of the sinon stub in your assertions."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 144,
+      "completion_tokens": 1139,
+      "total_tokens": 1283,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 144
+    },
+    "system_fingerprint": ""
+  }
+}

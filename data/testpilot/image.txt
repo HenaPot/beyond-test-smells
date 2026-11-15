@@ -1,0 +1,27 @@
+nohup: ignoring input
+[dotenv@17.2.0] injecting env (2) from .env (tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit)
+[16.07.2025 02:28.44.489] [WARN]  Warning: --strictResponses has no effect when not using --responses
+[16.07.2025 02:28.44.492] [LOG]   Using GPT API at https://api.siliconflow.cn/v1/chat/completions
+[16.07.2025 02:28.44.494] [LOG]   Running experiment for image-downloader
+[16.07.2025 02:28.44.495] [LOG]   Exploring API
+[16.07.2025 02:28.44.546] [LOG]   Extracting snippets
+[16.07.2025 02:28.44.669] [LOG]   Generating tests
+[16.07.2025 02:28.44.838] [ERROR] (node:108716) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }) will be removed. Use fs.rm(path, { recursive: true }) instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[16.07.2025 02:29.02.849] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorGUKnCF/report.json'
+[16.07.2025 02:29.02.851] [LOG]   test_0.js (for image-downloader.image at temperature 0.7, 3 snippets available): FAILED
+[16.07.2025 02:29.19.797] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatormMpxDQ/report.json'
+[16.07.2025 02:29.19.798] [LOG]   test_1.js (for image-downloader.image at temperature 0.7, 3 snippets available): FAILED
+[16.07.2025 02:29.42.226] [LOG]   test_2.js (for image-downloader.image at temperature 0.7, 3 snippets available): FAILED
+[16.07.2025 02:30.11.277] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorIty9y8/report.json'
+[16.07.2025 02:30.11.277] [LOG]   test_3.js (for image-downloader.image at temperature 0.7, 3 snippets available): FAILED
+[16.07.2025 02:30.44.758] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorzAId5U/report.json'
+[16.07.2025 02:30.44.759] [LOG]   test_4.js (for image-downloader.image at temperature 0.7, 3 snippets available): FAILED
+[16.07.2025 02:31.07.338] [LOG]   test_5.js (for image-downloader.image at temperature 0.7, 3 snippets available): FAILED
+[16.07.2025 02:31.35.173] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator1P99JP/report.json'
+[16.07.2025 02:31.35.174] [LOG]   test_6.js (for image-downloader.image at temperature 0.7, 3 snippets available): FAILED
+[16.07.2025 02:32.03.375] [LOG]   test_7.js (for image-downloader.image at temperature 0.7, 3 snippets available): FAILED
+[16.07.2025 02:32.03.385] [LOG]   0 passed, 8 failed, 0 pending, 0 other
+[16.07.2025 02:32.03.385] [LOG]   API coverage:
+[16.07.2025 02:32.03.386] [LOG]     image-downloader.image: [31m✗test_0.js[0m, [31m✗test_1.js[0m, [31m✗test_2.js[0m, [31m✗test_3.js[0m, [31m✗test_4.js[0m, [31m✗test_5.js[0m, [31m✗test_6.js[0m, [31m✗test_7.js[0m
+[16.07.2025 02:32.03.386] [LOG]   0% statement coverage

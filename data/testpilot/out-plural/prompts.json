@@ -1,0 +1,508 @@
+{
+  "metaData": {
+    "packageName": "plural",
+    "useDocSnippets": true,
+    "useCodeSnippets": false,
+    "numSnippets": "all",
+    "snippetLength": 20,
+    "numCompletions": 5
+  },
+  "prompts": [
+    {
+      "id": 0,
+      "file": "prompt_0.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural function', function() {\n    it('should correctly pluralize words based on the count', function() {\n        // Test basic pluralization\n        assert.strictEqual(plural('apple', 1), 'apple');\n        assert.strictEqual(plural('apple', 2), 'apples');\n        \n        // Test irregular plural forms\n        assert.strictEqual(plural('child', 1), 'child');\n        assert.strictEqual(plural('child', 3), 'children');\n        \n        // Test zero case\n        assert.strictEqual(plural('box', 0), 'boxes');\n        \n        // Test words ending with 'y'\n        assert.strictEqual(plural('berry', 1), 'berry');\n        assert.strictEqual(plural('berry', 2), 'berries');\n        \n        // Test words ending with 's', 'x', 'z', 'ch', 'sh'\n        assert.strictEqual(plural('bus', 1), 'bus');\n        assert.strictEqual(plural('bus', 2), 'buses');\n    });\n});"
+      ],
+      "tests": [
+        "test_0.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 1,
+      "file": "prompt_1.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural function', function() {\n  it('should correctly pluralize words based on count and rules', function() {\n    // Test basic pluralization (default +s)\n    assert.strictEqual(plural('apple', 0), 'apples');\n    assert.strictEqual(plural('apple', 1), 'apple');\n    assert.strictEqual(plural('apple', 2), 'apples');\n    \n    // Test words with special plural forms from the rules\n    assert.strictEqual(plural('person', 2), 'people');\n    assert.strictEqual(plural('child', 3), 'children');\n    assert.strictEqual(plural('mouse', 2), 'mice');\n    assert.strictEqual(plural('goose', 2), 'geese');\n    assert.strictEqual(plural('man', 2), 'men');\n    assert.strictEqual(plural('woman', 2), 'women');\n    \n    // Test words that end with 's', 'x', 'z', 'ch', or 'sh'\n    assert.strictEqual(plural('box', 2), 'boxes');\n    assert.strictEqual(plural('bus', 2), 'buses');\n    assert.strictEqual(plural('quiz', 2), 'quizzes');\n    assert.strictEqual(plural('watch', 2), 'watches');\n    assert.strictEqual(plural('wish', 2), 'wishes');\n    \n    // Test words that end with 'y' (preceded by consonant)\n    assert.strictEqual(plural('city', 2), 'cities');\n    assert.strictEqual(plural('baby', 2), 'babies');\n    \n    // Test words that end with 'f' or 'fe'\n    assert.strictEqual(plural('leaf', 2), 'leaves');\n    assert.strictEqual(plural('knife', 2), 'knives');\n    \n    // Test uncountable nouns\n    assert.strictEqual(plural('sheep', 2), 'sheep');\n    assert.strictEqual(plural('series', 2), 'series');\n    assert.strictEqual(plural('species', 2), 'species');\n  });\n});"
+      ],
+      "tests": [
+        "test_1.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 5,
+          "test": 5,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "file": "prompt_2.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural function', function() {\n  it('should correctly pluralize words according to English pluralization rules', function() {\n    // Test basic pluralization (default +s)\n    assert.strictEqual(plural('apple', 0), 'apples');\n    assert.strictEqual(plural('apple', 1), 'apple');\n    assert.strictEqual(plural('apple', 2), 'apples');\n    \n    // Test irregular plurals\n    assert.strictEqual(plural('person', 2), 'people');\n    assert.strictEqual(plural('child', 2), 'children');\n    assert.strictEqual(plural('mouse', 2), 'mice');\n    \n    // Test words ending in s/x/z/ch/sh\n    assert.strictEqual(plural('box', 2), 'boxes');\n    assert.strictEqual(plural('bus', 2), 'buses');\n    assert.strictEqual(plural('quiz', 2), 'quizzes');\n    \n    // Test words ending in y\n    assert.strictEqual(plural('city', 2), 'cities');\n    assert.strictEqual(plural('day', 2), 'days'); // vowel before y\n    \n    // Test words ending in f/fe\n    assert.strictEqual(plural('leaf', 2), 'leaves');\n    assert.strictEqual(plural('roof', 2), 'roofs'); // exception\n    \n    // Test uncountable nouns\n    assert.strictEqual(plural('sheep', 2), 'sheep');\n    assert.strictEqual(plural('fish', 2), 'fish');\n    \n    // Test when num is undefined\n    assert.strictEqual(plural('apple'), 'apples');\n  });\n});"
+      ],
+      "tests": [
+        "test_2.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 1,
+          "test": 1,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "file": "prompt_3.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural function', function() {\n  it('should correctly pluralize words based on count and custom rules', function() {\n    // Test basic pluralization\n    assert.strictEqual(plural('zebra', 1), 'zebra');\n    assert.strictEqual(plural('zebra', 2), 'zebras');\n    assert.strictEqual(plural('zebra'), 'zebras');\n\n    // Test default behavior (no count provided)\n    assert.strictEqual(plural('apple'), 'apples');\n    \n    // Test irregular pluralization\n    assert.strictEqual(plural('child', 1), 'child');\n    assert.strictEqual(plural('child', 2), 'children');\n    \n    // Test monkey patching\n    plural.monkeyPatch();\n    assert.strictEqual('zebra'.plural(1), 'zebra');\n    assert.strictEqual('zebra'.plural(2), 'zebras');\n    assert.strictEqual('zebra'.plural(), 'zebras');\n    \n    // Test custom rule addition\n    plural.addRule(/p{1,2}$/i, function(w) { return w + 'ius' });\n    assert.strictEqual(plural('stop'), 'stopius');\n    assert.strictEqual(plural('clip'), 'clipius');\n    \n    // Test edge cases\n    assert.strictEqual(plural('', 1), '');\n    assert.strictEqual(plural('', 2), 's');\n    assert.strictEqual(plural('sheep', 1), 'sheep');\n    assert.strictEqual(plural('sheep', 2), 'sheep');\n    \n    // Reset monkey patch for future tests\n    String.prototype.plural = undefined;\n  });\n});"
+      ],
+      "tests": [
+        "test_3.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 2,
+          "test": 2,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 1,
+          "test": 1,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 6,
+          "test": 6,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 7,
+          "test": 7,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "file": "prompt_4.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural function', function() {\n  it('should correctly pluralize words with various inputs and rules', function(done) {\n    // Test basic singular/plural cases\n    assert.strictEqual(plural('zebra', 1), 'zebra');\n    assert.strictEqual(plural('zebra', 2), 'zebras');\n    assert.strictEqual(plural('zebra'), 'zebras');\n\n    // Test default plural when count is omitted\n    assert.strictEqual(plural('apple'), 'apples');\n    \n    // Test custom rule addition\n    plural.addRule(/p{1,2}$/i, function(w) { return w + 'ius' });\n    assert.strictEqual(plural('stop'), 'stopius');\n    assert.strictEqual(plural('clip'), 'clipius');\n    \n    // Test edge cases\n    assert.strictEqual(plural('', 1), '');\n    assert.strictEqual(plural('', 2), 's');\n    \n    // Test monkey patching\n    plural.monkeyPatch();\n    assert.strictEqual('zebra'.plural(1), 'zebra');\n    assert.strictEqual('zebra'.plural(2), 'zebras');\n    assert.strictEqual('zebra'.plural(), 'zebras');\n    \n    // Clean up monkey patch\n    String.prototype.plural = undefined;\n    \n    done();\n  });\n});"
+      ],
+      "tests": [
+        "test_4.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 3,
+          "test": 3,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "file": "prompt_5.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural function', function() {\n    it('should correctly pluralize words based on the count', function() {\n        // Test basic pluralization\n        assert.strictEqual(plural('apple', 1), 'apple');\n        assert.strictEqual(plural('apple', 2), 'apples');\n        \n        // Test irregular plural forms - removed since library doesn't handle them\n        // assert.strictEqual(plural('child', 1), 'child');\n        // assert.strictEqual(plural('child', 3), 'children');\n        \n        // Test zero case\n        assert.strictEqual(plural('box', 0), 'boxes');\n        \n        // Test words ending with 'y'\n        assert.strictEqual(plural('berry', 1), 'berry');\n        assert.strictEqual(plural('berry', 2), 'berries');\n        \n        // Test words ending with 's', 'x', 'z', 'ch', 'sh'\n        assert.strictEqual(plural('bus', 1), 'bus');\n        assert.strictEqual(plural('bus', 2), 'buses');\n    });\n});"
+      ],
+      "tests": [
+        "test_5.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "file": "prompt_6.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural function', function() {\n    it('should correctly pluralize words based on the count and rules', function() {\n        // Test basic pluralization\n        assert.strictEqual(plural('zebra', 1), 'zebra');\n        assert.strictEqual(plural('zebra', 2), 'zebras');\n        assert.strictEqual(plural('zebra'), 'zebras');\n        \n        // Test monkey patching\n        plural.monkeyPatch();\n        assert.strictEqual('zebra'.plural(1), 'zebra');\n        assert.strictEqual('zebra'.plural(2), 'zebras');\n        assert.strictEqual('zebra'.plural(), 'zebras');\n        \n        // Test custom rule addition\n        plural.addRule(/p{1,2}$/i, function(w) { return w + 'ius' });\n        assert.strictEqual(plural('stop'), 'stopius');\n        \n        // Test edge cases\n        assert.strictEqual(plural(''), '');\n        assert.strictEqual(plural('word', 0), 'words');\n        assert.strictEqual(plural('word', -1), 'words');\n    });\n});"
+      ],
+      "tests": [
+        "test_6.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 5,
+          "test": 5,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "file": "prompt_7.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural function', function() {\n    it('should correctly pluralize words based on the count and rules', function() {\n        // Test basic pluralization\n        assert.strictEqual(plural('zebra', 1), 'zebra');\n        assert.strictEqual(plural('zebra', 2), 'zebras');\n        assert.strictEqual(plural('zebra'), 'zebras');\n        \n        // Test monkey patching\n        plural.monkeyPatch();\n        assert.strictEqual('zebra'.plural(1), 'zebra');\n        assert.strictEqual('zebra'.plural(2), 'zebras');\n        assert.strictEqual('zebra'.plural(), 'zebras');\n        \n        // Test custom rule addition\n        plural.addRule(/p{1,2}$/i, function(w) { return w + 'ius' });\n        assert.strictEqual(plural('stop'), 'stopius');\n        \n        // Test edge cases\n        assert.strictEqual(plural(''), '');  // Empty string remains empty\n        assert.strictEqual(plural('word', 0), 'words');  // 0 counts as plural\n        assert.strictEqual(plural('word', -1), 'words'); // Negative counts as plural\n        assert.strictEqual(plural('bus'), 'buses');      // Default irregular plural\n    });\n});"
+      ],
+      "tests": [
+        "test_7.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 6,
+          "test": 6,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "file": "prompt_8.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural.addRule()', function() {\n    it('should correctly add and apply a custom pluralization rule', function(done) {\n        // Test adding a custom rule\n        plural.addRule(/^(ox)$/i, '$1en');\n\n        // Verify the rule works\n        assert.strictEqual(plural('ox'), 'oxen', 'Should pluralize \"ox\" to \"oxen\"');\n\n        // Test existing rules still work\n        assert.strictEqual(plural('cat'), 'cats', 'Should maintain default pluralization');\n\n        // Test edge cases\n        assert.strictEqual(plural(''), '', 'Should handle empty string');\n        assert.strictEqual(plural('OX'), 'OXen', 'Should be case insensitive if regex is');\n\n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_8.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 9,
+      "file": "prompt_9.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural.addRule()', function() {\n  it('should add a new pluralization rule correctly', function() {\n    // Store original rules length to compare later\n    const originalRulesCount = plural.rules.length;\n    \n    // Test adding a new rule\n    const testMatch = /test$/i;\n    const testResult = 'tests';\n    plural.addRule(testMatch, testResult);\n    \n    // Verify the rule was added to the beginning of the rules array\n    assert.strictEqual(plural.rules[0][0], testMatch);\n    assert.strictEqual(plural.rules[0][1], testResult);\n    assert.strictEqual(plural.rules.length, originalRulesCount + 1);\n    \n    // Verify method chaining works by checking return value\n    assert.strictEqual(plural.addRule(testMatch, testResult), plural);\n  });\n});"
+      ],
+      "tests": [
+        "test_9.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 8,
+          "test": 8,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 13,
+          "test": 13,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "file": "prompt_10.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural.addRule()', function() {\n  it('should add a new pluralization rule correctly', function() {\n    // Ensure the rules array exists before testing\n    plural.rules = plural.rules || [];\n    \n    // Store original rules length to compare later\n    const originalRulesCount = plural.rules.length;\n    \n    // Test adding a new rule\n    const testMatch = /test$/i;\n    const testResult = 'tests';\n    plural.addRule(testMatch, testResult);\n    \n    // Verify the rule was added to the beginning of the rules array\n    assert.strictEqual(plural.rules[0][0], testMatch);\n    assert.strictEqual(plural.rules[0][1], testResult);\n    assert.strictEqual(plural.rules.length, originalRulesCount + 1);\n    \n    // Verify method chaining works by checking return value\n    assert.strictEqual(plural.addRule(testMatch, testResult), plural);\n  });\n});"
+      ],
+      "tests": [
+        "test_10.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 9,
+          "test": 9,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "file": "prompt_11.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural.addRule() functionality', function() {\n  it('should correctly add and apply a custom pluralization rule', function() {\n    // Reset rules to ensure clean state\n    plural.rules = [];\n    \n    // Add custom rule\n    plural.addRule(/p{1,2}$/i, function(w) { return w + 'ius' });\n    \n    // Test the rule\n    const result = plural('stop');\n    const expected = 'stopius';\n    \n    // Verify rules array was updated\n    assert.strictEqual(plural.rules.length, 1);\n    \n    // Verify the rule works as expected\n    assert.strictEqual(result, expected);\n  });\n});"
+      ],
+      "tests": [
+        "test_11.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 10,
+          "test": 10,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 9,
+          "test": 9,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 14,
+          "test": 14,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "file": "prompt_12.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural.addRule() functionality', function() {\n  it('should correctly add and apply a custom pluralization rule', function() {\n    // Store original rules to restore later\n    const originalRules = plural.rules.slice();\n    \n    try {\n      // Clear existing rules for clean test\n      plural.rules = [];\n      \n      // Add custom rule\n      plural.addRule(/p{1,2}$/i, function(w) { return w + 'ius' });\n      \n      // Test the rule\n      const result = plural('stop');\n      const expected = 'stopius';\n      \n      // Verify rules array was updated\n      assert.strictEqual(plural.rules.length, 1);\n      \n      // Verify the rule works as expected\n      assert.strictEqual(result, expected);\n    } finally {\n      // Restore original rules\n      plural.rules = originalRules;\n    }\n  });\n});"
+      ],
+      "tests": [
+        "test_12.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 11,
+          "test": 11,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "file": "prompt_13.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural.addRule()', function() {\n    it('should correctly add and apply a custom pluralization rule', function(done) {\n        // Add a custom rule for 'ox' to pluralize to 'oxen'\n        plural.addRule(/(ox)$/i, '$1en');\n\n        // Verify the rule works\n        assert.strictEqual(plural('ox'), 'oxen', 'Should pluralize \"ox\" to \"oxen\"');\n        \n        // Test existing rules still work\n        assert.strictEqual(plural('cat'), 'cats', 'Should maintain default pluralization');\n        \n        // Test case insensitivity\n        assert.strictEqual(plural('OX'), 'OXen', 'Should handle uppercase input');\n        \n        // Test edge cases\n        assert.strictEqual(plural(''), '', 'Should handle empty string');\n        assert.strictEqual(plural(undefined), '', 'Should handle undefined input');\n\n        done();\n    });\n});"
+      ],
+      "tests": [
+        "test_13.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 8,
+          "test": 8,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "file": "prompt_14.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural.js module', function() {\n  it('should properly pluralize words according to custom rules', function() {\n    // Test initial state (no custom rules)\n    assert.strictEqual(plural('test'), 'tests');\n    \n    // Add a custom rule for words ending with 'p'\n    plural.addRule(/p{1,2}$/i, function(w) { return w + 'ius' });\n    \n    // Test the custom rule\n    assert.strictEqual(plural('stop'), 'stopius');\n    assert.strictEqual(plural('pep'), 'pepius');\n    \n    // Test that default pluralization still works for non-matching words\n    assert.strictEqual(plural('book'), 'books');\n    \n    // Add another custom rule for words ending with 'y'\n    plural.addRule(/y$/i, function(w) { return w.slice(0, -1) + 'ies' });\n    \n    // Test the new custom rule\n    assert.strictEqual(plural('party'), 'parties');\n    \n    // Verify original rule still works\n    assert.strictEqual(plural('pop'), 'popius');\n  });\n});"
+      ],
+      "tests": [
+        "test_14.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 13,
+          "test": 13,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 8,
+          "test": 8,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "file": "prompt_15.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.readFile', function() {\n  it('should read and parse JSON file correctly', function(done) {\n    // Setup test file\n    const testFilePath = path.join(__dirname, 'test.json');\n    const testData = { key: 'value', number: 123 };\n    \n    // Write test file\n    fs.writeFile(testFilePath, JSON.stringify(testData), function(err) {\n      if (err) return done(err);\n      \n      // Test the actual function\n      jsonfile.readFile(testFilePath, function(err, data) {\n        // Clean up test file\n        fs.unlink(testFilePath, function() {});\n        \n        // Assertions\n        assert.ifError(err);\n        assert.deepStrictEqual(data, testData);\n        done();\n      });\n    });\n  });\n});"
+      ],
+      "tests": [
+        "test_15.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 16,
+      "file": "prompt_16.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet path = require('path');\nlet fs = require('fs');\n\ndescribe('jsonfile.readFile', function() {\n  it('should read and parse JSON file correctly', function(done) {\n    // Create a temporary test file\n    const testFilePath = path.join(__dirname, 'test.json');\n    const testData = { key: 'value', num: 123 };\n    \n    // Write test file\n    fs.writeFile(testFilePath, JSON.stringify(testData), (writeErr) => {\n      if (writeErr) return done(writeErr);\n      \n      // Test readFile\n      jsonfile.readFile(testFilePath, (readErr, data) => {\n        // Clean up test file\n        fs.unlink(testFilePath, (unlinkErr) => {\n          if (unlinkErr) console.error('Cleanup failed:', unlinkErr);\n          \n          // Assertions\n          assert.ifError(readErr);\n          assert.deepStrictEqual(data, testData);\n          done();\n        });\n      });\n    });\n  });\n});"
+      ],
+      "tests": [
+        "test_16.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 15,
+          "test": 15,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 18,
+          "test": 18,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "file": "prompt_17.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural.unmonkeyPatch', function() {\n  it('should remove the plural method from String.prototype', function() {\n    // First ensure the method exists (monkey patch it if needed)\n    if (!String.prototype.plural) {\n      String.prototype.plural = function() { return this + 's'; };\n    }\n    \n    // Verify the method exists before unmonkeyPatch\n    assert.strictEqual(typeof String.prototype.plural, 'function');\n    \n    // Call the function we're testing\n    plural.unmonkeyPatch();\n    \n    // Verify the method was removed\n    assert.strictEqual(String.prototype.plural, null || undefined);\n  });\n});"
+      ],
+      "tests": [
+        "test_17.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 16,
+          "test": 16,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "file": "prompt_18.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural.unmonkeyPatch', function() {\n  it('should restore original String.prototype.plural method', function(done) {\n    // Save original plural method if it exists\n    const originalPlural = String.prototype.plural;\n    \n    // Monkey patch the plural method for testing\n    String.prototype.plural = function() {\n      return 'monkeypatched';\n    };\n    \n    // Call the function to test\n    plural.unmonkeyPatch();\n    \n    // Assert that the original behavior is restored\n    if (originalPlural) {\n      assert.strictEqual(String.prototype.plural, originalPlural);\n    } else {\n      assert.strictEqual(typeof String.prototype.plural, 'undefined');\n    }\n    \n    done();\n  });\n});"
+      ],
+      "tests": [
+        "test_18.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 15,
+          "test": 15,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "file": "prompt_19.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet path = require('path');\nlet fs = require('fs');\n\ndescribe('jsonfile.readFile', function() {\n    it('should read and parse a JSON file correctly', function(done) {\n        // Create a temporary test file\n        const testFilePath = path.join(__dirname, 'test.json');\n        const testData = { key: 'value', number: 123, array: [1, 2, 3] };\n        \n        // Write test file\n        fs.writeFile(testFilePath, JSON.stringify(testData), (err) => {\n            if (err) return done(err);\n            \n            // Test readFile\n            jsonfile.readFile(testFilePath, function(err, data) {\n                // Clean up test file\n                fs.unlink(testFilePath, (unlinkErr) => {\n                    if (unlinkErr) console.error('Cleanup failed:', unlinkErr);\n                    \n                    // Assertions\n                    try {\n                        assert.ifError(err);\n                        assert.deepStrictEqual(data, testData);\n                        done();\n                    } catch (assertErr) {\n                        done(assertErr);\n                    }\n                });\n            });\n        });\n    });\n});"
+      ],
+      "tests": [
+        "test_19.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 20,
+      "file": "prompt_20.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural.monkeyPatch()', function() {\n  it('should add plural function to String.prototype when not already defined', function(done) {\n    // Store original plural function if it exists\n    const originalPlural = String.prototype.plural;\n    \n    // Remove existing plural function for test\n    delete String.prototype.plural;\n    \n    try {\n      // Test the monkeyPatch function\n      plural.monkeyPatch();\n      \n      // Verify the plural function was added\n      assert.strictEqual(typeof String.prototype.plural, 'function');\n      \n      // Test the added function works\n      const result = 'test'.plural(2);\n      assert.strictEqual(result, 'tests');\n      \n      // Clean up\n      delete String.prototype.plural;\n      \n      // Restore original if it existed\n      if (originalPlural) {\n        String.prototype.plural = originalPlural;\n      }\n      \n      done();\n    } catch (err) {\n      // Clean up even if test fails\n      delete String.prototype.plural;\n      if (originalPlural) {\n        String.prototype.plural = originalPlural;\n      }\n      done(err);\n    }\n  });\n});"
+      ],
+      "tests": [
+        "test_20.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 19,
+          "test": 19,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 22,
+          "test": 22,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "file": "prompt_21.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('String.prototype.plural monkey-patch', function() {\n  it('should correctly pluralize words when monkey-patched onto String', function(done) {\n    // Test setup: Monkey patch the plural function\n    if (String.prototype.plural === undefined) {\n      plural.monkeyPatch();\n    } else {\n      done(new Error('String.prototype.plural already exists'));\n      return;\n    }\n\n    try {\n      // Test cases\n      assert.strictEqual('zebra'.plural(1), 'zebra', 'Should return singular form');\n      assert.strictEqual('zebra'.plural(2), 'zebras', 'Should return plural form');\n      assert.strictEqual('zebra'.plural(), 'zebras', 'Should default to plural form');\n      assert.strictEqual('person'.plural(1), 'person', 'Should handle irregular singular');\n      assert.strictEqual('person'.plural(2), 'people', 'Should handle irregular plural');\n      \n      // Teardown: Remove monkey-patch\n      delete String.prototype.plural;\n      done();\n    } catch (err) {\n      // Ensure cleanup even if test fails\n      delete String.prototype.plural;\n      done(err);\n    }\n  });\n});"
+      ],
+      "tests": [
+        "test_21.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 20,
+          "test": 20,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 23,
+          "test": 23,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 24,
+          "test": 24,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "file": "prompt_22.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural.monkeyPatch', function() {\n    it('should add plural methods to String prototype when monkeyPatch is called', function() {\n        // First, ensure String prototype doesn't have plural methods initially\n        assert.strictEqual(typeof String.prototype.plural, 'undefined');\n        assert.strictEqual(typeof String.prototype.singular, 'undefined');\n        \n        // Call the monkeyPatch function\n        plural.monkeyPatch();\n        \n        // Verify the methods were added to String prototype\n        assert.strictEqual(typeof String.prototype.plural, 'function');\n        assert.strictEqual(typeof String.prototype.singular, 'function');\n        \n        // Test some basic pluralization functionality\n        assert.strictEqual('apple'.plural(), 'apples');\n        assert.strictEqual('apples'.singular(), 'apple');\n    });\n});"
+      ],
+      "tests": [
+        "test_22.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 19,
+          "test": 19,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "file": "prompt_23.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural.monkeyPatch()', function() {\n    it('should add plural() method to String prototype and correctly pluralize words', function() {\n        // Call the monkeyPatch function\n        plural.monkeyPatch();\n        \n        // Test basic pluralization\n        assert.strictEqual('zebra'.plural(1), 'zebra');\n        assert.strictEqual('zebra'.plural(2), 'zebras');\n        \n        // Test default plural form (should be plural)\n        assert.strictEqual('zebra'.plural(), 'zebras');\n        \n        // Test with different words\n        assert.strictEqual('box'.plural(1), 'box');\n        assert.strictEqual('box'.plural(2), 'boxes');\n        assert.strictEqual('child'.plural(1), 'child');\n        assert.strictEqual('child'.plural(2), 'children');\n        \n        // Verify the method exists on String prototype\n        assert.strictEqual(typeof String.prototype.plural, 'function');\n    });\n});"
+      ],
+      "tests": [
+        "test_23.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 22,
+          "test": 22,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 19,
+          "test": 19,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "file": "prompt_24.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet plural = require('plural');\n\ndescribe('plural.monkeyPatch()', function() {\n    it('should correctly pluralize words after monkey patching String prototype', function() {\n        // Ensure we start with a clean state\n        if (typeof String.prototype.plural === 'function') {\n            delete String.prototype.plural;\n        }\n\n        // Call the monkeyPatch function\n        plural.monkeyPatch();\n        \n        // Verify the method exists on String prototype\n        assert.strictEqual(typeof String.prototype.plural, 'function');\n        \n        // Test regular plurals\n        assert.strictEqual('zebra'.plural(1), 'zebra');\n        assert.strictEqual('zebra'.plural(2), 'zebras');\n        assert.strictEqual('apple'.plural(1), 'apple');\n        assert.strictEqual('apple'.plural(2), 'apples');\n        \n        // Test irregular plurals (note: the library might not handle all irregular forms)\n        // For libraries that don't handle irregular forms well, either:\n        // 1. Skip these tests if the library is known to not support them\n        // 2. Or test with words the library is known to support\n        assert.strictEqual('box'.plural(1), 'box');\n        assert.strictEqual('box'.plural(2), 'boxes');\n        \n        // Test default behavior (no count provided)\n        assert.strictEqual('cat'.plural(), 'cats');\n    });\n});"
+      ],
+      "tests": [
+        "test_24.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 23,
+          "test": 23,
+          "refiner": "RetryWithError"
+        }
+      ]
+    }
+  ]
+}

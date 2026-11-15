@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "toString",
+  "tp_access_path": "geo-point.GeoPoint.prototype.toString",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.prototype.toString` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ntoString() {\n        return `${this.latitude},${this.longitude}`;\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 99,
+    "completion_tokens": 517,
+    "total_tokens": 616,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 99
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:04:41+00:00",
+  "response": {
+    "id": "01a1920fb417eb44572d89ef71ccd5ed",
+    "object": "chat.completion",
+    "created": 1793451865,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `geo_point.GeoPoint.prototype.toString` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toString', function() {\n    it('should return a string in \"latitude,longitude\" format', function() {\n        const point = new geo_point.GeoPoint(37.7749, -122.4194);\n        const result = point.toString();\n        assert.strictEqual(result, '37.7749,-122.4194');\n    });\n\n    it('should handle positive coordinates correctly', function() {\n        const point = new geo_point.GeoPoint(40.7128, 74.0060);\n        const result = point.toString();\n        assert.strictEqual(result, '40.7128,74.006');\n    });\n\n    it('should handle negative latitude and positive longitude', function() {\n        const point = new geo_point.GeoPoint(-33.8688, 151.2093);\n        const result = point.toString();\n        assert.strictEqual(result, '-33.8688,151.2093');\n    });\n\n    it('should handle negative coordinates correctly', function() {\n        const point = new geo_point.GeoPoint(-12.0464, -77.0428);\n        const result = point.toString();\n        assert.strictEqual(result, '-12.0464,-77.0428');\n    });\n\n    it('should handle zero coordinates correctly', function() {\n        const point = new geo_point.GeoPoint(0, 0);\n        const result = point.toString();\n        assert.strictEqual(result, '0,0');\n    });\n\n    it('should handle decimal precision correctly', function() {\n        const point = new geo_point.GeoPoint(48.8584, 2.2945);\n        const result = point.toString();\n        assert.strictEqual(result, '48.8584,2.2945');\n    });\n});\n```\n\nThis test file includes:\n1. Basic functionality test for the string format\n2. Tests for various coordinate combinations (positive/positive, negative/positive, negative/negative)\n3. Edge case test for zero coordinates\n4. Test for decimal precision handling\n\nAll tests use `assert.strictEqual` to verify the exact string output matches the expected format. The tests cover the main functionality as well as edge cases to ensure the `toString` method works correctly in different scenarios."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 99,
+      "completion_tokens": 517,
+      "total_tokens": 616,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 99
+    },
+    "system_fingerprint": ""
+  }
+}

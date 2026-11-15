@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "filterNot",
+  "tp_access_path": "pull-stream.filterNot",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.filterNot` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction filterNot (test) {\n  test = tester(test)\n  return filter(function (data) { return !test(data) })\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 149,
+    "completion_tokens": 875,
+    "total_tokens": 1024,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 149
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:20:11+00:00",
+  "response": {
+    "id": "01a1921d8b8d182884210b952a1fcd22",
+    "object": "chat.completion",
+    "created": 1793452772,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.filterNot` function step by step:\n\n1. **Function Purpose**:\n   - It creates a pull-stream filter that passes through values that do NOT match the test\n   - Essentially the inverse of a regular filter\n\n2. **Input Analysis**:\n   - Takes a test function (or value for deep equality comparison via `tester`)\n   - Returns a pull-stream through-filter\n\n3. **Key Test Cases**:\n   - Basic filtering: should exclude matching values\n   - Edge cases:\n     - Empty input stream\n     - All items matching (should output nothing)\n     - No items matching (should pass all through)\n     - Non-function test (should use deep equality)\n   - Type checking:\n     - Invalid test argument should throw\n     - Test function throwing should propagate error\n\n4. **Expected Behavior**:\n   - Should work with both function and non-function test arguments\n   - Should maintain stream semantics (calling callbacks properly)\n   - Should handle errors appropriately\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { Readable, drain } = require('pull-stream/sources');\nconst filterNot = pull_stream.filterNot;\n\ndescribe('pull-stream.filterNot', () => {\n  it('should filter out matching values (function test)', (done) => {\n    const input = [1, 2, 3, 4, 5];\n    const isEven = x => x % 2 === 0;\n    \n    pull_stream(\n      pull_stream.values(input),\n      filterNot(isEven),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1, 3, 5]);\n        done();\n      })\n    );\n  });\n\n  it('should filter out matching values (value test)', (done) => {\n    const input = ['a', 'b', 'a', 'c', 'a'];\n    \n    pull_stream(\n      pull_stream.values(input),\n      filterNot('a'),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, ['b', 'c']);\n        done();\n      })\n    );\n  });\n\n  it('should pass all through if nothing matches', (done) => {\n    const input = [1, 3, 5];\n    const isEven = x => x % 2 === 0;\n    \n    pull_stream(\n      pull_stream.values(input),\n      filterNot(isEven),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, input);\n        done();\n      })\n    );\n  });\n\n  it('should output nothing if everything matches', (done) => {\n    const input = [2, 4, 6];\n    const isEven = x => x % 2 === 0;\n    \n    pull_stream(\n      pull_stream.values(input),\n      filterNot(isEven),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, []);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty stream', (done) => {\n    pull_stream(\n      pull_stream.values([]),\n      filterNot(() => true),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, []);\n        done();\n      })\n    );\n  });\n\n  it('should propagate errors from test function', (done) => {\n    const error = new Error('test error');\n    const testFn = () => { throw error; };\n    \n    pull_stream(\n      pull_stream.values([1, 2, 3]),\n      filterNot(testFn),\n      pull_stream.collect((err, result) => {\n        assert.strictEqual(err, error);\n        done();\n      })\n    );\n  });\n\n  it('should throw if test is not a function or value', () => {\n    assert.throws(() => {\n      filterNot(null);\n    }, /function or value expected/);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 149,
+      "completion_tokens": 875,
+      "total_tokens": 1024,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 149
+    },
+    "system_fingerprint": ""
+  }
+}

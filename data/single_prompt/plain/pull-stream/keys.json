@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "keys",
+  "tp_access_path": "pull-stream.keys",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.keys` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction (object) {\n  return values(Object.keys(object))\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 89,
+    "completion_tokens": 567,
+    "total_tokens": 656,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 89
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:23:34+00:00",
+  "response": {
+    "id": "01a19220f32ff3edff887259a581f908",
+    "object": "chat.completion",
+    "created": 1793452995,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `pull_stream.keys` function:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst keys = pull_stream.keys;\n\ndescribe('pull_stream.keys', () => {\n  it('should return a stream of keys from an object', (done) => {\n    const testObj = { a: 1, b: 2, c: 3 };\n    const expectedKeys = ['a', 'b', 'c'];\n    const result = [];\n\n    pull_stream(\n      keys(testObj),\n      pull_stream.collect((err, actualKeys) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(actualKeys.sort(), expectedKeys.sort());\n        done();\n      })\n    );\n  });\n\n  it('should return an empty stream for an empty object', (done) => {\n    pull_stream(\n      keys({}),\n      pull_stream.collect((err, keys) => {\n        assert.ifError(err);\n        assert.strictEqual(keys.length, 0);\n        done();\n      })\n    );\n  });\n\n  it('should handle objects with inherited properties', (done) => {\n    function TestClass() {\n      this.ownProp = 'value';\n    }\n    TestClass.prototype.inheritedProp = 'inherited';\n\n    const instance = new TestClass();\n    const expectedKeys = ['ownProp'];\n    const result = [];\n\n    pull_stream(\n      keys(instance),\n      pull_stream.collect((err, actualKeys) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(actualKeys, expectedKeys);\n        done();\n      })\n    );\n  });\n\n  it('should not include non-enumerable properties', (done) => {\n    const obj = {};\n    Object.defineProperty(obj, 'hidden', {\n      value: 'secret',\n      enumerable: false\n    });\n\n    pull_stream(\n      keys(obj),\n      pull_stream.collect((err, keys) => {\n        assert.ifError(err);\n        assert.strictEqual(keys.length, 0);\n        done();\n      })\n    );\n  });\n});\n```\n\nThis test file includes four test cases:\n1. Verifies that the function correctly returns all enumerable own property keys of an object\n2. Checks that an empty object returns an empty stream\n3. Ensures only own properties are included (not inherited ones)\n4. Confirms that non-enumerable properties are not included\n\nThe tests use `pull-stream.collect` to gather all values from the stream for verification. Each test follows the async pattern with `done()` callback since pull-stream operations are asynchronous. The assertions use Node's built-in `assert` module with appropriate methods for each test case."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 89,
+      "completion_tokens": 567,
+      "total_tokens": 656,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 89
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "map",
+  "tp_access_path": "pull-stream.map",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.map` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction map (mapper) {\n  if(!mapper) return id\n  mapper = prop(mapper)\n  return function (read) {\n    return function (abort, cb) {\n      read(abort, function (end, data) {\n        try {\n        data = !end ? mapper(data) : null\n        } catch (err) {\n          return read(err, function () {\n            return cb(err)\n          })\n        }\n        cb(end, data)\n      })\n    }\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 223,
+    "completion_tokens": 961,
+    "total_tokens": 1184,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 223
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:26:12+00:00",
+  "response": {
+    "id": "01a1922319ae2120ee7b8dc6cec7e63e",
+    "object": "chat.completion",
+    "created": 1793453136,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `pull_stream.map` function first:\n\n1. **Function Purpose**: \n   - It creates a transform stream that applies a mapper function to each data item.\n   - If no mapper is provided, it uses identity function (`id`).\n   - The mapper can also be a string (uses `prop` to get property from object).\n   - Handles errors during mapping by propagating them downstream.\n\n2. **Key Test Cases**:\n   - Basic mapping with function\n   - Property access mapping (string mapper)\n   - No mapper provided (identity function)\n   - Error handling (mapper throws)\n   - End/abort signal propagation\n   - Null/undefined data handling\n\n3. **Edge Cases**:\n   - Empty stream\n   - Mapper returns undefined\n   - Abort signal handling\n   - Error in mapper doesn't leave stream in broken state\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { map } = pull_stream;\n\ndescribe('pull-stream.map', () => {\n  it('should map values using provided function', (done) => {\n    const source = pull_stream.values([1, 2, 3]);\n    const mapper = x => x * 2;\n    const mapped = pull_stream(\n      source,\n      map(mapper),\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [2, 4, 6]);\n        done();\n      })\n    );\n  });\n\n  it('should use property access when mapper is string', (done) => {\n    const source = pull_stream.values([{x:1}, {x:2}, {x:3}]);\n    const mapped = pull_stream(\n      source,\n      map('x'),\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [1, 2, 3]);\n        done();\n      })\n    );\n  });\n\n  it('should use identity function when no mapper provided', (done) => {\n    const source = pull_stream.values(['a', 'b', 'c']);\n    const mapped = pull_stream(\n      source,\n      map(),\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, ['a', 'b', 'c']);\n        done();\n      })\n    );\n  });\n\n  it('should propagate errors from mapper', (done) => {\n    const source = pull_stream.values([1, 2, 3]);\n    const mapper = x => {\n      if (x === 2) throw new Error('test error');\n      return x;\n    };\n    const mapped = pull_stream(\n      source,\n      map(mapper),\n      pull_stream.collect((err, results) => {\n        assert(err instanceof Error);\n        assert.strictEqual(err.message, 'test error');\n        done();\n      })\n    );\n  });\n\n  it('should handle empty stream', (done) => {\n    const source = pull_stream.values([]);\n    const mapper = x => x * 2;\n    const mapped = pull_stream(\n      source,\n      map(mapper),\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, []);\n        done();\n      })\n    );\n  });\n\n  it('should propagate abort signal', (done) => {\n    let aborted = false;\n    const source = (abort, cb) => {\n      if (abort) {\n        aborted = true;\n        return cb(abort);\n      }\n      cb(null, 1);\n    };\n    const mapper = x => x;\n    const mapped = pull_stream(\n      source,\n      map(mapper),\n      pull_stream.drain(null, (err) => {\n        assert(err === true); // our abort value\n        assert(aborted);\n        done();\n      })\n    );\n    \n    mapped(true, () => {}); // send abort\n  });\n\n  it('should handle undefined/null values', (done) => {\n    const source = pull_stream.values([undefined, null, 0]);\n    const mapper = x => x == null ? 'default' : x;\n    const mapped = pull_stream(\n      source,\n      map(mapper),\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, ['default', 'default', 0]);\n        done();\n      })\n    );\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 223,
+      "completion_tokens": 961,
+      "total_tokens": 1184,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 223
+    },
+    "system_fingerprint": ""
+  }
+}

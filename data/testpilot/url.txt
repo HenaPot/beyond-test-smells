@@ -1,0 +1,39 @@
+nohup: ignoring input
+[dotenv@17.2.0] injecting env (2) from .env (tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] })
+[16.07.2025 02:30.56.776] [WARN]  Warning: --strictResponses has no effect when not using --responses
+[16.07.2025 02:30.56.777] [LOG]   Using GPT API at https://api.siliconflow.cn/v1/chat/completions
+[16.07.2025 02:30.56.786] [LOG]   Running experiment for crawler-url-parser
+[16.07.2025 02:30.56.786] [LOG]   Exploring API
+[16.07.2025 02:30.58.180] [LOG]   Extracting snippets
+[16.07.2025 02:30.58.236] [LOG]   Generating tests
+[16.07.2025 02:30.58.334] [ERROR] (node:108859) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }) will be removed. Use fs.rm(path, { recursive: true }) instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[16.07.2025 02:31.18.369] [LOG]   test_0.js (for crawler-url-parser.parse at temperature 0.7, 2 snippets available): FAILED
+[16.07.2025 02:31.46.082] [LOG]   test_1.js (for crawler-url-parser.parse at temperature 0.7, 2 snippets available): PASSED
+[16.07.2025 02:32.14.038] [LOG]   test_2.js (for crawler-url-parser.parse at temperature 0.7, 2 snippets available): FAILED
+[16.07.2025 02:32.46.218] [LOG]   test_3.js (for crawler-url-parser.parse at temperature 0.7, 2 snippets available): FAILED
+[16.07.2025 02:33.11.597] [LOG]   test_4.js (for crawler-url-parser.parse at temperature 0.7, 2 snippets available): FAILED
+[16.07.2025 02:33.34.321] [LOG]   test_5.js (for crawler-url-parser.parse at temperature 0.7, 2 snippets available): FAILED
+[16.07.2025 02:34.01.014] [LOG]   test_6.js (for crawler-url-parser.parse at temperature 0.7, 2 snippets available): FAILED
+[16.07.2025 02:34.16.949] [LOG]   test_7.js (for crawler-url-parser.extract at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:34.47.225] [LOG]   test_8.js (for crawler-url-parser.extract at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:35.14.970] [LOG]   test_9.js (for crawler-url-parser.extract at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:35.54.650] [LOG]   test_10.js (for crawler-url-parser.extract at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:36.28.888] [LOG]   test_11.js (for crawler-url-parser.extract at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:36.45.121] [LOG]   test_12.js (for crawler-url-parser.extract at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:37.17.185] [LOG]   test_13.js (for crawler-url-parser.extract at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:37.50.354] [LOG]   test_14.js (for crawler-url-parser.extract at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:38.08.754] [LOG]   test_15.js (for crawler-url-parser.gettype at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:38.39.177] [LOG]   test_16.js (for crawler-url-parser.gettype at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:39.13.579] [LOG]   test_17.js (for crawler-url-parser.gettype at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:39.39.536] [LOG]   test_18.js (for crawler-url-parser.gettype at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:40.09.166] [LOG]   test_19.js (for crawler-url-parser.gettype at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:40.34.501] [LOG]   test_20.js (for crawler-url-parser.gettype at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:40.53.017] [LOG]   test_21.js (for crawler-url-parser.gettype at temperature 0.7, 1 snippets available): FAILED
+[16.07.2025 02:41.15.253] [LOG]   test_22.js (for crawler-url-parser.gettype at temperature 0.7, 1 snippets available): PASSED
+[16.07.2025 02:41.16.094] [LOG]   2 passed, 21 failed, 0 pending, 0 other
+[16.07.2025 02:41.16.095] [LOG]   API coverage:
+[16.07.2025 02:41.16.095] [LOG]     crawler-url-parser.parse: [31m✗test_0.js[0m, [32m✓test_1.js[0m, [31m✗test_2.js[0m, [31m✗test_3.js[0m, [31m✗test_4.js[0m, [31m✗test_5.js[0m, [31m✗test_6.js[0m
+[16.07.2025 02:41.16.095] [LOG]     crawler-url-parser.extract: [31m✗test_7.js[0m, [31m✗test_8.js[0m, [31m✗test_9.js[0m, [31m✗test_10.js[0m, [31m✗test_11.js[0m, [31m✗test_12.js[0m, [31m✗test_13.js[0m, [31m✗test_14.js[0m
+[16.07.2025 02:41.16.096] [LOG]     crawler-url-parser.gettype: [31m✗test_15.js[0m, [31m✗test_16.js[0m, [31m✗test_17.js[0m, [31m✗test_18.js[0m, [31m✗test_19.js[0m, [31m✗test_20.js[0m, [31m✗test_21.js[0m, [32m✓test_22.js[0m
+[16.07.2025 02:41.16.097] [LOG]   65.76% statement coverage

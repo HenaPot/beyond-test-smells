@@ -1,0 +1,181 @@
+{
+  "metaData": {
+    "packageName": "image-downloader",
+    "useDocSnippets": true,
+    "useCodeSnippets": false,
+    "numSnippets": "all",
+    "snippetLength": 20,
+    "numCompletions": 5
+  },
+  "nrUniqueSnippets": 3,
+  "stats": {
+    "nrTests": 8,
+    "nrPasses": 0,
+    "nrFailures": 8,
+    "nrPending": 0,
+    "nrOther": 0,
+    "apiExplorationTime": 23.59986600000002,
+    "docCommentExtractionTime": 26.328541000000087,
+    "snippetExtractionTime": 123.4876139999999,
+    "codexQueryTime": 160077.196983,
+    "totalTime": 198884.444797
+  },
+  "tests": [
+    {
+      "testName": "test_0.js",
+      "api": "image-downloader.image",
+      "testFile": "test_0.js",
+      "promptIds": [
+        0
+      ],
+      "status": "FAILED",
+      "err": {
+        "message": "\nError: Cannot find module 'mocha'\nRequire stack:\n- /path/to/test/test_0.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1369:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1179:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at Module.require (node:internal/modules/cjs/loader:1449:12)\n    at require (node:internal/modules/helpers:135:16)\n    at Object.<anonymous> (/path/to/test/test_0.js:1:13)\n    at Module._compile (node:internal/modules/cjs/loader:1692:14)\n    at Module.replacementCompile (/UT/baseline/testpilot/node_modules/append-transform/index.js:60:13)\n    at node:internal/modules/cjs/loader:1824:10\n    at Object.<anonymous> (/UT/baseline/testpilot/node_modules/append-transform/index.js:64:4)\n    at Module.load (node:internal/modules/cjs/loader:1427:32)\n    at Module._load (node:internal/modules/cjs/loader:1250:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at cjsLoader (node:internal/modules/esm/translators:316:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:208:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:370:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async formattedImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:7:14)\n    at async exports.requireOrImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:38:28)\n    at async exports.loadFilesAsync (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:91:20)\n    at async singleRun (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run-helpers.js:125:3)\n    at async exports.handler (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run.js:370:5)\n"
+      },
+      "coveredStatements": [],
+      "duration": 1899.1966229999998
+    },
+    {
+      "testName": "test_1.js",
+      "api": "image-downloader.image",
+      "testFile": "test_1.js",
+      "promptIds": [
+        1
+      ],
+      "status": "FAILED",
+      "err": {
+        "message": "\nError: Cannot find module 'mocha'\nRequire stack:\n- /path/to/test/test_1.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1369:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1179:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at Module.require (node:internal/modules/cjs/loader:1449:12)\n    at require (node:internal/modules/helpers:135:16)\n    at Object.<anonymous> (/path/to/test/test_1.js:1:13)\n    at Module._compile (node:internal/modules/cjs/loader:1692:14)\n    at Module.replacementCompile (/UT/baseline/testpilot/node_modules/append-transform/index.js:60:13)\n    at node:internal/modules/cjs/loader:1824:10\n    at Object.<anonymous> (/UT/baseline/testpilot/node_modules/append-transform/index.js:64:4)\n    at Module.load (node:internal/modules/cjs/loader:1427:32)\n    at Module._load (node:internal/modules/cjs/loader:1250:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at cjsLoader (node:internal/modules/esm/translators:316:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:208:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:370:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async formattedImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:7:14)\n    at async exports.requireOrImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:38:28)\n    at async exports.loadFilesAsync (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:91:20)\n    at async singleRun (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run-helpers.js:125:3)\n    at async exports.handler (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run.js:370:5)\n"
+      },
+      "coveredStatements": [],
+      "duration": 1191.936812
+    },
+    {
+      "testName": "test_2.js",
+      "api": "image-downloader.image",
+      "testFile": "test_2.js",
+      "promptIds": [
+        2
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "Error: Request Failed.\nStatus Code: 404\n    at RedirectableRequest.<anonymous> (/UT/baseline/dataset/image-downloader/lib/request.js:3:45)\n    at RedirectableRequest.emit (node:events:507:28)\n    at RedirectableRequest._processResponse (/UT/baseline/dataset/image-downloader/node_modules/follow-redirects/index.js:346:10)\n    at RedirectableRequest._onNativeResponse (/UT/baseline/dataset/image-downloader/node_modules/follow-redirects/index.js:57:10)\n    at Object.onceWrapper (node:events:622:26)\n    at ClientRequest.emit (node:events:507:28)\n    at HTTPParser.parserOnIncomingClient (node:_http_client:716:27)\n    at HTTPParser.parserOnHeadersComplete (node:_http_common:117:17)\n    at TLSSocket.socketOnData (node:_http_client:558:22)\n    at TLSSocket.emit (node:events:507:28)\n    at addChunk (node:internal/streams/readable:559:12)\n    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)\n    at Readable.push (node:internal/streams/readable:390:5)\n    at TLSWrap.onStreamRead (node:internal/stream_base_commons:189:23)",
+        "message": "Request Failed.\nStatus Code: 404"
+      },
+      "coveredStatements": [],
+      "duration": 2364.8235619999978
+    },
+    {
+      "testName": "test_3.js",
+      "api": "image-downloader.image",
+      "testFile": "test_3.js",
+      "promptIds": [
+        3
+      ],
+      "status": "FAILED",
+      "err": {
+        "message": "\nError: Cannot find module 'mocha'\nRequire stack:\n- /path/to/test/test_3.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1369:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1179:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at Module.require (node:internal/modules/cjs/loader:1449:12)\n    at require (node:internal/modules/helpers:135:16)\n    at Object.<anonymous> (/path/to/test/test_3.js:1:13)\n    at Module._compile (node:internal/modules/cjs/loader:1692:14)\n    at Module.replacementCompile (/UT/baseline/testpilot/node_modules/append-transform/index.js:60:13)\n    at node:internal/modules/cjs/loader:1824:10\n    at Object.<anonymous> (/UT/baseline/testpilot/node_modules/append-transform/index.js:64:4)\n    at Module.load (node:internal/modules/cjs/loader:1427:32)\n    at Module._load (node:internal/modules/cjs/loader:1250:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at cjsLoader (node:internal/modules/esm/translators:316:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:208:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:370:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async formattedImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:7:14)\n    at async exports.requireOrImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:38:28)\n    at async exports.loadFilesAsync (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:91:20)\n    at async singleRun (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run-helpers.js:125:3)\n    at async exports.handler (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run.js:370:5)\n"
+      },
+      "coveredStatements": [],
+      "duration": 1230.9556129999983
+    },
+    {
+      "testName": "test_4.js",
+      "api": "image-downloader.image",
+      "testFile": "test_4.js",
+      "promptIds": [
+        4
+      ],
+      "status": "FAILED",
+      "err": {
+        "message": "\nError: Cannot find module 'temp-dir'\nRequire stack:\n- /path/to/test/test_4.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1369:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1179:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at Module.require (node:internal/modules/cjs/loader:1449:12)\n    at require (node:internal/modules/helpers:135:16)\n    at Object.<anonymous> (/path/to/test/test_4.js:5:17)\n    at Module._compile (node:internal/modules/cjs/loader:1692:14)\n    at Module.replacementCompile (/UT/baseline/testpilot/node_modules/append-transform/index.js:60:13)\n    at node:internal/modules/cjs/loader:1824:10\n    at Object.<anonymous> (/UT/baseline/testpilot/node_modules/append-transform/index.js:64:4)\n    at Module.load (node:internal/modules/cjs/loader:1427:32)\n    at Module._load (node:internal/modules/cjs/loader:1250:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at cjsLoader (node:internal/modules/esm/translators:316:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:208:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:370:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async formattedImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:7:14)\n    at async exports.requireOrImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:38:28)\n    at async exports.loadFilesAsync (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:91:20)\n    at async singleRun (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run-helpers.js:125:3)\n    at async exports.handler (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run.js:370:5)\n"
+      },
+      "coveredStatements": [],
+      "duration": 1161.6220950000134
+    },
+    {
+      "testName": "test_5.js",
+      "api": "image-downloader.image",
+      "testFile": "test_5.js",
+      "promptIds": [
+        5
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "Error: getaddrinfo ENOTFOUND via.placeholder.com\n    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)",
+        "message": "getaddrinfo ENOTFOUND via.placeholder.com",
+        "errno": -3008,
+        "code": "ENOTFOUND",
+        "syscall": "getaddrinfo",
+        "hostname": "via.placeholder.com"
+      },
+      "coveredStatements": [],
+      "duration": 1335.9911370000045
+    },
+    {
+      "testName": "test_6.js",
+      "api": "image-downloader.image",
+      "testFile": "test_6.js",
+      "promptIds": [
+        6
+      ],
+      "status": "FAILED",
+      "err": {
+        "message": "\nError: Cannot find module 'mocha'\nRequire stack:\n- /path/to/test/test_6.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1369:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1179:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at Module.require (node:internal/modules/cjs/loader:1449:12)\n    at require (node:internal/modules/helpers:135:16)\n    at Object.<anonymous> (/path/to/test/test_6.js:1:13)\n    at Module._compile (node:internal/modules/cjs/loader:1692:14)\n    at Module.replacementCompile (/UT/baseline/testpilot/node_modules/append-transform/index.js:60:13)\n    at node:internal/modules/cjs/loader:1824:10\n    at Object.<anonymous> (/UT/baseline/testpilot/node_modules/append-transform/index.js:64:4)\n    at Module.load (node:internal/modules/cjs/loader:1427:32)\n    at Module._load (node:internal/modules/cjs/loader:1250:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at cjsLoader (node:internal/modules/esm/translators:316:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:208:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:370:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async formattedImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:7:14)\n    at async exports.requireOrImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:38:28)\n    at async exports.loadFilesAsync (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:91:20)\n    at async singleRun (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run-helpers.js:125:3)\n    at async exports.handler (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run.js:370:5)\n"
+      },
+      "coveredStatements": [],
+      "duration": 1161.6333330000052
+    },
+    {
+      "testName": "test_7.js",
+      "api": "image-downloader.image",
+      "testFile": "test_7.js",
+      "promptIds": [
+        7
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "Error: getaddrinfo ENOTFOUND via.placeholder.com\n    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)",
+        "message": "getaddrinfo ENOTFOUND via.placeholder.com",
+        "errno": -3008,
+        "code": "ENOTFOUND",
+        "syscall": "getaddrinfo",
+        "hostname": "via.placeholder.com"
+      },
+      "coveredStatements": []
+    }
+  ],
+  "coverage": {
+    "total": {
+      "lines": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 0
+      },
+      "statements": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 0
+      },
+      "functions": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 0
+      },
+      "branches": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 0
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 0
+      }
+    }
+  }
+}

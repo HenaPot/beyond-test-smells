@@ -1,0 +1,41 @@
+[
+  [
+    "promiseFiles",
+    [
+      "dir.promiseFiles(__dirname)\r\n.then((files)=>{\r\n    console.log(files);\r\n})\r\n.catch(e=>console.error(e))\r"
+    ]
+  ],
+  [
+    "files",
+    [
+      "dir.files(__dirname, function(err, files) {\r\n    if (err) throw err;\r\n    console.log(files);\r\n});\r",
+      "var files = dir.files(__dirname, {sync:true});\r\nconsole.log(files);\r",
+      "dir.files(__dirname, function(err, files) {\r\n    if (err) throw err;\r\n    // sort ascending\r\n    files.sort();\r\n    // sort descending\r\n    files.reverse();\r\n    // include only certain filenames\r\n    files = files.filter(function (file) {\r\n       return ['allowed', 'file', 'names'].indexOf(file) > -1;\r\n    });\r\n    // exclude some filenames\r\n    files = files.filter(function (file) {\r\n        return ['exclude', 'these', 'files'].indexOf(file) === -1;\r\n    });\r\n});\r"
+    ]
+  ],
+  [
+    "paths",
+    [
+      "dir.paths(__dirname, function(err, paths) {\r\n    if (err) throw err;\r\n    console.log('files:\\n',paths.files);\r\n    console.log('subdirs:\\n', paths.dirs);\r\n});\r",
+      "dir.paths(__dirname, true, function(err, paths) {\r\n    if (err) throw err;\r\n    console.log('paths:\\n',paths);\r\n});\r"
+    ]
+  ],
+  [
+    "subdirs",
+    [
+      "dir.subdirs(__dirname, function(err, subdirs) {\r\n    if (err) throw err;\r\n    console.log(subdirs);\r\n});\r"
+    ]
+  ],
+  [
+    "readFiles",
+    [
+      "// display contents of files in this script's directory\r\ndir.readFiles(__dirname,\r\n    function(err, content, next) {\r\n        if (err) throw err;\r\n        console.log('content:', content);\r\n        next();\r\n    },\r\n    function(err, files){\r\n        if (err) throw err;\r\n        console.log('finished reading files:', files);\r\n    });\r\n\r\n// display contents of huge files in this script's directory\r\ndir.readFilesStream(__dirname,\r\n    function(err, stream, next) {\r\n        if (err) throw err;\r\n        var content = '';\r\n        stream.on('data',function(buffer) {\r\n            content += buffer.toString();\r\n        });\r"
+    ]
+  ],
+  [
+    "readFilesStream",
+    [
+      "// display contents of files in this script's directory\r\ndir.readFiles(__dirname,\r\n    function(err, content, next) {\r\n        if (err) throw err;\r\n        console.log('content:', content);\r\n        next();\r\n    },\r\n    function(err, files){\r\n        if (err) throw err;\r\n        console.log('finished reading files:', files);\r\n    });\r\n\r\n// display contents of huge files in this script's directory\r\ndir.readFilesStream(__dirname,\r\n    function(err, stream, next) {\r\n        if (err) throw err;\r\n        var content = '';\r\n        stream.on('data',function(buffer) {\r\n            content += buffer.toString();\r\n        });\r"
+    ]
+  ]
+]

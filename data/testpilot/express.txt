@@ -1,0 +1,24 @@
+nohup: ignoring input
+[dotenv@17.2.0] injecting env (2) from .env (tip: 🔐 prevent building .env in docker: https://dotenvx.com/prebuild)
+[15.07.2025 12:07.33.737] [WARN]  Warning: --strictResponses has no effect when not using --responses
+[15.07.2025 12:07.33.739] [LOG]   Using GPT API at https://api.siliconflow.cn/v1/chat/completions
+[15.07.2025 12:07.33.743] [LOG]   Running experiment for express
+[15.07.2025 12:07.33.743] [LOG]   Exploring API
+[15.07.2025 12:07.34.886] [LOG]   Extracting snippets
+[15.07.2025 12:07.35.225] [LOG]   Generating tests
+[15.07.2025 12:07.55.534] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorZJe164/report.json'
+[15.07.2025 12:07.55.546] [LOG]   test_0.js (for express at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:07.55.550] [ERROR] (node:66005) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }) will be removed. Use fs.rm(path, { recursive: true }) instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[15.07.2025 12:08.09.673] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorIeSO6I/report.json'
+[15.07.2025 12:08.09.674] [LOG]   test_1.js (for express at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:08.24.949] [LOG]   test_2.js (for express at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 12:08.38.081] [LOG]   test_3.js (for express at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 12:08.53.661] [LOG]   test_4.js (for express at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 12:09.10.229] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorr0EqpF/report.json'
+[15.07.2025 12:09.10.230] [LOG]   test_5.js (for express at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:09.26.597] [LOG]   test_6.js (for express at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 12:09.27.344] [LOG]   4 passed, 3 failed, 0 pending, 0 other
+[15.07.2025 12:09.27.344] [LOG]   API coverage:
+[15.07.2025 12:09.27.345] [LOG]     express: [31m✗test_0.js[0m, [31m✗test_1.js[0m, [32m✓test_2.js[0m, [32m✓test_3.js[0m, [32m✓test_4.js[0m, [31m✗test_5.js[0m, [32m✓test_6.js[0m
+[15.07.2025 12:09.27.361] [LOG]   36.85% statement coverage

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "crawler-url-parser",
+  "target": "gettype",
+  "tp_access_path": "crawler-url-parser.gettype",
+  "package": "crawler-url-parser",
+  "prompt": "Write unit tests for the function `crawler_url_parser.gettype` from the npm package `crawler-url-parser`.\nLoad the package with: const crawler_url_parser = require('crawler-url-parser');\n\nHere is the function's code:\n```js\nfunction gettype(linkurl, pageurl) {\n\n\tif (typeof linkurl == \"string\") linkurl = parse(linkurl);\n\tif (typeof pageurl == \"string\") pageurl = parse(pageurl);\n\n\tlet linkurl_subdomain_len = linkurl.subdomain ? linkurl.subdomain.length : 0;\n\tlet pageurl_subdomain_len = pageurl.subdomain ? pageurl.subdomain.length : 0;\n\n\tlet linkurl_path = linkurl.path ? linkurl.path : \"\";\n\tlet pageurl_path = pageurl.path ? pageurl.path : \"\";\n\tlinkurl_path = linkurl_path.replace(/\\/index\\.[a-z]+$/, '/').replace(/\\/default\\.[a-z]+$/, '/');\n\tpageurl_path = pageurl_path.replace(/\\/index\\.[a-z]+$/, '/').replace(/\\/default\\.[a-z]+$/, '/');\n\n\tlet linkurl_parts = linkurl_path.split(\"/\").filter(function (elem, index, array) {\n\t\treturn elem.length > 0\n\t});\n\tlet pageurl_parts = pageurl_path.split(\"/\").filter(function (elem, index, array) {\n\t\treturn elem.length > 0\n\t});\n\n\tif (pageurl.host == linkurl.host) {\n\n\t\tlet part_count_diff = linkurl_parts.length - pageurl_parts.length;\n\n\t\tif (part_count_diff == 0) {\n\t\t\tlet linkurl_without_last_part = linkurl_path.replace(/(\\/[^\\/]*)[\\/]?$/, \"\");\n\t\t\tlet pageurl_without_last_part = pageurl_path.replace(/(\\/[^\\/]*)[\\/]?$/, \"\");\n\t\t\tif (linkurl_without_last_part == pageurl_without_last_part) return \"samelevel\"\n\t\t} else if (part_count_diff == 1) {\n\t\t\tif (linkurl_path.includes(pageurl_path)) return \"sublevel\";\n\t\t} else if (part_count_diff == -1) {\n\t\t\tif (pageurl_path.includes(linkurl_path)) return \"uplevel\";\n\t\t}\n\n\t\treturn \"internal\";\n\t} else if (linkurl.domain == pageurl.domain) {\n\t\tif (linkurl_subdomain_len < pageurl_subdomain_len) return \"updomain\";\n\t\treturn \"subdomain\";\n\t}\n\n\treturn \"external\";\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 616,
+    "completion_tokens": 1190,
+    "total_tokens": 1806,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 616
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:41:23+00:00",
+  "response": {
+    "id": "01a191fa03fba08ed9e0e339349ea36b",
+    "object": "chat.completion",
+    "created": 1793450444,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's my reasoning before writing the tests:\n\n1. **Function Purpose**: The `gettype` function determines the relationship between two URLs (link and page) by comparing their domains, subdomains, and paths. It returns one of several classification strings.\n\n2. **Key Comparisons**:\n   - Hostname comparison (exact match)\n   - Domain comparison (same top-level domain)\n   - Subdomain comparison (length and hierarchy)\n   - Path comparison (same level, sublevel, or uplevel)\n\n3. **Classification Types**:\n   - \"samelevel\" - same host and same directory level\n   - \"sublevel\" - same host and link is deeper in path\n   - \"uplevel\" - same host and link is higher in path\n   - \"internal\" - same host but path doesn't match other cases\n   - \"subdomain\" - same domain but different (longer) subdomain\n   - \"updomain\" - same domain but different (shorter) subdomain\n   - \"external\" - different domains\n\n4. **Input Cases to Test**:\n   - Basic cases for each classification\n   - Different URL formats (with/without protocol, www, paths)\n   - Edge cases:\n     - URLs with index/default files\n     - Empty paths\n     - Missing subdomains\n     - Exactly matching URLs\n   - Error cases (though function seems to handle input via parse())\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst crawler_url_parser = require('crawler-url-parser');\nconst { gettype } = crawler_url_parser;\n\ndescribe('gettype', function() {\n  describe('same host comparisons', function() {\n    it('should return \"samelevel\" for same directory level', function() {\n      assert.strictEqual(gettype('https://example.com/blog/post', 'https://example.com/blog/page'), 'samelevel');\n    });\n\n    it('should return \"sublevel\" for deeper path', function() {\n      assert.strictEqual(gettype('https://example.com/blog/post/comments', 'https://example.com/blog/post'), 'sublevel');\n    });\n\n    it('should return \"uplevel\" for higher path', function() {\n      assert.strictEqual(gettype('https://example.com/blog', 'https://example.com/blog/post'), 'uplevel');\n    });\n\n    it('should return \"internal\" for same host but unrelated paths', function() {\n      assert.strictEqual(gettype('https://example.com/about', 'https://example.com/contact'), 'internal');\n    });\n\n    it('should handle index/default files as directories', function() {\n      assert.strictEqual(gettype('https://example.com/blog/', 'https://example.com/blog/index.html'), 'samelevel');\n      assert.strictEqual(gettype('https://example.com/blog/post/', 'https://example.com/blog/default.php'), 'uplevel');\n    });\n\n    it('should handle empty paths', function() {\n      assert.strictEqual(gettype('https://example.com', 'https://example.com/'), 'samelevel');\n      assert.strictEqual(gettype('https://example.com/blog', 'https://example.com'), 'uplevel');\n    });\n  });\n\n  describe('same domain comparisons', function() {\n    it('should return \"subdomain\" for longer subdomain', function() {\n      assert.strictEqual(gettype('https://sub.example.com', 'https://example.com'), 'subdomain');\n    });\n\n    it('should return \"updomain\" for shorter subdomain', function() {\n      assert.strictEqual(gettype('https://example.com', 'https://sub.example.com'), 'updomain');\n    });\n\n    it('should handle www as subdomain', function() {\n      assert.strictEqual(gettype('https://www.example.com', 'https://example.com'), 'subdomain');\n      assert.strictEqual(gettype('https://example.com', 'https://www.example.com'), 'updomain');\n    });\n\n    it('should handle multiple subdomains', function() {\n      assert.strictEqual(gettype('https://a.b.example.com', 'https://b.example.com'), 'updomain');\n      assert.strictEqual(gettype('https://a.b.example.com', 'https://example.com'), 'subdomain');\n    });\n  });\n\n  describe('external comparisons', function() {\n    it('should return \"external\" for different domains', function() {\n      assert.strictEqual(gettype('https://example.com', 'https://different.com'), 'external');\n    });\n\n    it('should return \"external\" for different TLDs', function() {\n      assert.strictEqual(gettype('https://example.com', 'https://example.org'), 'external');\n    });\n  });\n\n  describe('input handling', function() {\n    it('should handle string and parsed URL objects', function() {\n      const parsedUrl = crawler_url_parser.parse('https://example.com/blog');\n      assert.strictEqual(gettype(parsedUrl, 'https://example.com/about'), 'internal');\n      assert.strictEqual(gettype('https://example.com/about', parsedUrl), 'internal');\n    });\n\n    it('should handle URLs without protocol', function() {\n      assert.strictEqual(gettype('example.com/blog', 'example.com/about'), 'internal');\n      assert.strictEqual(gettype('//example.com/blog', '//example.com/about'), 'internal');\n    });\n  });\n});\n```\n\nThis test suite covers all the major cases and edge cases for the `gettype` function. Each describe block groups related test cases, and individual tests verify specific behaviors. The tests use both string URLs and pre-parsed URL objects to ensure proper input handling."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 616,
+      "completion_tokens": 1190,
+      "total_tokens": 1806,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 616
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "error",
+  "tp_access_path": "pull-stream.error",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.error` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction error (err) {\n  return function (abort, cb) {\n    cb(err)\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 99,
+    "completion_tokens": 572,
+    "total_tokens": 671,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 99
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:17:36+00:00",
+  "response": {
+    "id": "01a1921b79f131e3ba103d42e7786494",
+    "object": "chat.completion",
+    "created": 1793452636,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.error` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.error', function() {\n  it('should return a source function that calls back with the error', function(done) {\n    const testError = new Error('Test error');\n    const errorSource = pull_stream.error(testError);\n\n    // The source function should call back with the error immediately\n    errorSource(null, function(err, data) {\n      assert.strictEqual(err, testError, 'should pass through the error');\n      assert.strictEqual(data, undefined, 'should not pass any data');\n      done();\n    });\n  });\n\n  it('should ignore abort signal and still call back with the error', function(done) {\n    const testError = new Error('Another test error');\n    const errorSource = pull_stream.error(testError);\n\n    // Even with abort=true, it should still call back with the error\n    errorSource(true, function(err, data) {\n      assert.strictEqual(err, testError, 'should pass through the error despite abort');\n      assert.strictEqual(data, undefined, 'should not pass any data');\n      done();\n    });\n  });\n\n  it('should work with non-Error values as errors', function(done) {\n    const nonError = 'This is not an Error object';\n    const errorSource = pull_stream.error(nonError);\n\n    errorSource(null, function(err, data) {\n      assert.strictEqual(err, nonError, 'should pass through non-Error values');\n      assert.strictEqual(data, undefined, 'should not pass any data');\n      done();\n    });\n  });\n\n  it('should return a function that can be called multiple times with same error', function(done) {\n    const testError = new Error('Multi-call test');\n    const errorSource = pull_stream.error(testError);\n    let callCount = 0;\n\n    function callback(err, data) {\n      callCount++;\n      assert.strictEqual(err, testError);\n      assert.strictEqual(data, undefined);\n\n      if (callCount === 2) {\n        done();\n      }\n    }\n\n    // Call multiple times\n    errorSource(null, callback);\n    errorSource(null, callback);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality of passing through errors\n2. Behavior when abort is requested\n3. Handling non-Error values as errors\n4. Multiple calls to the returned source function\n\nEach test verifies both that the error is properly passed through and that no data is ever provided in the callback. The tests also demonstrate that the function maintains its behavior across multiple calls."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 99,
+      "completion_tokens": 572,
+      "total_tokens": 671,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 99
+    },
+    "system_fingerprint": ""
+  }
+}

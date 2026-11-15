@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "reduce",
+  "tp_access_path": "pull-stream.reduce",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.reduce` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction reduce (reducer, acc, cb ) {\n  if(!cb) cb = acc, acc = null\n  var sink = drain(function (data) {\n    acc = reducer(acc, data)\n  }, function (err) {\n    cb(err, acc)\n  })\n  if (arguments.length === 2)\n    return function (source) {\n      source(null, function (end, data) {\n        //if ended immediately, and no initial...\n        if(end) return cb(end === true ? null : end)\n        acc = data; sink(source)\n      })\n    }\n  else\n    return sink\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 249,
+    "completion_tokens": 1213,
+    "total_tokens": 1462,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 249
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:31:19+00:00",
+  "response": {
+    "id": "01a19227b804ed052109a593f6c45fc1",
+    "object": "chat.completion",
+    "created": 1793453439,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.reduce` function step by step before writing the tests:\n\n1. **Function Purpose**:\n   - It's a reduction operation for pull-streams (similar to Array.reduce)\n   - Takes a stream of values and accumulates them into a single value\n   - Can work with or without an initial accumulator value\n\n2. **Parameters**:\n   - `reducer`: Function that takes (accumulator, currentValue)\n   - `acc`: Optional initial accumulator value\n   - `cb`: Callback that receives (error, finalAccumulatedValue)\n\n3. **Behavior Variations**:\n   - With 2 args: (reducer, cb) - uses first value as initial accumulator\n   - With 3 args: (reducer, initialAcc, cb) - uses provided initial accumulator\n\n4. **Edge Cases**:\n   - Empty stream (should return null or initial acc)\n   - Stream with one value (should return that value if no initial acc)\n   - Error case (should propagate error)\n   - Different reducer functions (sum, concatenation, etc.)\n   - Undefined/null values in stream\n\n5. **Expected Outputs**:\n   - Successful reduction should call cb with (null, accumulatedValue)\n   - Error case should call cb with (error, undefined)\n   - Empty stream with no initial value should call cb with (null, null)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { Readable } = require('stream');\n\ndescribe('pull_stream.reduce', () => {\n  // Helper to create pull-stream source from array\n  function arrayToPullSource(arr) {\n    return (end, cb) => {\n      if (end) return cb(end);\n      if (arr.length === 0) return cb(true);\n      cb(null, arr.shift());\n    };\n  }\n\n  it('should reduce numbers with sum and initial value', (done) => {\n    const source = arrayToPullSource([1, 2, 3, 4]);\n    const sum = (a, b) => a + b;\n\n    pull_stream.reduce(sum, 10, (err, result) => {\n      assert.ifError(err);\n      assert.strictEqual(result, 20);\n      done();\n    })(source);\n  });\n\n  it('should reduce numbers with sum using first value as initial', (done) => {\n    const source = arrayToPullSource([1, 2, 3, 4]);\n    const sum = (a, b) => a + b;\n\n    pull_stream.reduce(sum, (err, result) => {\n      assert.ifError(err);\n      assert.strictEqual(result, 10);\n      done();\n    })(source);\n  });\n\n  it('should handle empty stream with initial value', (done) => {\n    const source = arrayToPullSource([]);\n    const sum = (a, b) => a + b;\n\n    pull_stream.reduce(sum, 5, (err, result) => {\n      assert.ifError(err);\n      assert.strictEqual(result, 5);\n      done();\n    })(source);\n  });\n\n  it('should handle empty stream without initial value', (done) => {\n    const source = arrayToPullSource([]);\n    const sum = (a, b) => a + b;\n\n    pull_stream.reduce(sum, (err, result) => {\n      assert.ifError(err);\n      assert.strictEqual(result, null);\n      done();\n    })(source);\n  });\n\n  it('should propagate errors', (done) => {\n    const error = new Error('test error');\n    const source = (end, cb) => cb(error);\n\n    pull_stream.reduce((a, b) => a + b, 0, (err, result) => {\n      assert.strictEqual(err, error);\n      assert.strictEqual(result, undefined);\n      done();\n    })(source);\n  });\n\n  it('should handle string concatenation', (done) => {\n    const source = arrayToPullSource(['a', 'b', 'c']);\n    const concat = (a, b) => (a || '') + b;\n\n    pull_stream.reduce(concat, 'start:', (err, result) => {\n      assert.ifError(err);\n      assert.strictEqual(result, 'start:abc');\n      done();\n    })(source);\n  });\n\n  it('should handle single value stream without initial', (done) => {\n    const source = arrayToPullSource([42]);\n    const identity = (a, b) => b;\n\n    pull_stream.reduce(identity, (err, result) => {\n      assert.ifError(err);\n      assert.strictEqual(result, 42);\n      done();\n    })(source);\n  });\n\n  it('should handle null/undefined values in stream', (done) => {\n    const source = arrayToPullSource([null, undefined, 3]);\n    const sum = (a, b) => (a || 0) + (b || 0);\n\n    pull_stream.reduce(sum, 1, (err, result) => {\n      assert.ifError(err);\n      assert.strictEqual(result, 4); // 1 + null(0) + undefined(0) + 3\n      done();\n    })(source);\n  });\n});\n```\n\nThe test file includes:\n1. A helper function to convert arrays to pull-stream sources\n2. Tests for normal reduction cases (sum, concatenation)\n3. Edge cases (empty streams, error propagation)\n4. Different function signatures (with/without initial value)\n5. Tests for null/undefined handling\n6. Proper error handling verification\n\nAll tests use Mocha's describe/it structure and Node's assert module as requested."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 249,
+      "completion_tokens": 1213,
+      "total_tokens": 1462,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 249
+    },
+    "system_fingerprint": ""
+  }
+}

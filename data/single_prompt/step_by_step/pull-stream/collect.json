@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "collect",
+  "tp_access_path": "pull-stream.collect",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.collect` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction collect (cb) {\n  return reduce(function (arr, item) {\n    arr.push(item)\n    return arr\n  }, [], cb)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 152,
+    "completion_tokens": 706,
+    "total_tokens": 858,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 152
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:12:57+00:00",
+  "response": {
+    "id": "01a1921724a983061d9dc06b7acc0a41",
+    "object": "chat.completion",
+    "created": 1793452352,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.collect` function step by step before writing the tests:\n\nUnderstanding the Function:\n1. Purpose: `collect` is a pull-stream sink that collects all stream values into an array and passes it to a callback when the stream ends.\n2. Behavior:\n   - It uses `reduce` internally with an array accumulator\n   - Each stream item gets pushed to this array\n   - When the stream ends, the accumulated array is passed to the callback\n3. Inputs/Edge Cases to Test:\n   - Empty stream - should return empty array\n   - Stream with one item - should return single-item array\n   - Stream with multiple items - should return array with all items in order\n   - Error cases:\n     - If callback isn't provided (should throw)\n     - If stream emits error (should propagate error)\n\nTest Strategy:\n1. Test normal operation with various stream lengths\n2. Test error cases\n3. Verify callback is called exactly once\n4. Verify items are collected in correct order\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.collect', function() {\n  it('should collect empty stream into empty array', function(done) {\n    pull_stream(\n      pull_stream.values([]),\n      pull_stream.collect(function(err, arr) {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, []);\n        done();\n      })\n    );\n  });\n\n  it('should collect single item stream', function(done) {\n    pull_stream(\n      pull_stream.values([42]),\n      pull_stream.collect(function(err, arr) {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, [42]);\n        done();\n      })\n    );\n  });\n\n  it('should collect multiple items in order', function(done) {\n    pull_stream(\n      pull_stream.values([1, 2, 3]),\n      pull_stream.collect(function(err, arr) {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, [1, 2, 3]);\n        done();\n      })\n    );\n  });\n\n  it('should propagate stream errors', function(done) {\n    const testError = new Error('test error');\n    pull_stream(\n      pull_stream.values([1, 2]),\n      pull_stream.map(function(x) {\n        if (x === 2) throw testError;\n        return x;\n      }),\n      pull_stream.collect(function(err, arr) {\n        assert.strictEqual(err, testError);\n        assert.strictEqual(arr, undefined);\n        done();\n      })\n    );\n  });\n\n  it('should throw if callback is not provided', function() {\n    assert.throws(\n      () => pull_stream.collect(),\n      /TypeError:.*callback.*function/\n    );\n  });\n\n  it('should call callback exactly once', function(done) {\n    let callCount = 0;\n    pull_stream(\n      pull_stream.values([1, 2, 3]),\n      pull_stream.collect(function(err, arr) {\n        callCount++;\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, [1, 2, 3]);\n        setTimeout(() => {\n          assert.strictEqual(callCount, 1);\n          done();\n        }, 10);\n      })\n    );\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 152,
+      "completion_tokens": 706,
+      "total_tokens": 858,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 152
+    },
+    "system_fingerprint": ""
+  }
+}

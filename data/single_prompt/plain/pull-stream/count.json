@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "count",
+  "tp_access_path": "pull-stream.count",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.count` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction count (max) {\n  var i = 0; max = max || Infinity\n  return function (end, cb) {\n    if(end) return cb && cb(end)\n    if(i > max)\n      return cb(true)\n    cb(null, i++)\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 134,
+    "completion_tokens": 802,
+    "total_tokens": 936,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 134
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:14:59+00:00",
+  "response": {
+    "id": "01a19218fb2a88a988677a256a1d3771",
+    "object": "chat.completion",
+    "created": 1793452473,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.count` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.count', function() {\n  it('should count from 0 to Infinity by default', function(done) {\n    const counter = pull_stream.count();\n    const expectedValues = [0, 1, 2, 3, 4];\n    let index = 0;\n\n    function testNextValue() {\n      counter(null, function(end, value) {\n        if (end === true) {\n          assert.fail('Stream should not end by default');\n        }\n        if (end) {\n          return done(end);\n        }\n\n        assert.strictEqual(value, expectedValues[index]);\n        index++;\n\n        if (index < expectedValues.length) {\n          testNextValue();\n        } else {\n          done();\n        }\n      });\n    }\n\n    testNextValue();\n  });\n\n  it('should count from 0 to specified max value', function(done) {\n    const max = 5;\n    const counter = pull_stream.count(max);\n    const expectedValues = [0, 1, 2, 3, 4, 5];\n    let index = 0;\n\n    function testNextValue() {\n      counter(null, function(end, value) {\n        if (end === true && index === expectedValues.length) {\n          return done(); // Expected end\n        }\n        if (end) {\n          return done(end || new Error('Unexpected end'));\n        }\n\n        assert.strictEqual(value, expectedValues[index]);\n        index++;\n\n        if (index <= expectedValues.length) {\n          testNextValue();\n        }\n      });\n    }\n\n    testNextValue();\n  });\n\n  it('should end when reaching max value', function(done) {\n    const max = 2;\n    const counter = pull_stream.count(max);\n    const expectedValues = [0, 1, 2];\n    let index = 0;\n\n    function testNextValue() {\n      counter(null, function(end, value) {\n        if (end === true && index === expectedValues.length) {\n          return done(); // Expected end\n        }\n        if (end) {\n          return done(end || new Error('Unexpected end'));\n        }\n\n        assert.strictEqual(value, expectedValues[index]);\n        index++;\n\n        testNextValue();\n      });\n    }\n\n    testNextValue();\n  });\n\n  it('should handle end signal', function(done) {\n    const counter = pull_stream.count();\n    let gotEnd = false;\n\n    counter(true, function(end, value) {\n      assert.strictEqual(end, true);\n      assert.strictEqual(value, undefined);\n      gotEnd = true;\n    });\n\n    counter(null, function(end, value) {\n      assert.strictEqual(gotEnd, true, 'Should have received end signal');\n      assert.strictEqual(end, true, 'Subsequent calls after end should return end=true');\n      done();\n    });\n  });\n\n  it('should work with max=0', function(done) {\n    const counter = pull_stream.count(0);\n    \n    counter(null, function(end, value) {\n      assert.strictEqual(value, 0);\n      \n      counter(null, function(end, value) {\n        assert.strictEqual(end, true);\n        done();\n      });\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. Default behavior (counting from 0 to Infinity)\n2. Counting with a specified maximum value\n3. Proper ending when reaching the maximum value\n4. Handling of the end signal\n5. Edge case with max=0\n\nEach test uses the asynchronous Mocha style with callbacks and verifies the expected behavior of the count stream. The tests check both the values produced and the proper ending of the stream."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 134,
+      "completion_tokens": 802,
+      "total_tokens": 936,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 134
+    },
+    "system_fingerprint": ""
+  }
+}

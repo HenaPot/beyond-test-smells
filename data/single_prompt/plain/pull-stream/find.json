@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "find",
+  "tp_access_path": "pull-stream.find",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.find` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction find (test, cb) {\n  var ended = false\n  if(!cb)\n    cb = test, test = id\n  else\n    test = prop(test) || id\n\n  return drain(function (data) {\n    if(test(data)) {\n      ended = true\n      cb(null, data)\n    return false\n    }\n  }, function (err) {\n    if(ended) return //already called back\n    cb(err === true ? null : err, null)\n  })\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 180,
+    "completion_tokens": 818,
+    "total_tokens": 998,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 180
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:20:42+00:00",
+  "response": {
+    "id": "01a1921e2a0d5642e00826766997dc12",
+    "object": "chat.completion",
+    "created": 1793452813,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.find` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { Readable } = require('stream');\n\ndescribe('pull_stream.find', () => {\n  it('should find the first matching item in the stream', (done) => {\n    const source = pull_stream.values([1, 2, 3, 4, 5]);\n    const testFn = (x) => x > 3;\n\n    pull_stream(\n      source,\n      pull_stream.find(testFn, (err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, 4);\n        done();\n      })\n    );\n  });\n\n  it('should return null if no items match', (done) => {\n    const source = pull_stream.values([1, 2, 3]);\n    const testFn = (x) => x > 5;\n\n    pull_stream(\n      source,\n      pull_stream.find(testFn, (err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, null);\n        done();\n      })\n    );\n  });\n\n  it('should handle errors in the stream', (done) => {\n    const error = new Error('Test error');\n    const source = (abort, cb) => cb(error);\n\n    pull_stream(\n      source,\n      pull_stream.find(() => true, (err, result) => {\n        assert.strictEqual(err, error);\n        assert.strictEqual(result, null);\n        done();\n      })\n    );\n  });\n\n  it('should work with string property shorthand', (done) => {\n    const source = pull_stream.values([\n      { id: 1, name: 'Alice' },\n      { id: 2, name: 'Bob' },\n      { id: 3, name: 'Charlie' }\n    ]);\n\n    pull_stream(\n      source,\n      pull_stream.find('name', (err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, { id: 1, name: 'Alice' });\n        done();\n      })\n    );\n  });\n\n  it('should stop the stream after finding a match', (done) => {\n    let count = 0;\n    const source = (abort, cb) => {\n      if (count >= 5) return cb(true);\n      cb(null, count++);\n    };\n\n    pull_stream(\n      source,\n      pull_stream.find((x) => x === 2, (err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, 2);\n        assert.strictEqual(count, 3); // Should stop after finding 2 (0,1,2)\n        done();\n      })\n    );\n  });\n\n  it('should use the test function as callback if only one argument is provided', (done) => {\n    const source = pull_stream.values([1, 2, 3]);\n    const testFn = (x) => x === 2;\n\n    pull_stream(\n      source,\n      pull_stream.find(testFn, (err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, 2);\n        done();\n      })\n    );\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality of finding the first matching item\n2. Handling cases where no items match\n3. Error handling in the source stream\n4. Property shorthand syntax (e.g., `find('name')`)\n5. Verification that the stream stops after finding a match\n6. The case where only one argument (the test function) is provided\n\nThe tests use Node's built-in assert module for assertions and Mocha's describe/it syntax for test organization. Each test includes a callback that calls `done()` to handle the asynchronous nature of pull-streams."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 180,
+      "completion_tokens": 818,
+      "total_tokens": 998,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 180
+    },
+    "system_fingerprint": ""
+  }
+}

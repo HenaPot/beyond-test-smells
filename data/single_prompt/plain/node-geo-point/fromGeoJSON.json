@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "fromGeoJSON",
+  "tp_access_path": "geo-point.GeoPoint.fromGeoJSON",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.fromGeoJSON` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\nfromGeoJSON(point) {\n        if (!isObject(point)) {\n            throw new TypeError('GeoPoint: Argument must be an object');\n        }\n        if (!point.hasOwnProperty('type') || !point.hasOwnProperty('coordinates')) {\n            throw new TypeError('Object must have type and coordinates');\n        }\n        if (point.type !== 'Point') {\n            throw new TypeError('The value of type should be \\'Point\\'');\n        }\n        if (!Array.isArray(point.coordinates) || point.coordinates.length !== 2) {\n            throw new TypeError('coordinates must be an array and contain 2 elements');\n        }\n        return this.fromLngLatArray(point.coordinates);\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 225,
+    "completion_tokens": 617,
+    "total_tokens": 842,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 225
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:58:13+00:00",
+  "response": {
+    "id": "01a19209b1af479ce4553d695349ebca",
+    "object": "chat.completion",
+    "created": 1793451471,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `geo_point.GeoPoint.fromGeoJSON` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.fromGeoJSON', function() {\n    it('should create a GeoPoint from valid GeoJSON Point', function() {\n        const validGeoJSON = {\n            type: 'Point',\n            coordinates: [12.34, 56.78]\n        };\n        const point = geo_point.GeoPoint.fromGeoJSON(validGeoJSON);\n        assert.strictEqual(point.longitude(), 12.34);\n        assert.strictEqual(point.latitude(), 56.78);\n    });\n\n    it('should throw TypeError when argument is not an object', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromGeoJSON(null);\n        }, TypeError);\n        assert.throws(() => {\n            geo_point.GeoPoint.fromGeoJSON('string');\n        }, TypeError);\n        assert.throws(() => {\n            geo_point.GeoPoint.fromGeoJSON(123);\n        }, TypeError);\n    });\n\n    it('should throw TypeError when object lacks type or coordinates', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromGeoJSON({});\n        }, TypeError);\n        assert.throws(() => {\n            geo_point.GeoPoint.fromGeoJSON({ type: 'Point' });\n        }, TypeError);\n        assert.throws(() => {\n            geo_point.GeoPoint.fromGeoJSON({ coordinates: [1, 2] });\n        }, TypeError);\n    });\n\n    it('should throw TypeError when type is not \"Point\"', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromGeoJSON({\n                type: 'Polygon',\n                coordinates: [1, 2]\n            });\n        }, TypeError);\n    });\n\n    it('should throw TypeError when coordinates is not an array of 2 elements', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromGeoJSON({\n                type: 'Point',\n                coordinates: 'not an array'\n            });\n        }, TypeError);\n        assert.throws(() => {\n            geo_point.GeoPoint.fromGeoJSON({\n                type: 'Point',\n                coordinates: [1]\n            });\n        }, TypeError);\n        assert.throws(() => {\n            geo_point.GeoPoint.fromGeoJSON({\n                type: 'Point',\n                coordinates: [1, 2, 3]\n            });\n        }, TypeError);\n    });\n});\n```\n\nThis test file includes:\n1. A test for successful creation from valid GeoJSON\n2. Tests for all error cases mentioned in the function:\n   - Non-object input\n   - Missing type or coordinates properties\n   - Incorrect type value\n   - Invalid coordinates format\n3. Each test uses assert.throws() to verify the expected TypeError is thrown\n4. The successful test verifies the created point has the expected coordinates"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 225,
+      "completion_tokens": 617,
+      "total_tokens": 842,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 225
+    },
+    "system_fingerprint": ""
+  }
+}

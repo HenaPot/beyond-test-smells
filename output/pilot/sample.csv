@@ -1,0 +1,169 @@
+item,batch,test_id,file_id,source,project,target,pending,drawn_for,functions_shown,lines_shown
+1,1,jstestcraft__node-geo-point__fromLngLatArray.test.ts#9,jstestcraft__node-geo-point__fromLngLatArray.test.ts,jstestcraft,node-geo-point,fromLngLatArray,0,random,GeoPoint.fromLngLatArray,17
+2,1,single_step__node-geo-point__GeoPoint.test.js#18,single_step__node-geo-point__GeoPoint.test.js,single_step,node-geo-point,GeoPoint,0,flagged: aromadr AssertionRoulette,GeoPoint;GeoPoint.prototype.adjustPrecision,21
+3,1,human__image-downloader__index.js#4,human__image-downloader__index.js,human,image-downloader,,0,random,image,59
+4,1,testpilot__pull-stream__test_94.js#1,testpilot__pull-stream__test_94.js,testpilot,pull-stream,onEnd,0,flagged: aromadr RedundantPrint,pull;values;flatten;onEnd;error,38
+5,1,single_step__image-downloader__image.test.js#6,single_step__image-downloader__image.test.js,single_step,image-downloader,image,0,random,image,36
+6,1,testpilot__node-geo-point__test_95.js#1,testpilot__node-geo-point__test_95.js,testpilot,node-geo-point,toTile,0,flagged: snuts VerboseStatement,GeoPoint.prototype.toTile;GeoPoint.toTile,35
+7,1,jstestcraft__node-dirty__size.test.cjs#3,jstestcraft__node-dirty__size.test.cjs,jstestcraft,node-dirty,size,0,random,,27
+8,1,testpilot__node-dirty__test_113.js#1,testpilot__node-dirty__test_113.js,testpilot,node-dirty,forEach,0,random,Dirty;Dirty.prototype.set;Dirty.prototype.forEach;Dirty.prototype.close,46
+9,1,single_plain__node-geo-point__toTile.test.js#6,single_plain__node-geo-point__toTile.test.js,single_plain,node-geo-point,toTile,0,flagged: aromadr UnknownTest,GeoPoint;GeoPoint.prototype.toTile;GeoPoint.toTile,12
+10,1,single_step__pull-stream__log.test.js#6,single_step__pull-stream__log.test.js,single_step,pull-stream,log,0,flagged: aromadr ExceptionHandling,values;log,36
+11,1,single_plain__pull-stream__empty.test.js#2,single_plain__pull-stream__empty.test.js,single_plain,pull-stream,empty,0,random,empty,19
+12,1,single_plain__node-dirty__forEach.test.js#1,single_plain__node-dirty__forEach.test.js,single_plain,node-dirty,forEach,0,random,Dirty.prototype.forEach;dirty;Dirty.prototype.set;Dirty.prototype.close,33
+13,1,testpilot__crawler-url-parser__test_4.js#1,testpilot__crawler-url-parser__test_4.js,testpilot,crawler-url-parser,parse,0,random,parse,70
+14,1,human__pull-stream__test__async-map.js#5,human__pull-stream__test__async-map.js,human,pull-stream,,0,flagged: snuts ConditionalTestLogic,pull;values;log;asyncMap;collect,20
+15,1,human__pull-stream__test__take.js#5,human__pull-stream__test__take.js,human,pull-stream,,0,random,pull;take,37
+16,1,jstestcraft__node-dirty__Dirty.test.cjs#6,jstestcraft__node-dirty__Dirty.test.cjs,jstestcraft,node-dirty,Dirty,0,random,,25
+17,1,testpilot__pull-stream__test_38.js#1,testpilot__pull-stream__test_38.js,testpilot,pull-stream,map,0,random,values;map;collect,50
+18,1,jstestcraft__crawler-url-parser__extract.test.cjs#8,jstestcraft__crawler-url-parser__extract.test.cjs,jstestcraft,crawler-url-parser,extract,0,random,extract,31
+19,1,human__node-jsonfile__test__read-file.test.js#1,human__node-jsonfile__test__read-file.test.js,human,node-jsonfile,,0,random,writeFileSync;readFile,36
+20,1,single_plain__crawler-url-parser__extract.test.js#4,single_plain__crawler-url-parser__extract.test.js,single_plain,crawler-url-parser,extract,0,random,extract,24
+21,2,testpilot__image-downloader__test_2.js#1,testpilot__image-downloader__test_2.js,testpilot,image-downloader,image,0,random,image,49
+22,2,single_step__node-geo-point__toGeoJSON.test.js#4,single_step__node-geo-point__toGeoJSON.test.js,single_step,node-geo-point,toGeoJSON,0,random,GeoPoint;GeoPoint.prototype.toGeoJSON,16
+23,2,human__crawler-url-parser__01_parse-test.js#37,human__crawler-url-parser__01_parse-test.js,human,crawler-url-parser,,0,random,parse,10
+24,2,single_plain__node-geo-point__fromObject.test.js#2,single_plain__node-geo-point__fromObject.test.js,single_plain,node-geo-point,fromObject,0,random,GeoPoint.fromObject,27
+25,2,human__pull-stream__test__filter.js#1,human__pull-stream__test__filter.js,human,pull-stream,,0,flagged: snuts AnonymousTest,pull;infinite;filter;log;take,22
+26,2,jstestcraft__node-dirty__get.test.cjs#2,jstestcraft__node-dirty__get.test.cjs,jstestcraft,node-dirty,get,0,flagged: snuts CommentsOnlyTest,,23
+27,2,jstestcraft__node-jsonfile__writeFile.test.cjs#8,jstestcraft__node-jsonfile__writeFile.test.cjs,jstestcraft,node-jsonfile,writeFile,0,random,,17
+28,2,single_step__image-downloader__image.test.js#1,single_step__image-downloader__image.test.js,single_step,image-downloader,image,0,random,image,31
+29,2,single_plain__pull-stream__count.test.js#2,single_plain__pull-stream__count.test.js,single_plain,pull-stream,count,0,flagged: aromadr ConditionalTest,count,33
+30,2,human__pull-stream__test__flatten.js#1,human__pull-stream__test__flatten.js,human,pull-stream,,0,flagged: aromadr UnknownTest,pull;values;flatten;collect,17
+31,2,single_step__pull-stream__values.test.js#5,single_step__pull-stream__values.test.js,single_step,pull-stream,values,0,flagged: aromadr AssertionRoulette,values,21
+32,2,single_step__crawler-url-parser__parse.test.js#10,single_step__crawler-url-parser__parse.test.js,single_step,crawler-url-parser,parse,0,random,parse,11
+33,2,jstestcraft__pull-stream__flatten.test.cjs#4,jstestcraft__pull-stream__flatten.test.cjs,jstestcraft,pull-stream,flatten,0,random,flatten;values,42
+34,2,single_step__node-jsonfile__readFileSync.test.js#5,single_step__node-jsonfile__readFileSync.test.js,single_step,node-jsonfile,readFileSync,0,random,readFileSync;writeFileSync,35
+35,2,human__node-jsonfile__test__read-file-sync.test.js#2,human__node-jsonfile__test__read-file-sync.test.js,human,node-jsonfile,,0,random,writeFileSync;readFileSync,40
+36,2,jstestcraft__pull-stream__pull.test.cjs#6,jstestcraft__pull-stream__pull.test.cjs,jstestcraft,pull-stream,pull,0,random,pull,13
+37,2,single_step__node-geo-point__toObject.test.js#3,single_step__node-geo-point__toObject.test.js,single_step,node-geo-point,toObject,0,random,GeoPoint;GeoPoint.prototype.toObject,14
+38,2,single_plain__crawler-url-parser__extract.test.js#7,single_plain__crawler-url-parser__extract.test.js,single_plain,crawler-url-parser,extract,0,random,extract,23
+39,2,single_step__node-dirty__update.test.js#3,single_step__node-dirty__update.test.js,single_step,node-dirty,update,0,random,Dirty.prototype.update;dirty,21
+40,2,single_plain__node-dirty__update.test.js#4,single_plain__node-dirty__update.test.js,single_plain,node-dirty,update,0,random,Dirty.prototype.update;dirty;Dirty.prototype.close,28
+41,3,testpilot__node-geo-point__test_42.js#1,testpilot__node-geo-point__test_42.js,testpilot,node-geo-point,toLngLatArray,0,random,GeoPoint;GeoPoint.prototype.toLngLatArray,21
+42,3,testpilot__node-geo-point__test_79.js#1,testpilot__node-geo-point__test_79.js,testpilot,node-geo-point,calculateBearing,0,flagged: aromadr ConditionalTest,GeoPoint;GeoPoint.prototype.calculateBearing;GeoPoint.calculateBearing,31
+43,3,testpilot__image-downloader__test_3.js#1,testpilot__image-downloader__test_3.js,testpilot,image-downloader,image,0,flagged: aromadr ConditionalTest,image,77
+44,3,single_plain__pull-stream__infinite.test.js#2,single_plain__pull-stream__infinite.test.js,single_plain,pull-stream,infinite,0,flagged: aromadr MagicNumberTest,infinite,23
+45,3,single_plain__crawler-url-parser__parse.test.js#11,single_plain__crawler-url-parser__parse.test.js,single_plain,crawler-url-parser,parse,0,random,parse,15
+46,3,human__pull-stream__test__drain-if.js#3,human__pull-stream__test__drain-if.js,human,pull-stream,,0,random,pull;values;reduce,16
+47,3,single_plain__pull-stream__nonUnique.test.js#5,single_plain__pull-stream__nonUnique.test.js,single_plain,pull-stream,nonUnique,0,random,values;nonUnique;collect,17
+48,3,testpilot__node-geo-point__test_72.js#1,testpilot__node-geo-point__test_72.js,testpilot,node-geo-point,calculateDistance,0,flagged: snuts ConditionalTestLogic,GeoPoint;GeoPoint.prototype.calculateDistance;GeoPoint.calculateDistance,46
+49,3,single_plain__node-geo-point__calculateDestination.test.js#2,single_plain__node-geo-point__calculateDestination.test.js,single_plain,node-geo-point,calculateDestination,0,random,GeoPoint;GeoPoint.prototype.calculateDestination;GeoPoint.calculateDestination,21
+50,3,jstestcraft__node-geo-point__fromLatLngArray.test.ts#7,jstestcraft__node-geo-point__fromLatLngArray.test.ts,jstestcraft,node-geo-point,fromLatLngArray,0,random,GeoPoint.fromLatLngArray,27
+51,3,human__crawler-url-parser__01_parse-test.js#63,human__crawler-url-parser__01_parse-test.js,human,crawler-url-parser,,0,flagged: snuts IdenticalTestDescription,parse,11
+52,3,jstestcraft__node-jsonfile__readFile.test.cjs#5,jstestcraft__node-jsonfile__readFile.test.cjs,jstestcraft,node-jsonfile,readFile,1,flagged: aromadr EmptyTest,,11
+53,3,human__pull-stream__test__continuable.js#1,human__pull-stream__test__continuable.js,human,pull-stream,,0,flagged: snuts ConditionalTestLogic,pull;count;map;error,38
+54,3,testpilot__crawler-url-parser__test_20.js#1,testpilot__crawler-url-parser__test_20.js,testpilot,crawler-url-parser,gettype,0,random,gettype,55
+55,3,jstestcraft__node-dirty__size.test.cjs#8,jstestcraft__node-dirty__size.test.cjs,jstestcraft,node-dirty,size,0,flagged: aromadr EmptyTest,,27
+56,3,single_plain__node-jsonfile__writeFile.test.js#1,single_plain__node-jsonfile__writeFile.test.js,single_plain,node-jsonfile,writeFile,0,random,writeFile;readFileSync,40
+57,3,testpilot__node-geo-point__test_51.js#1,testpilot__node-geo-point__test_51.js,testpilot,node-geo-point,toTile,0,random,GeoPoint;GeoPoint.prototype.toTile;GeoPoint.toTile,33
+58,3,human__node-geo-point__src__geo-point.spec.ts#4,human__node-geo-point__src__geo-point.spec.ts,human,node-geo-point,,0,random,GeoPoint;GeoPoint.prototype.toString,12
+59,3,single_step__node-geo-point__fromLngLatArray.test.js#7,single_step__node-geo-point__fromLngLatArray.test.js,single_step,node-geo-point,fromLngLatArray,0,random,GeoPoint.fromLngLatArray,13
+60,3,single_step__crawler-url-parser__parse.test.js#5,single_step__crawler-url-parser__parse.test.js,single_step,crawler-url-parser,parse,0,random,parse,12
+61,4,single_step__node-dirty__close.test.js#5,single_step__node-dirty__close.test.js,single_step,node-dirty,close,0,random,Dirty.prototype.close;Dirty.EventEmitter,27
+62,4,single_plain__node-dirty__close.test.js#3,single_plain__node-dirty__close.test.js,single_plain,node-dirty,close,0,random,Dirty.prototype.get;Dirty.prototype.close;dirty,43
+63,4,testpilot__node-jsonfile__test_12.js#1,testpilot__node-jsonfile__test_12.js,testpilot,node-jsonfile,writeFile,0,random,writeFile,48
+64,4,jstestcraft__node-geo-point__toGeoJSON.test.ts#2,jstestcraft__node-geo-point__toGeoJSON.test.ts,jstestcraft,node-geo-point,toGeoJSON,0,flagged: snuts CommentsOnlyTest,,26
+65,4,single_step__pull-stream__error.test.js#5,single_step__pull-stream__error.test.js,single_step,pull-stream,error,0,random,error,21
+66,4,single_step__node-dirty__forEach.test.js#6,single_step__node-dirty__forEach.test.js,single_step,node-dirty,forEach,0,random,Dirty.prototype.forEach;Dirty,26
+67,4,jstestcraft__node-dirty__size.test.cjs#1,jstestcraft__node-dirty__size.test.cjs,jstestcraft,node-dirty,size,0,random,,28
+68,4,testpilot__pull-stream__test_86.js#1,testpilot__pull-stream__test_86.js,testpilot,pull-stream,flatten,0,flagged: aromadr DuplicateAssert,pull;values;flatten;collect,36
+69,4,jstestcraft__node-geo-point__toLatLngArray.test.ts#4,jstestcraft__node-geo-point__toLatLngArray.test.ts,jstestcraft,node-geo-point,toLatLngArray,0,random,,39
+70,4,jstestcraft__node-jsonfile__readFile.test.cjs#4,jstestcraft__node-jsonfile__readFile.test.cjs,jstestcraft,node-jsonfile,readFile,1,random,,12
+71,4,testpilot__crawler-url-parser__test_8.js#1,testpilot__crawler-url-parser__test_8.js,testpilot,crawler-url-parser,extract,0,flagged: snuts OvercommentedTest,extract,70
+72,4,jstestcraft__pull-stream__pull.test.cjs#5,jstestcraft__pull-stream__pull.test.cjs,jstestcraft,pull-stream,pull,0,flagged: snuts NonFunctionalStatement,pull,19
+73,4,testpilot__node-dirty__test_103.js#1,testpilot__node-dirty__test_103.js,testpilot,node-dirty,size,0,flagged: aromadr DuplicateAssert,dirty;Dirty.prototype.size;Dirty.prototype.set;Dirty.prototype.rm,33
+74,4,single_plain__node-dirty__Dirty.test.js#15,single_plain__node-dirty__Dirty.test.js,single_plain,node-dirty,Dirty,0,random,Dirty.prototype.set;Dirty.prototype.close;Dirty;Dirty.on;Dirty.prototype.get,37
+75,4,human__crawler-url-parser__01_parse-test.js#131,human__crawler-url-parser__01_parse-test.js,human,crawler-url-parser,,0,flagged: snuts IdenticalTestDescription,parse,11
+76,4,testpilot__node-dirty__test_115.js#1,testpilot__node-dirty__test_115.js,testpilot,node-dirty,forEach,0,flagged: snuts OvercommentedTest,Dirty;Dirty.on;Dirty.prototype.set;Dirty.prototype.forEach;Dirty.prototype.close,65
+77,4,jstestcraft__crawler-url-parser__parse.test.cjs#9,jstestcraft__crawler-url-parser__parse.test.cjs,jstestcraft,crawler-url-parser,parse,0,random,parse,15
+78,4,human__node-jsonfile__test__read-file.test.js#10,human__node-jsonfile__test__read-file.test.js,human,node-jsonfile,,0,random,readFile;writeFileSync,55
+79,4,human__crawler-url-parser__01_parse-test.js#73,human__crawler-url-parser__01_parse-test.js,human,crawler-url-parser,,0,flagged: snuts IdenticalTestDescription,parse,11
+80,4,human__pull-stream__test__concat.js#1,human__pull-stream__test__concat.js,human,pull-stream,,0,flagged: snuts AnonymousTest,pull;values;through;concat,18
+81,5,human__node-geo-point__src__geo-point.spec.ts#2,human__node-geo-point__src__geo-point.spec.ts,human,node-geo-point,,0,random,GeoPoint;GeoPoint.prototype.calculateDistance;GeoPoint.calculateDistance,15
+82,5,testpilot__node-dirty__test_109.js#1,testpilot__node-dirty__test_109.js,testpilot,node-dirty,forEach,0,flagged: snuts OvercommentedTest,dirty;Dirty.prototype.set;Dirty.prototype.forEach;Dirty.prototype.close,47
+83,5,human__pull-stream__test__find.js#1,human__pull-stream__test__find.js,human,pull-stream,,0,random,pull;values;find,17
+84,5,human__node-dirty__test__test-system.js#6,human__node-dirty__test__test-system.js,human,node-dirty,,0,random,Dirty;Dirty.on;Dirty.prototype.set;Dirty.prototype.close;Dirty.prototype.size,24
+85,5,single_plain__node-dirty__Dirty.test.js#5,single_plain__node-dirty__Dirty.test.js,single_plain,node-dirty,Dirty,0,flagged: aromadr DuplicateAssert,Dirty.prototype.set;Dirty.prototype.get;Dirty;Dirty.prototype.close,37
+86,5,single_plain__pull-stream__flatten.test.js#7,single_plain__pull-stream__flatten.test.js,single_plain,pull-stream,flatten,0,random,pull;values;flatten;collect,24
+87,5,testpilot__pull-stream__test_114.js#1,testpilot__pull-stream__test_114.js,testpilot,pull-stream,collect,0,random,pull;values;collect,21
+88,5,human__node-dirty__test__test-api.js#7,human__node-dirty__test__test-api.js,human,node-dirty,,0,random,Dirty.prototype.get,35
+89,5,jstestcraft__crawler-url-parser__gettype.test.cjs#11,jstestcraft__crawler-url-parser__gettype.test.cjs,jstestcraft,crawler-url-parser,gettype,0,random,gettype,16
+90,5,single_plain__node-dirty__size.test.js#2,single_plain__node-dirty__size.test.js,single_plain,node-dirty,size,0,flagged: aromadr MagicNumberTest,Dirty.prototype.set;Dirty.prototype.size;dirty;Dirty.prototype.close,23
+91,5,testpilot__node-dirty__test_11.js#1,testpilot__node-dirty__test_11.js,testpilot,node-dirty,Dirty,0,random,Dirty;Dirty.on;Dirty.prototype.set;Dirty.prototype.get;Dirty.prototype.forEach,45
+92,5,testpilot__crawler-url-parser__test_18.js#1,testpilot__crawler-url-parser__test_18.js,testpilot,crawler-url-parser,gettype,0,random,gettype,57
+93,5,human__node-jsonfile__test__read-file-sync.test.js#6,human__node-jsonfile__test__read-file-sync.test.js,human,node-jsonfile,,0,random,readFileSync,34
+94,5,single_plain__pull-stream__concat.test.js#4,single_plain__pull-stream__concat.test.js,single_plain,pull-stream,concat,0,random,pull;values;concat,19
+95,5,testpilot__node-geo-point__test_71.js#2,testpilot__node-geo-point__test_71.js,testpilot,node-geo-point,calculateDistance,0,random,GeoPoint;GeoPoint.prototype.calculateDistance;GeoPoint.calculateDistance,29
+96,5,single_plain__image-downloader__image.test.js#4,single_plain__image-downloader__image.test.js,single_plain,image-downloader,image,0,random,image,30
+97,5,single_plain__image-downloader__image.test.js#3,single_plain__image-downloader__image.test.js,single_plain,image-downloader,image,0,random,image,29
+98,5,jstestcraft__node-dirty__forEach.test.cjs#6,jstestcraft__node-dirty__forEach.test.cjs,jstestcraft,node-dirty,forEach,0,random,,32
+99,5,jstestcraft__crawler-url-parser__parse.test.cjs#3,jstestcraft__crawler-url-parser__parse.test.cjs,jstestcraft,crawler-url-parser,parse,0,random,parse,16
+100,5,human__node-geo-point__src__geo-point.spec.ts#6,human__node-geo-point__src__geo-point.spec.ts,human,node-geo-point,,0,random,GeoPoint.fromGeoJSON;GeoPoint.prototype.toObject,19
+101,6,single_step__node-geo-point__adjustPrecision.test.js#3,single_step__node-geo-point__adjustPrecision.test.js,single_step,node-geo-point,adjustPrecision,0,random,GeoPoint.prototype.adjustPrecision;GeoPoint,14
+102,6,single_step__image-downloader__image.test.js#7,single_step__image-downloader__image.test.js,single_step,image-downloader,image,0,random,image,36
+103,6,single_plain__node-jsonfile__readFile.test.js#7,single_plain__node-jsonfile__readFile.test.js,single_plain,node-jsonfile,readFile,0,random,readFile;writeFileSync,34
+104,6,jstestcraft__node-dirty__get.test.cjs#3,jstestcraft__node-dirty__get.test.cjs,jstestcraft,node-dirty,get,0,flagged: snuts CommentsOnlyTest,,23
+105,6,single_step__crawler-url-parser__parse.test.js#4,single_step__crawler-url-parser__parse.test.js,single_step,crawler-url-parser,parse,0,random,parse,12
+106,6,testpilot__image-downloader__test_0.js#1,testpilot__image-downloader__test_0.js,testpilot,image-downloader,image,0,random,image,42
+107,6,testpilot__pull-stream__test_19.js#1,testpilot__pull-stream__test_19.js,testpilot,pull-stream,values,0,random,pull;values;drain,28
+108,6,testpilot__node-jsonfile__test_13.js#1,testpilot__node-jsonfile__test_13.js,testpilot,node-jsonfile,writeFileSync,0,random,writeFileSync;readFile,48
+109,6,single_plain__pull-stream__filter.test.js#1,single_plain__pull-stream__filter.test.js,single_plain,pull-stream,filter,0,flagged: aromadr AssertionRoulette,values;filter;collect,20
+110,6,single_plain__node-geo-point__toLatLngArray.test.js#3,single_plain__node-geo-point__toLatLngArray.test.js,single_plain,node-geo-point,toLatLngArray,0,random,GeoPoint;GeoPoint.prototype.toLatLngArray,16
+111,6,jstestcraft__pull-stream__log.test.cjs#2,jstestcraft__pull-stream__log.test.cjs,jstestcraft,pull-stream,log,0,flagged: aromadr UnknownTest,log,32
+112,6,human__image-downloader__index.js#6,human__image-downloader__index.js,human,image-downloader,,0,random,image,57
+113,6,jstestcraft__image-downloader__image.test.cjs#1,jstestcraft__image-downloader__image.test.cjs,jstestcraft,image-downloader,image,0,random,image,24
+114,6,testpilot__pull-stream__test_81.js#1,testpilot__pull-stream__test_81.js,testpilot,pull-stream,flatten,0,random,values;flatten;collect,33
+115,6,testpilot__node-geo-point__test_85.js#1,testpilot__node-geo-point__test_85.js,testpilot,node-geo-point,calculateDestination,0,random,GeoPoint;GeoPoint.prototype.calculateDestination;GeoPoint.calculateDestination,31
+116,6,single_step__node-jsonfile__writeFileSync.test.js#1,single_step__node-jsonfile__writeFileSync.test.js,single_step,node-jsonfile,writeFileSync,0,random,writeFileSync,33
+117,6,human__crawler-url-parser__01_parse-test.js#86,human__crawler-url-parser__01_parse-test.js,human,crawler-url-parser,,0,random,parse,11
+118,6,human__pull-stream__test__values.js#3,human__pull-stream__test__values.js,human,pull-stream,,0,flagged: snuts AnonymousTest,values,22
+119,6,human__image-downloader__index.js#1,human__image-downloader__index.js,human,image-downloader,,0,random,image,55
+120,6,human__pull-stream__test__compose.js#1,human__pull-stream__test__compose.js,human,pull-stream,,0,random,pull;map;values;collect;log,57
+121,7,testpilot__crawler-url-parser__test_3.js#1,testpilot__crawler-url-parser__test_3.js,testpilot,crawler-url-parser,parse,0,flagged: snuts VerboseStatement,parse,46
+122,7,single_step__pull-stream__flatten.test.js#2,single_step__pull-stream__flatten.test.js,single_step,pull-stream,flatten,0,random,values;flatten;collect,20
+123,7,testpilot__node-dirty__test_92.js#1,testpilot__node-dirty__test_92.js,testpilot,node-dirty,set,0,random,dirty;Dirty.prototype.set;Dirty.prototype.get;Dirty.prototype.close,26
+124,7,testpilot__image-downloader__test_1.js#1,testpilot__image-downloader__test_1.js,testpilot,image-downloader,image,0,random,image,38
+125,7,human__image-downloader__index.js#2,human__image-downloader__index.js,human,image-downloader,,0,random,image,55
+126,7,single_step__pull-stream__concat.test.js#1,single_step__pull-stream__concat.test.js,single_step,pull-stream,concat,0,random,values;concat,17
+127,7,human__crawler-url-parser__01_parse-test.js#15,human__crawler-url-parser__01_parse-test.js,human,crawler-url-parser,,0,random,parse,11
+128,7,single_plain__node-jsonfile__readFile.test.js#2,single_plain__node-jsonfile__readFile.test.js,single_plain,node-jsonfile,readFile,0,random,readFile;writeFileSync,37
+129,7,single_step__pull-stream__asyncMap.test.js#4,single_step__pull-stream__asyncMap.test.js,single_step,pull-stream,asyncMap,0,flagged: snuts NonFunctionalStatement,values;asyncMap;drain,23
+130,7,single_step__image-downloader__image.test.js#3,single_step__image-downloader__image.test.js,single_step,image-downloader,image,0,random,image,36
+131,7,jstestcraft__image-downloader__image.test.cjs#5,jstestcraft__image-downloader__image.test.cjs,jstestcraft,image-downloader,image,0,random,image,35
+132,7,single_plain__node-geo-point__calculateDestination.test.js#4,single_plain__node-geo-point__calculateDestination.test.js,single_plain,node-geo-point,calculateDestination,0,random,GeoPoint;GeoPoint.prototype.calculateDestination;GeoPoint.calculateDestination,21
+133,7,single_step__node-dirty__Dirty.test.js#11,single_step__node-dirty__Dirty.test.js,single_step,node-dirty,Dirty,0,random,Dirty;Dirty.on;Dirty.prototype.set;Dirty.prototype.close,31
+134,7,jstestcraft__image-downloader__image.test.cjs#7,jstestcraft__image-downloader__image.test.cjs,jstestcraft,image-downloader,image,0,random,image,32
+135,7,jstestcraft__pull-stream__collect.test.cjs#1,jstestcraft__pull-stream__collect.test.cjs,jstestcraft,pull-stream,collect,0,random,collect;reduce,39
+136,7,single_plain__node-jsonfile__writeFile.test.js#2,single_plain__node-jsonfile__writeFile.test.js,single_plain,node-jsonfile,writeFile,0,random,writeFile;readFileSync,37
+137,7,single_plain__pull-stream__asyncMap.test.js#7,single_plain__pull-stream__asyncMap.test.js,single_plain,pull-stream,asyncMap,0,flagged: aromadr SleepyTest,values;asyncMap;collect,24
+138,7,testpilot__pull-stream__test_49.js#1,testpilot__pull-stream__test_49.js,testpilot,pull-stream,asyncMap,0,flagged: aromadr SleepyTest,pull;values;asyncMap;collect,30
+139,7,single_step__node-jsonfile__readFileSync.test.js#11,single_step__node-jsonfile__readFileSync.test.js,single_step,node-jsonfile,readFileSync,0,random,readFileSync;writeFileSync,35
+140,7,single_step__pull-stream__collectAsPromise.test.js#4,single_step__pull-stream__collectAsPromise.test.js,single_step,pull-stream,collectAsPromise,0,random,collectAsPromise,18
+141,8,testpilot__node-geo-point__test_88.js#1,testpilot__node-geo-point__test_88.js,testpilot,node-geo-point,calculateDestination,0,flagged: aromadr ExceptionHandling,GeoPoint;GeoPoint.prototype.calculateDestination;GeoPoint.calculateDestination,28
+142,8,jstestcraft__node-jsonfile__readFileSync.test.cjs#1,jstestcraft__node-jsonfile__readFileSync.test.cjs,jstestcraft,node-jsonfile,readFileSync,0,random,readFileSync,29
+143,8,single_plain__image-downloader__image.test.js#2,single_plain__image-downloader__image.test.js,single_plain,image-downloader,image,0,random,image,26
+144,8,jstestcraft__pull-stream__asyncMap.test.cjs#3,jstestcraft__pull-stream__asyncMap.test.cjs,jstestcraft,pull-stream,asyncMap,0,flagged: aromadr SleepyTest,asyncMap,34
+145,8,testpilot__crawler-url-parser__test_6.js#1,testpilot__crawler-url-parser__test_6.js,testpilot,crawler-url-parser,parse,0,flagged: snuts VerboseStatement,parse,41
+146,8,single_plain__crawler-url-parser__parse.test.js#3,single_plain__crawler-url-parser__parse.test.js,single_plain,crawler-url-parser,parse,0,random,parse,12
+147,8,jstestcraft__pull-stream__pull.test.cjs#9,jstestcraft__pull-stream__pull.test.cjs,jstestcraft,pull-stream,pull,0,flagged: snuts NonFunctionalStatement,pull,18
+148,8,human__node-geo-point__src__geo-point.spec.ts#5,human__node-geo-point__src__geo-point.spec.ts,human,node-geo-point,,0,random,GeoPoint.fromObject;GeoPoint.prototype.toObject,19
+149,8,testpilot__node-jsonfile__test_8.js#1,testpilot__node-jsonfile__test_8.js,testpilot,node-jsonfile,writeFile,0,random,readFile;writeFileSync,30
+150,8,human__pull-stream__test__async-map.js#1,human__pull-stream__test__async-map.js,human,pull-stream,,0,flagged: aromadr RedundantPrint,pull;count;take;asyncMap;collect,17
+151,8,human__pull-stream__test__take.js#4,human__pull-stream__test__take.js,human,pull-stream,,0,flagged: aromadr RedundantPrint,pull;values;log;take;collect,24
+152,8,jstestcraft__pull-stream__count.test.cjs#7,jstestcraft__pull-stream__count.test.cjs,jstestcraft,pull-stream,count,0,flagged: aromadr MagicNumberTest,count,18
+153,8,jstestcraft__image-downloader__image.test.cjs#6,jstestcraft__image-downloader__image.test.cjs,jstestcraft,image-downloader,image,0,random,image,35
+154,8,human__node-dirty__test__test-api.js#5,human__node-dirty__test__test-api.js,human,node-dirty,,0,random,Dirty;Dirty.on;Dirty.prototype.set,41
+155,8,human__crawler-url-parser__01_parse-test.js#9,human__crawler-url-parser__01_parse-test.js,human,crawler-url-parser,,0,random,parse,12
+156,8,human__node-dirty__test__test-api.js#12,human__node-dirty__test__test-api.js,human,node-dirty,,0,random,Dirty;Dirty.on;Dirty.prototype.get;Dirty.prototype.forEach,48
+157,8,jstestcraft__pull-stream__take.test.cjs#6,jstestcraft__pull-stream__take.test.cjs,jstestcraft,pull-stream,take,0,random,take,28
+158,8,testpilot__crawler-url-parser__test_21.js#1,testpilot__crawler-url-parser__test_21.js,testpilot,crawler-url-parser,gettype,0,random,gettype,23
+159,8,jstestcraft__node-jsonfile__readFile.test.cjs#10,jstestcraft__node-jsonfile__readFile.test.cjs,jstestcraft,node-jsonfile,readFile,1,flagged: aromadr EmptyTest,,11
+160,8,testpilot__node-geo-point__test_66.js#1,testpilot__node-geo-point__test_66.js,testpilot,node-geo-point,fromObject,0,flagged: aromadr ExceptionHandling,GeoPoint.fromObject,32
+161,9,testpilot__node-dirty__test_4.js#1,testpilot__node-dirty__test_4.js,testpilot,node-dirty,Dirty,0,random,dirty;Dirty.on;Dirty.prototype.set;Dirty.prototype.get;Dirty.prototype.close,55
+162,9,testpilot__node-jsonfile__test_0.js#1,testpilot__node-jsonfile__test_0.js,testpilot,node-jsonfile,readFile,0,random,readFile;writeFileSync,35
+163,9,jstestcraft__node-geo-point__GeoPoint.test.ts#7,jstestcraft__node-geo-point__GeoPoint.test.ts,jstestcraft,node-geo-point,GeoPoint,0,random,GeoPoint,31
+164,9,single_plain__image-downloader__image.test.js#5,single_plain__image-downloader__image.test.js,single_plain,image-downloader,image,0,random,image,30
+165,9,single_step__node-jsonfile__readFileSync.test.js#4,single_step__node-jsonfile__readFileSync.test.js,single_step,node-jsonfile,readFileSync,0,random,readFileSync;writeFileSync,36
+166,9,single_step__crawler-url-parser__extract.test.js#3,single_step__crawler-url-parser__extract.test.js,single_step,crawler-url-parser,extract,0,random,extract,21
+167,9,jstestcraft__node-jsonfile__readFile.test.cjs#14,jstestcraft__node-jsonfile__readFile.test.cjs,jstestcraft,node-jsonfile,readFile,1,random,,10
+168,9,testpilot__image-downloader__test_6.js#2,testpilot__image-downloader__test_6.js,testpilot,image-downloader,image,0,random,image,45

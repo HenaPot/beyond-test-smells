@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "crawler-url-parser",
+  "target": "extract",
+  "tp_access_path": "crawler-url-parser.extract",
+  "package": "crawler-url-parser",
+  "prompt": "Write unit tests for the function `crawler_url_parser.extract` from the npm package `crawler-url-parser`.\nLoad the package with: const crawler_url_parser = require('crawler-url-parser');\n\nHere is the function's code:\n```js\nfunction extract(data, sourceUrl) {\n\tlet urlMap = new Map();\n\tvar baseUrl = parse(sourceUrl);\n\n\tlet $ = typeof data === \"string\" ? cheerio.load(data) : data;\n\tlet embedBaseUrlStr = $('base').attr('href');\n\tlet embedBaseUrl = parse(embedBaseUrlStr);\n\tbaseUrl = embedBaseUrl ? embedBaseUrl : baseUrl;\n\tlet baseUrlStr = baseUrl ? baseUrl.url : null;\n\n\t$('a').each(function (i, el) {\n\t\tlet href = $(this).attr('href');\n\t\tlet text = $(this).text().trim();\n\t\t//href = href.replace(/;.*$/g,\"\");\n\t\tif (typeof href == \"undefined\" || href.length < 3 || /^(javascript|mailto:|ftp:)/ig.test(href)) return;\n\n\t\tlet currentUrl = parse(href, baseUrlStr);\n\n\t\tif (currentUrl && currentUrl.url) {\n\t\t\tif (urlMap.has(currentUrl.url)) {\n\t\t\t\tlet tmpUrl = urlMap.get(currentUrl.url);\n\t\t\t\tif (!tmpUrl.text.includes(text)) {\n\t\t\t\t\ttmpUrl.text = `${tmpUrl.text} ${text}`;\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tcurrentUrl.text = text == null ? \"\" : text;\n\t\t\t\tcurrentUrl.baseurl = baseUrlStr;\n\t\t\t\turlMap.set(currentUrl.url, currentUrl);\n\t\t\t}\n\t\t}\n\t});\n\n\t//remove base url\n\turlMap.delete(baseUrlStr);\n\n\tfor (let currentUrl of urlMap.values()) {\n\t\tcurrentUrl.type = gettype(currentUrl, baseUrl);\n\t}\n\n\tlet retArr = Array.from(urlMap.values());\n\n\tretArr = retArr.map(function (el) {\n\t\treturn {\n\t\t\turl: el.url,\n\t\t\ttext: el.text,\n\t\t\ttype: el.type\n\t\t}\n\t});\n\n\treturn retArr;\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 530,
+    "completion_tokens": 1201,
+    "total_tokens": 1731,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 530
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:40:05+00:00",
+  "response": {
+    "id": "01a191f8d2ecadb7dd172afc2037fbae",
+    "object": "chat.completion",
+    "created": 1793450365,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `extract()` function first:\n\nWhat it does:\n1. Parses HTML content (either string or loaded cheerio object) to extract links\n2. Handles base URLs (from sourceUrl parameter or <base> tag in HTML)\n3. Processes all <a> tags, extracting href and text\n4. Normalizes URLs using a URL parser\n5. Filters out invalid links (javascript:, mailto:, short URLs, etc)\n6. Removes duplicates by merging text when URLs are the same\n7. Adds type information (probably internal/external based on domain)\n8. Returns array of objects with {url, text, type}\n\nKey test cases to consider:\n1. Basic HTML string with multiple links\n2. Already parsed cheerio object input\n3. Different URL formats (absolute, relative, protocol-relative)\n4. Base URL handling (both from parameter and <base> tag)\n5. Invalid/ignored URLs (javascript:, mailto:, etc)\n6. Duplicate URL merging\n7. Empty/null inputs\n8. URL type classification\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst cheerio = require('cheerio');\nconst crawler_url_parser = require('crawler-url-parser');\n\ndescribe('crawler_url_parser.extract', function() {\n  it('should extract links from HTML string', function() {\n    const html = `\n      <html>\n        <body>\n          <a href=\"https://example.com/page1\">Page 1</a>\n          <a href=\"/page2\">Page 2</a>\n        </body>\n      </html>\n    `;\n    const result = crawler_url_parser.extract(html, 'https://example.com');\n    \n    assert.equal(result.length, 2);\n    assert.deepEqual(result[0], {\n      url: 'https://example.com/page1',\n      text: 'Page 1',\n      type: 'internal' // assuming gettype classifies same domain as internal\n    });\n    assert.deepEqual(result[1], {\n      url: 'https://example.com/page2',\n      text: 'Page 2',\n      type: 'internal'\n    });\n  });\n\n  it('should accept cheerio object input', function() {\n    const html = `<a href=\"/test\">Test</a>`;\n    const $ = cheerio.load(html);\n    const result = crawler_url_parser.extract($, 'https://example.com');\n    \n    assert.equal(result.length, 1);\n    assert.equal(result[0].url, 'https://example.com/test');\n  });\n\n  it('should respect base tag URLs', function() {\n    const html = `\n      <html>\n        <head><base href=\"https://base.example.com/\"></head>\n        <body>\n          <a href=\"path\">Test</a>\n        </body>\n      </html>\n    `;\n    const result = crawler_url_parser.extract(html, 'https://original.example.com');\n    \n    assert.equal(result[0].url, 'https://base.example.com/path');\n  });\n\n  it('should ignore invalid URLs', function() {\n    const html = `\n      <a href=\"javascript:void(0)\">JS</a>\n      <a href=\"mailto:test@example.com\">Email</a>\n      <a href=\"ftp://example.com\">FTP</a>\n      <a href=\"#anchor\">Anchor</a>\n      <a href=\"\">Empty</a>\n    `;\n    const result = crawler_url_parser.extract(html, 'https://example.com');\n    \n    assert.equal(result.length, 0);\n  });\n\n  it('should merge duplicate URLs with different text', function() {\n    const html = `\n      <a href=\"/same\">First</a>\n      <a href=\"/same\">Second</a>\n    `;\n    const result = crawler_url_parser.extract(html, 'https://example.com');\n    \n    assert.equal(result.length, 1);\n    assert.equal(result[0].text, 'First Second');\n  });\n\n  it('should handle relative URLs correctly', function() {\n    const html = `\n      <a href=\"relative\">Relative</a>\n      <a href=\"/absolute\">Absolute</a>\n      <a href=\"//protocol-relative\">Protocol Relative</a>\n    `;\n    const result = crawler_url_parser.extract(html, 'https://example.com/base/');\n    \n    assert.equal(result.length, 3);\n    assert.equal(result[0].url, 'https://example.com/base/relative');\n    assert.equal(result[1].url, 'https://example.com/absolute');\n    assert.equal(result[2].url, 'https://protocol-relative');\n  });\n\n  it('should remove the base URL from results', function() {\n    const html = `<a href=\"https://example.com\">Home</a>`;\n    const result = crawler_url_parser.extract(html, 'https://example.com');\n    \n    assert.equal(result.length, 0);\n  });\n\n  it('should handle empty input gracefully', function() {\n    const emptyString = crawler_url_parser.extract('', 'https://example.com');\n    const nullInput = crawler_url_parser.extract(null, 'https://example.com');\n    \n    assert.deepEqual(emptyString, []);\n    assert.deepEqual(nullInput, []);\n  });\n});\n```\n\nNote: The exact behavior of `type` classification depends on the implementation of the non-shown `gettype()` function. You may need to adjust those assertions based on how your `gettype()` actually works (whether it classifies same-domain as \"internal\" or something else)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 530,
+      "completion_tokens": 1201,
+      "total_tokens": 1731,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 530
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "asyncMap",
+  "tp_access_path": "pull-stream.asyncMap",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.asyncMap` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction asyncMap (map) {\n  if(!map) return id\n  map = prop(map)\n  var busy = false, abortCb, aborted\n  return function (read) {\n    return function next (abort, cb) {\n      if(aborted) return cb(aborted)\n      if(abort) {\n        aborted = abort\n        if(!busy) read(abort, function (err) {\n          //incase the source has already ended normally,\n          //we should pass our own error.\n          cb(abort)\n        })\n        else read(abort, function (err) {\n          //if we are still busy, wait for the mapper to complete.\n          if(busy) abortCb = cb\n          else cb(abort)\n        })\n      }\n      else\n        read(null, function (end, data) {\n          if(end) cb(end)\n          else if(aborted) cb(aborted)\n          else {\n            busy = true\n            map(data, function (err, data) {\n              busy = false\n              if(aborted) {\n                cb(aborted)\n                abortCb && abortCb(aborted)\n              }\n              else if(err) next (err, cb)\n              else cb(null, data)\n            })\n          }\n        })\n    }\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 362,
+    "completion_tokens": 1007,
+    "total_tokens": 1369,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 362
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:11:19+00:00",
+  "response": {
+    "id": "01a1921555f8f37f4d051797c6d09fe3",
+    "object": "chat.completion",
+    "created": 1793452234,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for `pull_stream.asyncMap` using Mocha and Node's assert module:\n\n```js\nconst pull_stream = require('pull-stream');\nconst assert = require('assert');\n\ndescribe('asyncMap', () => {\n  it('should pass through values when no map function is provided', (done) => {\n    const source = pull_stream.values([1, 2, 3]);\n    const mapped = pull_stream.asyncMap()(source);\n\n    pull_stream.collect(mapped, (err, results) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(results, [1, 2, 3]);\n      done();\n    });\n  });\n\n  it('should apply async transformation to values', (done) => {\n    const source = pull_stream.values([1, 2, 3]);\n    const mapped = pull_stream.asyncMap((num, cb) => {\n      process.nextTick(() => cb(null, num * 2));\n    })(source);\n\n    pull_stream.collect(mapped, (err, results) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(results, [2, 4, 6]);\n      done();\n    });\n  });\n\n  it('should handle async errors from mapper', (done) => {\n    const error = new Error('mapper error');\n    const source = pull_stream.values([1, 2, 3]);\n    const mapped = pull_stream.asyncMap((num, cb) => {\n      process.nextTick(() => cb(num === 2 ? error : null, num));\n    })(source);\n\n    pull_stream.collect(mapped, (err, results) => {\n      assert.strictEqual(err, error);\n      done();\n    });\n  });\n\n  it('should handle immediate abort', (done) => {\n    const error = new Error('aborted');\n    const source = pull_stream.values([1, 2, 3]);\n    const mapped = pull_stream.asyncMap((num, cb) => {\n      process.nextTick(() => cb(null, num));\n    })(source);\n\n    const read = mapped(error, (err) => {\n      assert.strictEqual(err, error);\n      done();\n    });\n  });\n\n  it('should handle abort during async processing', (done) => {\n    const error = new Error('aborted');\n    const source = pull_stream.values([1, 2, 3]);\n    const mapped = pull_stream.asyncMap((num, cb) => {\n      process.nextTick(() => cb(null, num));\n    })(source);\n\n    let count = 0;\n    const read = mapped(null, (end, data) => {\n      if (count === 1) {\n        // Abort after first value is returned\n        mapped(error, (err) => {\n          assert.strictEqual(err, error);\n          done();\n        });\n      } else {\n        count++;\n        read(null, () => {}); // request next value\n      }\n    });\n  });\n\n  it('should handle source errors', (done) => {\n    const error = new Error('source error');\n    const source = (abort, cb) => {\n      cb(error);\n    };\n    const mapped = pull_stream.asyncMap((num, cb) => {\n      process.nextTick(() => cb(null, num));\n    })(source);\n\n    pull_stream.collect(mapped, (err) => {\n      assert.strictEqual(err, error);\n      done();\n    });\n  });\n\n  it('should process values in sequence (not parallel)', (done) => {\n    const source = pull_stream.values([1, 2, 3]);\n    const order = [];\n    const mapped = pull_stream.asyncMap((num, cb) => {\n      const delay = num === 2 ? 50 : 10;\n      setTimeout(() => {\n        order.push(num);\n        cb(null, num * 2);\n      }, delay);\n    })(source);\n\n    pull_stream.collect(mapped, (err, results) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(order, [1, 2, 3]); // Should process in order\n      assert.deepStrictEqual(results, [2, 4, 6]);\n      done();\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. The identity case when no mapper is provided\n2. Basic async transformation of values\n3. Error handling from the mapper function\n4. Immediate abortion before processing starts\n5. Abortion during async processing\n6. Error handling from the source stream\n7. Sequential processing verification (ensuring asyncMap doesn't process in parallel)\n\nThe tests use pull-stream's helper functions like `values` and `collect` to create test streams and gather results. They verify both successful transformations and various error scenarios."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 362,
+      "completion_tokens": 1007,
+      "total_tokens": 1369,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 362
+    },
+    "system_fingerprint": ""
+  }
+}

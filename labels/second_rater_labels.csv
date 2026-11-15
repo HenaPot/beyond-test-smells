@@ -1,0 +1,35 @@
+item,assertion_roulette,eager_test,magic_number,conditional_test_logic,exception_handling,sensitive_equality,real_files_or_network,indirect_testing,sleepy_test,duplicate_assert,general_fixture,no_assertion,categories,other
+17,y,y,n,y,y,n,n,n,n,n,n,n,assertion_in_callback;function_defined_in_test;many_cases_in_one_test;hard_to_read,second collect nested inside first callback
+33,n,n,n,y,n,n,n,n,n,n,n,n,assertion_in_callback;own_copy_of_project_code;function_defined_in_test,
+37,y,n,y,n,n,n,n,n,n,n,n,n,,
+38,y,n,y,n,n,n,n,n,n,n,n,n,,
+39,n,n,n,n,n,n,n,n,n,n,n,n,touches_private_internals,hook writes db._store; any TypeError from calling a non-function passes
+41,n,n,y,n,n,n,n,n,n,n,n,n,,
+46,n,n,y,n,n,n,n,n,n,n,n,n,assertion_in_callback;undescriptive_names,err not checked
+50,y,n,n,n,n,n,n,n,n,n,n,n,many_cases_in_one_test,expected message regex does not match project's 'bad longitude value' so test fails; unused path import
+54,n,y,n,y,n,n,n,n,n,n,n,n,many_cases_in_one_test;expected_value_from_output;assertion_checks_wrong_thing,expects 'email'/'phone' which gettype never returns; gettype() with no args passes on any crash
+57,y,y,y,n,n,n,n,n,n,n,n,n,many_cases_in_one_test;test_does_too_much,expects toTile(-1) to throw 'Invalid zoom level' but toTile has no zoom validation
+59,n,n,n,n,n,n,n,n,n,n,n,n,assertion_checks_wrong_thing,passes on the TypeError from reading undefined[1]
+70,n,n,n,n,n,n,n,n,n,n,n,y,empty_test,pending placeholder with only a name
+74,y,n,n,n,n,n,y,y,n,n,n,n,assertion_in_callback;setup_cleanup_in_test,unused EventEmitter import
+83,y,n,y,n,n,n,n,n,n,n,n,n,assertion_in_callback,stray unused Math.random() after the test
+84,y,n,y,n,n,n,y,y,n,n,n,n,setup_cleanup_in_test,file deleted in describe body; reopens db without waiting for close/writes
+86,y,n,n,n,n,n,n,n,n,n,n,n,assertion_in_callback,
+87,n,n,n,y,y,n,n,n,n,n,n,n,assertion_in_callback,
+88,n,n,n,n,n,n,y,n,n,n,n,n,function_defined_in_test;hard_to_read,db is never initialised so test crashes; describe callback takes done
+96,n,n,n,n,n,n,n,n,n,n,n,n,calls_nonexistent;mock_misses_code,image has no __setRequest; request is module-scoped
+110,y,n,y,n,n,n,n,n,n,n,n,n,,
+116,y,n,n,n,n,n,y,n,n,n,y,n,mock_misses_code;weak_assertion,mockFs never passed so real file written and calledOnce on unstubbed fs fails; jsonfile adds trailing newline
+117,n,n,n,n,n,n,n,n,n,n,n,n,undescriptive_names,names say the url has invalid chars but they are in the base url
+125,n,n,n,n,y,n,n,n,n,n,n,y,assertion_checks_wrong_thing;undescriptive_names;weak_assertion,any rejection passes; nock setup unrelated to this test
+126,y,n,n,n,n,n,n,n,n,n,n,n,assertion_in_callback,
+128,n,n,n,n,y,n,y,n,n,n,y,n,assertion_checks_wrong_thing;weak_assertion;assertion_may_not_run,catch also catches assert.fail's error so the test always passes
+130,y,n,n,n,n,n,n,n,n,n,n,n,mock_misses_code,proxyquire key './request' likely does not match the module path image uses; result unused
+134,n,n,n,n,n,n,n,n,n,n,n,n,mock_misses_code;calls_nonexistent;setup_cleanup_in_test,global.request does not exist so sinon.replace throws; image uses its own request
+135,y,n,n,n,n,n,n,n,n,n,n,n,mock_misses_code;own_copy_of_project_code;assertion_in_callback;too_many_comments;assertion_may_not_run,collect sink never connected to a source so callback never runs (timeout); {collect} destructure likely undefined
+148,y,n,y,n,n,n,n,n,n,n,n,n,undescriptive_names,describe named 'all-tests'
+149,y,n,n,n,n,n,y,n,n,n,n,n,assertion_in_callback,
+157,n,n,n,n,n,n,n,n,n,n,n,n,random_input;function_defined_in_test;assertion_in_callback;assertion_checks_wrong_thing,with last:true take passes the item (err null) so assertion fails
+163,n,n,n,n,n,n,n,n,n,n,n,n,does_not_test_project;too_many_comments;commented_out_code;assertion_checks_wrong_thing,GeoPoint is null so 'not a constructor' TypeError satisfies throws; empty before hook
+164,n,n,n,n,n,n,n,n,n,n,n,n,calls_nonexistent;mock_misses_code,image has no __setRequest; request is module-scoped
+166,n,n,n,n,n,n,n,n,n,n,n,n,,

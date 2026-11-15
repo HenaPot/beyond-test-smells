@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "fromObject",
+  "tp_access_path": "geo-point.GeoPoint.fromObject",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.fromObject` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\nfromObject(object) {\n        if (!isObject(object)) {\n            throw new TypeError('GeoPoint: Argument must be an object');\n        }\n        if (!object.hasOwnProperty('latitude') || !object.hasOwnProperty('longitude')) {\n            throw new TypeError('Object must have latitude and longitude');\n        }\n        return new GeoPoint(object.latitude, object.longitude);\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 160,
+    "completion_tokens": 627,
+    "total_tokens": 787,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 160
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:00:51+00:00",
+  "response": {
+    "id": "01a1920c1bbf126bd958849da6abba0c",
+    "object": "chat.completion",
+    "created": 1793451629,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `geo_point.GeoPoint.fromObject` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.fromObject', function() {\n    it('should create a GeoPoint from a valid object with latitude and longitude', function() {\n        const obj = { latitude: 40.7128, longitude: -74.0060 };\n        const point = geo_point.GeoPoint.fromObject(obj);\n        \n        assert.strictEqual(point.latitude, 40.7128);\n        assert.strictEqual(point.longitude, -74.0060);\n    });\n\n    it('should throw TypeError when argument is not an object', function() {\n        const testCases = [\n            null,\n            undefined,\n            42,\n            'string',\n            true,\n            []\n        ];\n\n        testCases.forEach(testCase => {\n            assert.throws(\n                () => geo_point.GeoPoint.fromObject(testCase),\n                {\n                    name: 'TypeError',\n                    message: 'GeoPoint: Argument must be an object'\n                }\n            );\n        });\n    });\n\n    it('should throw TypeError when object is missing latitude property', function() {\n        const obj = { longitude: -74.0060 };\n        \n        assert.throws(\n            () => geo_point.GeoPoint.fromObject(obj),\n            {\n                name: 'TypeError',\n                message: 'Object must have latitude and longitude'\n            }\n        );\n    });\n\n    it('should throw TypeError when object is missing longitude property', function() {\n        const obj = { latitude: 40.7128 };\n        \n        assert.throws(\n            () => geo_point.GeoPoint.fromObject(obj),\n            {\n                name: 'TypeError',\n                message: 'Object must have latitude and longitude'\n            }\n        );\n    });\n\n    it('should throw TypeError when object has both properties but they are not numbers', function() {\n        const testCases = [\n            { latitude: '40.7128', longitude: -74.0060 },\n            { latitude: 40.7128, longitude: '-74.0060' },\n            { latitude: null, longitude: -74.0060 },\n            { latitude: 40.7128, longitude: undefined }\n        ];\n\n        testCases.forEach(testCase => {\n            assert.throws(\n                () => geo_point.GeoPoint.fromObject(testCase),\n                TypeError\n            );\n        });\n    });\n});\n```\n\nThis test suite covers:\n1. The happy path with a valid object\n2. Non-object argument cases\n3. Missing latitude property\n4. Missing longitude property\n5. Invalid data types for latitude/longitude (though this behavior isn't explicitly in the original function, it's good to test what happens when non-number values are provided - the actual GeoPoint constructor would likely throw these errors)\n\nThe tests use different assertion styles to demonstrate both exact error message matching and just checking the error type when the exact message isn't critical."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 160,
+      "completion_tokens": 627,
+      "total_tokens": 787,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 160
+    },
+    "system_fingerprint": ""
+  }
+}

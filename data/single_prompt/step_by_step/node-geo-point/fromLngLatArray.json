@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "fromLngLatArray",
+  "tp_access_path": "geo-point.GeoPoint.fromLngLatArray",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.fromLngLatArray` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\nfromLngLatArray(array) {\n        return new GeoPoint(array[1], array[0]);\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 150,
+    "completion_tokens": 759,
+    "total_tokens": 909,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 150
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:00:28+00:00",
+  "response": {
+    "id": "01a1920ba439d5d1ed13179acbdf721e",
+    "object": "chat.completion",
+    "created": 1793451599,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the function first:\n\n1. **Function Purpose**: The function takes an array [longitude, latitude] and returns a new GeoPoint object with (latitude, longitude) parameters. It essentially swaps the order and creates a new instance.\n\n2. **Inputs to Test**:\n   - Standard case: Valid [lng, lat] array\n   - Edge cases:\n     - Empty array\n     - Array with only one element\n     - Array with non-number values\n     - Array with more than 2 elements\n     - Null/undefined input\n     - Non-array input\n\n3. **Expected Behavior**:\n   - Should return GeoPoint instance for valid [lng, lat] arrays\n   - Should throw errors for invalid inputs\n   - Should maintain correct coordinate order (lat, lng in GeoPoint)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\nconst GeoPoint = geo_point.GeoPoint;\n\ndescribe('GeoPoint.fromLngLatArray', function() {\n    it('should create GeoPoint from valid [lng, lat] array', function() {\n        const point = GeoPoint.fromLngLatArray([-73.935242, 40.730610]);\n        assert(point instanceof GeoPoint);\n        assert.strictEqual(point.lat, 40.730610);\n        assert.strictEqual(point.lng, -73.935242);\n    });\n\n    it('should throw error for empty array', function() {\n        assert.throws(() => {\n            GeoPoint.fromLngLatArray([]);\n        }, Error);\n    });\n\n    it('should throw error for array with one element', function() {\n        assert.throws(() => {\n            GeoPoint.fromLngLatArray([-73.935242]);\n        }, Error);\n    });\n\n    it('should throw error for array with non-number values', function() {\n        assert.throws(() => {\n            GeoPoint.fromLngLatArray(['a', 'b']);\n        }, Error);\n        assert.throws(() => {\n            GeoPoint.fromLngLatArray([null, undefined]);\n        }, Error);\n    });\n\n    it('should throw error for array with more than 2 elements', function() {\n        assert.throws(() => {\n            GeoPoint.fromLngLatArray([1, 2, 3]);\n        }, Error);\n    });\n\n    it('should throw error for null input', function() {\n        assert.throws(() => {\n            GeoPoint.fromLngLatArray(null);\n        }, Error);\n    });\n\n    it('should throw error for undefined input', function() {\n        assert.throws(() => {\n            GeoPoint.fromLngLatArray(undefined);\n        }, Error);\n    });\n\n    it('should throw error for non-array input', function() {\n        assert.throws(() => {\n            GeoPoint.fromLngLatArray('not an array');\n        }, Error);\n        assert.throws(() => {\n            GeoPoint.fromLngLatArray(123);\n        }, Error);\n        assert.throws(() => {\n            GeoPoint.fromLngLatArray({});\n        }, Error);\n    });\n});\n```\n\nThis test suite covers:\n- The happy path (valid input)\n- Various invalid array cases (empty, too short, too long, wrong types)\n- Non-array inputs\n- Null/undefined cases\n- Verifies the correct order of coordinates in the resulting GeoPoint\n\nEach test case is isolated and clearly describes what it's testing. The assert module is used for both positive assertions (checking the GeoPoint is created correctly) and negative assertions (verifying errors are thrown for invalid inputs)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 150,
+      "completion_tokens": 759,
+      "total_tokens": 909,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 150
+    },
+    "system_fingerprint": ""
+  }
+}

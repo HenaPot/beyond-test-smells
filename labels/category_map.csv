@@ -1,0 +1,161 @@
+wording,uses,items,category
+assertion in a callback,10,40 83 107 109 111 124 144 152 157 162,assertion_in_callback
+assertions in a callback,8,106 137 149 150 151 154 161 168,assertion_in_callback
+closer to higher order testing,5,68 76 78 91 133,test_does_too_much
+assertion in a callback function,4,31 68 122 123,assertion_in_callback
+assertions in callbacks,4,44 65 78 85,assertion_in_callback
+more similar to higher order testing,4,10 12 63 71,test_does_too_much
+test does too much,5,8 54 71 120 161,test_does_too_much
+too many comments making the test less readable,4,121 145 158 161,too_many_comments
+assertion in callback,3,87 118 129,assertion_in_callback
+assertions in callback,3,86 94 126,assertion_in_callback
+comments make the test less readable,3,108 136 141,too_many_comments
+describe string should be more descriptive,3,110 128 130,undescriptive_names
+frail assertion,3,111 131 134,weak_assertion
+test is doing too much,3,48 76 92,test_does_too_much
+unreadable test,3,15 25 33,hard_to_read
+candidate for parametrized testing,2,50 71,many_cases_in_one_test
+describe string could be more descriptive,2,129 131,undescriptive_names
+describe string not descriptive at all,2,147 148,undescriptive_names
+function definition in describe block,2,132 156,function_defined_in_test
+function definition inside describe block,2,61 154,function_defined_in_test
+function definition inside test block,2,138 151,function_defined_in_test
+it block has no executable statements,2,67 70,empty_test
+overcommented test making it unreadable,2,48 82,too_many_comments
+placeholder test with no executable statements,2,64 167,empty_test
+test closer to higher order testing,2,19 85,test_does_too_much
+too many comments making test less readable,2,95 98,too_many_comments
+too many comments making the test unreadable,2,7 120,too_many_comments
+a lot of comments making everything less readable,1,163,too_many_comments
+"assert.throws takes a callback in which there is a loop expecting to throw an error at every iteration, however the assertion is satisfied if at least one iteration ends up throwing the error -> this is subpar testing",1,66,weak_assertion
+assertion called inside a callback,1,11,assertion_in_callback
+assertion in a loop,1,54,many_cases_in_one_test
+assertion in a loop -> this has potential to be a parametrized test instead,1,24,many_cases_in_one_test
+assertion in a then chain,1,43,assertion_in_callback
+assertion inside a function,1,49,assertion_in_callback
+"assertions have messages but they are very poorly written and do not mean much, they are not descriptive",1,53,undescriptive_names
+assertions in a loop which also has potential to be a parametrized test instead,1,13,many_cases_in_one_test
+assertions in callback function,1,135,assertion_in_callback
+assertions in callback functions,1,80,assertion_in_callback
+attmempted testing - code outside of a describe and it blocks,1,3,setup_cleanup_in_test (?)
+cleanup behaviour in test block,1,82,setup_cleanup_in_test
+cleanup in test block when it should be in a hook,1,161,setup_cleanup_in_test
+cleanup in test instead of a hook,1,124,setup_cleanup_in_test
+cleanup in test that should be in a hook,1,76,setup_cleanup_in_test
+"cleanup in test, candidate for after hooks",1,91,setup_cleanup_in_test
+"cleanup in test, should be in a hook",1,106,setup_cleanup_in_test
+cleanup outside of hook,1,156,setup_cleanup_in_test
+commented out executable steps of before hook,1,163,commented_out_code
+"comments explain what the assertions do, making comments candidates for assertion messages",1,73,too_many_comments
+comments make test less readable,1,124,too_many_comments
+comments make the test script less readable,1,138,too_many_comments
+comments making test less readable,1,128,too_many_comments
+contains a function inside a describe block,1,69,function_defined_in_test
+creates directories inside the test,1,43,setup_cleanup_in_test
+defining a function inside it (test) block (and using it),1,29,function_defined_in_test
+describe and it blocks do not have descriptive strings,1,167,undescriptive_names
+describe and it strings are not descriptive,1,159,undescriptive_names
+describe block is not descriptive enough,1,81,undescriptive_names
+describe block should be more descriptive,1,102,undescriptive_names
+describe is not as descriptive,1,163,undescriptive_names
+describe is not as descriptive as it could be,1,100,undescriptive_names
+describe is very hard to read because it is just the name of the function it is testing,1,1,undescriptive_names
+describe not descriptive enough,1,104,undescriptive_names
+describe not sufficiently descriptive,1,88,undescriptive_names
+describe should be more descriptive,1,113,undescriptive_names
+describe string is undescriptive,1,119,undescriptive_names
+describe string not descriptive enough,1,142,undescriptive_names
+describe string too vague,1,36,undescriptive_names
+does not call any functions from the project,1,52,does_not_test_project
+empty it block with no executable statements,1,159,empty_test
+"frail test that asserts that long setup ""doesNotThrow""",1,61,weak_assertion
+function definition in describe block that is then unused in it block,1,89,function_defined_in_test
+function definition inside a describe block,1,49,function_defined_in_test
+function definition inside a test,1,140,function_defined_in_test
+hard to read,1,43,hard_to_read
+initialization of test variables could've been done in hooks or otherwise outside of the test block,1,15,setup_cleanup_in_test
+logging with console log,1,25,console_logging
+logging/checking  with console.log,1,14,console_logging
+"long test with only 1 assertion and many test steps with lots of other functions beaing called, closer to higher level testing than unit testing",1,4,test_does_too_much
+looping inside the test could've been done in beforeAll or beforeEach hooks,1,12,setup_cleanup_in_test
+lots of comments,1,64,too_many_comments
+lots of comments making the test less readable,1,76,too_many_comments
+many comments make the test unreadable,1,114,too_many_comments
+many nested callbacks -> closer to higher order testing,1,15,test_does_too_much
+more like higher order testing,1,21,test_does_too_much
+much closer to higher order testing,1,8,test_does_too_much
+multiple different stubs working together making things unreadable,1,5,hard_to_read
+multiple test cases crammed into one it (test) block that should be multiple tests,1,92,many_cases_in_one_test
+multiple test cases crammed into one test block,1,145,many_cases_in_one_test
+multiple test cases in a single it (test block),1,57,many_cases_in_one_test
+multiple test cases in one it (test) block that should be multiple tests with different inputs,1,115,many_cases_in_one_test
+"multiple test cases in one test block, this should've been split to multiple tests",1,73,many_cases_in_one_test
+"multiple test cases in the same it (test) block with different inputs, this is a candidate for a parametrized test",1,142,many_cases_in_one_test
+multiple test cases put in just one test block,1,121,many_cases_in_one_test
+"multiple test cases put in one test block, this is a parametrized test candidate",1,158,many_cases_in_one_test
+nested assertions inside a callback function,1,35,assertion_in_callback
+nested describe blocks with improper string explanation : 3 describes and only 1 test in the most nested describe,1,2,undescriptive_names
+not readable,1,11,hard_to_read
+overcommented,1,55,too_many_comments
+overcommented test,1,26,too_many_comments
+parametrized test candidate,1,54,many_cases_in_one_test
+"parts of the test should be before and after hooks, test does too much",1,63,test_does_too_much + setup_cleanup_in_test
+placeholder function,1,70,does_not_test_project
+placeholder function with executable statements and assertions however no functions from the project are called,1,69,does_not_test_project
+placeholder test no executable statements inside it block,1,26,empty_test
+placeholder test that runs nothing from the project,1,55,empty_test
+placeholder test with all statements commented out,1,104,empty_test
+placeholder test with lots of comments,1,67,too_many_comments + empty_test
+poor readability,1,2,hard_to_read
+resembles higher order testing much more,1,48,test_does_too_much
+setup and cleanup in test when they should be in a hook,1,123,setup_cleanup_in_test
+setup and cleanup in test when they should be in hooks,1,108,setup_cleanup_in_test
+setup in test which is candidate for before hook,1,82,setup_cleanup_in_test
+should be a parametrized or otherwise broken down in multiple tests,1,53,many_cases_in_one_test
+test data could've been outside of the it block in hooks or above test,1,13,setup_cleanup_in_test
+test data initialization candidate for before hooks,1,160,setup_cleanup_in_test
+"test does too much more similar to higher order testing, assertions called in a callback function",1,17,assertion_in_callback + test_does_too_much
+test does too much outside of assertions,1,42,test_does_too_much
+"test does too much, closer to higher order testing",1,6,test_does_too_much
+test is actually a placeholder and doesn't test real functionality,1,7,does_not_test_project
+test is much more akin to higher order testing,1,62,test_does_too_much
+test is much more like higher order testing,1,74,test_does_too_much
+testing outside of an assertion,1,17,test_does_too_much (?)
+tests no functions from the project - placeholder test,1,16,does_not_test_project
+the setup is done in the test instead of in a hook,1,114,setup_cleanup_in_test
+the test resembles higher order testing,1,137,test_does_too_much
+this is more like higher order testing,1,112,test_does_too_much
+this shouldve been broken down into multiple tests,1,57,many_cases_in_one_test
+too many calculations in assertion making it less readable and overly complex,1,95,hard_to_read
+too many comments make the test less readable,1,160,too_many_comments
+too many comments making readability worse,1,92,too_many_comments
+too many comments making test unreadable,1,91,too_many_comments
+too many comments making the test file unreadable,1,135,too_many_comments
+"too many comments, making test less readable",1,103,too_many_comments
+unreadable describe block,1,5,undescriptive_names
+unreadable due to function definition inside describe,1,88,function_defined_in_test
+the mock never reaches the code under test,6,111 116 131 134 135 153,mock_misses_code
+uses a library the project doesn't install,5,5 28 43 102 130,calls_nonexistent
+any crash satisfies the error check,5,13 54 59 89 145,assertion_checks_wrong_thing
+setup calls a function the project doesn't have,4,96 97 143 164,calls_nonexistent
+calls a project function with the wrong arguments,3,9 49 132,wrong_arguments
+calls a function the project doesn't have,2,16 98,calls_nonexistent
+defines its own copies of project functions,2,18 33,own_copy_of_project_code
+needs an earlier test to set things up,2,88 156,depends_on_other_test
+writes to a private field,2,39 66,touches_private_internals
+uses random input,2,25 157,random_input
+a stub is set up but never connected to anything,1,113,mock_misses_code
+tests a hand-made mock of the class instead of the class,1,61,own_copy_of_project_code
+defines its own copy of a project function,1,135,own_copy_of_project_code
+defines its own copies of project helpers,1,144,own_copy_of_project_code
+passes because the class is null not because of input checking,1,163,assertion_checks_wrong_thing
+checks JavaScript not the project,1,27,assertion_checks_wrong_thing
+the assertion can never pass,1,7,assertion_checks_wrong_thing
+expected values changed to match what the code returned,1,54,expected_value_from_output
+expected values are guesses,1,71,expected_value_from_output
+accepts either of two results (km or metres),1,48,expected_value_from_output
+an assertion is skipped when a condition fails,1,42,assertion_may_not_run
+errors are swallowed so the cases pass without checking anything,1,43,assertion_may_not_run
+builds private fields by hand,1,61,touches_private_internals
+overrides a private field,1,62,touches_private_internals
+reads a private field the wrong way,1,161,touches_private_internals

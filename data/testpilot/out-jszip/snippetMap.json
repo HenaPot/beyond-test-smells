@@ -1,0 +1,267 @@
+[
+  [
+    "jszip",
+    []
+  ],
+  [
+    "loadAsync",
+    [
+      "var zip = new JSZip();\nzip.loadAsync(\"UEsDBAoDAAAAAJxs8T...AAAAAA==\", {base64: true});",
+      "var zip = new JSZip();\nzip.loadAsync(\"UEsDBAoDAAAAAJxs8T...AAAAAA==\", {base64: true});",
+      "// here, \"bin\" is a corrupted zip file\n\nzip.loadAsync(bin)\n.then(function (zip) {\n    // will be called, even if content is corrupted\n}, function (e) {\n    // won't be called\n});\n\nzip.loadAsync(bin, {\n    checkCRC32: true\n})\n.then(function (zip) {\n    // won't be called\n}, function (e) {\n    // Error: Corrupted zip : CRC32 mismatch\n});",
+      "// here, \"bin\" is a corrupted zip file\n\nzip.loadAsync(bin)\n.then(function (zip) {\n    // will be called, even if content is corrupted\n}, function (e) {\n    // won't be called\n});\n\nzip.loadAsync(bin, {\n    checkCRC32: true\n})\n.then(function (zip) {\n    // won't be called\n}, function (e) {\n    // Error: Corrupted zip : CRC32 mismatch\n});",
+      "// here, \"bin\" is zip file containing:\n// folder1/folder2/folder3/file1.txt\n\nzip.loadAsync(bin)\n.then(function (zip) {\n    console.log(zip.files);\n    // folder1/folder2/folder3/file1.txt\n});\n\n// with createFolders: true, all folders will be created\nzip.loadAsync(bin, {createFolders: true})\n.then(function (zip) {\n    console.log(zip.files);\n    // folder1/\n    // folder1/folder2/\n    // folder1/folder2/folder3/\n    // folder1/folder2/folder3/file1.txt\n});",
+      "// here, \"bin\" is zip file containing:\n// folder1/folder2/folder3/file1.txt\n\nzip.loadAsync(bin)\n.then(function (zip) {\n    console.log(zip.files);\n    // folder1/folder2/folder3/file1.txt\n});\n\n// with createFolders: true, all folders will be created\nzip.loadAsync(bin, {createFolders: true})\n.then(function (zip) {\n    console.log(zip.files);\n    // folder1/\n    // folder1/folder2/\n    // folder1/folder2/folder3/\n    // folder1/folder2/folder3/file1.txt\n});",
+      "// here, \"bin\" is a russian zip file, using the cp866 encoding for file names\n// by default, using UTF-8 leads to wrong file names:\nzip.loadAsync(bin)\n.then(function (zip) {\n    console.log(zip.files);\n    // '����� �����/': ...\n    // '����� �����/����� ⥪�⮢�� ���㬥��.txt': ...\n});\n\n// using the correct encoding solve the issue:\nvar iconv = require('iconv-lite');\nzip.loadAsync(bin, {\n  decodeFileName: function (bytes) {\n    return iconv.decode(bytes, 'cp866');\n  }\n})\n.then(function (zip) {\n    console.log(zip.files);\n    // 'Новая папка/': ...\n    // 'Новая папка/Новый текстовый документ.txt': ...",
+      "// here, \"bin\" is a russian zip file, using the cp866 encoding for file names\n// by default, using UTF-8 leads to wrong file names:\nzip.loadAsync(bin)\n.then(function (zip) {\n    console.log(zip.files);\n    // '����� �����/': ...\n    // '����� �����/����� ⥪�⮢�� ���㬥��.txt': ...\n});\n\n// using the correct encoding solve the issue:\nvar iconv = require('iconv-lite');\nzip.loadAsync(bin, {\n  decodeFileName: function (bytes) {\n    return iconv.decode(bytes, 'cp866');\n  }\n})\n.then(function (zip) {\n    console.log(zip.files);\n    // 'Новая папка/': ...\n    // 'Новая папка/Новый текстовый документ.txt': ...",
+      "var zip = new JSZip();\nzip.loadAsync(zipDataFromXHR);",
+      "var zip = new JSZip();\nzip.loadAsync(zipDataFromXHR);",
+      "require(\"fs\").readFile(\"hello.zip\", function (err, data) {\n  if (err) throw err;\n  var zip = new JSZip();\n  zip.loadAsync(data);\n}",
+      "require(\"fs\").readFile(\"hello.zip\", function (err, data) {\n  if (err) throw err;\n  var zip = new JSZip();\n  zip.loadAsync(data);\n}",
+      "// here, \"bin\" is zip file containing:\n// file1.txt\n// folder1/file2.txt\n\nvar zip = new JSZip();\nzip.folder(\"subfolder\").loadAsync(bin)\n.then(function (zip) {\n    // \"zip\" is still in the \"subfolder\" folder\n    console.log(zip.files);\n    // subfolder/file1.txt\n    // subfolder/folder1/file2.txt\n});",
+      "// here, \"bin\" is zip file containing:\n// file1.txt\n// folder1/file2.txt\n\nvar zip = new JSZip();\nzip.folder(\"subfolder\").loadAsync(bin)\n.then(function (zip) {\n    // \"zip\" is still in the \"subfolder\" folder\n    console.log(zip.files);\n    // subfolder/file1.txt\n    // subfolder/folder1/file2.txt\n});",
+      "// here, \"bin1\" is zip file containing:\n// file1.txt\n// file2.txt\n// and \"bin2\" is zip file containing:\n// file2.txt\n// file3.txt\n\nvar zip = new JSZip();\nzip.loadAsync(bin1)\n.then(function (zip) {\n    return zip.loadAsync(bin2);\n}).then(function (zip) {\n    console.log(zip.files);\n    // file1.txt, from bin1\n    // file2.txt, from bin2\n    // file3.txt, from bin2\n});",
+      "// here, \"bin1\" is zip file containing:\n// file1.txt\n// file2.txt\n// and \"bin2\" is zip file containing:\n// file2.txt\n// file3.txt\n\nvar zip = new JSZip();\nzip.loadAsync(bin1)\n.then(function (zip) {\n    return zip.loadAsync(bin2);\n}).then(function (zip) {\n    console.log(zip.files);\n    // file1.txt, from bin1\n    // file2.txt, from bin2\n    // file3.txt, from bin2\n});",
+      "// here, \"unsafe.zip\" is zip file containing:\n// src/images/../file.txt\n// ../../example.txt\n\nrequire(\"fs\").readFile(\"unsafe.zip\", function (err, data) {\n    if (err) throw err;\n    var zip = new JSZip();\n    zip.loadAsync(data)\n    .then(function (zip) {\n        console.log(zip.files);\n        // src/file.txt\n        // example.txt\n        console.log(zip.files[\"example.txt\"].unsafeOriginalName);\n        // \"../../example.txt\"\n    });\n}",
+      "// here, \"unsafe.zip\" is zip file containing:\n// src/images/../file.txt\n// ../../example.txt\n\nrequire(\"fs\").readFile(\"unsafe.zip\", function (err, data) {\n    if (err) throw err;\n    var zip = new JSZip();\n    zip.loadAsync(data)\n    .then(function (zip) {\n        console.log(zip.files);\n        // src/file.txt\n        // example.txt\n        console.log(zip.files[\"example.txt\"].unsafeOriginalName);\n        // \"../../example.txt\"\n    });\n}",
+      "var zip = new JSZip();\nzip.loadAsync(data, options);",
+      "var zip = new JSZip();\nzip.loadAsync(data, options);",
+      "JSZip.loadAsync(dataAsPromise)\n.then(function(zip) {...})",
+      "JSZip.loadAsync(dataAsPromise)\n.then(function(zip) {...})",
+      "var new_zip = new JSZip();\n// more files !\nnew_zip.loadAsync(content)\n.then(function(zip) {\n    // you now have every files contained in the loaded zip\n    zip.file(\"hello.txt\").async(\"string\"); // a promise of \"Hello World\\n\"\n});",
+      "var new_zip = new JSZip();\n// more files !\nnew_zip.loadAsync(content)\n.then(function(zip) {\n    // you now have every files contained in the loaded zip\n    zip.file(\"hello.txt\").async(\"string\"); // a promise of \"Hello World\\n\"\n});",
+      "JSZipUtils.getBinaryContent('path/to/content.zip', function(err, data) {\n    if(err) {\n        throw err; // or handle err\n    }\n\n    JSZip.loadAsync(data).then(function () {\n        // ...\n    });\n});\n\n// or, with promises:\n\nnew JSZip.external.Promise(function (resolve, reject) {\n    JSZipUtils.getBinaryContent('path/to/content.zip', function(err, data) {\n        if (err) {\n            reject(err);\n        } else {\n            resolve(data);\n        }\n    });",
+      "JSZipUtils.getBinaryContent('path/to/content.zip', function(err, data) {\n    if(err) {\n        throw err; // or handle err\n    }\n\n    JSZip.loadAsync(data).then(function () {\n        // ...\n    });\n});\n\n// or, with promises:\n\nnew JSZip.external.Promise(function (resolve, reject) {\n    JSZipUtils.getBinaryContent('path/to/content.zip', function(err, data) {\n        if (err) {\n            reject(err);\n        } else {\n            resolve(data);\n        }\n    });",
+      "\"use strict\";\n\nvar fs = require(\"fs\");\nvar JSZip = require(\"jszip\");\n\n// read a zip file\nfs.readFile(\"test.zip\", function(err, data) {\n    if (err) throw err;\n    JSZip.loadAsync(data).then(function (zip) {\n        // ...\n    });\n});\n// or\nnew JSZip.external.Promise(function (resolve, reject) {\n    fs.readFile(\"test.zip\", function(err, data) {\n        if (err) {\n            reject(e);\n        } else {\n            resolve(data);\n        }",
+      "\"use strict\";\n\nvar fs = require(\"fs\");\nvar JSZip = require(\"jszip\");\n\n// read a zip file\nfs.readFile(\"test.zip\", function(err, data) {\n    if (err) throw err;\n    JSZip.loadAsync(data).then(function (zip) {\n        // ...\n    });\n});\n// or\nnew JSZip.external.Promise(function (resolve, reject) {\n    fs.readFile(\"test.zip\", function(err, data) {\n        if (err) {\n            reject(e);\n        } else {\n            resolve(data);\n        }",
+      "\"use strict\";\n\nvar http = require(\"http\");\nvar url = require(\"url\");\nvar JSZip = require(\"jszip\");\n\nvar req = http.get(url.parse(\"http://localhost/.../file.zip\"), function (res) {\n  if (res.statusCode !== 200) {\n    console.log(res.statusCode);\n    // handle error\n    return;\n  }\n  var data = [], dataLen = 0;\n\n  // don't set the encoding, it will break everything !\n  // or, if you must, set it to null. In that case the chunk will be a string.\n\n  res.on(\"data\", function (chunk) {\n    data.push(chunk);\n    dataLen += chunk.length;",
+      "\"use strict\";\n\nvar request = require('request');\nvar JSZip = require(\"jszip\");\n\nrequest({\n  method : \"GET\",\n  url : \"http://localhost/.../file.zip\",\n  encoding: null // <- this one is important !\n}, function (error, response, body) {\n  if(error ||  response.statusCode !== 200) {\n    // handle error\n    return;\n  }\n  JSZip.loadAsync(body).then(function (zip) {\n    return zip.file(\"content.txt\").async(\"string\");\n  }).then(function (text) {\n    console.log(text);\n  });\n});",
+      "\"use strict\";\n\nvar request = require('request');\nvar JSZip = require(\"jszip\");\n\nrequest({\n  method : \"GET\",\n  url : \"http://localhost/.../file.zip\",\n  encoding: null // <- this one is important !\n}, function (error, response, body) {\n  if(error ||  response.statusCode !== 200) {\n    // handle error\n    return;\n  }\n  JSZip.loadAsync(body).then(function (zip) {\n    return zip.file(\"content.txt\").async(\"string\");\n  }).then(function (text) {\n    console.log(text);\n  });\n});",
+      "// 2.x\nzip.file(\"test.txt\").asText();\n// 3.x\nzip.file(\"test.txt\").async(\"string\")\n.then(function (content) {\n    // use content\n});\n\n\n// 2.x\nzip.generate();\n// 3.x\nzip.generateAsync({type:\"uint8array\"})\n.then(function (content) {\n    // use content\n});\n\n// 2.x\nnew JSZip(data);\nzip.load(data);",
+      "/*\n * JSZip accepts these promise as input\n */\n\n// replace a content with JSZip v2\nvar content = zip.file(\"my_file\").asText();\ncontent = content.replace(/apples/, 'oranges');\nzip.file(\"my_file\", content);\n\n// replace a content with JSZip v3\nvar contentPromise = zip.file(\"my_file\").async(\"text\").then(function (content) {\n    return content.replace(/apples/, 'oranges');\n});\nzip.file(\"my_file\", contentPromise);\n\n\n/*\n * Promises are chainable\n */\n"
+    ]
+  ],
+  [
+    "Promise",
+    [
+      "/** with callbacks **/\n\n// instead of\nrequest('url/to.file.txt', function (error, response, body) {\n    zip.file(\"file.txt\", body);\n});\n\n// you can do\nvar promise = new Promise(function (resolve, reject) {\n    request('url/to.file.txt', function (error, response, body) {\n        if (error) {\n            reject(error);\n        } else {\n          resolve(body);\n        }\n    });\n});\nzip.file(\"file.txt\", promise);",
+      "JSZipUtils.getBinaryContent('path/to/content.zip', function(err, data) {\n    if(err) {\n        throw err; // or handle err\n    }\n\n    JSZip.loadAsync(data).then(function () {\n        // ...\n    });\n});\n\n// or, with promises:\n\nnew JSZip.external.Promise(function (resolve, reject) {\n    JSZipUtils.getBinaryContent('path/to/content.zip', function(err, data) {\n        if (err) {\n            reject(err);\n        } else {\n            resolve(data);\n        }\n    });",
+      "\"use strict\";\n\nvar fs = require(\"fs\");\nvar JSZip = require(\"jszip\");\n\n// read a zip file\nfs.readFile(\"test.zip\", function(err, data) {\n    if (err) throw err;\n    JSZip.loadAsync(data).then(function (zip) {\n        // ...\n    });\n});\n// or\nnew JSZip.external.Promise(function (resolve, reject) {\n    fs.readFile(\"test.zip\", function(err, data) {\n        if (err) {\n            reject(e);\n        } else {\n            resolve(data);\n        }"
+    ]
+  ],
+  [
+    "then",
+    [
+      "/** with promises **/\n\n// instead of\n$.get(\"url/to.file.txt\") // jQuery v3 returns promises\n.then(function (content) {\n    zip.file(\"file.txt\", content);\n})\n\n// you can do\nvar promise = $.get(\"url/to.file.txt\");\nzip.file(\"file.txt\", promise);",
+      "zip.generateAsync({type: \"uint8array\"}).then(function (u8) {\n    // ...\n});",
+      "//This example will Generate a Open Document Spreadsheet, with the correct mime type\nvar zip = new JSZip();\nzip.file(\"mimetype\", \"application/vnd.oasis.opendocument.spreadsheet\");\nvar metaInf = zip.folder(\"META-INF\");\nmetaInf.file(\"manifest.xml\", \"<...\");\n// ...\n\n//Generate the file\nzip.generateAsync({\n    type: \"blob\",\n    mimeType: \"application/ods\",\n    compression: \"DEFLATE\"\n}).then(function (odsFile) {\n    // odsFile.type == \"application/ods\"\n});",
+      "zip.generateAsync({type:\"blob\"})\n.then(function (content) {\n    // see FileSaver.js\n    saveAs(content, \"hello.zip\");\n});",
+      "zip.generateAsync({type:\"base64\"})\n.then(function (content) {\n    location.href=\"data:application/zip;base64,\"+content;\n});",
+      "zip.folder(\"folder_1\").folder(\"folder_2\").file(\"hello.txt\", \"hello\");\n// zip now contains:\n// folder_1/\n// folder_1/folder_2/\n// folder_1/folder_2/hello.txt\n\nzip.folder(\"folder_1\").generateAsync({type:\"nodebuffer\"})\n.then(function (content) {\n    // relative to folder_1/, this file only contains:\n    // folder_2/\n    // folder_2/hello.txt\n    require(\"fs\").writeFile(\"hello.zip\", content, function(err){/*...*/});\n});",
+      "zip\n.generateInternalStream({type:\"uint8array\"})\n.accumulate()\n.then(function (data) {\n    // data contains here the complete zip file as a uint8array (the type asked in generateInternalStream)\n});",
+      "// here, \"bin\" is a corrupted zip file\n\nzip.loadAsync(bin)\n.then(function (zip) {\n    // will be called, even if content is corrupted\n}, function (e) {\n    // won't be called\n});\n\nzip.loadAsync(bin, {\n    checkCRC32: true\n})\n.then(function (zip) {\n    // won't be called\n}, function (e) {\n    // Error: Corrupted zip : CRC32 mismatch\n});",
+      "// here, \"bin\" is zip file containing:\n// folder1/folder2/folder3/file1.txt\n\nzip.loadAsync(bin)\n.then(function (zip) {\n    console.log(zip.files);\n    // folder1/folder2/folder3/file1.txt\n});\n\n// with createFolders: true, all folders will be created\nzip.loadAsync(bin, {createFolders: true})\n.then(function (zip) {\n    console.log(zip.files);\n    // folder1/\n    // folder1/folder2/\n    // folder1/folder2/folder3/\n    // folder1/folder2/folder3/file1.txt\n});",
+      "// here, \"bin\" is a russian zip file, using the cp866 encoding for file names\n// by default, using UTF-8 leads to wrong file names:\nzip.loadAsync(bin)\n.then(function (zip) {\n    console.log(zip.files);\n    // '����� �����/': ...\n    // '����� �����/����� ⥪�⮢�� ���㬥��.txt': ...\n});\n\n// using the correct encoding solve the issue:\nvar iconv = require('iconv-lite');\nzip.loadAsync(bin, {\n  decodeFileName: function (bytes) {\n    return iconv.decode(bytes, 'cp866');\n  }\n})\n.then(function (zip) {\n    console.log(zip.files);\n    // 'Новая папка/': ...\n    // 'Новая папка/Новый текстовый документ.txt': ...",
+      "// here, \"bin\" is zip file containing:\n// file1.txt\n// folder1/file2.txt\n\nvar zip = new JSZip();\nzip.folder(\"subfolder\").loadAsync(bin)\n.then(function (zip) {\n    // \"zip\" is still in the \"subfolder\" folder\n    console.log(zip.files);\n    // subfolder/file1.txt\n    // subfolder/folder1/file2.txt\n});",
+      "// here, \"bin1\" is zip file containing:\n// file1.txt\n// file2.txt\n// and \"bin2\" is zip file containing:\n// file2.txt\n// file3.txt\n\nvar zip = new JSZip();\nzip.loadAsync(bin1)\n.then(function (zip) {\n    return zip.loadAsync(bin2);\n}).then(function (zip) {\n    console.log(zip.files);\n    // file1.txt, from bin1\n    // file2.txt, from bin2\n    // file3.txt, from bin2\n});",
+      "// here, \"unsafe.zip\" is zip file containing:\n// src/images/../file.txt\n// ../../example.txt\n\nrequire(\"fs\").readFile(\"unsafe.zip\", function (err, data) {\n    if (err) throw err;\n    var zip = new JSZip();\n    zip.loadAsync(data)\n    .then(function (zip) {\n        console.log(zip.files);\n        // src/file.txt\n        // example.txt\n        console.log(zip.files[\"example.txt\"].unsafeOriginalName);\n        // \"../../example.txt\"\n    });\n}",
+      "dataAsPromise\n.then(JSZip.loadAsync)\n.then(function(zip) {...})",
+      "JSZip.loadAsync(dataAsPromise)\n.then(function(zip) {...})",
+      "zip\n.generateInternalStream({type:\"uint8array\"})\n.accumulate(function updateCallback(metadata) {\n    // metadata contains for example currentFile and percent, see the generateInternalStream doc.\n}).then(function (data) {\n    // data contains here the complete zip file as a uint8array (the type asked in generateInternalStream)\n});",
+      "zip.file(\"image.png\").async(\"uint8array\").then(function (u8) {\n    // ...\n});",
+      "zip.file(\"image.png\").async(\"uint8array\", function updateCallback(metadata) {\n    console.log(\"progression: \" + metadata.percent.toFixed(2) + \" %\");\n}).then(function (u8) {\n    // ...\n})",
+      "zip\n.file(\"my_text.txt\")\n.async(\"string\")\n.then(function success(content) {\n    // use the content\n}, function error(e) {\n    // handle the error\n});",
+      "zip.file(\"hello.txt\").async(\"string\").then(function (data) {\n  // data is \"Hello World\\n\"\n});\n\nif (JSZip.support.uint8array) {\n  zip.file(\"hello.txt\").async(\"uint8array\").then(function (data) {\n    // data is Uint8Array { 0=72, 1=101, 2=108, more...}\n  });\n}",
+      "var new_zip = new JSZip();\n// more files !\nnew_zip.loadAsync(content)\n.then(function(zip) {\n    // you now have every files contained in the loaded zip\n    zip.file(\"hello.txt\").async(\"string\"); // a promise of \"Hello World\\n\"\n});",
+      "JSZipUtils.getBinaryContent('path/to/content.zip', function(err, data) {\n    if(err) {\n        throw err; // or handle err\n    }\n\n    JSZip.loadAsync(data).then(function () {\n        // ...\n    });\n});\n\n// or, with promises:\n\nnew JSZip.external.Promise(function (resolve, reject) {\n    JSZipUtils.getBinaryContent('path/to/content.zip', function(err, data) {\n        if (err) {\n            reject(err);\n        } else {\n            resolve(data);\n        }\n    });",
+      "\"use strict\";\n\nvar fs = require(\"fs\");\nvar JSZip = require(\"jszip\");\n\n// read a zip file\nfs.readFile(\"test.zip\", function(err, data) {\n    if (err) throw err;\n    JSZip.loadAsync(data).then(function (zip) {\n        // ...\n    });\n});\n// or\nnew JSZip.external.Promise(function (resolve, reject) {\n    fs.readFile(\"test.zip\", function(err, data) {\n        if (err) {\n            reject(e);\n        } else {\n            resolve(data);\n        }",
+      "\"use strict\";\n\nvar request = require('request');\nvar JSZip = require(\"jszip\");\n\nrequest({\n  method : \"GET\",\n  url : \"http://localhost/.../file.zip\",\n  encoding: null // <- this one is important !\n}, function (error, response, body) {\n  if(error ||  response.statusCode !== 200) {\n    // handle error\n    return;\n  }\n  JSZip.loadAsync(body).then(function (zip) {\n    return zip.file(\"content.txt\").async(\"string\");\n  }).then(function (text) {\n    console.log(text);\n  });\n});",
+      "zip.generateAsync({type:\"blob\"})\n.then(function (blob) {\n    saveAs(blob, \"hello.zip\");\n});",
+      "zip.generateAsync({type:\"base64\"}).then(function (base64) {\n    location.href=\"data:application/zip;base64,\" + base64;\n});",
+      "zip = new JSZip();\nzip.file(\"Hello.\", \"hello.txt\");\n\nzip.generateAsync({type:\"base64\"}).then(function (base64) {\n    Downloadify.create('downloadify',{\n    ...\n    data: function(){\n        return base64;\n    },\n    ...\n    dataType: 'base64'\n    });\n});",
+      "// 2.x\nzip.file(\"test.txt\").asText();\n// 3.x\nzip.file(\"test.txt\").async(\"string\")\n.then(function (content) {\n    // use content\n});\n\n\n// 2.x\nzip.generate();\n// 3.x\nzip.generateAsync({type:\"uint8array\"})\n.then(function (content) {\n    // use content\n});\n\n// 2.x\nnew JSZip(data);\nzip.load(data);",
+      "/*\n * JSZip accepts these promise as input\n */\n\n// replace a content with JSZip v2\nvar content = zip.file(\"my_file\").asText();\ncontent = content.replace(/apples/, 'oranges');\nzip.file(\"my_file\", content);\n\n// replace a content with JSZip v3\nvar contentPromise = zip.file(\"my_file\").async(\"text\").then(function (content) {\n    return content.replace(/apples/, 'oranges');\n});\nzip.file(\"my_file\", contentPromise);\n\n\n/*\n * Promises are chainable\n */\n"
+    ]
+  ],
+  [
+    "catch",
+    []
+  ],
+  [
+    "finally",
+    []
+  ],
+  [
+    "all",
+    []
+  ],
+  [
+    "allSettled",
+    []
+  ],
+  [
+    "any",
+    []
+  ],
+  [
+    "race",
+    []
+  ],
+  [
+    "resolve",
+    [
+      "/** with callbacks **/\n\n// instead of\nrequest('url/to.file.txt', function (error, response, body) {\n    zip.file(\"file.txt\", body);\n});\n\n// you can do\nvar promise = new Promise(function (resolve, reject) {\n    request('url/to.file.txt', function (error, response, body) {\n        if (error) {\n            reject(error);\n        } else {\n          resolve(body);\n        }\n    });\n});\nzip.file(\"file.txt\", promise);",
+      "JSZipUtils.getBinaryContent('path/to/content.zip', function(err, data) {\n    if(err) {\n        throw err; // or handle err\n    }\n\n    JSZip.loadAsync(data).then(function () {\n        // ...\n    });\n});\n\n// or, with promises:\n\nnew JSZip.external.Promise(function (resolve, reject) {\n    JSZipUtils.getBinaryContent('path/to/content.zip', function(err, data) {\n        if (err) {\n            reject(err);\n        } else {\n            resolve(data);\n        }\n    });",
+      "\"use strict\";\n\nvar fs = require(\"fs\");\nvar JSZip = require(\"jszip\");\n\n// read a zip file\nfs.readFile(\"test.zip\", function(err, data) {\n    if (err) throw err;\n    JSZip.loadAsync(data).then(function (zip) {\n        // ...\n    });\n});\n// or\nnew JSZip.external.Promise(function (resolve, reject) {\n    fs.readFile(\"test.zip\", function(err, data) {\n        if (err) {\n            reject(e);\n        } else {\n            resolve(data);\n        }"
+    ]
+  ],
+  [
+    "reject",
+    [
+      "/** with callbacks **/\n\n// instead of\nrequest('url/to.file.txt', function (error, response, body) {\n    zip.file(\"file.txt\", body);\n});\n\n// you can do\nvar promise = new Promise(function (resolve, reject) {\n    request('url/to.file.txt', function (error, response, body) {\n        if (error) {\n            reject(error);\n        } else {\n          resolve(body);\n        }\n    });\n});\nzip.file(\"file.txt\", promise);",
+      "JSZipUtils.getBinaryContent('path/to/content.zip', function(err, data) {\n    if(err) {\n        throw err; // or handle err\n    }\n\n    JSZip.loadAsync(data).then(function () {\n        // ...\n    });\n});\n\n// or, with promises:\n\nnew JSZip.external.Promise(function (resolve, reject) {\n    JSZipUtils.getBinaryContent('path/to/content.zip', function(err, data) {\n        if (err) {\n            reject(err);\n        } else {\n            resolve(data);\n        }\n    });",
+      "\"use strict\";\n\nvar fs = require(\"fs\");\nvar JSZip = require(\"jszip\");\n\n// read a zip file\nfs.readFile(\"test.zip\", function(err, data) {\n    if (err) throw err;\n    JSZip.loadAsync(data).then(function (zip) {\n        // ...\n    });\n});\n// or\nnew JSZip.external.Promise(function (resolve, reject) {\n    fs.readFile(\"test.zip\", function(err, data) {\n        if (err) {\n            reject(e);\n        } else {\n            resolve(data);\n        }"
+    ]
+  ],
+  [
+    "withResolvers",
+    []
+  ],
+  [
+    "try",
+    []
+  ],
+  [
+    "load",
+    [
+      "// 2.x\nzip.file(\"test.txt\").asText();\n// 3.x\nzip.file(\"test.txt\").async(\"string\")\n.then(function (content) {\n    // use content\n});\n\n\n// 2.x\nzip.generate();\n// 3.x\nzip.generateAsync({type:\"uint8array\"})\n.then(function (content) {\n    // use content\n});\n\n// 2.x\nnew JSZip(data);\nzip.load(data);"
+    ]
+  ],
+  [
+    "forEach",
+    [
+      "var zip = new JSZip();\nzip.file(\"package.json\", \"...\");\nzip.file(\"lib/index.js\", \"...\");\nzip.file(\"test/index.html\", \"...\");\nzip.file(\"test/asserts/file.js\", \"...\");\nzip.file(\"test/asserts/generate.js\", \"...\");\n\nzip.folder(\"test\").forEach(function (relativePath, file){\n    console.log(\"iterating over\", relativePath);\n});\n\n// will display:\n// iterating over index.html\n// iterating over asserts/\n// iterating over asserts/file.js\n// iterating over asserts/generate.js"
+    ]
+  ],
+  [
+    "filter",
+    [
+      "var zip = new JSZip().folder(\"dir\");\nzip.file(\"readme.txt\", \"content\");\nzip.filter(function (relativePath, file){\n  // relativePath == \"readme.txt\"\n  // file = {name:\"dir/readme.txt\",options:{...},async:function}\n  return true/false;\n});"
+    ]
+  ],
+  [
+    "file",
+    [
+      "/** with promises **/\n\n// instead of\n$.get(\"url/to.file.txt\") // jQuery v3 returns promises\n.then(function (content) {\n    zip.file(\"file.txt\", content);\n})\n\n// you can do\nvar promise = $.get(\"url/to.file.txt\");\nzip.file(\"file.txt\", promise);",
+      "/** with callbacks **/\n\n// instead of\nrequest('url/to.file.txt', function (error, response, body) {\n    zip.file(\"file.txt\", body);\n});\n\n// you can do\nvar promise = new Promise(function (resolve, reject) {\n    request('url/to.file.txt', function (error, response, body) {\n        if (error) {\n            reject(error);\n        } else {\n          resolve(body);\n        }\n    });\n});\nzip.file(\"file.txt\", promise);",
+      "// in a change callback of a <input type=\"file\">\nvar files = evt.target.files;\nfor (var i = 0; i < files.length; i++) {\n    var f = files[i];\n    zip.file(f.name, f);\n}",
+      "var zip = new JSZip();\nzip.file(\"hello.txt\", \"aGVsbG8gd29ybGQK\", {base64: true});",
+      "var zip = new JSZip();\n\n// here, we have a correct (unicode) string\nzip.file(\"hello.txt\", \"unicode ♥\", {binary: false});\n\n// here, we have a binary string: it can contain binary content, one byte\n// per character.\nzip.file(\"hello.txt\", \"unicode \\xE2\\x99\\xA5\", {binary: true});",
+      "zip.file(\"Xmas.txt\", \"Ho ho ho !\", {\n    date: new Date(\"December 25, 2007 00:00:01\")\n});",
+      "zip.file(\"a.png\", contentOfA, {\n    compression: \"STORE\" // force a compression for this file\n});\nzip.file(\"b.txt\", contentOfA, {\n    compression: \"DEFLATE\",\n    compressionOptions: {\n        level: 9 // force a compression and a compression level for this file\n    }\n});\n\n// don't force anything, use the generateAsync options\nzip.file(\"c.txt\", contentOfB);\n\n// here:\n// - a.png will not be compressed (STORE)\n// - b.txt will be compressed at maximum level\n// - c.txt will be compressed with the default compression level\nzip.generateAsync({\n    type: \"blob\",\n    compression: \"DEFLATE\"",
+      "zip.file(\"a.txt\", \"content\", {\n    comment: \"comment of a.txt\"\n});",
+      "zip.file(\"a/b/c/d.txt\", \"content\", {\n    createFolders: true // default value\n});\nconsole.log(zip.files);\n// will display:\n// - a/\n// - a/b/\n// - a/b/c/\n// - a/b/c/d.txt\n\n\nzip.file(\"a/b/c/d.txt\", \"content\", {\n    createFolders: false\n});\nconsole.log(zip.files);\n// will display:\n// - a/b/c/d.txt",
+      "zip.file(\"script.sh\", \"#!/bin/bash\", {\n    unixPermissions: \"755\"\n});",
+      "zip.file(\"folder/\", null, {\n    dir: true\n});",
+      "zip.file(\"Hello.txt\", \"Hello World\\n\");\n\n// base64\nzip.file(\"smile.gif\", \"R0lGODdhBQAFAIACAAAAAP/eACwAAAAABQAFAAACCIwPkWerClIBADs=\", {base64: true});\n// from an ajax call with xhr.responseType = 'arraybuffer'\nzip.file(\"smile.gif\", arraybufferFromXhr);\n// or on nodejs\nzip.file(\"smile.gif\", fs.readFileSync(\"smile.gif\"));\n\nzip.file(\"Xmas.txt\", \"Ho ho ho !\", {date : new Date(\"December 25, 2007 00:00:01\")});\nzip.file(\"folder/file.txt\", \"file in folder\");\n\nzip.file(\"animals.txt\", \"dog,platypus\\n\").file(\"people.txt\", \"james,sebastian\\n\");\n\n// result:\n// - Hello.txt\n// - smile.gif\n// - Xmas.txt\n// - animals.txt\n// - people.txt",
+      "var zip = new JSZip();\nzip.file(\"file.txt\", \"content\");\n\nzip.file(\"file.txt\").name // \"file.txt\"\nzip.file(\"file.txt\").async(\"string\") // a promise of \"content\"\nzip.file(\"file.txt\").dir // false",
+      "var zip = new JSZip();\nzip.file(\"amount.txt\", \"€15\");\nzip.file(\"amount.txt\").async(\"string\") // a promise of \"€15\"\nzip.file(\"amount.txt\").async(\"arraybuffer\") // a promise of an ArrayBuffer containing €15 encoded as utf8\nzip.file(\"amount.txt\").async(\"uint8array\") // a promise of an Uint8Array containing €15 encoded as utf8\n\n// with folders\nzip.folder(\"sub\").file(\"file.txt\", \"content\");\nzip.file(\"sub/file.txt\"); // the file\n// or\nzip.folder(\"sub\").file(\"file.txt\") // the file",
+      "var zip = new JSZip();\nzip.file(\"file1.txt\", \"content\");\nzip.file(\"file2.txt\", \"content\");\n\nzip.file(/file/); // array of size 2\n\n// example with a relative path :\nvar folder = zip.folder(\"sub\");\nfolder\n  .file(\"file3.txt\", \"content\")  // relative path from folder : file3.txt\n  .file(\"file4.txt\", \"content\"); // relative path from folder : file4.txt\n\nfolder.file(/file/);  // array of size 2\nfolder.file(/^file/); // array of size 2, the relative paths start with file\n\n// arrays contain objects in the form:\n// {name: \"file2.txt\", dir: false, async : function () {...}, ...}",
+      "var zip = new JSZip().folder(\"dir\");\nzip.file(\"readme.txt\", \"content\");\nzip.filter(function (relativePath, file){\n  // relativePath == \"readme.txt\"\n  // file = {name:\"dir/readme.txt\",options:{...},async:function}\n  return true/false;\n});",
+      "zip.folder(\"images\");\nzip.folder(\"css\").file(\"style.css\", \"body {background: #FF0000}\");\n// or specify an absolute path (using forward slashes)\nzip.file(\"css/font.css\", \"body {font-family: sans-serif}\")\n\n// result : images/, css/, css/style.css, css/font.css",
+      "var zip = new JSZip();\nzip.file(\"package.json\", \"...\");\nzip.file(\"lib/index.js\", \"...\");\nzip.file(\"test/index.html\", \"...\");\nzip.file(\"test/asserts/file.js\", \"...\");\nzip.file(\"test/asserts/generate.js\", \"...\");\n\nzip.folder(\"test\").forEach(function (relativePath, file){\n    console.log(\"iterating over\", relativePath);\n});\n\n// will display:\n// iterating over index.html\n// iterating over asserts/\n// iterating over asserts/file.js\n// iterating over asserts/generate.js",
+      "//This example will Generate a Open Document Spreadsheet, with the correct mime type\nvar zip = new JSZip();\nzip.file(\"mimetype\", \"application/vnd.oasis.opendocument.spreadsheet\");\nvar metaInf = zip.folder(\"META-INF\");\nmetaInf.file(\"manifest.xml\", \"<...\");\n// ...\n\n//Generate the file\nzip.generateAsync({\n    type: \"blob\",\n    mimeType: \"application/ods\",\n    compression: \"DEFLATE\"\n}).then(function (odsFile) {\n    // odsFile.type == \"application/ods\"\n});",
+      "// on nodejs\nzip.file(pathname, content, {\n    date: stat.mtime,\n    unixPermissions: stat.mode\n});\n\n// ...\n\nzip.generateAsync({\n    type: 'nodebuffer',\n    platform: process.platform\n});",
+      "zip.folder(\"folder_1\").folder(\"folder_2\").file(\"hello.txt\", \"hello\");\n// zip now contains:\n// folder_1/\n// folder_1/folder_2/\n// folder_1/folder_2/hello.txt\n\nzip.folder(\"folder_1\").generateAsync({type:\"nodebuffer\"})\n.then(function (content) {\n    // relative to folder_1/, this file only contains:\n    // folder_2/\n    // folder_2/hello.txt\n    require(\"fs\").writeFile(\"hello.zip\", content, function(err){/*...*/});\n});",
+      "var zip = new JSZip();\nzip.file(\"Hello.txt\", \"Hello World\\n\");\nzip.file(\"temp.txt\", \"nothing\").remove(\"temp.txt\");\n// result : Hello.txt\n\nzip.folder(\"css\").file(\"style.css\", \"body {background: #FF0000}\");\nzip.remove(\"css\");\n//result : empty zip",
+      "zip.file(\"image.png\").async(\"uint8array\").then(function (u8) {\n    // ...\n});",
+      "zip.file(\"image.png\").async(\"uint8array\", function updateCallback(metadata) {\n    console.log(\"progression: \" + metadata.percent.toFixed(2) + \" %\");\n}).then(function (u8) {\n    // ...\n})",
+      "zip\n.file(\"my_text.txt\")\n.async(\"string\")\n.then(function success(content) {\n    // use the content\n}, function error(e) {\n    // handle the error\n});",
+      "zip\n.file(\"my_text.txt\")\n.internalStream(\"string\")\n.on(\"data\", function (data) {...})\n.on(\"error\", function (e) {...})\n.on(\"end\", function () {...});",
+      "zip\n.file(\"my_text.txt\")\n.nodeStream()\n.pipe(fs.createWriteStream('/tmp/my_text.txt'))\n.on('finish', function () {\n    // JSZip generates a readable stream with a \"end\" event,\n    // but is piped here in a writable stream which emits a \"finish\" event.\n    console.log(\"text file written.\");\n});",
+      "// create a file\nzip.file(\"hello.txt\", \"Hello[p my)6cxsw2q\");\n// oops, cat on keyboard. Fixing !\nzip.file(\"hello.txt\", \"Hello World\\n\");\n\n// create a file and a folder\nzip.file(\"nested/hello.txt\", \"Hello World\\n\");\n// same as\nzip.folder(\"nested\").file(\"hello.txt\", \"Hello World\\n\");",
+      "var photoZip = zip.folder(\"photos\");\n// this call will create photos/README\nphotoZip.file(\"README\", \"a folder with photos\");",
+      "zip.file(\"hello.txt\").async(\"string\").then(function (data) {\n  // data is \"Hello World\\n\"\n});\n\nif (JSZip.support.uint8array) {\n  zip.file(\"hello.txt\").async(\"uint8array\").then(function (data) {\n    // data is Uint8Array { 0=72, 1=101, 2=108, more...}\n  });\n}",
+      "var new_zip = new JSZip();\n// more files !\nnew_zip.loadAsync(content)\n.then(function(zip) {\n    // you now have every files contained in the loaded zip\n    zip.file(\"hello.txt\").async(\"string\"); // a promise of \"Hello World\\n\"\n});",
+      "// WRONG\nvar data = {\n    content: new ArrayBuffer(...)\n};\nzip.file(\"my.data\", data); // won't work, data is an object",
+      "var data = new ArrayBuffer(...);\nzip.file(\"my.data\", data); // will work, JSZip accepts ArrayBuffer",
+      "\"use strict\";\n\nvar request = require('request');\nvar JSZip = require(\"jszip\");\n\nrequest({\n  method : \"GET\",\n  url : \"http://localhost/.../file.zip\",\n  encoding: null // <- this one is important !\n}, function (error, response, body) {\n  if(error ||  response.statusCode !== 200) {\n    // handle error\n    return;\n  }\n  JSZip.loadAsync(body).then(function (zip) {\n    return zip.file(\"content.txt\").async(\"string\");\n  }).then(function (text) {\n    console.log(text);\n  });\n});",
+      "zip = new JSZip();\nzip.file(\"Hello.\", \"hello.txt\");\n\nzip.generateAsync({type:\"base64\"}).then(function (base64) {\n    Downloadify.create('downloadify',{\n    ...\n    data: function(){\n        return base64;\n    },\n    ...\n    dataType: 'base64'\n    });\n});",
+      "var fs = require(\"fs\");\nvar JSZip = require(\"jszip\");\n\nvar zip = new JSZip();\n// zip.file(\"file\", content);\n// ... and other manipulations\n\nzip\n.generateNodeStream({type:'nodebuffer',streamFiles:true})\n.pipe(fs.createWriteStream('out.zip'))\n.on('finish', function () {\n    // JSZip generates a readable stream with a \"end\" event,\n    // but is piped here in a writable stream which emits a \"finish\" event.\n    console.log(\"out.zip written.\");\n});",
+      "// 2.x\nzip.file(\"test.txt\").asText();\n// 3.x\nzip.file(\"test.txt\").async(\"string\")\n.then(function (content) {\n    // use content\n});\n\n\n// 2.x\nzip.generate();\n// 3.x\nzip.generateAsync({type:\"uint8array\"})\n.then(function (content) {\n    // use content\n});\n\n// 2.x\nnew JSZip(data);\nzip.load(data);",
+      "/*\n * JSZip accepts these promise as input\n */\n\n// replace a content with JSZip v2\nvar content = zip.file(\"my_file\").asText();\ncontent = content.replace(/apples/, 'oranges');\nzip.file(\"my_file\", content);\n\n// replace a content with JSZip v3\nvar contentPromise = zip.file(\"my_file\").async(\"text\").then(function (content) {\n    return content.replace(/apples/, 'oranges');\n});\nzip.file(\"my_file\", contentPromise);\n\n\n/*\n * Promises are chainable\n */\n",
+      "// deprecated\nzip.file(\"test.txt\").options.date\nzip.file(\"test.txt\").options.dir\n// new API\nzip.file(\"test.txt\").date\nzip.file(\"test.txt\").dir",
+      "// before\nzip.file(\"test.txt\").data;\nzip.files[\"test.txt\"].data;\nzip.file(\"image.png\").data;\nzip.files[\"image.png\"].data;\n\n// after\nzip.file(\"test.txt\").asText();\nzip.files[\"test.txt\"].asText();\nzip.file(\"image.png\").asBinary();\nzip.files[\"image.png\"].asBinary();"
+    ]
+  ],
+  [
+    "folder",
+    [
+      "var zip = new JSZip();\nzip.file(\"amount.txt\", \"€15\");\nzip.file(\"amount.txt\").async(\"string\") // a promise of \"€15\"\nzip.file(\"amount.txt\").async(\"arraybuffer\") // a promise of an ArrayBuffer containing €15 encoded as utf8\nzip.file(\"amount.txt\").async(\"uint8array\") // a promise of an Uint8Array containing €15 encoded as utf8\n\n// with folders\nzip.folder(\"sub\").file(\"file.txt\", \"content\");\nzip.file(\"sub/file.txt\"); // the file\n// or\nzip.folder(\"sub\").file(\"file.txt\") // the file",
+      "var zip = new JSZip();\nzip.file(\"file1.txt\", \"content\");\nzip.file(\"file2.txt\", \"content\");\n\nzip.file(/file/); // array of size 2\n\n// example with a relative path :\nvar folder = zip.folder(\"sub\");\nfolder\n  .file(\"file3.txt\", \"content\")  // relative path from folder : file3.txt\n  .file(\"file4.txt\", \"content\"); // relative path from folder : file4.txt\n\nfolder.file(/file/);  // array of size 2\nfolder.file(/^file/); // array of size 2, the relative paths start with file\n\n// arrays contain objects in the form:\n// {name: \"file2.txt\", dir: false, async : function () {...}, ...}",
+      "var zip = new JSZip().folder(\"dir\");\nzip.file(\"readme.txt\", \"content\");\nzip.filter(function (relativePath, file){\n  // relativePath == \"readme.txt\"\n  // file = {name:\"dir/readme.txt\",options:{...},async:function}\n  return true/false;\n});",
+      "zip.folder(\"images\");\nzip.folder(\"css\").file(\"style.css\", \"body {background: #FF0000}\");\n// or specify an absolute path (using forward slashes)\nzip.file(\"css/font.css\", \"body {font-family: sans-serif}\")\n\n// result : images/, css/, css/style.css, css/font.css",
+      "var zip = new JSZip();\nzip.folder(\"home/Pierre/videos\");\nzip.folder(\"home/Pierre/photos\");\nzip.folder(\"home/Jean/videos\");\nzip.folder(\"home/Jean/photos\");\n\nzip.folder(/videos/); // array of size 2\n\nzip.folder(\"home/Jean\").folder(/^vid/); // array of 1",
+      "var zip = new JSZip();\nzip.file(\"package.json\", \"...\");\nzip.file(\"lib/index.js\", \"...\");\nzip.file(\"test/index.html\", \"...\");\nzip.file(\"test/asserts/file.js\", \"...\");\nzip.file(\"test/asserts/generate.js\", \"...\");\n\nzip.folder(\"test\").forEach(function (relativePath, file){\n    console.log(\"iterating over\", relativePath);\n});\n\n// will display:\n// iterating over index.html\n// iterating over asserts/\n// iterating over asserts/file.js\n// iterating over asserts/generate.js",
+      "//This example will Generate a Open Document Spreadsheet, with the correct mime type\nvar zip = new JSZip();\nzip.file(\"mimetype\", \"application/vnd.oasis.opendocument.spreadsheet\");\nvar metaInf = zip.folder(\"META-INF\");\nmetaInf.file(\"manifest.xml\", \"<...\");\n// ...\n\n//Generate the file\nzip.generateAsync({\n    type: \"blob\",\n    mimeType: \"application/ods\",\n    compression: \"DEFLATE\"\n}).then(function (odsFile) {\n    // odsFile.type == \"application/ods\"\n});",
+      "zip.folder(\"folder_1\").folder(\"folder_2\").file(\"hello.txt\", \"hello\");\n// zip now contains:\n// folder_1/\n// folder_1/folder_2/\n// folder_1/folder_2/hello.txt\n\nzip.folder(\"folder_1\").generateAsync({type:\"nodebuffer\"})\n.then(function (content) {\n    // relative to folder_1/, this file only contains:\n    // folder_2/\n    // folder_2/hello.txt\n    require(\"fs\").writeFile(\"hello.zip\", content, function(err){/*...*/});\n});",
+      "// here, \"bin\" is zip file containing:\n// file1.txt\n// folder1/file2.txt\n\nvar zip = new JSZip();\nzip.folder(\"subfolder\").loadAsync(bin)\n.then(function (zip) {\n    // \"zip\" is still in the \"subfolder\" folder\n    console.log(zip.files);\n    // subfolder/file1.txt\n    // subfolder/folder1/file2.txt\n});",
+      "var zip = new JSZip();\nzip.file(\"Hello.txt\", \"Hello World\\n\");\nzip.file(\"temp.txt\", \"nothing\").remove(\"temp.txt\");\n// result : Hello.txt\n\nzip.folder(\"css\").file(\"style.css\", \"body {background: #FF0000}\");\nzip.remove(\"css\");\n//result : empty zip",
+      "// create a file\nzip.file(\"hello.txt\", \"Hello[p my)6cxsw2q\");\n// oops, cat on keyboard. Fixing !\nzip.file(\"hello.txt\", \"Hello World\\n\");\n\n// create a file and a folder\nzip.file(\"nested/hello.txt\", \"Hello World\\n\");\n// same as\nzip.folder(\"nested\").file(\"hello.txt\", \"Hello World\\n\");",
+      "var photoZip = zip.folder(\"photos\");\n// this call will create photos/README\nphotoZip.file(\"README\", \"a folder with photos\");"
+    ]
+  ],
+  [
+    "remove",
+    [
+      "var zip = new JSZip();\nzip.file(\"Hello.txt\", \"Hello World\\n\");\nzip.file(\"temp.txt\", \"nothing\").remove(\"temp.txt\");\n// result : Hello.txt\n\nzip.folder(\"css\").file(\"style.css\", \"body {background: #FF0000}\");\nzip.remove(\"css\");\n//result : empty zip",
+      "zip.remove(\"photos/README\");\nzip.remove(\"photos\");\n// same as\nzip.remove(\"photos\"); // by removing the folder, you also remove its content."
+    ]
+  ],
+  [
+    "generate",
+    [
+      "// 2.x\nzip.file(\"test.txt\").asText();\n// 3.x\nzip.file(\"test.txt\").async(\"string\")\n.then(function (content) {\n    // use content\n});\n\n\n// 2.x\nzip.generate();\n// 3.x\nzip.generateAsync({type:\"uint8array\"})\n.then(function (content) {\n    // use content\n});\n\n// 2.x\nnew JSZip(data);\nzip.load(data);"
+    ]
+  ],
+  [
+    "generateInternalStream",
+    [
+      "zip\n.generateInternalStream({type:\"uint8array\"})\n.accumulate()\n.then(function (data) {\n    // data contains here the complete zip file as a uint8array (the type asked in generateInternalStream)\n});",
+      "zip\n.generateInternalStream({type:\"uint8array\"})\n.accumulate(function updateCallback(metadata) {\n    // metadata contains for example currentFile and percent, see the generateInternalStream doc.\n}).then(function (data) {\n    // data contains here the complete zip file as a uint8array (the type asked in generateInternalStream)\n});",
+      "zip\n.generateInternalStream({type:\"uint8array\"})\n.on('data', function (data, metadata) {\n    // data is a Uint8Array because that's the type asked in generateInternalStream\n    // metadata contains for example currentFile and percent, see the generateInternalStream doc.\n})\n.on('error', function (e) {\n    // e is the error\n})\n.on('end', function () {\n    // no parameter\n})\n.resume();",
+      "zip\n.generateInternalStream({type:\"uint8array\"})\n.on('data', function(chunk) {\n\n    // if we push the chunk to an other service which is overloaded, we can\n    // pause the stream as backpressure.\n    this.pause();\n\n}).resume(); // start the stream the first time",
+      "zip\n.generateInternalStream({type:\"uint8array\"})\n.on('data', function() {...})\n.resume();"
+    ]
+  ],
+  [
+    "generateAsync",
+    [
+      "zip.file(\"a.png\", contentOfA, {\n    compression: \"STORE\" // force a compression for this file\n});\nzip.file(\"b.txt\", contentOfA, {\n    compression: \"DEFLATE\",\n    compressionOptions: {\n        level: 9 // force a compression and a compression level for this file\n    }\n});\n\n// don't force anything, use the generateAsync options\nzip.file(\"c.txt\", contentOfB);\n\n// here:\n// - a.png will not be compressed (STORE)\n// - b.txt will be compressed at maximum level\n// - c.txt will be compressed with the default compression level\nzip.generateAsync({\n    type: \"blob\",\n    compression: \"DEFLATE\"",
+      "zip.generateAsync({type: \"uint8array\"}).then(function (u8) {\n    // ...\n});",
+      "zip.generateAsync({\n    type: \"blob\",\n    compression: \"DEFLATE\",\n    compressionOptions: {\n        level: 9\n    }\n});",
+      "zip.generateAsync({\n    type: \"blob\",\n    comment: \"The comment text for this zip file\"\n})",
+      "//This example will Generate a Open Document Spreadsheet, with the correct mime type\nvar zip = new JSZip();\nzip.file(\"mimetype\", \"application/vnd.oasis.opendocument.spreadsheet\");\nvar metaInf = zip.folder(\"META-INF\");\nmetaInf.file(\"manifest.xml\", \"<...\");\n// ...\n\n//Generate the file\nzip.generateAsync({\n    type: \"blob\",\n    mimeType: \"application/ods\",\n    compression: \"DEFLATE\"\n}).then(function (odsFile) {\n    // odsFile.type == \"application/ods\"\n});",
+      "// on nodejs\nzip.file(pathname, content, {\n    date: stat.mtime,\n    unixPermissions: stat.mode\n});\n\n// ...\n\nzip.generateAsync({\n    type: 'nodebuffer',\n    platform: process.platform\n});",
+      "// using iconv-lite for example\nvar iconv = require('iconv-lite');\n\nzip.generateAsync({\n    type: 'uint8array',\n    encodeFileName: function (string) {\n        return iconv.encode(string, 'your-encoding');\n    }\n});",
+      "zip.generateAsync({\n    type: 'uint8array',\n    streamFiles: true\n});",
+      "zip.generateAsync({type:\"blob\"}, function updateCallback(metadata) {\n    console.log(\"progression: \" + metadata.percent.toFixed(2) + \" %\");\n    if(metadata.currentFile) {\n        console.log(\"current file = \" + metadata.currentFile);\n    }\n})",
+      "zip.generateAsync({type:\"blob\"})\n.then(function (content) {\n    // see FileSaver.js\n    saveAs(content, \"hello.zip\");\n});",
+      "zip.generateAsync({type:\"base64\"})\n.then(function (content) {\n    location.href=\"data:application/zip;base64,\"+content;\n});",
+      "zip.folder(\"folder_1\").folder(\"folder_2\").file(\"hello.txt\", \"hello\");\n// zip now contains:\n// folder_1/\n// folder_1/folder_2/\n// folder_1/folder_2/hello.txt\n\nzip.folder(\"folder_1\").generateAsync({type:\"nodebuffer\"})\n.then(function (content) {\n    // relative to folder_1/, this file only contains:\n    // folder_2/\n    // folder_2/hello.txt\n    require(\"fs\").writeFile(\"hello.zip\", content, function(err){/*...*/});\n});",
+      "var promise = null;\nif (JSZip.support.uint8array) {\n  promise = zip.generateAsync({type : \"uint8array\"});\n} else {\n  promise = zip.generateAsync({type : \"string\"});\n}",
+      "zip.generateAsync({\n    type:\"...\",\n    compression: \"DEFLATE\" // <-- here\n});",
+      "zip.generateAsync({type:\"blob\"})\n.then(function (blob) {\n    saveAs(blob, \"hello.zip\");\n});",
+      "zip.generateAsync({type:\"base64\"}).then(function (base64) {\n    location.href=\"data:application/zip;base64,\" + base64;\n});",
+      "zip = new JSZip();\nzip.file(\"Hello.\", \"hello.txt\");\n\nzip.generateAsync({type:\"base64\"}).then(function (base64) {\n    Downloadify.create('downloadify',{\n    ...\n    data: function(){\n        return base64;\n    },\n    ...\n    dataType: 'base64'\n    });\n});",
+      "// 2.x\nzip.file(\"test.txt\").asText();\n// 3.x\nzip.file(\"test.txt\").async(\"string\")\n.then(function (content) {\n    // use content\n});\n\n\n// 2.x\nzip.generate();\n// 3.x\nzip.generateAsync({type:\"uint8array\"})\n.then(function (content) {\n    // use content\n});\n\n// 2.x\nnew JSZip(data);\nzip.load(data);"
+    ]
+  ],
+  [
+    "generateNodeStream",
+    [
+      "zip\n.generateNodeStream({streamFiles:true})\n.pipe(fs.createWriteStream('out.zip'))\n.on('finish', function () {\n    // JSZip generates a readable stream with a \"end\" event,\n    // but is piped here in a writable stream which emits a \"finish\" event.\n    console.log(\"out.zip written.\");\n});",
+      "var fs = require(\"fs\");\nvar JSZip = require(\"jszip\");\n\nvar zip = new JSZip();\n// zip.file(\"file\", content);\n// ... and other manipulations\n\nzip\n.generateNodeStream({type:'nodebuffer',streamFiles:true})\n.pipe(fs.createWriteStream('out.zip'))\n.on('finish', function () {\n    // JSZip generates a readable stream with a \"end\" event,\n    // but is piped here in a writable stream which emits a \"finish\" event.\n    console.log(\"out.zip written.\");\n});"
+    ]
+  ]
+]

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-dirty",
+  "target": "get",
+  "tp_access_path": "dirty.Dirty.prototype.get",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.get` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nget(key) {\n    return this._data.get(key);\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 136,
+    "completion_tokens": 531,
+    "total_tokens": 667,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 136
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:47:49+00:00",
+  "response": {
+    "id": "01a1920044a7a1c45f76ac2e31092040",
+    "object": "chat.completion",
+    "created": 1793450853,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's my step-by-step reasoning before writing the tests:\n\n1. **Function Purpose**: The `get` method retrieves a value from the Dirty database by its key.\n\n2. **Inputs to Test**:\n   - Existing key (should return associated value)\n   - Non-existent key (should return undefined)\n   - Edge cases:\n     - Empty string key\n     - Non-string keys (numbers, objects, etc.)\n     - Null/undefined keys\n\n3. **Side Effects**: The function is pure - it only reads data and has no side effects.\n\n4. **Error Cases**: Since it's a simple getter, it shouldn't throw errors, but should handle edge cases gracefully.\n\n5. **Setup**: Need to create a Dirty instance and pre-populate with test data.\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\n\ndescribe('dirty.Dirty.prototype.get', function() {\n  let db;\n\n  beforeEach(function() {\n    db = dirty();\n    // Setup test data\n    db._data = new Map([\n      ['existingKey', 'testValue'],\n      ['', 'emptyKeyValue'],\n      [123, 'numericKeyValue']\n    ]);\n  });\n\n  it('should return value for existing key', function() {\n    const result = db.get('existingKey');\n    assert.strictEqual(result, 'testValue');\n  });\n\n  it('should return undefined for non-existent key', function() {\n    const result = db.get('nonExistentKey');\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should handle empty string key', function() {\n    const result = db.get('');\n    assert.strictEqual(result, 'emptyKeyValue');\n  });\n\n  it('should handle numeric keys', function() {\n    const result = db.get(123);\n    assert.strictEqual(result, 'numericKeyValue');\n  });\n\n  it('should return undefined when key is undefined', function() {\n    const result = db.get(undefined);\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should return undefined when key is null', function() {\n    const result = db.get(null);\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should handle object keys (though Dirty typically uses strings)', function() {\n    const keyObj = { some: 'object' };\n    db._data.set(keyObj, 'objectKeyValue');\n    const result = db.get(keyObj);\n    assert.strictEqual(result, 'objectKeyValue');\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 136,
+      "completion_tokens": 531,
+      "total_tokens": 667,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 136
+    },
+    "system_fingerprint": ""
+  }
+}

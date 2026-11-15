@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "collect",
+  "tp_access_path": "pull-stream.collect",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.collect` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction collect (cb) {\n  return reduce(function (arr, item) {\n    arr.push(item)\n    return arr\n  }, [], cb)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 108,
+    "completion_tokens": 562,
+    "total_tokens": 670,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 108
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:12:31+00:00",
+  "response": {
+    "id": "01a19216d1d3ed12d6692ac2db52c658",
+    "object": "chat.completion",
+    "created": 1793452331,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.collect` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull = require('pull-stream');\nconst collect = require('pull-stream').collect;\n\ndescribe('pull-stream.collect', function() {\n  it('should collect values into an array', function(done) {\n    const source = pull.values([1, 2, 3]);\n    const sink = collect(function(err, result) {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, [1, 2, 3]);\n      done();\n    });\n\n    pull(source, sink);\n  });\n\n  it('should handle empty streams', function(done) {\n    const source = pull.values([]);\n    const sink = collect(function(err, result) {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, []);\n      done();\n    });\n\n    pull(source, sink);\n  });\n\n  it('should pass through errors', function(done) {\n    const source = pull(\n      pull.values([1, 2, 3]),\n      pull.through(null, function(err) {\n        // This will trigger an error in the stream\n        if (!err) return done(new Error('Expected error was not thrown'));\n      })\n    );\n\n    const sink = collect(function(err, result) {\n      assert(err instanceof Error);\n      assert.strictEqual(result, undefined);\n      done();\n    });\n\n    pull(source, sink);\n  });\n\n  it('should maintain order of items', function(done) {\n    const source = pull.values(['a', 'b', 'c']);\n    const sink = collect(function(err, result) {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, ['a', 'b', 'c']);\n      done();\n    });\n\n    pull(source, sink);\n  });\n\n  it('should handle multiple data types', function(done) {\n    const mixedData = [1, 'two', {three: 3}, [4]];\n    const source = pull.values(mixedData);\n    const sink = collect(function(err, result) {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, mixedData);\n      done();\n    });\n\n    pull(source, sink);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality of collecting values into an array\n2. Handling of empty streams\n3. Error propagation\n4. Order preservation\n5. Handling of different data types\n\nThe tests use `pull.values` to create source streams, and verify that the collected results match the expected arrays. The error test verifies that errors are properly propagated through the stream to the collect callback."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 108,
+      "completion_tokens": 562,
+      "total_tokens": 670,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 108
+    },
+    "system_fingerprint": ""
+  }
+}

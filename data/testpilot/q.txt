@@ -1,0 +1,909 @@
+nohup: ignoring input
+[dotenv@17.2.0] injecting env (2) from .env (tip: ⚙️  write to custom object with { processEnv: myObject })
+[15.07.2025 13:23.29.038] [WARN]  Warning: --strictResponses has no effect when not using --responses
+[15.07.2025 13:23.29.039] [LOG]   Using GPT API at https://api.siliconflow.cn/v1/chat/completions
+[15.07.2025 13:23.29.042] [LOG]   Running experiment for q
+[15.07.2025 13:23.29.043] [LOG]   Exploring API
+[15.07.2025 13:23.29.288] [LOG]   Extracting snippets
+[15.07.2025 13:23.29.343] [LOG]   Generating tests
+[15.07.2025 13:23.29.418] [ERROR] (node:77298) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }) will be removed. Use fs.rm(path, { recursive: true }) instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[15.07.2025 13:23.42.243] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorBPNrak/report.json'
+[15.07.2025 13:23.42.245] [LOG]   test_0.js (for q at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:23.59.631] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorDEQspO/report.json'
+[15.07.2025 13:23.59.632] [LOG]   test_1.js (for q at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:24.17.168] [LOG]   test_2.js (for q at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:24.32.324] [LOG]   test_3.js (for q at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:24.50.311] [LOG]   test_4.js (for q at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:25.07.642] [LOG]   test_5.js (for q at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:25.21.637] [LOG]   test_6.js (for q at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:25.34.029] [LOG]   test_7.js (for q.nextTick at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:25.52.664] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator8UNRdk/report.json'
+[15.07.2025 13:25.52.665] [LOG]   test_8.js (for q.nextTick at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:26.05.793] [LOG]   test_9.js (for q.nextTick at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:26.21.041] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoru7Vgfg/report.json'
+[15.07.2025 13:26.21.042] [LOG]   test_10.js (for q.nextTick at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:26.34.399] [LOG]   test_11.js (for q.nextTick at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:26.51.365] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorZPVqtU/report.json'
+[15.07.2025 13:26.51.366] [LOG]   test_12.js (for q.nextTick at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:27.02.589] [LOG]   test_13.js (for q.nextTick at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:27.17.797] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorlqfXbf/report.json'
+[15.07.2025 13:27.17.799] [LOG]   test_14.js (for q.nextTick.runAfter at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:27.37.648] [LOG]   test_15.js (for q.nextTick.runAfter at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:27.58.368] [LOG]   test_16.js (for q.nextTick.runAfter at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:28.17.690] [LOG]   test_17.js (for q.nextTick.runAfter at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:28.35.624] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorh1DDT4/report.json'
+[15.07.2025 13:28.35.626] [LOG]   test_18.js (for q.defer at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 13:28.52.730] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorf9DGkA/report.json'
+[15.07.2025 13:28.52.732] [LOG]   test_19.js (for q.defer at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 13:29.11.903] [LOG]   test_20.js (for q.defer at temperature 0.7, 14 snippets available): PASSED
+[15.07.2025 13:29.40.418] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorDZKSZm/report.json'
+[15.07.2025 13:29.40.420] [LOG]   test_21.js (for q.defer at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 13:30.06.425] [LOG]   test_22.js (for q.defer at temperature 0.7, 14 snippets available): PASSED
+[15.07.2025 13:30.22.610] [LOG]   test_23.js (for q.defer at temperature 0.7, 14 snippets available): FAILED
+[15.07.2025 13:30.56.173] [LOG]   test_24.js (for q.defer at temperature 0.7, 14 snippets available): PASSED
+[15.07.2025 13:31.13.723] [LOG]   test_25.js (for q.defer.prototype.makeNodeResolver at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:31.33.274] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator9Y8lCC/report.json'
+[15.07.2025 13:31.33.275] [LOG]   test_26.js (for q.defer.prototype.makeNodeResolver at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:31.53.437] [LOG]   test_27.js (for q.defer.prototype.makeNodeResolver at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:32.11.569] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorFhdl5f/report.json'
+[15.07.2025 13:32.11.571] [LOG]   test_28.js (for q.defer.prototype.makeNodeResolver at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:32.28.750] [LOG]   test_29.js (for q.defer.prototype.makeNodeResolver at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:32.50.441] [LOG]   test_30.js (for q.defer.prototype.makeNodeResolver at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:33.07.221] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorDvc5IK/report.json'
+[15.07.2025 13:33.07.222] [LOG]   test_31.js (for q.defer.prototype.makeNodeResolver at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:33.24.306] [LOG]   test_32.js (for q.defer.prototype.makeNodeResolver at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:33.38.015] [LOG]   test_33.js (for q.defer.prototype.makeNodeResolver at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:33.53.567] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorVNqMTc/report.json'
+[15.07.2025 13:33.53.568] [LOG]   test_34.js (for q.defer.prototype.makeNodeResolver at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:34.10.137] [LOG]   test_35.js (for q.defer.prototype.makeNodeResolver at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:34.27.050] [LOG]   test_36.js (for q.defer.prototype.makeNodeResolver at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:34.44.125] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorVb9CG0/report.json'
+[15.07.2025 13:34.44.126] [LOG]   test_37.js (for q.defer.prototype.makeNodeResolver at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 13:35.01.737] [LOG]   test_38.js (for q.defer.prototype.makeNodeResolver at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:35.19.421] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorTw6kUc/report.json'
+[15.07.2025 13:35.19.423] [LOG]   test_39.js (for q.Promise at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 13:35.30.705] [LOG]   test_40.js (for q.Promise at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 13:35.45.726] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator4eunUt/report.json'
+[15.07.2025 13:35.45.727] [LOG]   test_41.js (for q.Promise at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 13:35.58.249] [LOG]   test_42.js (for q.Promise at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 13:36.11.644] [LOG]   test_43.js (for q.Promise at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 13:36.24.065] [LOG]   test_44.js (for q.Promise at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 13:36.39.861] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator9GDxLf/report.json'
+[15.07.2025 13:36.39.863] [LOG]   test_45.js (for q.Promise.race at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:36.56.630] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator6yzKJY/report.json'
+[15.07.2025 13:36.56.632] [LOG]   test_46.js (for q.Promise.race at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:37.18.253] [LOG]   test_47.js (for q.Promise.race at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:37.34.004] [LOG]   test_48.js (for q.Promise.race at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:37.48.277] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorF3nRKw/report.json'
+[15.07.2025 13:37.48.278] [LOG]   test_49.js (for q.Promise.all at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 13:38.15.552] [LOG]   test_50.js (for q.Promise.all at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 13:38.30.315] [LOG]   test_51.js (for q.Promise.all at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 13:38.43.862] [LOG]   test_52.js (for q.Promise.all at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 13:38.54.865] [LOG]   test_53.js (for q.Promise.all at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 13:39.11.237] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPXhWuO/report.json'
+[15.07.2025 13:39.11.238] [LOG]   test_54.js (for q.Promise.reject at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 13:39.23.453] [LOG]   test_55.js (for q.Promise.reject at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 13:39.44.078] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoryX46qa/report.json'
+[15.07.2025 13:39.44.079] [LOG]   test_56.js (for q.Promise.reject at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 13:40.07.696] [LOG]   test_57.js (for q.Promise.reject at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 13:40.23.125] [LOG]   test_58.js (for q.Promise.reject at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 13:40.50.417] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorau5fHo/report.json'
+[15.07.2025 13:40.50.419] [LOG]   test_59.js (for q.Promise.reject at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 13:41.13.375] [LOG]   test_60.js (for q.Promise.reject at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 13:41.34.613] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorf0oJxh/report.json'
+[15.07.2025 13:41.34.615] [LOG]   test_61.js (for q.passByCopy at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:41.49.921] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorLFf8gu/report.json'
+[15.07.2025 13:41.49.928] [LOG]   test_62.js (for q.passByCopy at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:42.03.117] [LOG]   test_63.js (for q.passByCopy at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:42.19.322] [LOG]   test_64.js (for q.passByCopy at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:42.34.633] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPNiiLV/report.json'
+[15.07.2025 13:42.34.634] [LOG]   test_65.js (for q.join at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:42.50.061] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator1R6yIb/report.json'
+[15.07.2025 13:42.50.063] [LOG]   test_66.js (for q.join at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:43.04.539] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorU0votA/report.json'
+[15.07.2025 13:43.04.540] [LOG]   test_67.js (for q.join at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:43.19.000] [LOG]   test_68.js (for q.join at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:43.32.702] [LOG]   test_69.js (for q.join at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:43.53.107] [LOG]   test_70.js (for q.join at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:44.15.602] [LOG]   test_71.js (for q.join at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:44.31.281] [LOG]   test_72.js (for q.join at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:44.48.633] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator2Nj37j/report.json'
+[15.07.2025 13:44.48.634] [LOG]   test_73.js (for q.makePromise at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 13:45.06.081] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorx9E4WV/report.json'
+[15.07.2025 13:45.06.082] [LOG]   test_74.js (for q.makePromise at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 13:45.20.494] [LOG]   test_75.js (for q.makePromise at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 13:45.39.705] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator8aTLED/report.json'
+[15.07.2025 13:45.39.706] [LOG]   test_76.js (for q.makePromise at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 13:45.55.801] [LOG]   test_77.js (for q.makePromise at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 13:46.09.550] [LOG]   test_78.js (for q.makePromise at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 13:46.21.854] [LOG]   test_79.js (for q.makePromise at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 13:46.35.882] [LOG]   test_80.js (for q.makePromise at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 13:46.50.545] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorTyyzNC/report.json'
+[15.07.2025 13:46.50.548] [LOG]   test_81.js (for q.makePromise.prototype.passByCopy at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:47.08.958] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorQxqsYB/report.json'
+[15.07.2025 13:47.08.960] [LOG]   test_82.js (for q.makePromise.prototype.passByCopy at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:47.20.615] [LOG]   test_83.js (for q.makePromise.prototype.passByCopy at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:47.37.249] [LOG]   test_84.js (for q.makePromise.prototype.passByCopy at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:47.52.587] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoreiTxKs/report.json'
+[15.07.2025 13:47.52.588] [LOG]   test_85.js (for q.makePromise.prototype.join at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:48.05.097] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatore8wt5p/report.json'
+[15.07.2025 13:48.05.098] [LOG]   test_86.js (for q.makePromise.prototype.join at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:48.18.225] [LOG]   test_87.js (for q.makePromise.prototype.join at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:48.33.796] [LOG]   test_88.js (for q.makePromise.prototype.join at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:48.49.165] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorHFIUi0/report.json'
+[15.07.2025 13:48.49.166] [LOG]   test_89.js (for q.makePromise.prototype.race at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:49.05.933] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorCO1v8k/report.json'
+[15.07.2025 13:49.05.934] [LOG]   test_90.js (for q.makePromise.prototype.race at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:49.08.720] [WARN]  Failed to get completions: Request failed with status code 502
+[15.07.2025 13:49.25.408] [LOG]   test_91.js (for q.makePromise.prototype.race at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:49.40.125] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorvMUW5y/report.json'
+[15.07.2025 13:49.40.126] [LOG]   test_92.js (for q.makePromise.prototype.toString at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:49.50.259] [LOG]   test_93.js (for q.makePromise.prototype.toString at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:50.02.560] [LOG]   test_94.js (for q.makePromise.prototype.toString at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:50.16.632] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorx0MQgX/report.json'
+[15.07.2025 13:50.16.633] [LOG]   test_95.js (for q.makePromise.prototype.then at temperature 0.7, 33 snippets available): FAILED
+[15.07.2025 13:50.32.758] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator1yuXPD/report.json'
+[15.07.2025 13:50.32.760] [LOG]   test_96.js (for q.makePromise.prototype.then at temperature 0.7, 33 snippets available): FAILED
+[15.07.2025 13:50.52.520] [LOG]   test_97.js (for q.makePromise.prototype.then at temperature 0.7, 33 snippets available): PASSED
+[15.07.2025 13:51.13.817] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatort9IuZ9/report.json'
+[15.07.2025 13:51.13.818] [LOG]   test_98.js (for q.makePromise.prototype.then at temperature 0.7, 33 snippets available): FAILED
+[15.07.2025 13:51.37.828] [LOG]   test_99.js (for q.makePromise.prototype.then at temperature 0.7, 33 snippets available): PASSED
+[15.07.2025 13:52.05.161] [LOG]   test_100.js (for q.makePromise.prototype.then at temperature 0.7, 33 snippets available): PASSED
+[15.07.2025 13:52.23.533] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorbY00WN/report.json'
+[15.07.2025 13:52.23.535] [LOG]   test_101.js (for q.makePromise.prototype.then at temperature 0.7, 33 snippets available): FAILED
+[15.07.2025 13:52.45.492] [LOG]   test_102.js (for q.makePromise.prototype.then at temperature 0.7, 33 snippets available): PASSED
+[15.07.2025 13:52.57.872] [LOG]   test_103.js (for q.makePromise.prototype.tap at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:53.08.273] [LOG]   test_104.js (for q.makePromise.prototype.tap at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:53.21.490] [LOG]   test_105.js (for q.makePromise.prototype.tap at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:53.34.457] [LOG]   test_106.js (for q.makePromise.prototype.tap at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:53.46.762] [LOG]   test_107.js (for q.makePromise.prototype.thenResolve at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:53.59.249] [LOG]   test_108.js (for q.makePromise.prototype.thenResolve at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:54.13.839] [LOG]   test_109.js (for q.makePromise.prototype.thenResolve at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:54.28.877] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorhRHR5J/report.json'
+[15.07.2025 13:54.28.878] [LOG]   test_110.js (for q.makePromise.prototype.thenReject at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:54.40.256] [LOG]   test_111.js (for q.makePromise.prototype.thenReject at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:54.53.412] [LOG]   test_112.js (for q.makePromise.prototype.thenReject at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:55.11.030] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator4vlQ66/report.json'
+[15.07.2025 13:55.11.031] [LOG]   test_113.js (for q.makePromise.prototype.isPending at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:55.26.029] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorLqFfKT/report.json'
+[15.07.2025 13:55.26.030] [LOG]   test_114.js (for q.makePromise.prototype.isPending at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:55.41.649] [LOG]   test_115.js (for q.makePromise.prototype.isPending at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:55.54.123] [LOG]   test_116.js (for q.makePromise.prototype.isPending at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:56.14.212] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorNYpLbN/report.json'
+[15.07.2025 13:56.14.214] [LOG]   test_117.js (for q.makePromise.prototype.isFulfilled at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:56.29.628] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorznCa2t/report.json'
+[15.07.2025 13:56.29.630] [LOG]   test_118.js (for q.makePromise.prototype.isFulfilled at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:56.44.505] [LOG]   test_119.js (for q.makePromise.prototype.isFulfilled at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:57.01.350] [LOG]   test_120.js (for q.makePromise.prototype.isFulfilled at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:57.14.331] [LOG]   test_121.js (for q.makePromise.prototype.isRejected at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:57.27.313] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatordy2hv1/report.json'
+[15.07.2025 13:57.27.314] [LOG]   test_122.js (for q.makePromise.prototype.isRejected at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:57.40.692] [LOG]   test_123.js (for q.makePromise.prototype.isRejected at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:57.55.053] [LOG]   test_124.js (for q.makePromise.prototype.spread at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 13:58.14.271] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatordjHFYY/report.json'
+[15.07.2025 13:58.14.272] [LOG]   test_125.js (for q.makePromise.prototype.spread at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 13:58.30.615] [LOG]   test_126.js (for q.makePromise.prototype.spread at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 13:58.47.684] [LOG]   test_127.js (for q.makePromise.prototype.spread at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 13:59.08.485] [LOG]   test_128.js (for q.makePromise.prototype.spread at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 13:59.26.913] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorUnZdNV/report.json'
+[15.07.2025 13:59.26.915] [LOG]   test_129.js (for q.makePromise.prototype.dispatch at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:59.42.426] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorJF3jTL/report.json'
+[15.07.2025 13:59.42.427] [LOG]   test_130.js (for q.makePromise.prototype.dispatch at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:59.58.407] [LOG]   test_131.js (for q.makePromise.prototype.dispatch at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:00.14.467] [LOG]   test_132.js (for q.makePromise.prototype.dispatch at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:00.29.516] [LOG]   test_133.js (for q.makePromise.prototype.get at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 14:00.45.833] [LOG]   test_134.js (for q.makePromise.prototype.get at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 14:01.01.449] [LOG]   test_135.js (for q.makePromise.prototype.get at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 14:01.17.273] [LOG]   test_136.js (for q.makePromise.prototype.get at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 14:01.28.974] [LOG]   test_137.js (for q.makePromise.prototype.set at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:01.40.262] [LOG]   test_138.js (for q.makePromise.prototype.set at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:01.54.952] [LOG]   test_139.js (for q.makePromise.prototype.set at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:02.08.532] [LOG]   test_140.js (for q.makePromise.prototype.set at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:02.22.426] [LOG]   test_141.js (for q.makePromise.prototype.delete at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:02.34.629] [LOG]   test_142.js (for q.makePromise.prototype.delete at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:02.53.114] [LOG]   test_143.js (for q.makePromise.prototype.delete at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:03.11.354] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator4PxQTc/report.json'
+[15.07.2025 14:03.11.356] [LOG]   test_144.js (for q.makePromise.prototype.post at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:03.37.097] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorQsRIrk/report.json'
+[15.07.2025 14:03.37.099] [LOG]   test_145.js (for q.makePromise.prototype.post at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:03.53.105] [LOG]   test_146.js (for q.makePromise.prototype.post at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:04.09.817] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorz4gPCl/report.json'
+[15.07.2025 14:04.09.819] [LOG]   test_147.js (for q.makePromise.prototype.post at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:04.23.781] [LOG]   test_148.js (for q.makePromise.prototype.post at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:04.43.836] [LOG]   test_149.js (for q.makePromise.prototype.post at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:04.58.887] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatortjgT2z/report.json'
+[15.07.2025 14:04.58.888] [LOG]   test_150.js (for q.makePromise.prototype.post at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:05.13.966] [LOG]   test_151.js (for q.makePromise.prototype.post at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:05.30.677] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator5c1yn1/report.json'
+[15.07.2025 14:05.30.678] [LOG]   test_152.js (for q.makePromise.prototype.invoke at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 14:05.45.773] [LOG]   test_153.js (for q.makePromise.prototype.invoke at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 14:06.00.729] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorndPLlr/report.json'
+[15.07.2025 14:06.00.730] [LOG]   test_154.js (for q.makePromise.prototype.invoke at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 14:06.15.680] [LOG]   test_155.js (for q.makePromise.prototype.invoke at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 14:06.30.181] [LOG]   test_156.js (for q.makePromise.prototype.invoke at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 14:06.47.965] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoru1g2pd/report.json'
+[15.07.2025 14:06.47.966] [LOG]   test_157.js (for q.makePromise.prototype.invoke at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 14:07.02.472] [LOG]   test_158.js (for q.makePromise.prototype.invoke at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 14:07.16.773] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorkN13KW/report.json'
+[15.07.2025 14:07.16.774] [LOG]   test_159.js (for q.makePromise.prototype.fapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:07.31.093] [LOG]   test_160.js (for q.makePromise.prototype.fapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:07.47.973] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorcx3EFi/report.json'
+[15.07.2025 14:07.47.974] [LOG]   test_161.js (for q.makePromise.prototype.fapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:08.03.461] [LOG]   test_162.js (for q.makePromise.prototype.fapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:08.17.678] [LOG]   test_163.js (for q.makePromise.prototype.fapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:08.31.772] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorVFyObD/report.json'
+[15.07.2025 14:08.31.773] [LOG]   test_164.js (for q.makePromise.prototype.fapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:08.47.874] [LOG]   test_165.js (for q.makePromise.prototype.fapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:09.03.315] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorVDWnBf/report.json'
+[15.07.2025 14:09.03.317] [LOG]   test_166.js (for q.makePromise.prototype.fcall at temperature 0.7, 16 snippets available): FAILED
+[15.07.2025 14:09.24.073] [LOG]   test_167.js (for q.makePromise.prototype.fcall at temperature 0.7, 16 snippets available): FAILED
+[15.07.2025 14:09.43.992] [LOG]   test_168.js (for q.makePromise.prototype.fcall at temperature 0.7, 16 snippets available): PASSED
+[15.07.2025 14:10.04.849] [LOG]   test_169.js (for q.makePromise.prototype.fcall at temperature 0.7, 16 snippets available): PASSED
+[15.07.2025 14:10.20.589] [LOG]   test_170.js (for q.makePromise.prototype.fcall at temperature 0.7, 16 snippets available): PASSED
+[15.07.2025 14:10.40.577] [LOG]   test_171.js (for q.makePromise.prototype.fcall at temperature 0.7, 16 snippets available): PASSED
+[15.07.2025 14:10.56.825] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorjcTZux/report.json'
+[15.07.2025 14:10.56.826] [LOG]   test_172.js (for q.makePromise.prototype.fbind at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:11.12.961] [LOG]   test_173.js (for q.makePromise.prototype.fbind at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:11.31.610] [LOG]   test_174.js (for q.makePromise.prototype.fbind at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:11.46.033] [LOG]   test_175.js (for q.makePromise.prototype.fbind at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:12.03.726] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator5IHO7U/report.json'
+[15.07.2025 14:12.03.728] [LOG]   test_176.js (for q.makePromise.prototype.keys at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:12.18.930] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorx3dlye/report.json'
+[15.07.2025 14:12.18.931] [LOG]   test_177.js (for q.makePromise.prototype.keys at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:12.32.057] [LOG]   test_178.js (for q.makePromise.prototype.keys at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:12.49.029] [LOG]   test_179.js (for q.makePromise.prototype.keys at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:13.06.126] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator4tFQoy/report.json'
+[15.07.2025 14:13.06.127] [LOG]   test_180.js (for q.makePromise.prototype.all at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 14:13.21.793] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatornJp0Fh/report.json'
+[15.07.2025 14:13.21.794] [LOG]   test_181.js (for q.makePromise.prototype.all at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 14:13.36.926] [LOG]   test_182.js (for q.makePromise.prototype.all at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 14:13.53.171] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorf8Hme9/report.json'
+[15.07.2025 14:13.53.172] [LOG]   test_183.js (for q.makePromise.prototype.all at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 14:14.07.273] [LOG]   test_184.js (for q.makePromise.prototype.all at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 14:14.22.833] [LOG]   test_185.js (for q.makePromise.prototype.all at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 14:14.47.073] [LOG]   test_186.js (for q.makePromise.prototype.all at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 14:15.02.169] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorlHki3Z/report.json'
+[15.07.2025 14:15.02.170] [LOG]   test_187.js (for q.makePromise.prototype.any at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:15.17.036] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorAeqDiC/report.json'
+[15.07.2025 14:15.17.040] [LOG]   test_188.js (for q.makePromise.prototype.any at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:15.31.282] [LOG]   test_189.js (for q.makePromise.prototype.any at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:15.46.449] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorppFpiJ/report.json'
+[15.07.2025 14:15.46.450] [LOG]   test_190.js (for q.makePromise.prototype.any at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:16.10.441] [LOG]   test_191.js (for q.makePromise.prototype.any at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:16.28.894] [LOG]   test_192.js (for q.makePromise.prototype.any at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:16.48.654] [LOG]   test_193.js (for q.makePromise.prototype.any at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:17.06.926] [LOG]   test_194.js (for q.makePromise.prototype.any at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:17.20.971] [LOG]   test_195.js (for q.makePromise.prototype.allResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:17.39.421] [LOG]   test_196.js (for q.makePromise.prototype.allResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:17.58.450] [LOG]   test_197.js (for q.makePromise.prototype.allResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:18.18.182] [LOG]   test_198.js (for q.makePromise.prototype.allResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:18.35.689] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorBLXquQ/report.json'
+[15.07.2025 14:18.35.691] [LOG]   test_199.js (for q.makePromise.prototype.allSettled at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:18.49.405] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorbHlwxb/report.json'
+[15.07.2025 14:18.49.406] [LOG]   test_200.js (for q.makePromise.prototype.allSettled at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:19.04.821] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoroBsLd1/report.json'
+[15.07.2025 14:19.04.823] [LOG]   test_201.js (for q.makePromise.prototype.allSettled at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:19.23.693] [LOG]   test_202.js (for q.makePromise.prototype.allSettled at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:19.40.422] [LOG]   test_203.js (for q.makePromise.prototype.allSettled at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:19.56.050] [LOG]   test_204.js (for q.makePromise.prototype.allSettled at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:20.10.942] [LOG]   test_205.js (for q.makePromise.prototype.allSettled at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:20.25.485] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorMu1obp/report.json'
+[15.07.2025 14:20.25.486] [LOG]   test_206.js (for q.makePromise.prototype.allSettled at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:20.42.917] [LOG]   test_207.js (for q.makePromise.prototype.allSettled at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:20.56.965] [LOG]   test_208.js (for q.makePromise.prototype.allSettled at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:21.14.717] [LOG]   test_209.js (for q.makePromise.prototype.allSettled at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:21.30.877] [LOG]   test_210.js (for q.makePromise.prototype.allSettled at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:21.46.773] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorjWpIc6/report.json'
+[15.07.2025 14:21.46.775] [LOG]   test_211.js (for q.makePromise.prototype.catch at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:22.04.805] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorbCsHT4/report.json'
+[15.07.2025 14:22.04.806] [LOG]   test_212.js (for q.makePromise.prototype.catch at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:22.20.401] [LOG]   test_213.js (for q.makePromise.prototype.catch at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:22.32.194] [LOG]   test_214.js (for q.makePromise.prototype.catch at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:22.47.270] [LOG]   test_215.js (for q.makePromise.prototype.catch at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:23.03.379] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorCsEM4d/report.json'
+[15.07.2025 14:23.03.381] [LOG]   test_216.js (for q.makePromise.prototype.catch at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:23.16.013] [LOG]   test_217.js (for q.makePromise.prototype.catch at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:23.31.475] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator3pSiY3/report.json'
+[15.07.2025 14:23.31.476] [LOG]   test_218.js (for q.makePromise.prototype.progress at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:23.45.764] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator751vZK/report.json'
+[15.07.2025 14:23.45.765] [LOG]   test_219.js (for q.makePromise.prototype.progress at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:24.00.997] [LOG]   test_220.js (for q.makePromise.prototype.progress at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:24.14.729] [LOG]   test_221.js (for q.makePromise.prototype.progress at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:24.31.601] [LOG]   test_222.js (for q.makePromise.prototype.progress at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:24.44.409] [LOG]   test_223.js (for q.makePromise.prototype.progress at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:24.58.749] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator3YtwLY/report.json'
+[15.07.2025 14:24.58.750] [LOG]   test_224.js (for q.makePromise.prototype.finally at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:25.21.529] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorLa6EFa/report.json'
+[15.07.2025 14:25.21.531] [LOG]   test_225.js (for q.makePromise.prototype.finally at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:25.44.393] [LOG]   test_226.js (for q.makePromise.prototype.finally at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:25.58.221] [LOG]   test_227.js (for q.makePromise.prototype.finally at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:26.13.006] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorWWfdDl/report.json'
+[15.07.2025 14:26.13.008] [LOG]   test_228.js (for q.makePromise.prototype.done at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 14:26.27.626] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorGxViOs/report.json'
+[15.07.2025 14:26.27.627] [LOG]   test_229.js (for q.makePromise.prototype.done at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 14:26.50.537] [LOG]   test_230.js (for q.makePromise.prototype.done at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 14:27.09.080] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorC5qR4h/report.json'
+[15.07.2025 14:27.09.082] [LOG]   test_231.js (for q.makePromise.prototype.done at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 14:27.33.150] [LOG]   test_232.js (for q.makePromise.prototype.done at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 14:27.56.618] [LOG]   test_233.js (for q.makePromise.prototype.done at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 14:28.12.341] [LOG]   test_234.js (for q.makePromise.prototype.done at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 14:28.29.225] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorbuUi9j/report.json'
+[15.07.2025 14:28.29.226] [LOG]   test_235.js (for q.makePromise.prototype.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:28.47.785] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatordvuUAh/report.json'
+[15.07.2025 14:28.47.786] [LOG]   test_236.js (for q.makePromise.prototype.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:29.00.893] [LOG]   test_237.js (for q.makePromise.prototype.timeout at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:29.15.013] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorxjcW9c/report.json'
+[15.07.2025 14:29.15.014] [LOG]   test_238.js (for q.makePromise.prototype.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:29.29.537] [LOG]   test_239.js (for q.makePromise.prototype.timeout at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:29.47.118] [LOG]   test_240.js (for q.makePromise.prototype.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:30.05.476] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorwkMx5a/report.json'
+[15.07.2025 14:30.05.477] [LOG]   test_241.js (for q.makePromise.prototype.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:30.27.574] [LOG]   test_242.js (for q.makePromise.prototype.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:30.42.170] [LOG]   test_243.js (for q.makePromise.prototype.delay at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 14:30.54.897] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatordJpiPa/report.json'
+[15.07.2025 14:30.54.898] [LOG]   test_244.js (for q.makePromise.prototype.delay at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 14:31.11.309] [LOG]   test_245.js (for q.makePromise.prototype.delay at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 14:31.24.841] [LOG]   test_246.js (for q.makePromise.prototype.delay at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 14:31.38.873] [LOG]   test_247.js (for q.makePromise.prototype.delay at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 14:31.53.701] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorMK32Ca/report.json'
+[15.07.2025 14:31.53.702] [LOG]   test_248.js (for q.makePromise.prototype.nfapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:32.12.570] [LOG]   test_249.js (for q.makePromise.prototype.nfapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:32.31.978] [LOG]   test_250.js (for q.makePromise.prototype.nfapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:32.50.233] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator0niAxn/report.json'
+[15.07.2025 14:32.50.234] [LOG]   test_251.js (for q.makePromise.prototype.nfapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:33.09.225] [LOG]   test_252.js (for q.makePromise.prototype.nfapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:33.26.638] [LOG]   test_253.js (for q.makePromise.prototype.nfapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:33.42.957] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorsoB1yV/report.json'
+[15.07.2025 14:33.42.958] [LOG]   test_254.js (for q.makePromise.prototype.nfapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:34.02.185] [LOG]   test_255.js (for q.makePromise.prototype.nfapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:34.19.034] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorvjEHzA/report.json'
+[15.07.2025 14:34.19.036] [LOG]   test_256.js (for q.makePromise.prototype.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:34.37.137] [LOG]   test_257.js (for q.makePromise.prototype.nfcall at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:34.52.629] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator1G9Fwc/report.json'
+[15.07.2025 14:34.52.631] [LOG]   test_258.js (for q.makePromise.prototype.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:35.09.586] [LOG]   test_259.js (for q.makePromise.prototype.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:35.28.165] [LOG]   test_260.js (for q.makePromise.prototype.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:35.42.445] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatornYEnrK/report.json'
+[15.07.2025 14:35.42.446] [LOG]   test_261.js (for q.makePromise.prototype.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:36.01.941] [LOG]   test_262.js (for q.makePromise.prototype.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:36.20.357] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorKRYBFn/report.json'
+[15.07.2025 14:36.20.365] [LOG]   test_263.js (for q.makePromise.prototype.denodeify at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:36.34.637] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoru01J6R/report.json'
+[15.07.2025 14:36.34.638] [LOG]   test_264.js (for q.makePromise.prototype.denodeify at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:36.53.050] [LOG]   test_265.js (for q.makePromise.prototype.denodeify at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:37.08.261] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorfOR9iU/report.json'
+[15.07.2025 14:37.08.262] [LOG]   test_266.js (for q.makePromise.prototype.denodeify at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:37.24.872] [LOG]   test_267.js (for q.makePromise.prototype.denodeify at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:37.43.077] [LOG]   test_268.js (for q.makePromise.prototype.denodeify at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:38.00.153] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorSPKnbr/report.json'
+[15.07.2025 14:38.00.154] [LOG]   test_269.js (for q.makePromise.prototype.denodeify at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:38.16.006] [LOG]   test_270.js (for q.makePromise.prototype.denodeify at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:38.31.698] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorJNClCq/report.json'
+[15.07.2025 14:38.31.700] [LOG]   test_271.js (for q.makePromise.prototype.nbind at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:38.47.101] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoruLxb6W/report.json'
+[15.07.2025 14:38.47.102] [LOG]   test_272.js (for q.makePromise.prototype.nbind at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:39.09.138] [LOG]   test_273.js (for q.makePromise.prototype.nbind at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:39.25.665] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorJaVenE/report.json'
+[15.07.2025 14:39.25.666] [LOG]   test_274.js (for q.makePromise.prototype.nbind at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:39.42.550] [LOG]   test_275.js (for q.makePromise.prototype.nbind at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:40.01.070] [LOG]   test_276.js (for q.makePromise.prototype.nbind at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:40.19.841] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorHXS9V5/report.json'
+[15.07.2025 14:40.19.842] [LOG]   test_277.js (for q.makePromise.prototype.nbind at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:40.39.934] [LOG]   test_278.js (for q.makePromise.prototype.nbind at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:40.54.093] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorDpk54J/report.json'
+[15.07.2025 14:40.54.094] [LOG]   test_279.js (for q.makePromise.prototype.npost at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:41.16.293] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorYVzyIF/report.json'
+[15.07.2025 14:41.16.294] [LOG]   test_280.js (for q.makePromise.prototype.npost at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:41.40.410] [LOG]   test_281.js (for q.makePromise.prototype.npost at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:42.01.141] [LOG]   test_282.js (for q.makePromise.prototype.npost at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:42.18.123] [LOG]   test_283.js (for q.makePromise.prototype.npost at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:42.37.269] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPCJSuP/report.json'
+[15.07.2025 14:42.37.270] [LOG]   test_284.js (for q.makePromise.prototype.npost at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:42.54.490] [LOG]   test_285.js (for q.makePromise.prototype.npost at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:43.08.475] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorkh18nz/report.json'
+[15.07.2025 14:43.08.476] [LOG]   test_286.js (for q.makePromise.prototype.ninvoke at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:43.24.041] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorsMntGm/report.json'
+[15.07.2025 14:43.24.042] [LOG]   test_287.js (for q.makePromise.prototype.ninvoke at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:43.38.826] [LOG]   test_288.js (for q.makePromise.prototype.ninvoke at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:43.54.753] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorQQROV8/report.json'
+[15.07.2025 14:43.54.754] [LOG]   test_289.js (for q.makePromise.prototype.ninvoke at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:44.15.793] [LOG]   test_290.js (for q.makePromise.prototype.ninvoke at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:44.28.881] [LOG]   test_291.js (for q.makePromise.prototype.ninvoke at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:44.44.969] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorlokNOD/report.json'
+[15.07.2025 14:44.44.971] [LOG]   test_292.js (for q.makePromise.prototype.ninvoke at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 14:45.02.705] [LOG]   test_293.js (for q.makePromise.prototype.ninvoke at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 14:45.18.488] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorm5sfgJ/report.json'
+[15.07.2025 14:45.18.489] [LOG]   test_294.js (for q.makePromise.prototype.nodeify at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:45.42.965] [LOG]   test_295.js (for q.makePromise.prototype.nodeify at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:46.02.244] [LOG]   test_296.js (for q.makePromise.prototype.nodeify at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:46.16.537] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatory7jOnI/report.json'
+[15.07.2025 14:46.16.539] [LOG]   test_297.js (for q.tap at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:46.28.761] [LOG]   test_298.js (for q.tap at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:46.45.825] [LOG]   test_299.js (for q.tap at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:47.02.175] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatormisufS/report.json'
+[15.07.2025 14:47.02.177] [LOG]   test_300.js (for q.when at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 14:47.19.461] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqOAphp/report.json'
+[15.07.2025 14:47.19.462] [LOG]   test_301.js (for q.when at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 14:47.36.941] [LOG]   test_302.js (for q.when at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 14:47.56.740] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator8BQccF/report.json'
+[15.07.2025 14:47.56.749] [LOG]   test_303.js (for q.when at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 14:48.14.241] [LOG]   test_304.js (for q.when at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 14:48.25.817] [LOG]   test_305.js (for q.when at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 14:48.43.161] [LOG]   test_306.js (for q.when at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 14:48.59.506] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqXJPTi/report.json'
+[15.07.2025 14:48.59.507] [LOG]   test_307.js (for q.thenResolve at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:49.12.643] [LOG]   test_308.js (for q.thenResolve at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:49.26.857] [LOG]   test_309.js (for q.thenResolve at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:49.40.790] [LOG]   test_310.js (for q.thenResolve at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:49.52.961] [LOG]   test_311.js (for q.thenReject at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:50.05.629] [LOG]   test_312.js (for q.thenReject at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:50.17.666] [LOG]   test_313.js (for q.nearer at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:50.32.745] [LOG]   test_314.js (for q.nearer at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:50.46.938] [LOG]   test_315.js (for q.nearer at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:51.02.729] [LOG]   test_316.js (for q.isPromise at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:51.18.361] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorDt6VMt/report.json'
+[15.07.2025 14:51.18.362] [LOG]   test_317.js (for q.isPromise at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:51.32.020] [LOG]   test_318.js (for q.isPromise at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:51.47.178] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorhvARTL/report.json'
+[15.07.2025 14:51.47.179] [LOG]   test_319.js (for q.isPromiseAlike at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:52.02.849] [LOG]   test_320.js (for q.isPromiseAlike at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:52.20.681] [LOG]   test_321.js (for q.isPromiseAlike at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:52.32.231] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorVIBaFo/report.json'
+[15.07.2025 14:52.32.232] [LOG]   test_322.js (for q.isPending at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:52.49.577] [LOG]   test_323.js (for q.isPending at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:53.03.761] [LOG]   test_324.js (for q.isPending at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:53.20.558] [LOG]   test_325.js (for q.isFulfilled at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:53.35.949] [LOG]   test_326.js (for q.isFulfilled at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:53.52.011] [LOG]   test_327.js (for q.isFulfilled at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:54.05.493] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator87WDjE/report.json'
+[15.07.2025 14:54.05.495] [LOG]   test_328.js (for q.isRejected at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:54.22.197] [LOG]   test_329.js (for q.isRejected at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:54.38.373] [LOG]   test_330.js (for q.isRejected at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:54.51.322] [LOG]   test_331.js (for q.isRejected at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:55.06.713] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatork6PKo6/report.json'
+[15.07.2025 14:55.06.714] [LOG]   test_332.js (for q.resetUnhandledRejections at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:55.21.525] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorvf7QYz/report.json'
+[15.07.2025 14:55.21.526] [LOG]   test_333.js (for q.resetUnhandledRejections at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:55.37.181] [LOG]   test_334.js (for q.resetUnhandledRejections at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:55.51.989] [LOG]   test_335.js (for q.resetUnhandledRejections at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:56.08.433] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorNEjiTb/report.json'
+[15.07.2025 14:56.08.435] [LOG]   test_336.js (for q.getUnhandledReasons at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:56.25.481] [LOG]   test_337.js (for q.getUnhandledReasons at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:56.45.590] [LOG]   test_338.js (for q.getUnhandledReasons at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:56.57.706] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorMRgg37/report.json'
+[15.07.2025 14:56.57.708] [LOG]   test_339.js (for q.stopUnhandledRejectionTracking at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:57.13.808] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoraAsa6C/report.json'
+[15.07.2025 14:57.13.809] [LOG]   test_340.js (for q.stopUnhandledRejectionTracking at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:57.29.514] [LOG]   test_341.js (for q.stopUnhandledRejectionTracking at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:57.50.089] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorvaQqn1/report.json'
+[15.07.2025 14:57.50.090] [LOG]   test_342.js (for q.stopUnhandledRejectionTracking at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:58.06.733] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatore5YY9N/report.json'
+[15.07.2025 14:58.06.734] [LOG]   test_343.js (for q.fulfill at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:58.27.357] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorpoofLW/report.json'
+[15.07.2025 14:58.27.358] [LOG]   test_344.js (for q.fulfill at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:58.48.618] [LOG]   test_345.js (for q.fulfill at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:59.03.661] [LOG]   test_346.js (for q.fulfill at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 14:59.16.898] [LOG]   test_347.js (for q.master at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:59.33.093] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorohd57D/report.json'
+[15.07.2025 14:59.33.094] [LOG]   test_348.js (for q.master at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 14:59.53.858] [LOG]   test_349.js (for q.master at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:00.09.410] [LOG]   test_350.js (for q.master at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:00.24.537] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqv2j9h/report.json'
+[15.07.2025 15:00.24.538] [LOG]   test_351.js (for q.spread at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 15:00.40.458] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator4JZFAn/report.json'
+[15.07.2025 15:00.40.459] [LOG]   test_352.js (for q.spread at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 15:00.52.917] [LOG]   test_353.js (for q.spread at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 15:01.05.900] [LOG]   test_354.js (for q.spread at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 15:01.21.422] [LOG]   test_355.js (for q.spread at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 15:01.41.013] [LOG]   test_356.js (for q.spread at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 15:01.56.938] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorXWubTo/report.json'
+[15.07.2025 15:01.56.939] [LOG]   test_357.js (for q.async at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 15:02.12.466] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator8fNl7s/report.json'
+[15.07.2025 15:02.12.468] [LOG]   test_358.js (for q.async at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 15:02.26.953] [LOG]   test_359.js (for q.async at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 15:02.40.841] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorMd0ldP/report.json'
+[15.07.2025 15:02.40.842] [LOG]   test_360.js (for q.async at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 15:02.55.953] [LOG]   test_361.js (for q.async at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 15:03.08.885] [LOG]   test_362.js (for q.async at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 15:03.21.933] [LOG]   test_363.js (for q.async at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 15:03.38.773] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorEdre6a/report.json'
+[15.07.2025 15:03.38.774] [LOG]   test_364.js (for q.spawn at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:03.54.473] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorWJKCuT/report.json'
+[15.07.2025 15:03.54.474] [LOG]   test_365.js (for q.spawn at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:04.09.276] [LOG]   test_366.js (for q.spawn at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:04.23.051] [LOG]   test_367.js (for q.spawn at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:04.35.659] [LOG]   test_368.js (for q.return at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:04.50.445] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorvyYAh8/report.json'
+[15.07.2025 15:04.50.445] [LOG]   test_369.js (for q.return at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:05.04.818] [LOG]   test_370.js (for q.return at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:05.16.877] [LOG]   test_371.js (for q.return at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:05.35.117] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator6sVWcH/report.json'
+[15.07.2025 15:05.35.119] [LOG]   test_372.js (for q.promised at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:05.50.269] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqEgPZj/report.json'
+[15.07.2025 15:05.50.270] [LOG]   test_373.js (for q.promised at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:06.04.523] [LOG]   test_374.js (for q.promised at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:06.22.281] [LOG]   test_375.js (for q.promised at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:06.38.457] [LOG]   test_376.js (for q.dispatch at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:06.53.702] [LOG]   test_377.js (for q.dispatch at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:07.10.380] [LOG]   test_378.js (for q.dispatch at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:07.33.082] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorpfYl6G/report.json'
+[15.07.2025 15:07.33.083] [LOG]   test_379.js (for q.get at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 15:07.46.678] [LOG]   test_380.js (for q.get at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 15:08.01.597] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatormBcuMS/report.json'
+[15.07.2025 15:08.01.598] [LOG]   test_381.js (for q.get at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 15:08.19.497] [LOG]   test_382.js (for q.get at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 15:08.35.133] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorphstF5/report.json'
+[15.07.2025 15:08.35.134] [LOG]   test_383.js (for q.get at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 15:08.52.353] [LOG]   test_384.js (for q.get at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 15:09.08.681] [LOG]   test_385.js (for q.get at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 15:09.24.967] [LOG]   test_386.js (for q.get at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 15:09.40.456] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorVGUwMC/report.json'
+[15.07.2025 15:09.40.457] [LOG]   test_387.js (for q.get at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 15:09.58.185] [LOG]   test_388.js (for q.get at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 15:10.20.799] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorC4nrQi/report.json'
+[15.07.2025 15:10.20.800] [LOG]   test_389.js (for q.get at temperature 0.7, 6 snippets available): FAILED
+[15.07.2025 15:10.41.561] [LOG]   test_390.js (for q.get at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 15:10.57.462] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorvysV99/report.json'
+[15.07.2025 15:10.57.463] [LOG]   test_391.js (for q.set at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:11.11.578] [LOG]   test_392.js (for q.set at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:11.25.025] [LOG]   test_393.js (for q.set at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:11.45.106] [LOG]   test_394.js (for q.set at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:11.59.044] [LOG]   test_395.js (for q.set at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:12.11.018] [LOG]   test_396.js (for q.set at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:12.26.085] [LOG]   test_397.js (for q.delete at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:12.42.046] [LOG]   test_398.js (for q.delete at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:13.03.346] [LOG]   test_399.js (for q.delete at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:13.21.081] [LOG]   test_400.js (for q.delete at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:13.37.021] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqIDw6E/report.json'
+[15.07.2025 15:13.37.022] [LOG]   test_401.js (for q.post at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:13.50.163] [LOG]   test_402.js (for q.post at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:14.03.373] [LOG]   test_403.js (for q.post at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:14.19.221] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorE1vXJg/report.json'
+[15.07.2025 15:14.19.222] [LOG]   test_404.js (for q.post at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:14.31.845] [LOG]   test_405.js (for q.post at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:14.49.337] [LOG]   test_406.js (for q.post at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:15.04.037] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorshxAoU/report.json'
+[15.07.2025 15:15.04.038] [LOG]   test_407.js (for q.post at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:15.18.273] [LOG]   test_408.js (for q.post at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:15.37.165] [LOG]   test_409.js (for q.invoke at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 15:15.54.549] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorT8U9fD/report.json'
+[15.07.2025 15:15.54.550] [LOG]   test_410.js (for q.invoke at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 15:16.07.434] [LOG]   test_411.js (for q.invoke at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 15:16.25.393] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorwWlglU/report.json'
+[15.07.2025 15:16.25.395] [LOG]   test_412.js (for q.invoke at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 15:16.40.250] [LOG]   test_413.js (for q.invoke at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 15:16.55.793] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorLXJ87o/report.json'
+[15.07.2025 15:16.55.794] [LOG]   test_414.js (for q.invoke at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 15:17.11.961] [LOG]   test_415.js (for q.invoke at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 15:17.26.103] [LOG]   test_416.js (for q.fapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:17.43.950] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorWCcFMs/report.json'
+[15.07.2025 15:17.43.951] [LOG]   test_417.js (for q.fapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:18.00.623] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorsly4ib/report.json'
+[15.07.2025 15:18.00.624] [LOG]   test_418.js (for q.fapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:18.16.397] [LOG]   test_419.js (for q.fapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:18.33.084] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorYBnhoY/report.json'
+[15.07.2025 15:18.33.086] [LOG]   test_420.js (for q.fapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:18.47.014] [LOG]   test_421.js (for q.fapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:19.01.221] [LOG]   test_422.js (for q.fapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:19.19.381] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorP6sQAK/report.json'
+[15.07.2025 15:19.19.382] [LOG]   test_423.js (for q.fapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:19.34.217] [LOG]   test_424.js (for q.fapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:19.50.189] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorqIA0af/report.json'
+[15.07.2025 15:19.50.190] [LOG]   test_425.js (for q.fapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:20.04.157] [LOG]   test_426.js (for q.fapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:20.19.169] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorHRC9wQ/report.json'
+[15.07.2025 15:20.19.171] [LOG]   test_427.js (for q.fapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:20.41.133] [LOG]   test_428.js (for q.fapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:20.56.369] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator1zw4Rb/report.json'
+[15.07.2025 15:20.56.370] [LOG]   test_429.js (for q.fapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:21.12.924] [LOG]   test_430.js (for q.fapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:21.30.297] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator3jKpc8/report.json'
+[15.07.2025 15:21.30.298] [LOG]   test_431.js (for q.fcall at temperature 0.7, 16 snippets available): FAILED
+[15.07.2025 15:21.43.937] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoraICZQU/report.json'
+[15.07.2025 15:21.43.938] [LOG]   test_432.js (for q.fcall at temperature 0.7, 16 snippets available): FAILED
+[15.07.2025 15:22.00.674] [LOG]   test_433.js (for q.fcall at temperature 0.7, 16 snippets available): PASSED
+[15.07.2025 15:22.15.649] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorPfbNAb/report.json'
+[15.07.2025 15:22.15.650] [LOG]   test_434.js (for q.fcall at temperature 0.7, 16 snippets available): FAILED
+[15.07.2025 15:22.32.893] [LOG]   test_435.js (for q.fcall at temperature 0.7, 16 snippets available): PASSED
+[15.07.2025 15:22.45.877] [LOG]   test_436.js (for q.fcall at temperature 0.7, 16 snippets available): PASSED
+[15.07.2025 15:23.01.029] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorFpJGlJ/report.json'
+[15.07.2025 15:23.01.030] [LOG]   test_437.js (for q.fcall at temperature 0.7, 16 snippets available): FAILED
+[15.07.2025 15:23.24.545] [LOG]   test_438.js (for q.fcall at temperature 0.7, 16 snippets available): PASSED
+[15.07.2025 15:23.40.379] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorudNof9/report.json'
+[15.07.2025 15:23.40.380] [LOG]   test_439.js (for q.fbind at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:23.54.693] [LOG]   test_440.js (for q.fbind at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:24.13.669] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator6AuqZw/report.json'
+[15.07.2025 15:24.13.670] [LOG]   test_441.js (for q.fbind at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:24.38.821] [LOG]   test_442.js (for q.fbind at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:24.54.965] [LOG]   test_443.js (for q.fbind at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:25.10.461] [LOG]   test_444.js (for q.fbind at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:25.22.828] [LOG]   test_445.js (for q.keys at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:25.34.293] [LOG]   test_446.js (for q.keys at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:25.50.673] [LOG]   test_447.js (for q.keys at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:26.05.333] [LOG]   test_448.js (for q.keys at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:26.19.021] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator7zL6wO/report.json'
+[15.07.2025 15:26.19.022] [LOG]   test_449.js (for q.any at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:26.34.577] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorwyI6hl/report.json'
+[15.07.2025 15:26.34.578] [LOG]   test_450.js (for q.any at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:26.59.637] [LOG]   test_451.js (for q.any at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:27.21.858] [LOG]   test_452.js (for q.any at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:27.46.214] [LOG]   test_453.js (for q.any at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:28.03.329] [LOG]   test_454.js (for q.any at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:28.28.334] [LOG]   test_455.js (for q.any at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:28.51.191] [LOG]   test_456.js (for q.any at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:29.08.165] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorGEJXAI/report.json'
+[15.07.2025 15:29.08.166] [LOG]   test_457.js (for q.allResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:29.27.029] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator95hH3t/report.json'
+[15.07.2025 15:29.27.030] [LOG]   test_458.js (for q.allResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:29.43.683] [LOG]   test_459.js (for q.allResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:30.02.990] [LOG]   test_460.js (for q.allResolved at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:30.18.782] [LOG]   test_461.js (for q.allSettled at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:30.34.797] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoruTNnQ1/report.json'
+[15.07.2025 15:30.34.798] [LOG]   test_462.js (for q.allSettled at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:30.54.337] [LOG]   test_463.js (for q.allSettled at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:31.10.497] [LOG]   test_464.js (for q.allSettled at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:31.27.235] [LOG]   test_465.js (for q.allSettled at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:31.47.121] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorEq1v8L/report.json'
+[15.07.2025 15:31.47.122] [LOG]   test_466.js (for q.catch at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:31.58.980] [LOG]   test_467.js (for q.catch at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:32.17.117] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorw8ixhO/report.json'
+[15.07.2025 15:32.17.118] [LOG]   test_468.js (for q.catch at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:32.30.577] [LOG]   test_469.js (for q.catch at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:32.49.081] [LOG]   test_470.js (for q.catch at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:33.06.666] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorxagpho/report.json'
+[15.07.2025 15:33.06.668] [LOG]   test_471.js (for q.catch at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:33.25.555] [LOG]   test_472.js (for q.catch at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:33.40.629] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorfCILyC/report.json'
+[15.07.2025 15:33.40.631] [LOG]   test_473.js (for q.progress at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:33.55.385] [LOG]   test_474.js (for q.progress at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:34.09.485] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorUNYPx8/report.json'
+[15.07.2025 15:34.09.486] [LOG]   test_475.js (for q.progress at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:34.25.173] [LOG]   test_476.js (for q.progress at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:34.46.215] [LOG]   test_477.js (for q.progress at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:34.59.205] [LOG]   test_478.js (for q.progress at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:35.12.701] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator5Blaaw/report.json'
+[15.07.2025 15:35.12.702] [LOG]   test_479.js (for q.finally at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 15:35.27.929] [LOG]   test_480.js (for q.finally at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:35.42.497] [LOG]   test_481.js (for q.finally at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 15:35.59.164] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoreWuKqS/report.json'
+[15.07.2025 15:35.59.165] [LOG]   test_482.js (for q.done at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 15:36.15.957] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator48aSJ6/report.json'
+[15.07.2025 15:36.15.958] [LOG]   test_483.js (for q.done at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 15:36.31.228] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorBpjDEW/report.json'
+[15.07.2025 15:36.31.229] [LOG]   test_484.js (for q.done at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 15:36.47.986] [LOG]   test_485.js (for q.done at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 15:37.02.722] [LOG]   test_486.js (for q.done at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:37.17.529] [LOG]   test_487.js (for q.done at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:37.45.224] [LOG]   test_488.js (for q.done at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:38.01.430] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorLK2oMR/report.json'
+[15.07.2025 15:38.01.431] [LOG]   test_489.js (for q.done at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 15:38.24.900] [LOG]   test_490.js (for q.done at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:38.43.833] [LOG]   test_491.js (for q.done at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:39.05.813] [LOG]   test_492.js (for q.done at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:39.21.813] [LOG]   test_493.js (for q.done at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:39.40.897] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorDkt09A/report.json'
+[15.07.2025 15:39.40.898] [LOG]   test_494.js (for q.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:39.58.233] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator8iNP9S/report.json'
+[15.07.2025 15:39.58.234] [LOG]   test_495.js (for q.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:40.16.633] [LOG]   test_496.js (for q.timeout at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:40.34.465] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorbUlfbO/report.json'
+[15.07.2025 15:40.34.466] [LOG]   test_497.js (for q.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:40.55.349] [LOG]   test_498.js (for q.timeout at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:41.20.501] [LOG]   test_499.js (for q.timeout at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:41.37.407] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorhGFbMT/report.json'
+[15.07.2025 15:41.37.408] [LOG]   test_500.js (for q.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:41.51.609] [LOG]   test_501.js (for q.timeout at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:42.11.054] [LOG]   test_502.js (for q.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:42.31.183] [LOG]   test_503.js (for q.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:42.54.613] [LOG]   test_504.js (for q.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:43.14.774] [LOG]   test_505.js (for q.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:43.29.958] [LOG]   test_506.js (for q.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:43.45.363] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorsw4zFc/report.json'
+[15.07.2025 15:43.45.364] [LOG]   test_507.js (for q.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:44.02.257] [LOG]   test_508.js (for q.timeout at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:44.15.597] [LOG]   test_509.js (for q.delay at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:44.31.022] [LOG]   test_510.js (for q.delay at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:44.45.925] [LOG]   test_511.js (for q.delay at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:44.57.961] [LOG]   test_512.js (for q.delay at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:45.09.673] [LOG]   test_513.js (for q.delay at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:45.23.064] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorRd4XiN/report.json'
+[15.07.2025 15:45.23.065] [LOG]   test_514.js (for q.delay at temperature 0.7, 8 snippets available): FAILED
+[15.07.2025 15:45.39.382] [LOG]   test_515.js (for q.delay at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:45.52.812] [LOG]   test_516.js (for q.delay at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:46.04.222] [LOG]   test_517.js (for q.delay at temperature 0.7, 8 snippets available): PASSED
+[15.07.2025 15:46.15.437] [LOG]   test_518.js (for q.nfapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:46.32.693] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorAys2j9/report.json'
+[15.07.2025 15:46.32.694] [LOG]   test_519.js (for q.nfapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:46.49.661] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoremSRAv/report.json'
+[15.07.2025 15:46.49.662] [LOG]   test_520.js (for q.nfapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:47.06.593] [LOG]   test_521.js (for q.nfapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:47.24.241] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorhAaPzP/report.json'
+[15.07.2025 15:47.24.243] [LOG]   test_522.js (for q.nfapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:47.42.816] [LOG]   test_523.js (for q.nfapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:48.01.093] [LOG]   test_524.js (for q.nfapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:48.15.105] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorirjiyi/report.json'
+[15.07.2025 15:48.15.106] [LOG]   test_525.js (for q.nfapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:48.31.081] [LOG]   test_526.js (for q.nfapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:48.47.953] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator2D0jKw/report.json'
+[15.07.2025 15:48.47.954] [LOG]   test_527.js (for q.nfapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:49.04.047] [LOG]   test_528.js (for q.nfapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:49.20.201] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator6uQOBl/report.json'
+[15.07.2025 15:49.20.202] [LOG]   test_529.js (for q.nfapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:49.38.741] [LOG]   test_530.js (for q.nfapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:49.53.877] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorYFZnp9/report.json'
+[15.07.2025 15:49.53.878] [LOG]   test_531.js (for q.nfapply at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:50.10.237] [LOG]   test_532.js (for q.nfapply at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:50.25.666] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatormqmsjJ/report.json'
+[15.07.2025 15:50.25.667] [LOG]   test_533.js (for q.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:50.40.680] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorRHht8q/report.json'
+[15.07.2025 15:50.40.681] [LOG]   test_534.js (for q.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:50.55.337] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorItlLeX/report.json'
+[15.07.2025 15:50.55.338] [LOG]   test_535.js (for q.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:51.12.681] [LOG]   test_536.js (for q.nfcall at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:51.27.545] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorJBMuwX/report.json'
+[15.07.2025 15:51.27.546] [LOG]   test_537.js (for q.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:51.43.141] [LOG]   test_538.js (for q.nfcall at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:51.58.998] [LOG]   test_539.js (for q.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:52.15.589] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator6Zb6z5/report.json'
+[15.07.2025 15:52.15.590] [LOG]   test_540.js (for q.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:52.31.461] [LOG]   test_541.js (for q.nfcall at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:52.48.033] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator48Pgh2/report.json'
+[15.07.2025 15:52.48.034] [LOG]   test_542.js (for q.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:53.05.905] [LOG]   test_543.js (for q.nfcall at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:53.23.409] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatornhNlce/report.json'
+[15.07.2025 15:53.23.410] [LOG]   test_544.js (for q.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:53.40.525] [LOG]   test_545.js (for q.nfcall at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:53.56.494] [LOG]   test_546.js (for q.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:54.12.069] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoroF13bV/report.json'
+[15.07.2025 15:54.12.070] [LOG]   test_547.js (for q.nfcall at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:54.30.397] [LOG]   test_548.js (for q.nfcall at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:54.45.521] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorcN0rPi/report.json'
+[15.07.2025 15:54.45.522] [LOG]   test_549.js (for q.denodeify at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:55.01.049] [LOG]   test_550.js (for q.denodeify at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:55.17.224] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator6Olx7F/report.json'
+[15.07.2025 15:55.17.225] [LOG]   test_551.js (for q.denodeify at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:55.35.741] [LOG]   test_552.js (for q.denodeify at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:55.53.045] [LOG]   test_553.js (for q.denodeify at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:56.08.593] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatortX2Bbx/report.json'
+[15.07.2025 15:56.08.594] [LOG]   test_554.js (for q.denodeify at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:56.26.917] [LOG]   test_555.js (for q.denodeify at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:56.43.326] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatormUc1eF/report.json'
+[15.07.2025 15:56.43.327] [LOG]   test_556.js (for q.nbind at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:57.03.761] [LOG]   test_557.js (for q.nbind at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:57.18.725] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorzgGKAq/report.json'
+[15.07.2025 15:57.18.726] [LOG]   test_558.js (for q.nbind at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:57.37.850] [LOG]   test_559.js (for q.nbind at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:57.55.159] [LOG]   test_560.js (for q.nbind at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:58.11.229] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator7ifqrd/report.json'
+[15.07.2025 15:58.11.230] [LOG]   test_561.js (for q.nbind at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:58.33.010] [LOG]   test_562.js (for q.nbind at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:58.45.617] [LOG]   test_563.js (for q.npost at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:59.01.749] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorpUgGRw/report.json'
+[15.07.2025 15:59.01.750] [LOG]   test_564.js (for q.npost at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:59.19.545] [LOG]   test_565.js (for q.npost at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 15:59.34.762] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoraiRJSL/report.json'
+[15.07.2025 15:59.34.764] [LOG]   test_566.js (for q.npost at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 15:59.50.154] [LOG]   test_567.js (for q.npost at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:00.03.413] [LOG]   test_568.js (for q.npost at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:00.18.854] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorfVym9a/report.json'
+[15.07.2025 16:00.18.855] [LOG]   test_569.js (for q.ninvoke at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:00.34.573] [LOG]   test_570.js (for q.ninvoke at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:00.49.029] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator9rPiQF/report.json'
+[15.07.2025 16:00.49.030] [LOG]   test_571.js (for q.ninvoke at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:01.07.458] [LOG]   test_572.js (for q.ninvoke at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:01.24.990] [LOG]   test_573.js (for q.ninvoke at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:01.41.116] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorQsCdUr/report.json'
+[15.07.2025 16:01.41.120] [LOG]   test_574.js (for q.ninvoke at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 16:01.58.471] [LOG]   test_575.js (for q.ninvoke at temperature 0.7, 2 snippets available): PASSED
+[15.07.2025 16:02.15.433] [LOG]   test_576.js (for q.nodeify at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 16:02.31.748] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorItLM9n/report.json'
+[15.07.2025 16:02.31.749] [LOG]   test_577.js (for q.nodeify at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:02.46.887] [LOG]   test_578.js (for q.nodeify at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 16:03.02.647] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorznl5jo/report.json'
+[15.07.2025 16:03.02.649] [LOG]   test_579.js (for q.noConflict at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:03.19.509] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorDztuxp/report.json'
+[15.07.2025 16:03.19.510] [LOG]   test_580.js (for q.noConflict at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:03.34.334] [LOG]   test_581.js (for q.noConflict at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:03.48.790] [LOG]   test_582.js (for q.noConflict at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 16:04.02.279] [LOG]   257 passed, 326 failed, 0 pending, 0 other
+[15.07.2025 16:04.02.279] [LOG]   API coverage:
+[15.07.2025 16:04.02.280] [LOG]     q: [31m✗test_0.js[0m, [31m✗test_1.js[0m, [32m✓test_2.js[0m, [32m✓test_3.js[0m, [31m✗test_4.js[0m, [32m✓test_5.js[0m, [32m✓test_6.js[0m
+[15.07.2025 16:04.02.280] [LOG]     q.nextTick: [32m✓test_7.js[0m, [31m✗test_8.js[0m, [32m✓test_9.js[0m, [31m✗test_10.js[0m, [32m✓test_11.js[0m, [31m✗test_12.js[0m, [32m✓test_13.js[0m
+[15.07.2025 16:04.02.280] [LOG]     q.nextTick.runAfter: [31m✗test_14.js[0m, [31m✗test_15.js[0m, [32m✓test_16.js[0m, [31m✗test_17.js[0m
+[15.07.2025 16:04.02.280] [LOG]     q.defer: [31m✗test_18.js[0m, [31m✗test_19.js[0m, [32m✓test_20.js[0m, [31m✗test_21.js[0m, [32m✓test_22.js[0m, [31m✗test_23.js[0m, [32m✓test_24.js[0m
+[15.07.2025 16:04.02.280] [LOG]     q.defer.prototype.makeNodeResolver: [31m✗test_25.js[0m, [31m✗test_26.js[0m, [32m✓test_27.js[0m, [31m✗test_28.js[0m, [32m✓test_29.js[0m, [32m✓test_30.js[0m, [31m✗test_31.js[0m, [32m✓test_32.js[0m, [32m✓test_33.js[0m, [31m✗test_34.js[0m, [32m✓test_35.js[0m, [32m✓test_36.js[0m, [31m✗test_37.js[0m, [32m✓test_38.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.Promise: [31m✗test_39.js[0m, [32m✓test_40.js[0m, [31m✗test_41.js[0m, [32m✓test_42.js[0m, [32m✓test_43.js[0m, [32m✓test_44.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.Promise.race: [31m✗test_45.js[0m, [31m✗test_46.js[0m, [32m✓test_47.js[0m, [32m✓test_48.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.Promise.all: [31m✗test_49.js[0m, [32m✓test_50.js[0m, [32m✓test_51.js[0m, [32m✓test_52.js[0m, [32m✓test_53.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.Promise.reject: [31m✗test_54.js[0m, [32m✓test_55.js[0m, [31m✗test_56.js[0m, [32m✓test_57.js[0m, [32m✓test_58.js[0m, [31m✗test_59.js[0m, [32m✓test_60.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.passByCopy: [31m✗test_61.js[0m, [31m✗test_62.js[0m, [32m✓test_63.js[0m, [31m✗test_64.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.join: [31m✗test_65.js[0m, [31m✗test_66.js[0m, [31m✗test_67.js[0m, [32m✓test_68.js[0m, [31m✗test_69.js[0m, [31m✗test_70.js[0m, [31m✗test_71.js[0m, [31m✗test_72.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.makePromise: [31m✗test_73.js[0m, [31m✗test_74.js[0m, [31m✗test_75.js[0m, [31m✗test_76.js[0m, [31m✗test_77.js[0m, [31m✗test_78.js[0m, [31m✗test_79.js[0m, [31m✗test_80.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.makePromise.prototype.passByCopy: [31m✗test_81.js[0m, [31m✗test_82.js[0m, [32m✓test_83.js[0m, [31m✗test_84.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.makePromise.prototype.join: [31m✗test_85.js[0m, [31m✗test_86.js[0m, [32m✓test_87.js[0m, [31m✗test_88.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.makePromise.prototype.race: [31m✗test_89.js[0m, [31m✗test_90.js[0m, [31m✗test_91.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.makePromise.prototype.toString: [31m✗test_92.js[0m, [32m✓test_93.js[0m, [32m✓test_94.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.makePromise.prototype.then: [31m✗test_95.js[0m, [31m✗test_96.js[0m, [32m✓test_97.js[0m, [31m✗test_98.js[0m, [32m✓test_99.js[0m, [32m✓test_100.js[0m, [31m✗test_101.js[0m, [32m✓test_102.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.makePromise.prototype.tap: [32m✓test_103.js[0m, [32m✓test_104.js[0m, [32m✓test_105.js[0m, [32m✓test_106.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.makePromise.prototype.thenResolve: [31m✗test_107.js[0m, [32m✓test_108.js[0m, [32m✓test_109.js[0m
+[15.07.2025 16:04.02.281] [LOG]     q.makePromise.prototype.thenReject: [31m✗test_110.js[0m, [32m✓test_111.js[0m, [32m✓test_112.js[0m
+[15.07.2025 16:04.02.284] [LOG]     q.makePromise.prototype.isPending: [31m✗test_113.js[0m, [31m✗test_114.js[0m, [32m✓test_115.js[0m, [32m✓test_116.js[0m
+[15.07.2025 16:04.02.284] [LOG]     q.makePromise.prototype.isFulfilled: [31m✗test_117.js[0m, [31m✗test_118.js[0m, [32m✓test_119.js[0m, [32m✓test_120.js[0m
+[15.07.2025 16:04.02.284] [LOG]     q.makePromise.prototype.isRejected: [32m✓test_121.js[0m, [31m✗test_122.js[0m, [32m✓test_123.js[0m
+[15.07.2025 16:04.02.284] [LOG]     q.makePromise.prototype.spread: [32m✓test_124.js[0m, [31m✗test_125.js[0m, [32m✓test_126.js[0m, [32m✓test_127.js[0m, [32m✓test_128.js[0m
+[15.07.2025 16:04.02.284] [LOG]     q.makePromise.prototype.dispatch: [31m✗test_129.js[0m, [31m✗test_130.js[0m, [31m✗test_131.js[0m, [31m✗test_132.js[0m
+[15.07.2025 16:04.02.284] [LOG]     q.makePromise.prototype.get: [32m✓test_133.js[0m, [32m✓test_134.js[0m, [32m✓test_135.js[0m, [32m✓test_136.js[0m
+[15.07.2025 16:04.02.284] [LOG]     q.makePromise.prototype.set: [31m✗test_137.js[0m, [31m✗test_138.js[0m, [32m✓test_139.js[0m, [31m✗test_140.js[0m
+[15.07.2025 16:04.02.284] [LOG]     q.makePromise.prototype.delete: [31m✗test_141.js[0m, [32m✓test_142.js[0m, [31m✗test_143.js[0m
+[15.07.2025 16:04.02.284] [LOG]     q.makePromise.prototype.post: [31m✗test_144.js[0m, [31m✗test_145.js[0m, [32m✓test_146.js[0m, [31m✗test_147.js[0m, [32m✓test_148.js[0m, [32m✓test_149.js[0m, [31m✗test_150.js[0m, [32m✓test_151.js[0m
+[15.07.2025 16:04.02.284] [LOG]     q.makePromise.prototype.invoke: [31m✗test_152.js[0m, [32m✓test_153.js[0m, [31m✗test_154.js[0m, [32m✓test_155.js[0m, [32m✓test_156.js[0m, [31m✗test_157.js[0m, [32m✓test_158.js[0m
+[15.07.2025 16:04.02.284] [LOG]     q.makePromise.prototype.fapply: [31m✗test_159.js[0m, [32m✓test_160.js[0m, [31m✗test_161.js[0m, [32m✓test_162.js[0m, [31m✗test_163.js[0m, [31m✗test_164.js[0m, [32m✓test_165.js[0m
+[15.07.2025 16:04.02.284] [LOG]     q.makePromise.prototype.fcall: [31m✗test_166.js[0m, [31m✗test_167.js[0m, [32m✓test_168.js[0m, [32m✓test_169.js[0m, [32m✓test_170.js[0m, [32m✓test_171.js[0m
+[15.07.2025 16:04.02.284] [LOG]     q.makePromise.prototype.fbind: [31m✗test_172.js[0m, [31m✗test_173.js[0m, [31m✗test_174.js[0m, [31m✗test_175.js[0m
+[15.07.2025 16:04.02.284] [LOG]     q.makePromise.prototype.keys: [31m✗test_176.js[0m, [31m✗test_177.js[0m, [32m✓test_178.js[0m, [32m✓test_179.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.all: [31m✗test_180.js[0m, [31m✗test_181.js[0m, [31m✗test_182.js[0m, [31m✗test_183.js[0m, [32m✓test_184.js[0m, [32m✓test_185.js[0m, [32m✓test_186.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.any: [31m✗test_187.js[0m, [31m✗test_188.js[0m, [32m✓test_189.js[0m, [31m✗test_190.js[0m, [32m✓test_191.js[0m, [31m✗test_192.js[0m, [31m✗test_193.js[0m, [31m✗test_194.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.allResolved: [31m✗test_195.js[0m, [31m✗test_196.js[0m, [31m✗test_197.js[0m, [31m✗test_198.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.allSettled: [31m✗test_199.js[0m, [31m✗test_200.js[0m, [31m✗test_201.js[0m, [32m✓test_202.js[0m, [32m✓test_203.js[0m, [31m✗test_204.js[0m, [32m✓test_205.js[0m, [31m✗test_206.js[0m, [32m✓test_207.js[0m, [32m✓test_208.js[0m, [32m✓test_209.js[0m, [32m✓test_210.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.catch: [31m✗test_211.js[0m, [31m✗test_212.js[0m, [32m✓test_213.js[0m, [32m✓test_214.js[0m, [32m✓test_215.js[0m, [31m✗test_216.js[0m, [32m✓test_217.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.progress: [31m✗test_218.js[0m, [31m✗test_219.js[0m, [32m✓test_220.js[0m, [32m✓test_221.js[0m, [32m✓test_222.js[0m, [32m✓test_223.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.finally: [31m✗test_224.js[0m, [31m✗test_225.js[0m, [32m✓test_226.js[0m, [32m✓test_227.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.done: [31m✗test_228.js[0m, [31m✗test_229.js[0m, [31m✗test_230.js[0m, [31m✗test_231.js[0m, [32m✓test_232.js[0m, [31m✗test_233.js[0m, [32m✓test_234.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.timeout: [31m✗test_235.js[0m, [31m✗test_236.js[0m, [32m✓test_237.js[0m, [31m✗test_238.js[0m, [32m✓test_239.js[0m, [31m✗test_240.js[0m, [31m✗test_241.js[0m, [31m✗test_242.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.delay: [32m✓test_243.js[0m, [31m✗test_244.js[0m, [32m✓test_245.js[0m, [32m✓test_246.js[0m, [32m✓test_247.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.nfapply: [31m✗test_248.js[0m, [31m✗test_249.js[0m, [31m✗test_250.js[0m, [31m✗test_251.js[0m, [31m✗test_252.js[0m, [32m✓test_253.js[0m, [31m✗test_254.js[0m, [32m✓test_255.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.nfcall: [31m✗test_256.js[0m, [32m✓test_257.js[0m, [31m✗test_258.js[0m, [31m✗test_259.js[0m, [31m✗test_260.js[0m, [31m✗test_261.js[0m, [31m✗test_262.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.denodeify: [31m✗test_263.js[0m, [31m✗test_264.js[0m, [31m✗test_265.js[0m, [31m✗test_266.js[0m, [32m✓test_267.js[0m, [32m✓test_268.js[0m, [31m✗test_269.js[0m, [31m✗test_270.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.nbind: [31m✗test_271.js[0m, [31m✗test_272.js[0m, [31m✗test_273.js[0m, [31m✗test_274.js[0m, [31m✗test_275.js[0m, [31m✗test_276.js[0m, [31m✗test_277.js[0m, [31m✗test_278.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.npost: [31m✗test_279.js[0m, [31m✗test_280.js[0m, [31m✗test_281.js[0m, [32m✓test_282.js[0m, [31m✗test_283.js[0m, [31m✗test_284.js[0m, [31m✗test_285.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.ninvoke: [31m✗test_286.js[0m, [31m✗test_287.js[0m, [31m✗test_288.js[0m, [31m✗test_289.js[0m, [32m✓test_290.js[0m, [32m✓test_291.js[0m, [31m✗test_292.js[0m, [32m✓test_293.js[0m
+[15.07.2025 16:04.02.285] [LOG]     q.makePromise.prototype.nodeify: [31m✗test_294.js[0m, [32m✓test_295.js[0m, [32m✓test_296.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.tap: [31m✗test_297.js[0m, [32m✓test_298.js[0m, [32m✓test_299.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.when: [31m✗test_300.js[0m, [31m✗test_301.js[0m, [32m✓test_302.js[0m, [31m✗test_303.js[0m, [32m✓test_304.js[0m, [32m✓test_305.js[0m, [32m✓test_306.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.thenResolve: [31m✗test_307.js[0m, [31m✗test_308.js[0m, [31m✗test_309.js[0m, [31m✗test_310.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.thenReject: [32m✓test_311.js[0m, [32m✓test_312.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.nearer: [31m✗test_313.js[0m, [32m✓test_314.js[0m, [31m✗test_315.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.isPromise: [32m✓test_316.js[0m, [31m✗test_317.js[0m, [32m✓test_318.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.isPromiseAlike: [31m✗test_319.js[0m, [32m✓test_320.js[0m, [32m✓test_321.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.isPending: [31m✗test_322.js[0m, [32m✓test_323.js[0m, [32m✓test_324.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.isFulfilled: [31m✗test_325.js[0m, [32m✓test_326.js[0m, [31m✗test_327.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.isRejected: [31m✗test_328.js[0m, [31m✗test_329.js[0m, [32m✓test_330.js[0m, [31m✗test_331.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.resetUnhandledRejections: [31m✗test_332.js[0m, [31m✗test_333.js[0m, [32m✓test_334.js[0m, [32m✓test_335.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.getUnhandledReasons: [31m✗test_336.js[0m, [32m✓test_337.js[0m, [31m✗test_338.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.stopUnhandledRejectionTracking: [31m✗test_339.js[0m, [31m✗test_340.js[0m, [31m✗test_341.js[0m, [31m✗test_342.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.fulfill: [31m✗test_343.js[0m, [31m✗test_344.js[0m, [31m✗test_345.js[0m, [32m✓test_346.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.master: [31m✗test_347.js[0m, [31m✗test_348.js[0m, [31m✗test_349.js[0m, [31m✗test_350.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.spread: [31m✗test_351.js[0m, [31m✗test_352.js[0m, [32m✓test_353.js[0m, [32m✓test_354.js[0m, [32m✓test_355.js[0m, [32m✓test_356.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.async: [31m✗test_357.js[0m, [31m✗test_358.js[0m, [32m✓test_359.js[0m, [31m✗test_360.js[0m, [32m✓test_361.js[0m, [32m✓test_362.js[0m, [32m✓test_363.js[0m
+[15.07.2025 16:04.02.286] [LOG]     q.spawn: [31m✗test_364.js[0m, [31m✗test_365.js[0m, [31m✗test_366.js[0m, [31m✗test_367.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.return: [31m✗test_368.js[0m, [31m✗test_369.js[0m, [31m✗test_370.js[0m, [31m✗test_371.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.promised: [31m✗test_372.js[0m, [31m✗test_373.js[0m, [31m✗test_374.js[0m, [31m✗test_375.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.dispatch: [32m✓test_376.js[0m, [31m✗test_377.js[0m, [31m✗test_378.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.get: [31m✗test_379.js[0m, [32m✓test_380.js[0m, [31m✗test_381.js[0m, [31m✗test_382.js[0m, [31m✗test_383.js[0m, [32m✓test_384.js[0m, [32m✓test_385.js[0m, [32m✓test_386.js[0m, [31m✗test_387.js[0m, [32m✓test_388.js[0m, [31m✗test_389.js[0m, [32m✓test_390.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.set: [31m✗test_391.js[0m, [31m✗test_392.js[0m, [32m✓test_393.js[0m, [31m✗test_394.js[0m, [32m✓test_395.js[0m, [31m✗test_396.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.delete: [31m✗test_397.js[0m, [31m✗test_398.js[0m, [31m✗test_399.js[0m, [31m✗test_400.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.post: [31m✗test_401.js[0m, [31m✗test_402.js[0m, [31m✗test_403.js[0m, [31m✗test_404.js[0m, [32m✓test_405.js[0m, [32m✓test_406.js[0m, [31m✗test_407.js[0m, [32m✓test_408.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.invoke: [32m✓test_409.js[0m, [31m✗test_410.js[0m, [32m✓test_411.js[0m, [31m✗test_412.js[0m, [32m✓test_413.js[0m, [31m✗test_414.js[0m, [32m✓test_415.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.fapply: [32m✓test_416.js[0m, [31m✗test_417.js[0m, [31m✗test_418.js[0m, [32m✓test_419.js[0m, [31m✗test_420.js[0m, [32m✓test_421.js[0m, [32m✓test_422.js[0m, [31m✗test_423.js[0m, [32m✓test_424.js[0m, [31m✗test_425.js[0m, [32m✓test_426.js[0m, [31m✗test_427.js[0m, [32m✓test_428.js[0m, [31m✗test_429.js[0m, [32m✓test_430.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.fcall: [31m✗test_431.js[0m, [31m✗test_432.js[0m, [32m✓test_433.js[0m, [31m✗test_434.js[0m, [32m✓test_435.js[0m, [32m✓test_436.js[0m, [31m✗test_437.js[0m, [32m✓test_438.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.fbind: [31m✗test_439.js[0m, [32m✓test_440.js[0m, [31m✗test_441.js[0m, [32m✓test_442.js[0m, [32m✓test_443.js[0m, [32m✓test_444.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.keys: [32m✓test_445.js[0m, [32m✓test_446.js[0m, [32m✓test_447.js[0m, [32m✓test_448.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.any: [31m✗test_449.js[0m, [31m✗test_450.js[0m, [32m✓test_451.js[0m, [31m✗test_452.js[0m, [31m✗test_453.js[0m, [32m✓test_454.js[0m, [31m✗test_455.js[0m, [31m✗test_456.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.allResolved: [31m✗test_457.js[0m, [31m✗test_458.js[0m, [31m✗test_459.js[0m, [31m✗test_460.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.allSettled: [32m✓test_461.js[0m, [31m✗test_462.js[0m, [32m✓test_463.js[0m, [32m✓test_464.js[0m, [32m✓test_465.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.catch: [31m✗test_466.js[0m, [32m✓test_467.js[0m, [31m✗test_468.js[0m, [32m✓test_469.js[0m, [32m✓test_470.js[0m, [31m✗test_471.js[0m, [32m✓test_472.js[0m
+[15.07.2025 16:04.02.287] [LOG]     q.progress: [31m✗test_473.js[0m, [32m✓test_474.js[0m, [31m✗test_475.js[0m, [32m✓test_476.js[0m, [32m✓test_477.js[0m, [32m✓test_478.js[0m
+[15.07.2025 16:04.02.288] [LOG]     q.finally: [31m✗test_479.js[0m, [32m✓test_480.js[0m, [32m✓test_481.js[0m
+[15.07.2025 16:04.02.288] [LOG]     q.done: [31m✗test_482.js[0m, [31m✗test_483.js[0m, [31m✗test_484.js[0m, [31m✗test_485.js[0m, [32m✓test_486.js[0m, [32m✓test_487.js[0m, [32m✓test_488.js[0m, [31m✗test_489.js[0m, [32m✓test_490.js[0m, [32m✓test_491.js[0m, [32m✓test_492.js[0m, [32m✓test_493.js[0m
+[15.07.2025 16:04.02.288] [LOG]     q.timeout: [31m✗test_494.js[0m, [31m✗test_495.js[0m, [32m✓test_496.js[0m, [31m✗test_497.js[0m, [32m✓test_498.js[0m, [32m✓test_499.js[0m, [31m✗test_500.js[0m, [32m✓test_501.js[0m, [31m✗test_502.js[0m, [31m✗test_503.js[0m, [31m✗test_504.js[0m, [31m✗test_505.js[0m, [31m✗test_506.js[0m, [31m✗test_507.js[0m, [31m✗test_508.js[0m
+[15.07.2025 16:04.02.288] [LOG]     q.delay: [32m✓test_509.js[0m, [32m✓test_510.js[0m, [32m✓test_511.js[0m, [32m✓test_512.js[0m, [32m✓test_513.js[0m, [31m✗test_514.js[0m, [32m✓test_515.js[0m, [32m✓test_516.js[0m, [32m✓test_517.js[0m
+[15.07.2025 16:04.02.288] [LOG]     q.nfapply: [32m✓test_518.js[0m, [31m✗test_519.js[0m, [31m✗test_520.js[0m, [32m✓test_521.js[0m, [31m✗test_522.js[0m, [32m✓test_523.js[0m, [32m✓test_524.js[0m, [31m✗test_525.js[0m, [32m✓test_526.js[0m, [31m✗test_527.js[0m, [32m✓test_528.js[0m, [31m✗test_529.js[0m, [32m✓test_530.js[0m, [31m✗test_531.js[0m, [32m✓test_532.js[0m
+[15.07.2025 16:04.02.288] [LOG]     q.nfcall: [31m✗test_533.js[0m, [31m✗test_534.js[0m, [31m✗test_535.js[0m, [32m✓test_536.js[0m, [31m✗test_537.js[0m, [32m✓test_538.js[0m, [31m✗test_539.js[0m, [31m✗test_540.js[0m, [32m✓test_541.js[0m, [31m✗test_542.js[0m, [32m✓test_543.js[0m, [31m✗test_544.js[0m, [32m✓test_545.js[0m, [31m✗test_546.js[0m, [31m✗test_547.js[0m, [32m✓test_548.js[0m
+[15.07.2025 16:04.02.288] [LOG]     q.denodeify: [31m✗test_549.js[0m, [32m✓test_550.js[0m, [31m✗test_551.js[0m, [32m✓test_552.js[0m, [32m✓test_553.js[0m, [31m✗test_554.js[0m, [32m✓test_555.js[0m
+[15.07.2025 16:04.02.288] [LOG]     q.nbind: [31m✗test_556.js[0m, [32m✓test_557.js[0m, [31m✗test_558.js[0m, [32m✓test_559.js[0m, [32m✓test_560.js[0m, [31m✗test_561.js[0m, [32m✓test_562.js[0m
+[15.07.2025 16:04.02.288] [LOG]     q.npost: [32m✓test_563.js[0m, [31m✗test_564.js[0m, [32m✓test_565.js[0m, [31m✗test_566.js[0m, [31m✗test_567.js[0m, [32m✓test_568.js[0m
+[15.07.2025 16:04.02.288] [LOG]     q.ninvoke: [31m✗test_569.js[0m, [32m✓test_570.js[0m, [31m✗test_571.js[0m, [32m✓test_572.js[0m, [32m✓test_573.js[0m, [31m✗test_574.js[0m, [32m✓test_575.js[0m
+[15.07.2025 16:04.02.288] [LOG]     q.nodeify: [32m✓test_576.js[0m, [31m✗test_577.js[0m, [32m✓test_578.js[0m
+[15.07.2025 16:04.02.288] [LOG]     q.noConflict: [31m✗test_579.js[0m, [31m✗test_580.js[0m, [31m✗test_581.js[0m, [31m✗test_582.js[0m
+[15.07.2025 16:04.03.234] [LOG]   72.98% statement coverage

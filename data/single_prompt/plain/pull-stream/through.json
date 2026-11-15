@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "through",
+  "tp_access_path": "pull-stream.through",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.through` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction through (op, onEnd) {\n  var a = false\n\n  function once (abort) {\n    if(a || !onEnd) return\n    a = true\n    onEnd(abort === true ? null : abort)\n  }\n\n  return function (read) {\n    return function (end, cb) {\n      if(end) once(end)\n      return read(end, function (end, data) {\n        if(!end) op && op(data)\n        else once(end)\n        cb(end, data)\n      })\n    }\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 193,
+    "completion_tokens": 901,
+    "total_tokens": 1094,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 193
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:32:44+00:00",
+  "response": {
+    "id": "01a1922938ade8a5f980e311bd2ba48c",
+    "object": "chat.completion",
+    "created": 1793453537,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.through` function using Mocha and Node's assert module:\n\n```js\nconst pull_stream = require('pull-stream');\nconst assert = require('assert');\nconst { describe, it } = require('mocha');\n\ndescribe('pull-stream through function', () => {\n  it('should pass data through without modification when no op is provided', (done) => {\n    const values = [1, 2, 3];\n    const throughStream = pull_stream.through();\n\n    pull_stream(\n      pull_stream.values(values),\n      throughStream,\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, values);\n        done();\n      })\n    );\n  });\n\n  it('should call the operation function for each data item', (done) => {\n    const values = ['a', 'b', 'c'];\n    const processed = [];\n    const operation = (data) => processed.push(data.toUpperCase());\n\n    const throughStream = pull_stream.through(operation);\n\n    pull_stream(\n      pull_stream.values(values),\n      throughStream,\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, values); // original data unchanged\n        assert.deepStrictEqual(processed, ['A', 'B', 'C']); // processed data\n        done();\n      })\n    );\n  });\n\n  it('should call onEnd when the stream ends normally', (done) => {\n    let endCalled = false;\n    const onEnd = (err) => {\n      assert.strictEqual(err, null);\n      endCalled = true;\n    };\n\n    const throughStream = pull_stream.through(null, onEnd);\n\n    pull_stream(\n      pull_stream.values([1]),\n      throughStream,\n      pull_stream.collect((err) => {\n        assert.ifError(err);\n        assert.strictEqual(endCalled, true);\n        done();\n      })\n    );\n  });\n\n  it('should call onEnd with error when the stream aborts', (done) => {\n    const testError = new Error('test error');\n    let endCalled = false;\n    const onEnd = (err) => {\n      assert.strictEqual(err, testError);\n      endCalled = true;\n    };\n\n    const throughStream = pull_stream.through(null, onEnd);\n\n    pull_stream(\n      pull_stream.values([1]),\n      throughStream,\n      pull_stream.collect((err) => {\n        assert.strictEqual(err, testError);\n        assert.strictEqual(endCalled, true);\n        done();\n      })\n    )();\n  });\n\n  it('should only call onEnd once even if stream ends multiple times', (done) => {\n    let callCount = 0;\n    const onEnd = () => callCount++;\n\n    const throughStream = pull_stream.through(null, onEnd);\n\n    const read = throughStream((end, cb) => {\n      if (end) return cb(end);\n      cb(true); // first end (abort)\n      cb(true); // second end\n    });\n\n    read(true, () => {\n      read(true, () => {\n        assert.strictEqual(callCount, 1);\n        done();\n      });\n    });\n  });\n\n  it('should handle empty streams', (done) => {\n    const values = [];\n    const processed = [];\n    const operation = (data) => processed.push(data);\n\n    const throughStream = pull_stream.through(operation);\n\n    pull_stream(\n      pull_stream.values(values),\n      throughStream,\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, values);\n        assert.deepStrictEqual(processed, []);\n        done();\n      })\n    );\n  });\n});\n```\n\nThis test suite covers:\n1. Basic pass-through functionality without an operation\n2. Proper operation function calling for each data item\n3. onEnd callback on normal stream completion\n4. onEnd callback with error on stream abort\n5. Ensuring onEnd is only called once\n6. Handling empty streams\n\nThe tests use pull-stream's built-in helpers (values, collect) to create test streams and verify results. Each test follows the pull-stream convention of error-first callbacks and proper stream termination handling."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 193,
+      "completion_tokens": 901,
+      "total_tokens": 1094,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 193
+    },
+    "system_fingerprint": ""
+  }
+}

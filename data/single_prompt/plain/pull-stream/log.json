@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "log",
+  "tp_access_path": "pull-stream.log",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.log` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction log (done) {\n  return drain(function (data) {\n    console.log(data)\n  }, done)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 100,
+    "completion_tokens": 785,
+    "total_tokens": 885,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 100
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:24:27+00:00",
+  "response": {
+    "id": "01a19221969832e149c4db053c4b4f37",
+    "object": "chat.completion",
+    "created": 1793453037,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.log` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst sinon = require('sinon');\nconst { Readable } = require('stream');\n\ndescribe('pull_stream.log', () => {\n  let consoleStub;\n\n  beforeEach(() => {\n    // Stub console.log to track calls\n    consoleStub = sinon.stub(console, 'log');\n  });\n\n  afterEach(() => {\n    // Restore the original console.log\n    consoleStub.restore();\n  });\n\n  it('should log each data item from the pull-stream', (done) => {\n    const testData = [1, 2, 3, 'test', { key: 'value' }];\n    \n    pull_stream(\n      pull_stream.values(testData),\n      pull_stream.log(),\n      pull_stream.onEnd((err) => {\n        try {\n          assert.ifError(err);\n          \n          // Verify console.log was called for each item\n          assert.strictEqual(consoleStub.callCount, testData.length);\n          \n          // Verify each logged value matches input data\n          testData.forEach((item, index) => {\n            assert.deepStrictEqual(consoleStub.args[index][0], item);\n          });\n          \n          done();\n        } catch (err) {\n          done(err);\n        }\n      })\n    );\n  });\n\n  it('should call done callback when stream ends', (done) => {\n    const doneSpy = sinon.spy();\n    \n    pull_stream(\n      pull_stream.values([1, 2, 3]),\n      pull_stream.log(doneSpy),\n      pull_stream.onEnd((err) => {\n        try {\n          assert.ifError(err);\n          assert.ok(doneSpy.calledOnce);\n          done();\n        } catch (err) {\n          done(err);\n        }\n      })\n    );\n  });\n\n  it('should pass through errors to done callback', (done) => {\n    const error = new Error('Test error');\n    const doneSpy = sinon.spy();\n    \n    pull_stream(\n      pull_stream.values([1, 2, 3]),\n      pull_stream.through(null, function (err) {\n        this.sink(err); // propagate error\n      }),\n      pull_stream.log(doneSpy),\n      pull_stream.onEnd((err) => {\n        try {\n          assert.strictEqual(err, error);\n          assert.ok(doneSpy.calledOnceWith(error));\n          done();\n        } catch (err) {\n          done(err);\n        }\n      }),\n      // Inject an error\n      pull_stream.through(function () {\n        this.sink(error);\n      })\n    );\n  });\n\n  it('should handle empty streams', (done) => {\n    pull_stream(\n      pull_stream.values([]),\n      pull_stream.log(),\n      pull_stream.onEnd((err) => {\n        try {\n          assert.ifError(err);\n          assert.strictEqual(consoleStub.callCount, 0);\n          done();\n        } catch (err) {\n          done(err);\n        }\n      })\n    );\n  });\n});\n```\n\nThis test suite includes:\n1. A test to verify that each data item is logged correctly\n2. A test to verify the done callback is called when the stream ends\n3. A test to verify error propagation\n4. A test for handling empty streams\n\nNote that this test file uses Sinon for spies and stubs, which is a common testing utility. You'll need to install it as a dev dependency:\n```bash\nnpm install --save-dev sinon\n```\n\nThe tests cover the main functionality of the `log` function, which is to log each item and handle stream completion and errors appropriately."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 785,
+      "total_tokens": 885,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 100
+    },
+    "system_fingerprint": ""
+  }
+}

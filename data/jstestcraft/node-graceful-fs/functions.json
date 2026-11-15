@@ -1,0 +1,44 @@
+[
+  {
+    "name": "clone",
+    "filePath": "/UT/dataset/node-graceful-fs/clone.js",
+    "start": {
+      "line": 9,
+      "column": 0,
+      "index": 127
+    },
+    "end": {
+      "line": 23,
+      "column": 1,
+      "index": 495
+    }
+  },
+  {
+    "name": "legacy",
+    "filePath": "/UT/dataset/node-graceful-fs/legacy-streams.js",
+    "start": {
+      "line": 5,
+      "column": 0,
+      "index": 64
+    },
+    "end": {
+      "line": 118,
+      "column": 1,
+      "index": 2654
+    }
+  },
+  {
+    "name": "patch",
+    "filePath": "/UT/dataset/node-graceful-fs/polyfills.js",
+    "start": {
+      "line": 29,
+      "column": 0,
+      "index": 577
+    },
+    "end": {
+      "line": 355,
+      "column": 1,
+      "index": 10140
+    }
+  }
+]

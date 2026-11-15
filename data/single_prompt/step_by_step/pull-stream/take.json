@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "take",
+  "tp_access_path": "pull-stream.take",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.take` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction take (test, opts) {\n  opts = opts || {}\n  var last = opts.last || false // whether the first item for which !test(item) should still pass\n  var ended = false\n  if('number' === typeof test) {\n    last = true\n    var n = test; test = function () {\n      return --n\n    }\n  }\n\n  return function (read) {\n\n    function terminate (cb) {\n      read(true, function (err) {\n        last = false; cb(err || true)\n      })\n    }\n\n    return function (end, cb) {\n      if(ended && !end) last ? terminate(cb) : cb(ended)\n      else if(ended = end) read(ended, cb)\n      else\n        read(null, function (end, data) {\n          if(ended = ended || end) {\n            //last ? terminate(cb) :\n            cb(ended)\n          }\n          else if(!test(data)) {\n            ended = true\n            last ? cb(null, data) : terminate(cb)\n          }\n          else\n            cb(null, data)\n        })\n    }\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 362,
+    "completion_tokens": 959,
+    "total_tokens": 1321,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 362
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:32:16+00:00",
+  "response": {
+    "id": "01a19228be4f42efd1c326ca2e89826c",
+    "object": "chat.completion",
+    "created": 1793453506,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.take` function and plan the tests:\n\nUnderstanding the function:\n1. It's a pull-stream through (transform) function that takes items from a source stream until a condition is met\n2. Key behaviors:\n   - Can take either:\n     - A number (takes N items)\n     - A test function (takes until test returns falsy)\n   - Has `last` option determining if the failing item should be included\n3. Edge cases to test:\n   - Numeric count (basic case)\n   - Test function (basic case)\n   - Empty stream\n   - Stream shorter than requested count\n   - `last: true` vs `last: false` behavior\n   - Error handling\n   - End signal handling\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { Readable } = require('stream');\n\ndescribe('pull-stream.take', () => {\n  function createSourceArray(arr) {\n    return function (end, cb) {\n      if (end) return cb(end);\n      if (arr.length === 0) return cb(true);\n      cb(null, arr.shift());\n    };\n  }\n\n  it('should take N items when given a number', (done) => {\n    const source = [1, 2, 3, 4, 5];\n    pull_stream(\n      createSourceArray([...source]),\n      pull_stream.take(3),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1, 2, 3]);\n        done();\n      })\n    );\n  });\n\n  it('should take items until test returns falsy', (done) => {\n    const source = [1, 2, 3, 4, 5];\n    pull_stream(\n      createSourceArray([...source]),\n      pull_stream.take(x => x < 4),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1, 2, 3]);\n        done();\n      })\n    );\n  });\n\n  it('should include last failing item when last:true', (done) => {\n    const source = [1, 2, 3, 4, 5];\n    pull_stream(\n      createSourceArray([...source]),\n      pull_stream.take(x => x < 4, { last: true }),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1, 2, 3, 4]);\n        done();\n      })\n    );\n  });\n\n  it('should work with empty source', (done) => {\n    pull_stream(\n      createSourceArray([]),\n      pull_stream.take(5),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, []);\n        done();\n      })\n    );\n  });\n\n  it('should handle source shorter than requested count', (done) => {\n    pull_stream(\n      createSourceArray([1, 2]),\n      pull_stream.take(5),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1, 2]);\n        done();\n      })\n    );\n  });\n\n  it('should propagate errors', (done) => {\n    const error = new Error('test error');\n    function errorSource(end, cb) {\n      cb(error);\n    }\n\n    pull_stream(\n      errorSource,\n      pull_stream.take(1),\n      pull_stream.collect((err, result) => {\n        assert.strictEqual(err, error);\n        done();\n      })\n    );\n  });\n\n  it('should handle end signal', (done) => {\n    const source = [1, 2, 3];\n    let ended = false;\n    pull_stream(\n      function (end, cb) {\n        if (end) {\n          ended = true;\n          return cb(end);\n        }\n        if (source.length === 0) return cb(true);\n        cb(null, source.shift());\n      },\n      pull_stream.take(1),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1]);\n        assert.strictEqual(ended, false); // termination happens after\n        done();\n      })\n    );\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 362,
+      "completion_tokens": 959,
+      "total_tokens": 1321,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 362
+    },
+    "system_fingerprint": ""
+  }
+}

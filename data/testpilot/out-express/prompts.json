@@ -1,0 +1,157 @@
+{
+  "metaData": {
+    "packageName": "express",
+    "useDocSnippets": true,
+    "useCodeSnippets": false,
+    "numSnippets": "all",
+    "snippetLength": 20,
+    "numCompletions": 5
+  },
+  "prompts": [
+    {
+      "id": 0,
+      "file": "prompt_0.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet express = require('express');\nlet jsonfile = require('jsonfile');\nlet path = require('path');\nlet fs = require('fs');\n\ndescribe('jsonfile.readFile', function() {\n    it('should read and parse JSON file correctly', function(done) {\n        // Setup: Create a temporary test JSON file\n        const testFilePath = path.join(__dirname, 'testfile.json');\n        const testData = { key: 'value', num: 123, arr: [1, 2, 3] };\n        \n        // Write test file\n        fs.writeFileSync(testFilePath, JSON.stringify(testData));\n        \n        // Test the readFile function\n        jsonfile.readFile(testFilePath, function(err, obj) {\n            // Clean up: Remove the test file\n            fs.unlinkSync(testFilePath);\n            \n            // Assertions\n            assert.ifError(err);\n            assert.strictEqual(typeof obj, 'object');\n            assert.deepStrictEqual(obj, testData);\n            \n            done(); // Call done exactly once\n        });\n    });\n});"
+      ],
+      "tests": [
+        "test_0.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 1,
+      "file": "prompt_1.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\nlet temp = require('temp').track();\n\ndescribe('jsonfile.readFile', function() {\n  it('should read and parse JSON file correctly', function(done) {\n    // Create a temporary JSON file\n    let tempFile = path.join(temp.mkdirSync(), 'test.json');\n    let testData = { key: 'value', num: 123, bool: true };\n    \n    // Write test data to file\n    fs.writeFileSync(tempFile, JSON.stringify(testData));\n    \n    // Test reading the file\n    jsonfile.readFile(tempFile, function(err, data) {\n      // Clean up temporary file\n      try { fs.unlinkSync(tempFile); } catch (e) {}\n      \n      // Assertions\n      assert.ifError(err);\n      assert.deepStrictEqual(data, testData);\n      \n      done();\n    });\n  });\n});"
+      ],
+      "tests": [
+        "test_1.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 4,
+          "test": 4,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "file": "prompt_2.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet express = require('express');\n\ndescribe('express application creation', function() {\n  it('should create a valid express application with expected properties', function() {\n    // Create Express app\n    const app = express();\n    \n    // Assertions\n    assert.ok(typeof app === 'function', 'app should be a function');\n    assert.ok(typeof app.handle === 'function', 'app should have handle method');\n    assert.ok(app.request, 'app should have request property');\n    assert.ok(app.response, 'app should have response property');\n    assert.strictEqual(app.request.app, app, 'request.app should reference the app');\n    assert.strictEqual(app.response.app, app, 'response.app should reference the app');\n    \n    // No need for done() since this is a synchronous test\n  });\n});"
+      ],
+      "tests": [
+        "test_2.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 1,
+          "test": 1,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "file": "prompt_3.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet express = require('express');\n\ndescribe('express() function', function() {\n  it('should create an express application with expected methods', function() {\n    // Test that express() returns a function\n    const app = express();\n    assert.strictEqual(typeof app, 'function');\n    \n    // Test basic properties that should exist on an express app\n    assert.strictEqual(typeof app.listen, 'function');\n    assert.strictEqual(typeof app.get, 'function');\n    assert.strictEqual(typeof app.post, 'function');\n    assert.strictEqual(typeof app.put, 'function');\n    assert.strictEqual(typeof app.delete, 'function');\n    assert.strictEqual(typeof app.use, 'function');\n    \n    // Test request/response prototypes exist\n    assert.ok(app.request);\n    assert.ok(app.response);\n    \n    // Test initialization state\n    assert.strictEqual(app.enabled('x-powered-by'), true);\n  });\n});"
+      ],
+      "tests": [
+        "test_3.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 2,
+          "test": 2,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 1,
+          "test": 1,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 5,
+          "test": 5,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 6,
+          "test": 6,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "file": "prompt_4.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet express = require('express');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('express()', function() {\n    it('should create an express application', function() {\n        const app = express();\n        assert.strictEqual(typeof app, 'function');\n        assert.strictEqual(typeof app.listen, 'function');\n        assert.strictEqual(typeof app.use, 'function');\n    });\n});"
+      ],
+      "tests": [
+        "test_4.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "file": "prompt_5.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet express = require('express');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.readFile', function() {\n  it('should read a JSON file and return parsed content', function(done) {\n    const testFilePath = path.join(__dirname, 'test.json');\n    const testData = { key: 'value', number: 42 };\n\n    // Write test file first\n    fs.writeFile(testFilePath, JSON.stringify(testData), (writeErr) => {\n      if (writeErr) return done(writeErr);\n\n      // Test reading the file\n      jsonfile.readFile(testFilePath, (readErr, obj) => {\n        // Clean up test file\n        fs.unlink(testFilePath, (unlinkErr) => {\n          if (unlinkErr) console.error('Failed to clean up test file:', unlinkErr);\n          \n          // Handle test assertions\n          if (readErr) return done(readErr);\n          \n          try {\n            assert.deepStrictEqual(obj, testData);\n            done();\n          } catch (assertErr) {\n            done(assertErr);\n          }\n        });\n      });\n    });\n  });\n});"
+      ],
+      "tests": [
+        "test_5.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 4,
+          "test": 4,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "file": "prompt_6.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet express = require('express');\nlet http = require('http');\n\ndescribe('express() basic functionality', function() {\n  it('should create an express app that responds to GET requests', function(done) {\n    const app = express();\n    const testPort = 3001;\n    const testMessage = 'Hello Test';\n    \n    app.get('/', (req, res) => {\n      res.send(testMessage);\n    });\n\n    const server = app.listen(testPort, () => {\n      http.get(`http://localhost:${testPort}`, (response) => {\n        let data = '';\n        \n        response.on('data', (chunk) => {\n          data += chunk;\n        });\n\n        response.on('end', () => {\n          server.close();\n          assert.strictEqual(data, testMessage);\n          done();\n        });\n      }).on('error', (err) => {\n        server.close();\n        done(err);\n      });\n    });\n  });\n});"
+      ],
+      "tests": [
+        "test_6.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 5,
+          "test": 5,
+          "refiner": "RetryWithError"
+        }
+      ]
+    }
+  ]
+}

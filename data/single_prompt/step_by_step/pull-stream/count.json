@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "count",
+  "tp_access_path": "pull-stream.count",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.count` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction count (max) {\n  var i = 0; max = max || Infinity\n  return function (end, cb) {\n    if(end) return cb && cb(end)\n    if(i > max)\n      return cb(true)\n    cb(null, i++)\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 178,
+    "completion_tokens": 805,
+    "total_tokens": 983,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 178
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:15:25+00:00",
+  "response": {
+    "id": "01a1921968c3ea2dbfc20f7e14e663b9",
+    "object": "chat.completion",
+    "created": 1793452501,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.count` function first:\n\nFunction Analysis:\n1. Purpose: Creates a pull-stream source that emits numbers from 0 up to (but not including) max, or infinitely if no max is provided.\n2. Inputs:\n   - `max`: Optional number, the exclusive upper bound\n3. Behavior:\n   - When end is truthy: immediately invokes callback with end\n   - When current count exceeds max: invokes callback with `true` (stream end)\n   - Otherwise: emits current count and increments it\n4. Edge cases:\n   - No max provided (should count infinitely)\n   - max = 0 (should end immediately)\n   - max = negative number (should end immediately)\n   - Multiple calls to the returned function\n   - Calling with end signal\n   - Calling without callback (shouldn't throw)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.count', function() {\n  it('should count up to max when max is provided', function(done) {\n    const max = 5;\n    const source = pull_stream.count(max);\n    const values = [];\n    \n    function readNext() {\n      source(null, function(end, value) {\n        if (end === true) {\n          assert.deepStrictEqual(values, [0, 1, 2, 3, 4]);\n          done();\n        } else if (!end) {\n          values.push(value);\n          readNext();\n        }\n      });\n    }\n    \n    readNext();\n  });\n\n  it('should count indefinitely when no max is provided', function(done) {\n    const source = pull_stream.count();\n    let count = 0;\n    \n    function readNext() {\n      source(null, function(end, value) {\n        if (end) {\n          assert.fail('Should not end without max');\n        } else {\n          assert.strictEqual(value, count++);\n          if (count < 100) {\n            readNext();\n          } else {\n            done();\n          }\n        }\n      });\n    }\n    \n    readNext();\n  });\n\n  it('should end immediately when max is 0', function(done) {\n    const source = pull_stream.count(0);\n    source(null, function(end, value) {\n      assert.strictEqual(end, true);\n      assert.strictEqual(value, undefined);\n      done();\n    });\n  });\n\n  it('should end immediately when max is negative', function(done) {\n    const source = pull_stream.count(-5);\n    source(null, function(end, value) {\n      assert.strictEqual(end, true);\n      assert.strictEqual(value, undefined);\n      done();\n    });\n  });\n\n  it('should handle end signal', function(done) {\n    const source = pull_stream.count(10);\n    source(true, function(end, value) {\n      assert.strictEqual(end, true);\n      assert.strictEqual(value, undefined);\n      done();\n    });\n  });\n\n  it('should not throw when called without callback', function() {\n    const source = pull_stream.count();\n    assert.doesNotThrow(() => {\n      source(null, null);\n      source(true, null);\n    });\n  });\n\n  it('should maintain count between calls', function(done) {\n    const source = pull_stream.count(3);\n    const results = [];\n    \n    source(null, function(end, value) {\n      assert.strictEqual(value, 0);\n      results.push(value);\n      \n      source(null, function(end, value) {\n        assert.strictEqual(value, 1);\n        results.push(value);\n        \n        source(null, function(end, value) {\n          assert.strictEqual(end, true);\n          assert.deepStrictEqual(results, [0, 1]);\n          done();\n        });\n      });\n    });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 178,
+      "completion_tokens": 805,
+      "total_tokens": 983,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 178
+    },
+    "system_fingerprint": ""
+  }
+}

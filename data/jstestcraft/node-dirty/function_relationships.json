@@ -1,0 +1,144 @@
+[
+  {
+    "type": "call-dependency",
+    "functions": [
+      {
+        "name": "Dirty",
+        "filePath": "/UT/dataset/node-dirty/lib/dirty/dirty.js",
+        "start": {
+          "line": 6,
+          "column": 0,
+          "index": 95
+        },
+        "end": {
+          "line": 197,
+          "column": 1,
+          "index": 4946
+        }
+      },
+      {
+        "name": "Dirty",
+        "filePath": "/UT/dataset/node-dirty/lib/dirty/dirty.js",
+        "start": {
+          "line": 6,
+          "column": 0,
+          "index": 95
+        },
+        "end": {
+          "line": 197,
+          "column": 1,
+          "index": 4946
+        }
+      },
+      {
+        "name": "set",
+        "filePath": "/UT/dataset/node-dirty/lib/dirty/dirty.js",
+        "start": {
+          "line": 27,
+          "column": 2,
+          "index": 610
+        },
+        "end": {
+          "line": 41,
+          "column": 3,
+          "index": 976
+        }
+      },
+      {
+        "name": "get",
+        "filePath": "/UT/dataset/node-dirty/lib/dirty/dirty.js",
+        "start": {
+          "line": 47,
+          "column": 2,
+          "index": 1106
+        },
+        "end": {
+          "line": 49,
+          "column": 3,
+          "index": 1152
+        }
+      },
+      {
+        "name": "size",
+        "filePath": "/UT/dataset/node-dirty/lib/dirty/dirty.js",
+        "start": {
+          "line": 54,
+          "column": 2,
+          "index": 1205
+        },
+        "end": {
+          "line": 56,
+          "column": 3,
+          "index": 1245
+        }
+      },
+      {
+        "name": "rm",
+        "filePath": "/UT/dataset/node-dirty/lib/dirty/dirty.js",
+        "start": {
+          "line": 61,
+          "column": 2,
+          "index": 1306
+        },
+        "end": {
+          "line": 63,
+          "column": 3,
+          "index": 1357
+        }
+      },
+      {
+        "name": "forEach",
+        "filePath": "/UT/dataset/node-dirty/lib/dirty/dirty.js",
+        "start": {
+          "line": 68,
+          "column": 2,
+          "index": 1421
+        },
+        "end": {
+          "line": 72,
+          "column": 3,
+          "index": 1528
+        }
+      },
+      {
+        "name": "update",
+        "filePath": "/UT/dataset/node-dirty/lib/dirty/dirty.js",
+        "start": {
+          "line": 79,
+          "column": 2,
+          "index": 1707
+        },
+        "end": {
+          "line": 81,
+          "column": 3,
+          "index": 1784
+        }
+      },
+      {
+        "name": "close",
+        "filePath": "/UT/dataset/node-dirty/lib/dirty/dirty.js",
+        "start": {
+          "line": 86,
+          "column": 2,
+          "index": 1833
+        },
+        "end": {
+          "line": 93,
+          "column": 3,
+          "index": 2107
+        }
+      }
+    ],
+    "hasAsyncVariants": true,
+    "callGraph": [
+      "set",
+      "get",
+      "size",
+      "rm",
+      "forEach",
+      "update",
+      "close",
+      "Dirty"
+    ]
+  }
+]

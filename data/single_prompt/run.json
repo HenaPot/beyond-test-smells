@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-ai/DeepSeek-V3",
+  "base_url": "https://api.siliconflow.com/v1",
+  "temperature": 0.7,
+  "system_prompt": null,
+  "answers_per_prompt": 1,
+  "prompts": {
+    "plain": "Write unit tests for the function `{access}` from the npm package `{package}`.\nLoad the package with: const {var} = require('{package}');\n\nHere is the function's code:\n```js\n{code}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+    "step_by_step": "Write unit tests for the function `{access}` from the npm package `{package}`.\nLoad the package with: const {var} = require('{package}');\n\nHere is the function's code:\n```js\n{code}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block."
+  },
+  "calls": 112,
+  "resumed_calls": 1,
+  "without_code_block": 0,
+  "models_reported": [
+    "deepseek-ai/DeepSeek-V3"
+  ],
+  "tokens": {
+    "prompt_tokens": 30914,
+    "completion_tokens": 95666
+  },
+  "finished_utc": "2026-10-31T13:35:18+00:00"
+}

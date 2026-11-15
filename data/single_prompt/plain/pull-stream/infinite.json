@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "infinite",
+  "tp_access_path": "pull-stream.infinite",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.infinite` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction infinite (generate) {\n  generate = generate || Math.random\n  return function (end, cb) {\n    if(end) return cb && cb(end)\n    return cb(null, generate())\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 120,
+    "completion_tokens": 590,
+    "total_tokens": 710,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 120
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:22:48+00:00",
+  "response": {
+    "id": "01a192202d480bff74c761e8740ffee3",
+    "object": "chat.completion",
+    "created": 1793452944,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.infinite` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.infinite', function() {\n  it('should generate infinite values using default Math.random', function(done) {\n    const source = pull_stream.infinite();\n    let count = 0;\n    \n    function read() {\n      source(null, function(end, value) {\n        assert(!end, 'Should not end');\n        assert.strictEqual(typeof value, 'number', 'Value should be a number');\n        assert(value >= 0 && value < 1, 'Value should be between 0 and 1 (Math.random)');\n        \n        if (++count < 5) {\n          read(); // Read more values\n        } else {\n          done(); // Test complete\n        }\n      });\n    }\n    \n    read();\n  });\n\n  it('should use custom generator function when provided', function(done) {\n    let counter = 0;\n    const customGenerator = () => counter++;\n    const source = pull_stream.infinite(customGenerator);\n    \n    source(null, function(end, value) {\n      assert(!end, 'Should not end');\n      assert.strictEqual(value, 0, 'First value should be 0');\n      \n      source(null, function(end, value) {\n        assert(!end, 'Should not end');\n        assert.strictEqual(value, 1, 'Second value should be 1');\n        done();\n      });\n    });\n  });\n\n  it('should handle end signal', function(done) {\n    const source = pull_stream.infinite();\n    const endSignal = new Error('test end');\n    \n    source(endSignal, function(end, value) {\n      assert.strictEqual(end, endSignal, 'Should propagate end signal');\n      assert.strictEqual(value, undefined, 'No value should be returned on end');\n      done();\n    });\n  });\n\n  it('should not call callback when cb is not provided on end', function() {\n    const source = pull_stream.infinite();\n    // This test passes if it doesn't throw when called without callback\n    source(true);\n  });\n});\n```\n\nThis test suite covers:\n1. The default behavior using Math.random\n2. Custom generator functions\n3. Proper handling of the end signal\n4. The edge case where no callback is provided\n\nThe tests verify that:\n- The stream produces values indefinitely (until manually stopped)\n- The values match the expected format (numbers between 0-1 for Math.random)\n- Custom generators are properly used\n- The end signal is properly propagated\n- The function handles the no-callback case gracefully\n\nAll tests use Mocha's async style with `done()` callbacks since pull-stream operates asynchronously."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 120,
+      "completion_tokens": 590,
+      "total_tokens": 710,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 120
+    },
+    "system_fingerprint": ""
+  }
+}

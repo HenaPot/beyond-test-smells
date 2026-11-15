@@ -1,0 +1,433 @@
+row,item,detector,smell,original,patched,from_pass_a,present,real_problem,reason,why_disagree
+1,1,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+2,1,aromadr,MagicNumberTest,0,2,1,y,not real,"expected 0 follows directly from the input [0, 0]",
+3,1,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+4,2,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+5,2,aromadr,MagicNumberTest,0,2,1,y,not real,"expected values are the inputs rounded to 4 places, visible in the test",
+6,2,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+7,4,aromadr,ConditionalTest,2,2,1,y,real,hard to maintain: the ifs do setup/cleanup and error handling inside the test instead of in a hook,
+8,4,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the assertion error to done(), so failures are not swallowed",
+9,4,aromadr,RedundantPrint,1,1,0,y,not real,"console.error only reports a failed cleanup; the print is not the problem, the cleanup inside the test is",
+10,4,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+11,4,snuts,ConditionalTestLogic,2,2,1,y,real,hard to maintain: the ifs do setup/cleanup and error handling inside the test instead of in a hook,
+12,5,aromadr,AssertionRoulette,0,2,1,y,not real,assert(cond) without a message still prints the expression that was falsy,
+13,5,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+14,6,aromadr,AssertionRoulette,0,2,1,n,,,rule differs: the tool flags when at least one assertion lacks a message; the codebook needs none to have one (5 of the 7 have messages)
+15,6,aromadr,MagicNumberTest,0,2,1,n,,,"rule differs: the numbers sit inside expressions (Math.abs(x - 301) < 1, Math.pow(2, zoom)), not as direct arguments"
+16,6,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+17,6,snuts,OvercommentedTest,1,1,0,y,real,"7 comments in a 28-line test, most restate the next line (""Assert the tile coordinates are numbers""); they add length, not meaning",
+18,6,snuts,VerboseStatement,1,1,0,y,real,"16 statements: basic conversion plus three pole/equator cases; two tests in one, easy to split without losing a check",
+19,7,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+20,8,aromadr,ConditionalTest,1,1,1,y,not real,"the for...of runs over a fixed list defined in the test, so every assertion always runs",
+21,8,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so nothing is swallowed; the cleanup (db.close) inside the test is a separate problem",
+22,8,aromadr,MagicNumberTest,0,1,1,y,not real,"3 matches the three keys set just above, and the message says so",
+23,8,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+24,9,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+25,10,aromadr,AssertionRoulette,0,3,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+26,10,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so nothing is swallowed; no cleanup in it",
+27,10,aromadr,MagicNumberTest,0,1,1,y,not real,callCount 1 = one value logged once; follows from the input,
+28,10,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+29,11,aromadr,AssertionRoulette,0,1,1,n,,,rule differs: the tool flags when one assertion lacks a message; here one of the two has one
+30,11,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+31,12,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+32,12,aromadr,ConditionalTest,1,1,1,y,not real,db.forEach is the function under test; the assertions are outside it and always run,
+33,12,aromadr,MagicNumberTest,0,1,1,y,not real,3 = the three keys set in beforeEach,
+34,12,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+35,13,aromadr,ConditionalTest,1,1,1,y,not real,forEach over a fixed list of cases defined in the test; every assertion runs and its message names the case,
+36,13,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+37,14,aromadr,ConditionalTest,0,1,1,y,not real,the only if guards a debug print (TEST_VERBOSE); no assertion skipped,
+38,14,aromadr,DuplicateAssert,0,1,1,n,,,"rule differs: the two t.equal(err, ERR, ...) calls have different messages; the tool ignores the message argument"
+39,14,aromadr,RedundantPrint,0,1,0,y,not real,console.log only runs when TEST_VERBOSE is set; silent by default,
+40,14,snuts,ConditionalTestLogic,1,1,1,y,not real,same as row 37,
+41,15,aromadr,ConditionalTest,1,1,1,y,not real,the if/else builds a hand-written source stream (test data); no assertion skipped,
+42,15,aromadr,DuplicateAssert,0,2,1,y,not real,"each t.notOk(aborted) checks the state after a different read; same text, different moment",
+43,15,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+44,15,snuts,ConditionalTestLogic,2,2,1,y,not real,same as row 41,
+45,16,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+46,17,aromadr,AssertionRoulette,0,4,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+47,17,aromadr,ConditionalTest,1,1,1,y,not real,the if is inside the test's error-throwing mapper (test data); no assertion skipped,
+48,17,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+49,17,snuts,ConditionalTestLogic,1,1,1,y,not real,same as row 47,
+50,17,snuts,OvercommentedTest,1,1,0,y,real,"6 comments, nearly all repeat the next line (""Create source stream"", ""Collect results"")",
+51,18,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+52,19,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+53,19,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+54,20,aromadr,AssertionRoulette,0,3,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+55,20,aromadr,MagicNumberTest,0,1,1,y,not real,length 1 = the two duplicate links merged; the test name explains it,
+56,20,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+57,21,aromadr,ConditionalTest,3,3,1,y,not real,the ifs create/remove the temp folder; no assertion is skipped,
+58,21,aromadr,ExceptionHandling,1,1,1,y,not real,try/catch and .catch(done) hand errors to done(),
+59,21,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+60,21,snuts,ConditionalTestLogic,3,3,1,y,not real,same as row 57,
+61,22,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+62,23,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+63,24,aromadr,ConditionalTest,1,1,1,y,not real,forEach over a fixed list of 6 inputs; every assertion runs (though a failure won't say which input),
+64,24,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+65,25,aromadr,AssertionRoulette,0,3,1,y,real,"t.ok(d > 0.5) runs 100 times in a loop with no message; tape shows only 'should be truthy', not which value failed",
+66,25,aromadr,ConditionalTest,3,3,1,y,not real,"the loop runs over the collected output, but its length is checked first (100), so it can't silently be empty; the ifs only guard debug prints",
+67,25,aromadr,MagicNumberTest,0,1,1,y,not real,"100 = take(100), 0.5 = the filter threshold, 1 = upper bound of Math.random(); all visible in the test",
+68,25,aromadr,RedundantPrint,1,1,0,y,not real,console.log only runs when TEST_VERBOSE is set,
+69,25,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+70,25,snuts,AnonymousTest,1,1,0,n,,,threshold: the tool flags names of 2 words or fewer; the paper's rule is fewer than two words ('filtered randomnes' = 2)
+71,25,snuts,ConditionalTestLogic,2,2,1,y,not real,same as row 66,
+72,26,aromadr,EmptyTest,1,1,0,y,real,the body holds only commented-out code; it passes and looks like coverage,
+73,26,aromadr,UnknownTest,1,1,1,y,real,nothing in the test can fail,
+74,26,snuts,CommentsOnlyTest,1,1,0,y,real,same as row 72,
+75,27,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+76,28,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+77,29,aromadr,ConditionalTest,3,3,1,y,not real,"the ifs end the recursion; an early end goes to done(error), so no missing value passes silently",
+78,29,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+79,29,snuts,ConditionalTestLogic,3,3,1,y,not real,same as row 77,
+80,30,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+81,30,snuts,AnonymousTest,1,1,0,n,,,"threshold: 'flatten arrays' is 2 words, and says what is tested; the paper's rule is fewer than two words"
+82,31,aromadr,AssertionRoulette,0,1,1,n,,,rule differs: one of the two assertions has a message
+83,31,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+84,32,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+85,33,aromadr,ConditionalTest,1,1,1,y,not real,"the assertion sits in the end branch; if the stream never ends, the test times out and fails",
+86,33,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+87,33,snuts,ConditionalTestLogic,1,1,1,y,not real,same as row 85,
+88,34,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+89,35,aromadr,AssertionRoulette,0,3,1,y,not real,assertions in the assert.throws validator print the falsy expression; easy to locate,
+90,35,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+91,36,aromadr,MagicNumberTest,0,1,1,y,not real,42 is the first argument passed to pull() in the line above,
+92,36,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+93,37,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+94,37,aromadr,MagicNumberTest,0,2,1,y,not real,"0 follows from new GeoPoint(0, 0)",
+95,37,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+96,38,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+97,38,aromadr,MagicNumberTest,0,1,1,y,not real,length 1 = the one link in the HTML above,
+98,38,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+99,39,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+100,40,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+101,41,aromadr,MagicNumberTest,0,3,1,y,not real,"2 and the coordinates come from the input, and each assertion's message explains them",
+102,41,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+103,42,aromadr,AssertionRoulette,0,1,1,n,,,rule differs: the tool flags when one assertion lacks a message; here two of four have one
+104,42,aromadr,ConditionalTest,1,1,1,y,real,if (typeof antipodalBearing !== 'undefined') skips the antipodal assertion when the function returns undefined,
+105,42,aromadr,MagicNumberTest,0,2,1,y,not real,0 and 360 are explained by the messages (same point; valid bearing range),
+106,42,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+107,42,snuts,ConditionalTestLogic,1,1,1,y,real,same as row 104,
+108,43,aromadr,ConditionalTest,2,2,1,y,real,"the catch branch returns quietly on a DNS error, so the filename assertion is skipped and the test passes",
+109,43,aromadr,ExceptionHandling,3,3,1,y,real,the .catch swallows ENOTFOUND: a failed download counts as a pass,
+110,43,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+111,43,snuts,ConditionalTestLogic,2,2,1,y,real,same as row 108,
+112,43,snuts,OvercommentedTest,1,1,0,y,undecided,"6 comments in a 67-line test: two repeat the code, two label sections, two explain the skipped download",
+113,44,aromadr,DuplicateAssert,0,1,1,y,not real,"each assert(!end) checks a different read; same text, different moment",
+114,44,aromadr,MagicNumberTest,0,2,1,y,not real,"0 and 1 follow from counter++ starting at 0, and the messages say so",
+115,44,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+116,45,aromadr,AssertionRoulette,0,4,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+117,45,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+118,46,aromadr,MagicNumberTest,0,1,1,y,not real,"6 = 1 + 2 + 3, the values in the line above",
+119,46,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+120,47,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+121,47,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+122,48,aromadr,ConditionalTest,1,1,1,y,real,"the if/else accepts the distance in km or in metres, so a unit bug passes",
+123,48,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+124,48,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+125,48,snuts,ConditionalTestLogic,1,1,1,y,real,same as row 122,
+126,48,snuts,OvercommentedTest,1,1,0,y,real,"11 comments in a 30-line test, most narrate the next line or guess the units; they bury the 4 assertions",
+127,49,aromadr,UnknownTest,1,1,1,n,,,"indirect code: the assertions are in the helper assertApproxEqual, which the test calls"
+128,50,aromadr,AssertionRoulette,0,2,1,y,not real,"Node reports which assert.throws failed (line, missing exception)",
+129,50,aromadr,MagicNumberTest,0,2,1,n,,,"rule differs: 181 / -181 are arguments of fromLatLngArray inside the callback, not of the assertion"
+130,50,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+131,51,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+132,51,snuts,IdenticalTestDescription,1,1,0,n,,,"rule differs: the paper means twins in one describe block; this name recurs 4 times in 01_parse-test.js but each in a different describe, and Mocha prints the describe name with it"
+133,52,aromadr,EmptyTest,1,1,0,y,undecided,"pending stub with no body: checks nothing, but Mocha reports it as pending, not as passed",
+134,52,aromadr,UnknownTest,1,1,1,y,undecided,same as row 133,
+135,53,aromadr,ConditionalTest,2,2,1,y,not real,the ifs are inside the test's own sink and end the read loop; t.plan(2) makes sure both assertions run,
+136,53,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+137,53,snuts,AnonymousTest,1,1,0,n,,,threshold: 'continuable stream' is 2 words; the paper's rule is fewer than two words
+138,53,snuts,ConditionalTestLogic,2,2,1,y,not real,same as row 135,
+139,54,aromadr,ConditionalTest,1,1,1,y,not real,forEach over a fixed list of cases; every assertion runs and its message names the case,
+140,54,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+141,54,snuts,OvercommentedTest,1,1,0,y,not real,"6 comments in a 48-line test; they don't bury the code (but 3 of them show the expected values were copied from the output, a different problem)",
+142,55,aromadr,EmptyTest,1,1,0,y,real,nothing runs; the test passes and looks like coverage,
+143,55,aromadr,UnknownTest,1,1,1,y,real,nothing in the test can fail,
+144,55,snuts,CommentsOnlyTest,1,1,0,y,real,nothing runs; the test passes and looks like coverage,
+145,56,aromadr,AssertionRoulette,0,3,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+146,56,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+147,57,aromadr,AssertionRoulette,0,9,1,y,not real,"9 assertions, but each is on its own line and Node prints the values; the line tells you which case failed",
+148,57,aromadr,MagicNumberTest,0,6,1,y,real,"63, 42, 301, 385 are tile numbers with no source or explanation; you can't check them by reading (the 0s at zoom 0 are fine)",
+149,57,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+150,57,snuts,VerboseStatement,1,1,0,y,real,"15 statements: four separate cases (two locations, zoom 0, invalid zoom) in one test; easy to split",
+151,58,aromadr,UnknownTest,1,0,1,n,,,framework not understood: chai's .should style is invisible to the original AromaDr
+152,59,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+153,60,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+154,60,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+155,61,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+156,62,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+157,63,aromadr,ConditionalTest,6,6,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+158,63,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+159,63,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+160,63,snuts,ConditionalTestLogic,6,6,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+161,64,aromadr,EmptyTest,1,1,0,y,real,nothing runs; the test passes and looks like coverage,
+162,64,aromadr,UnknownTest,1,1,1,y,real,nothing in the test can fail,
+163,64,snuts,CommentsOnlyTest,1,1,0,y,real,nothing runs; the test passes and looks like coverage,
+164,65,aromadr,AssertionRoulette,0,4,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+165,65,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+166,66,aromadr,ConditionalTest,1,1,1,y,not real,db.forEach is the function under test; the assertion is outside it,
+167,66,aromadr,ExceptionHandling,1,1,1,y,not real,the throw is the test input (a callback that throws); assert.throws checks it propagates,
+168,66,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+169,67,aromadr,EmptyTest,1,1,0,y,real,nothing runs; the test passes and looks like coverage,
+170,67,aromadr,UnknownTest,1,1,1,y,real,nothing in the test can fail,
+171,67,snuts,CommentsOnlyTest,1,1,0,y,real,nothing runs; the test passes and looks like coverage,
+172,68,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+173,68,aromadr,ConditionalTest,2,2,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+174,68,aromadr,DuplicateAssert,0,1,1,y,not real,"same text, but each deepStrictEqual checks the output of a different stream",
+175,68,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+176,68,snuts,ConditionalTestLogic,2,2,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+177,69,aromadr,AssertionRoulette,0,3,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+178,69,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+179,70,aromadr,EmptyTest,1,1,0,y,undecided,"pending stub with no body: checks nothing, but Mocha reports it as pending, not as passed",
+180,70,aromadr,UnknownTest,1,1,1,y,undecided,"pending stub with no body: checks nothing, but Mocha reports it as pending, not as passed",
+181,71,aromadr,ConditionalTest,1,1,1,y,not real,forEach over a fixed list of expected results; every assertion runs and has a message,
+182,71,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+183,71,aromadr,MagicNumberTest,0,1,1,y,not real,3 is explained by the message (javascript/mailto links ignored),
+184,71,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+185,71,snuts,OvercommentedTest,1,1,0,y,real,"8 comments, 6 of them repeat the code (""Test data"", ""Test the function"", ""Basic assertions""); two explain assumptions",
+186,72,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+187,72,snuts,NonFunctionalStatement,2,2,0,y,not real,"the two empty arrow functions are dummy source/callback inputs the test needs, not dead code",
+188,73,aromadr,AssertionRoulette,0,6,1,y,not real,"6 assertions, each after one step and on its own line; Node shows which line and both values",
+189,73,aromadr,DuplicateAssert,0,3,1,y,not real,"same text, but each checks size() after a different set/rm step",
+190,73,aromadr,MagicNumberTest,0,6,1,y,not real,"0, 1, 2, 2, 1, 0 follow from the set/rm calls right before each assertion",
+191,73,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+192,74,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+193,74,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+194,75,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+195,75,snuts,IdenticalTestDescription,1,1,0,n,,,"rule differs: the same name recurs in the file, but each time in a different describe block (the paper means twins in one describe); Mocha prints the describe name too"
+196,76,aromadr,ConditionalTest,3,3,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+197,76,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+198,76,aromadr,MagicNumberTest,0,1,1,y,not real,"2 = the two users set, and the message says so",
+199,76,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+200,76,snuts,ConditionalTestLogic,2,2,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+201,76,snuts,OvercommentedTest,1,1,0,y,real,"6 comments, 4 repeat the next line (""Add test data"", ""Verify the results"", ""Clean up"")",
+202,77,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+203,78,aromadr,AssertionRoulette,0,4,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+204,78,aromadr,MagicNumberTest,0,1,1,n,,,other: no number is an argument of any assertion; the tool seems to pick up a literal from the hook (split('date:')[1])
+205,78,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+206,79,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+207,79,snuts,IdenticalTestDescription,1,1,0,n,,,"rule differs: the same name recurs in the file, but each time in a different describe block (the paper means twins in one describe); Mocha prints the describe name too"
+208,80,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+209,80,aromadr,MagicNumberTest,0,1,1,y,real,17 = the number of chunks the vowel split produces; nothing says so and you can't check it by reading,
+210,80,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+211,80,snuts,AnonymousTest,1,1,0,y,real,"one word, 'concat', names the function but not what it should do (join the chunks back into the string)",
+212,81,aromadr,MagicNumberTest,0,1,1,y,real,11142 m has no source or explanation (about 0.1 degree of latitude); you can't check it by reading,
+213,81,aromadr,UnknownTest,1,0,1,n,,,framework not understood: chai's .should style is invisible to the original AromaDr
+214,82,aromadr,ConditionalTest,2,2,1,y,not real,the if is a constant flag inside the forEach callback (early stop); assertions always run,
+215,82,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+216,82,aromadr,MagicNumberTest,0,1,1,y,not real,2 is explained by the message,
+217,82,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+218,82,snuts,ConditionalTestLogic,1,1,1,y,not real,same as row 214,
+219,82,snuts,OvercommentedTest,1,1,0,y,real,"9 comments in a 40-line test, one per step (""Add test data"", ""Assertions"", ""Clean up""); they repeat the code",
+220,83,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+221,83,aromadr,MagicNumberTest,0,1,1,y,not real,"7 is the value searched for, named in the test title",
+222,83,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+223,83,snuts,AnonymousTest,1,1,0,n,,,threshold: 'find 7' is 2 words and says what is tested; the paper's rule is fewer than two words
+224,84,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+225,84,aromadr,MagicNumberTest,0,2,1,y,not real,2 = the two keys set above,
+226,84,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+227,85,aromadr,AssertionRoulette,0,3,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+228,85,aromadr,DuplicateAssert,0,1,1,y,not real,the two assert.ifError(err) check the errors of two different set() calls,
+229,85,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+230,86,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+231,86,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+232,87,aromadr,ConditionalTest,1,1,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+233,87,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+234,87,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+235,87,snuts,ConditionalTestLogic,1,1,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+236,88,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+237,89,aromadr,AssertionRoulette,0,3,1,y,not real,"three assert.throws, each on its own line; Node reports which one got no exception",
+238,89,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+239,90,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+240,90,aromadr,MagicNumberTest,0,2,1,y,not real,1 and 2 follow from the set() calls before each assertion,
+241,90,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+242,91,aromadr,AssertionRoulette,0,3,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+243,91,aromadr,ConditionalTest,2,2,1,y,not real,"the if inside db.forEach can skip the inner assertion, but assert.strictEqual(found, true) afterwards catches that",
+244,91,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+245,91,snuts,ConditionalTestLogic,1,1,1,y,not real,same as row 243,
+246,92,aromadr,AssertionRoulette,0,7,1,y,not real,"7 assertions, each on its own line after a labelled case; Node shows which line and both values",
+247,92,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+248,92,snuts,OvercommentedTest,1,1,0,y,undecided,"8 comments, each a label naming one case; they mark sections rather than repeat code (the real issue is 7 cases in one test, row 249)",
+249,92,snuts,VerboseStatement,1,1,0,y,real,14 statements: 7 separate gettype cases in one test; a parametrized test or 7 its would be clearer,
+250,93,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+251,93,snuts,IdenticalTestDescription,1,1,0,n,,,"rule differs: the same name recurs in the file, but each time in a different describe block (the paper means twins in one describe); Mocha prints the describe name too"
+252,94,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+253,94,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+254,95,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+255,95,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+256,95,snuts,OvercommentedTest,1,1,0,y,not real,"7 comments in a 20-line test, but most explain something the code doesn't say (where 11132 comes from, why 1% tolerance)",
+257,96,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+258,97,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+259,98,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+260,99,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+261,99,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+262,100,aromadr,UnknownTest,1,0,1,n,,,framework not understood: chai's .should style is invisible to the original AromaDr
+263,101,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+264,101,aromadr,MagicNumberTest,0,2,1,y,not real,the expected values are the inputs (precision 6 keeps all digits),
+265,101,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+266,102,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+267,103,aromadr,AssertionRoulette,0,1,1,n,,,rule differs: assert.fail('Should have thrown an error') has a message
+268,103,aromadr,ExceptionHandling,1,1,1,y,real,"the catch also catches assert.fail's AssertionError (an Error), so assert(err instanceof Error) passes even when nothing was thrown",
+269,103,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+270,104,aromadr,EmptyTest,1,1,0,y,real,nothing runs; the test passes and looks like coverage,
+271,104,aromadr,UnknownTest,1,1,1,y,real,nothing in the test can fail,
+272,104,snuts,CommentsOnlyTest,1,1,0,y,real,nothing runs; the test passes and looks like coverage,
+273,105,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+274,105,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+275,106,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+276,106,aromadr,ConditionalTest,1,1,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+277,106,aromadr,ExceptionHandling,1,1,1,y,not real,try/catch and .catch hand errors to done(),
+278,106,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+279,106,snuts,ConditionalTestLogic,1,1,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+280,107,aromadr,ConditionalTest,1,1,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+281,107,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+282,107,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+283,107,snuts,ConditionalTestLogic,1,1,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+284,108,aromadr,ConditionalTest,1,1,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+285,108,aromadr,ExceptionHandling,2,2,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+286,108,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+287,108,snuts,ConditionalTestLogic,1,1,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+288,108,snuts,OvercommentedTest,1,1,0,y,real,"8 comments in a 40-line test, nearly all repeat the next line (""Cleanup"", ""Cleanup before failing"" twice)",
+289,109,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+290,109,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+291,110,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+292,110,aromadr,MagicNumberTest,0,2,1,y,not real,the expected values are the inputs,
+293,110,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+294,111,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+295,111,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+296,113,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+297,114,aromadr,ConditionalTest,1,1,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+298,114,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+299,114,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+300,114,snuts,ConditionalTestLogic,1,1,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+301,115,aromadr,AssertionRoulette,0,10,1,y,not real,"10 assertions, each on its own line; Node shows the line, the values or the falsy expression",
+302,115,aromadr,MagicNumberTest,0,2,1,y,not real,51.5 / -0.15 are the start point's own coordinates (destination must differ),
+303,115,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+304,115,snuts,OvercommentedTest,1,1,0,y,undecided,"7 comments in a 24-line test: mostly case labels, some explain the inputs (""10km north"")",
+305,115,snuts,VerboseStatement,1,1,0,y,real,16 statements: four destination cases in one test; easy to split,
+306,116,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+307,116,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+308,117,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+309,118,aromadr,AssertionRoulette,0,3,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+310,118,aromadr,MagicNumberTest,0,1,1,y,not real,"1 is the first of the values [1,2,3]",
+311,118,snuts,AnonymousTest,0,1,0,n,,,"threshold: 'values, abort' is 2 words; the paper's rule is fewer than two words (only the patched SNUTS flags it)"
+312,119,aromadr,UnknownTest,1,1,1,y,not real,"no assertion call, but done(new Error(...)) in .then fails the test if image() resolves, so it can fail (though any rejection passes)",
+313,120,aromadr,AssertionRoulette,0,5,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+314,120,aromadr,ConditionalTest,1,1,1,y,not real,the only if guards a debug print (TEST_VERBOSE),
+315,120,aromadr,MagicNumberTest,0,2,1,y,not real,"1 and 2 are function arities, explained by the comments (""read takes two args"")",
+316,120,aromadr,RedundantPrint,1,1,0,y,not real,console.log only runs when TEST_VERBOSE is set,
+317,120,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+318,120,snuts,ConditionalTestLogic,1,1,1,y,not real,same as row 314,
+319,120,snuts,OvercommentedTest,1,1,0,y,not real,"the comments explain the idea (a pipeline without a source is a reader), not repeat the code; documentation-style human test",
+320,121,aromadr,AssertionRoulette,0,15,1,n,,,rule differs: several assertions have messages
+321,121,aromadr,MagicNumberTest,0,1,1,y,not real,querycount 2 = the two query parameters in the URL,
+322,121,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+323,121,snuts,OvercommentedTest,1,1,0,y,undecided,"6 comments, each a label for one case in a long test; they mark sections rather than repeat code",
+324,121,snuts,VerboseStatement,1,1,0,y,real,about 26 statements and 22 assertions: six parse cases in one test,
+325,122,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+326,122,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+327,123,aromadr,ConditionalTest,1,1,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+328,123,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+329,123,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+330,123,snuts,ConditionalTestLogic,1,1,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+331,124,aromadr,ConditionalTest,2,2,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+332,124,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+333,124,snuts,ConditionalTestLogic,2,2,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+334,125,aromadr,UnknownTest,1,1,1,y,not real,same as row 312: done(new Error(...)) in .then fails the test if image() resolves,
+335,126,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+336,126,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+337,127,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+338,128,aromadr,AssertionRoulette,0,1,1,n,,,rule differs: assert.fail('Should have thrown an error') has a message
+339,128,aromadr,ExceptionHandling,1,1,1,y,real,"the catch also catches assert.fail's AssertionError (an Error), so assert(err instanceof Error) passes even when nothing was thrown",
+340,128,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+341,129,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+342,129,snuts,NonFunctionalStatement,1,1,0,y,not real,"the empty arrow is a dummy callback the abort call needs, not dead code",
+343,130,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+344,130,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+345,131,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+346,131,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+347,132,aromadr,UnknownTest,1,1,1,n,,,"indirect code: the assertions are in the helper assertApproxEqual, which the test calls"
+348,133,aromadr,UnknownTest,1,1,1,y,undecided,"no assertion; the only check is that 'drain' fires before the Mocha timeout, not that the queue is empty",
+349,134,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+350,135,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+351,135,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+352,136,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+353,136,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+354,137,aromadr,AssertionRoulette,0,3,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+355,137,aromadr,SleepyTest,1,1,1,y,not real,"the different delays are the input that would expose parallel processing; with a sequential asyncMap the order is fixed, not luck",
+356,137,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+357,138,aromadr,ConditionalTest,1,1,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+358,138,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+359,138,aromadr,SleepyTest,1,1,1,y,not real,the 10 ms setTimeout only makes the mapper asynchronous; the result doesn't depend on timing,
+360,138,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+361,138,snuts,ConditionalTestLogic,1,1,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+362,139,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+363,140,aromadr,ConditionalTest,1,1,1,y,not real,the if is inside the test's hand-written source (ends after 3 values); no assertion skipped,
+364,140,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+365,140,snuts,ConditionalTestLogic,1,1,1,y,not real,same as row 363,
+366,141,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+367,141,aromadr,MagicNumberTest,0,1,1,n,,,"rule differs: 51.5, 0.1, -0.15, 0.01 sit inside Math.abs(...) expressions, not as direct arguments"
+368,141,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+369,142,aromadr,AssertionRoulette,0,3,1,y,not real,"three assert.throws, each on its own line; Node reports which one failed",
+370,142,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+371,143,aromadr,AssertionRoulette,0,1,1,n,,,rule differs: assert.fail('Should have thrown an error') has a message
+372,143,aromadr,ExceptionHandling,1,1,1,y,not real,"the catch also catches assert.fail, but then the message check fails, so nothing is swallowed (assert.rejects would be simpler)",
+373,143,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+374,144,aromadr,SleepyTest,1,1,1,y,not real,"the 100 ms timer is in a map stub the abort path never calls, so nothing waits",
+375,144,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+376,145,aromadr,DuplicateAssert,0,4,1,y,not real,"same text, but result is reassigned, so each pair checks a different parse result",
+377,145,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+378,145,snuts,VerboseStatement,1,1,0,y,real,"about 22 statements, 15 assertions: an absolute URL, a relative URL and an error case in one test",
+379,146,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+380,146,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+381,147,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+382,147,snuts,NonFunctionalStatement,1,1,0,y,not real,"the empty arrow is a dummy function the test compares by identity, not dead code",
+383,148,aromadr,AssertionRoulette,0,3,1,y,not real,chai's should prints expected and actual values and the line,
+384,148,aromadr,MagicNumberTest,0,2,1,y,not real,51.5 / -0.15 are the input coordinates,
+385,148,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+386,149,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+387,149,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+388,150,aromadr,ConditionalTest,0,1,1,y,not real,the only if guards a debug print (TEST_VERBOSE),
+389,150,aromadr,MagicNumberTest,0,1,1,y,not real,21 = take(21) above,
+390,150,aromadr,RedundantPrint,0,1,0,y,not real,console.log only runs when TEST_VERBOSE is set,
+391,150,snuts,AnonymousTest,0,1,0,y,real,"'async-map' is one word and only names the function, not what should happen (only the patched SNUTS flags it)",
+392,150,snuts,ConditionalTestLogic,1,1,1,y,not real,same as row 388,
+393,151,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+394,151,aromadr,ConditionalTest,2,2,1,y,not real,the ifs count upstream reads and guard a debug print; no assertion skipped,
+395,151,aromadr,MagicNumberTest,0,1,1,y,not real,"5 = take(5), named in the title",
+396,151,aromadr,RedundantPrint,1,1,0,y,not real,console.log only runs when TEST_VERBOSE is set,
+397,151,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+398,151,snuts,ConditionalTestLogic,2,2,1,y,not real,same as row 394,
+399,152,aromadr,MagicNumberTest,0,1,1,y,not real,"1 = called once, which the test title states",
+400,152,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+401,153,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+402,153,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+403,154,aromadr,MagicNumberTest,0,1,1,y,not real,0 = a freshly cleaned-up database has no records,
+404,154,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+405,155,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+406,156,aromadr,AssertionRoulette,0,4,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+407,156,aromadr,ConditionalTest,2,2,1,y,real,if (!file) return done() skips every assertion in transient mode and reports a pass instead of a skip (this.skip() would be honest),
+408,156,aromadr,MagicNumberTest,0,1,1,y,real,length 2 comes from records an earlier test wrote; nothing in this test explains it,
+409,156,aromadr,RedundantPrint,1,1,0,y,not real,"the one console.log says why the test did nothing in transient mode; informative, not noise",
+410,156,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+411,156,snuts,ConditionalTestLogic,1,1,1,y,real,same as row 407,
+412,157,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+413,158,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+414,159,aromadr,EmptyTest,1,1,0,y,undecided,"pending stub with no body: checks nothing, but Mocha reports it as pending, not as passed",
+415,159,aromadr,UnknownTest,1,1,1,y,undecided,"pending stub with no body: checks nothing, but Mocha reports it as pending, not as passed",
+416,160,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+417,160,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+418,161,aromadr,AssertionRoulette,0,5,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+419,161,aromadr,ConditionalTest,3,3,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+420,161,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+421,161,snuts,ConditionalTestLogic,3,3,1,y,not real,the ifs only guard errors (return done(err)) or set up / clean up files; no assertion can be skipped,
+422,161,snuts,OvercommentedTest,1,1,0,y,real,"11 comments in a 47-line test, mostly repeating the code (""Clean up"" twice); one is wrong (""Test the size method"" over a check that never calls size)",
+423,162,aromadr,AssertionRoulette,0,2,1,y,not real,"Node assert / tape report the failing line and both values, so you can tell which assertion failed",
+424,162,aromadr,ExceptionHandling,1,1,1,y,not real,"try/catch hands the error to done(), so failures are not swallowed",
+425,162,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+426,163,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+427,164,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+428,165,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+429,166,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)
+430,167,aromadr,EmptyTest,1,1,0,y,undecided,"pending stub with no body: checks nothing, but Mocha reports it as pending, not as passed",
+431,167,aromadr,UnknownTest,1,1,1,y,undecided,"pending stub with no body: checks nothing, but Mocha reports it as pending, not as passed",
+432,168,aromadr,UnknownTest,1,0,1,n,,,framework not understood: original AromaDr counts only expect(); Node assert / tape calls are invisible to it (patch fixes it)

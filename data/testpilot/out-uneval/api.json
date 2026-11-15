@@ -1,0 +1,13 @@
+[
+  {
+    "accessPath": "uneval",
+    "descriptor": {
+      "type": "function",
+      "signature": "(obj, known)",
+      "implementation": "function uneval(obj, known) {\n    var root = (known === undefined), result;\n    known = known || [];\n\n    // some values fail eval() if not wrapped in a ( ) parenthesises\n    var wrapRoot = function(result) {\n      return root ? (\"(\" + result + \")\") : result;\n    }\n\n    // special objects\n    if (obj === null)\n      return \"null\";\n    if (obj === undefined)\n      return \"undefined\";\n    if (obj !== obj) // isNaN does type coercion, so can't use that.\n      return \"NaN\";\n    if (obj === Infinity)\n      return \"Infinity\";\n    if (obj === -Infinity)\n      return \"-Infinity\";\n\n    // atoms\n    switch (typeof obj) {\n      case 'function':\n        return wrapRoot(obj.toString());\n      case 'string':\n      case 'number':\n      case 'boolean':\n        return util.inspect(obj);\n    }\n\n    // circular reference check for non-atoms\n    if (known.indexOf(obj) !== -1)\n      throw new Error(\"Circular references detected while uneval()-ing.\");\n\n    known.push(obj);\n\n    // specialized types\n    if (obj instanceof Array)\n      return \"[\" + obj.map(function(o) { return uneval(o, known); }).join(\",\") + \"]\";\n\n    if (obj instanceof Date)\n      return wrapRoot(\"new Date('\" + obj.toString() + \"')\");\n\n    // hashes\n    var key, pairs = [];\n\n    for (key in obj)\n      pairs.push(uneval(key, known) + \":\" + uneval(obj[key], known));\n\n    return wrapRoot(\"{\" + pairs.join(\",\") + \"}\");\n\n  }",
+      "isAsync": false,
+      "isConstructor": false
+    },
+    "packageName": "uneval"
+  }
+]

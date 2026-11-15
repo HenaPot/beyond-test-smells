@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "onEnd",
+  "tp_access_path": "pull-stream.onEnd",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.onEnd` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction onEnd (done) {\n  return drain(null, done)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 92,
+    "completion_tokens": 530,
+    "total_tokens": 622,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 92
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:27:34+00:00",
+  "response": {
+    "id": "01a19224a79edacbb5835b29968ad3ef",
+    "object": "chat.completion",
+    "created": 1793453238,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.onEnd` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull = require('pull-stream');\nconst onEnd = require('pull-stream/onEnd');\n\ndescribe('pull-stream.onEnd', () => {\n  it('should call the callback when the stream ends successfully', (done) => {\n    let called = false;\n\n    pull(\n      pull.values([1, 2, 3]),\n      onEnd(() => {\n        called = true;\n        done();\n      })\n    );\n\n    // Verify the callback wasn't called synchronously\n    assert.strictEqual(called, false);\n  });\n\n  it('should call the callback when the stream ends with an error', (done) => {\n    let called = false;\n    const testError = new Error('Test error');\n\n    pull(\n      pull.values([1, 2, 3]),\n      pull.asyncMap((data, cb) => {\n        if (data === 2) return cb(testError);\n        cb(null, data);\n      }),\n      onEnd((err) => {\n        called = true;\n        assert.strictEqual(err, testError);\n        done();\n      })\n    );\n\n    // Verify the callback wasn't called synchronously\n    assert.strictEqual(called, false);\n  });\n\n  it('should work with an empty stream', (done) => {\n    let called = false;\n\n    pull(\n      pull.values([]),\n      onEnd(() => {\n        called = true;\n        done();\n      })\n    );\n\n    // Verify the callback wasn't called synchronously\n    assert.strictEqual(called, false);\n  });\n\n  it('should not call the callback if the stream is aborted', (done) => {\n    let called = false;\n    const abort = pull(\n      pull.values([1, 2, 3]),\n      onEnd(() => {\n        called = true;\n      })\n    );\n\n    abort();\n    setTimeout(() => {\n      assert.strictEqual(called, false);\n      done();\n    }, 10);\n  });\n});\n```\n\nThis test suite covers:\n1. Normal successful stream completion\n2. Stream ending with an error\n3. Empty stream case\n4. Stream abort scenario\n\nEach test verifies that:\n- The callback is called at the appropriate time\n- The callback isn't called synchronously\n- Error handling works as expected\n\nThe tests use a small delay where needed to ensure async behavior is properly tested, and assert both positive and negative cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 92,
+      "completion_tokens": 530,
+      "total_tokens": 622,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 92
+    },
+    "system_fingerprint": ""
+  }
+}

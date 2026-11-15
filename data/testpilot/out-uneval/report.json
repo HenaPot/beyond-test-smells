@@ -1,0 +1,198 @@
+{
+  "metaData": {
+    "packageName": "uneval",
+    "useDocSnippets": true,
+    "useCodeSnippets": false,
+    "numSnippets": "all",
+    "snippetLength": 20,
+    "numCompletions": 5
+  },
+  "nrUniqueSnippets": 1,
+  "stats": {
+    "nrTests": 8,
+    "nrPasses": 0,
+    "nrFailures": 8,
+    "nrPending": 0,
+    "nrOther": 0,
+    "apiExplorationTime": 3.773834000000022,
+    "docCommentExtractionTime": 16.071668999999986,
+    "snippetExtractionTime": 17.788410999999996,
+    "codexQueryTime": 136054.406005,
+    "totalTime": 167656.34238800002
+  },
+  "tests": [
+    {
+      "testName": "test_0.js",
+      "api": "uneval",
+      "testFile": "test_0.js",
+      "promptIds": [
+        0
+      ],
+      "status": "FAILED",
+      "err": {
+        "message": "\nError: Cannot find module 'mocha'\nRequire stack:\n- /path/to/test/test_0.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1369:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1179:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at Module.require (node:internal/modules/cjs/loader:1449:12)\n    at require (node:internal/modules/helpers:135:16)\n    at Object.<anonymous> (/path/to/test/test_0.js:1:13)\n    at Module._compile (node:internal/modules/cjs/loader:1692:14)\n    at Module.replacementCompile (/UT/baseline/testpilot/node_modules/append-transform/index.js:60:13)\n    at node:internal/modules/cjs/loader:1824:10\n    at Object.<anonymous> (/UT/baseline/testpilot/node_modules/append-transform/index.js:64:4)\n    at Module.load (node:internal/modules/cjs/loader:1427:32)\n    at Module._load (node:internal/modules/cjs/loader:1250:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at cjsLoader (node:internal/modules/esm/translators:316:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:208:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:370:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async formattedImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:7:14)\n    at async exports.requireOrImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:38:28)\n    at async exports.loadFilesAsync (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:91:20)\n    at async singleRun (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run-helpers.js:125:3)\n    at async exports.handler (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run.js:370:5)\n"
+      },
+      "coveredStatements": [],
+      "duration": 2349.4684220000017
+    },
+    {
+      "testName": "test_1.js",
+      "api": "uneval",
+      "testFile": "test_1.js",
+      "promptIds": [
+        1
+      ],
+      "status": "FAILED",
+      "err": {
+        "message": "\nError: Cannot find module 'mocha'\nRequire stack:\n- /path/to/test/test_1.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1369:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1179:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at Module.require (node:internal/modules/cjs/loader:1449:12)\n    at require (node:internal/modules/helpers:135:16)\n    at Object.<anonymous> (/path/to/test/test_1.js:1:13)\n    at Module._compile (node:internal/modules/cjs/loader:1692:14)\n    at Module.replacementCompile (/UT/baseline/testpilot/node_modules/append-transform/index.js:60:13)\n    at node:internal/modules/cjs/loader:1824:10\n    at Object.<anonymous> (/UT/baseline/testpilot/node_modules/append-transform/index.js:64:4)\n    at Module.load (node:internal/modules/cjs/loader:1427:32)\n    at Module._load (node:internal/modules/cjs/loader:1250:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at cjsLoader (node:internal/modules/esm/translators:316:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:208:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:370:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async formattedImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:7:14)\n    at async exports.requireOrImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:38:28)\n    at async exports.loadFilesAsync (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:91:20)\n    at async singleRun (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run-helpers.js:125:3)\n    at async exports.handler (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run.js:370:5)\n"
+      },
+      "coveredStatements": [],
+      "duration": 1072.4888120000032
+    },
+    {
+      "testName": "test_2.js",
+      "api": "uneval",
+      "testFile": "test_2.js",
+      "promptIds": [
+        2
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ \"({'a':1,'b':'two'})\"\n- \"{'a':1,'b':'two'}\"\n\n    at Context.<anonymous> (/UT/baseline/dataset/node-uneval/test-IgIQr6/test_2.js:32:12)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ \"({'a':1,'b':'two'})\"\n- \"{'a':1,'b':'two'}\"\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "({'a':1,'b':'two'})",
+        "expected": "{'a':1,'b':'two'}",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1059.2292699999962
+    },
+    {
+      "testName": "test_3.js",
+      "api": "uneval",
+      "testFile": "test_3.js",
+      "promptIds": [
+        3
+      ],
+      "status": "FAILED",
+      "err": {
+        "message": "\nError: Cannot find module 'mocha'\nRequire stack:\n- /path/to/test/test_3.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1369:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1179:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at Module.require (node:internal/modules/cjs/loader:1449:12)\n    at require (node:internal/modules/helpers:135:16)\n    at Object.<anonymous> (/path/to/test/test_3.js:1:13)\n    at Module._compile (node:internal/modules/cjs/loader:1692:14)\n    at Module.replacementCompile (/UT/baseline/testpilot/node_modules/append-transform/index.js:60:13)\n    at node:internal/modules/cjs/loader:1824:10\n    at Object.<anonymous> (/UT/baseline/testpilot/node_modules/append-transform/index.js:64:4)\n    at Module.load (node:internal/modules/cjs/loader:1427:32)\n    at Module._load (node:internal/modules/cjs/loader:1250:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at cjsLoader (node:internal/modules/esm/translators:316:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:208:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:370:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async formattedImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:7:14)\n    at async exports.requireOrImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:38:28)\n    at async exports.loadFilesAsync (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:91:20)\n    at async singleRun (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run-helpers.js:125:3)\n    at async exports.handler (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run.js:370:5)\n"
+      },
+      "coveredStatements": [],
+      "duration": 882.2709100000066
+    },
+    {
+      "testName": "test_4.js",
+      "api": "uneval",
+      "testFile": "test_4.js",
+      "promptIds": [
+        4
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ \"({'a':1,'b':'test'})\"\n- \"({a:1,b:'test'})\"\n     ^\n\n    at Context.<anonymous> (/UT/baseline/dataset/node-uneval/test-IgIQr6/test_4.js:39:12)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ \"({'a':1,'b':'test'})\"\n- \"({a:1,b:'test'})\"\n     ^\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "({'a':1,'b':'test'})",
+        "expected": "({a:1,b:'test'})",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1239.166274999996
+    },
+    {
+      "testName": "test_5.js",
+      "api": "uneval",
+      "testFile": "test_5.js",
+      "promptIds": [
+        5
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ \"'hello'\"\n- '\"hello\"'\n\n    at Context.<anonymous> (/UT/baseline/dataset/node-uneval/test-IgIQr6/test_5.js:8:16)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ \"'hello'\"\n- '\"hello\"'\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "'hello'",
+        "expected": "\"hello\"",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": [],
+      "duration": 1153.7116299999907
+    },
+    {
+      "testName": "test_6.js",
+      "api": "uneval",
+      "testFile": "test_6.js",
+      "promptIds": [
+        6
+      ],
+      "status": "FAILED",
+      "err": {
+        "message": "\nError: Cannot find module 'mocha'\nRequire stack:\n- /path/to/test/test_6.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1369:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1179:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at Module.require (node:internal/modules/cjs/loader:1449:12)\n    at require (node:internal/modules/helpers:135:16)\n    at Object.<anonymous> (/path/to/test/test_6.js:1:13)\n    at Module._compile (node:internal/modules/cjs/loader:1692:14)\n    at Module.replacementCompile (/UT/baseline/testpilot/node_modules/append-transform/index.js:60:13)\n    at node:internal/modules/cjs/loader:1824:10\n    at Object.<anonymous> (/UT/baseline/testpilot/node_modules/append-transform/index.js:64:4)\n    at Module.load (node:internal/modules/cjs/loader:1427:32)\n    at Module._load (node:internal/modules/cjs/loader:1250:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at cjsLoader (node:internal/modules/esm/translators:316:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:208:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:370:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async formattedImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:7:14)\n    at async exports.requireOrImport (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:38:28)\n    at async exports.loadFilesAsync (/UT/baseline/testpilot/node_modules/mocha/lib/nodejs/esm-utils.js:91:20)\n    at async singleRun (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run-helpers.js:125:3)\n    at async exports.handler (/UT/baseline/testpilot/node_modules/mocha/lib/cli/run.js:370:5)\n"
+      },
+      "coveredStatements": [],
+      "duration": 1837.1060299999954
+    },
+    {
+      "testName": "test_7.js",
+      "api": "uneval",
+      "testFile": "test_7.js",
+      "promptIds": [
+        7
+      ],
+      "status": "FAILED",
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ \"({'a':1})\"\n- '({a:1})'\n\n    at Context.<anonymous> (/UT/baseline/dataset/node-uneval/test-IgIQr6/test_7.js:7:16)\n    at callFn (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:366:21)\n    at Runnable.run (/UT/baseline/testpilot/node_modules/mocha/lib/runnable.js:354:5)\n    at Runner.runTest (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:666:10)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:789:12\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:581:14)\n    at /UT/baseline/testpilot/node_modules/mocha/lib/runner.js:591:7\n    at next (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:474:14)\n    at Immediate._onImmediate (/UT/baseline/testpilot/node_modules/mocha/lib/runner.js:559:5)\n    at process.processImmediate (node:internal/timers:505:21)",
+        "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ \"({'a':1})\"\n- '({a:1})'\n",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "({'a':1})",
+        "expected": "({a:1})",
+        "operator": "strictEqual"
+      },
+      "coveredStatements": []
+    }
+  ],
+  "coverage": {
+    "total": {
+      "lines": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 0
+      },
+      "statements": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 0
+      },
+      "functions": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 0
+      },
+      "branches": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 0
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "through",
+  "tp_access_path": "pull-stream.through",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.through` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction through (op, onEnd) {\n  var a = false\n\n  function once (abort) {\n    if(a || !onEnd) return\n    a = true\n    onEnd(abort === true ? null : abort)\n  }\n\n  return function (read) {\n    return function (end, cb) {\n      if(end) once(end)\n      return read(end, function (end, data) {\n        if(!end) op && op(data)\n        else once(end)\n        cb(end, data)\n      })\n    }\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 237,
+    "completion_tokens": 1069,
+    "total_tokens": 1306,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 237
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:33:20+00:00",
+  "response": {
+    "id": "01a19229a7511a8f032803bda1d97065",
+    "object": "chat.completion",
+    "created": 1793453565,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.through` function first to understand what tests we need.\n\n**Function Analysis:**\n1. This is a pull-stream through/transform function that sits between a source and sink.\n2. It takes two parameters:\n   - `op`: An optional operation to perform on each data chunk\n   - `onEnd`: An optional callback when the stream ends\n3. Behavior:\n   - For each data chunk, it calls `op(data)` if `op` is provided\n   - When stream ends (either normally or via abort), calls `onEnd` with:\n     - `null` if aborted with `true`\n     - The abort error otherwise\n   - `onEnd` is only called once (protected by `a` flag)\n   - All data passes through unchanged\n   - Errors are propagated normally\n\n**Test Cases Needed:**\n1. Basic functionality - data passes through and op is called\n2. When op isn't provided - data just passes through\n3. onEnd callback:\n   - Called on normal end\n   - Called on abort with true (should get null)\n   - Called on abort with error (should get error)\n   - Only called once even if stream ends multiple ways\n4. Error propagation - should pass through errors\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst through = pull_stream.through;\n\ndescribe('pull-stream.through', () => {\n  it('should call op on each data chunk and pass through data', (done) => {\n    const input = [1, 2, 3];\n    const output = [];\n    const ops = [];\n    \n    const op = (data) => ops.push(data * 2);\n    const read = pull_stream.values(input);\n    const transform = through(op)();\n    const sink = pull_stream.collect((err, data) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(data, input);\n      assert.deepStrictEqual(ops, [2, 4, 6]);\n      done();\n    });\n    \n    pull_stream(read, transform, sink);\n  });\n\n  it('should work without op function', (done) => {\n    const input = ['a', 'b', 'c'];\n    const read = pull_stream.values(input);\n    const transform = through()();\n    const sink = pull_stream.collect((err, data) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(data, input);\n      done();\n    });\n    \n    pull_stream(read, transform, sink);\n  });\n\n  it('should call onEnd with null when aborted with true', (done) => {\n    const input = [1, 2, 3];\n    let endCalled = false;\n    \n    const onEnd = (err) => {\n      assert.strictEqual(endCalled, false); // only called once\n      assert.strictEqual(err, null);\n      endCalled = true;\n      done();\n    };\n    \n    const read = pull_stream.values(input);\n    const transform = through(null, onEnd)();\n    const sink = pull_stream.drain(null, () => {\n      assert.fail('should not reach normal end');\n    });\n    \n    // Abort immediately\n    pull_stream(read, transform, sink, true);\n  });\n\n  it('should call onEnd with error when aborted', (done) => {\n    const input = [1, 2, 3];\n    const abortErr = new Error('test abort');\n    let endCalled = false;\n    \n    const onEnd = (err) => {\n      assert.strictEqual(endCalled, false);\n      assert.strictEqual(err, abortErr);\n      endCalled = true;\n      done();\n    };\n    \n    const read = pull_stream.values(input);\n    const transform = through(null, onEnd)();\n    const sink = pull_stream.drain(null, () => {\n      assert.fail('should not reach normal end');\n    });\n    \n    // Abort with error\n    pull_stream(read, transform, sink, abortErr);\n  });\n\n  it('should call onEnd once on normal end', (done) => {\n    const input = [1, 2, 3];\n    let endCalled = false;\n    \n    const onEnd = (err) => {\n      assert.strictEqual(endCalled, false);\n      assert.ifError(err);\n      endCalled = true;\n      done();\n    };\n    \n    const read = pull_stream.values(input);\n    const transform = through(null, onEnd)();\n    const sink = pull_stream.collect(() => {});\n    \n    pull_stream(read, transform, sink);\n  });\n\n  it('should pass through errors from source', (done) => {\n    const sourceErr = new Error('source error');\n    const read = (end, cb) => cb(sourceErr);\n    const transform = through()();\n    const sink = pull_stream.collect((err) => {\n      assert.strictEqual(err, sourceErr);\n      done();\n    });\n    \n    pull_stream(read, transform, sink);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 237,
+      "completion_tokens": 1069,
+      "total_tokens": 1306,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 237
+    },
+    "system_fingerprint": ""
+  }
+}

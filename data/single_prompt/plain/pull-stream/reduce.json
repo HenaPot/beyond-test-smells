@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "reduce",
+  "tp_access_path": "pull-stream.reduce",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.reduce` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction reduce (reducer, acc, cb ) {\n  if(!cb) cb = acc, acc = null\n  var sink = drain(function (data) {\n    acc = reducer(acc, data)\n  }, function (err) {\n    cb(err, acc)\n  })\n  if (arguments.length === 2)\n    return function (source) {\n      source(null, function (end, data) {\n        //if ended immediately, and no initial...\n        if(end) return cb(end === true ? null : end)\n        acc = data; sink(source)\n      })\n    }\n  else\n    return sink\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 205,
+    "completion_tokens": 906,
+    "total_tokens": 1111,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 205
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:30:37+00:00",
+  "response": {
+    "id": "01a192271174af6551403b721491472a",
+    "object": "chat.completion",
+    "created": 1793453396,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.reduce` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst reduce = pull_stream.reduce;\n\ndescribe('pull_stream.reduce', function() {\n  it('should reduce values with initial accumulator', function(done) {\n    const source = pull_stream.values([1, 2, 3, 4]);\n    const reducer = (acc, val) => acc + val;\n\n    pull_stream(\n      source,\n      reduce(reducer, 10, function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, 20); // 10 + 1 + 2 + 3 + 4\n        done();\n      })\n    );\n  });\n\n  it('should reduce values without initial accumulator', function(done) {\n    const source = pull_stream.values([1, 2, 3, 4]);\n    const reducer = (acc, val) => (acc || 0) + val;\n\n    pull_stream(\n      source,\n      reduce(reducer, function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, 10); // 1 + 2 + 3 + 4\n        done();\n      })\n    );\n  });\n\n  it('should handle empty stream with initial accumulator', function(done) {\n    const source = pull_stream.values([]);\n    const reducer = (acc, val) => acc + val;\n\n    pull_stream(\n      source,\n      reduce(reducer, 5, function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, 5); // initial accumulator untouched\n        done();\n      })\n    );\n  });\n\n  it('should handle empty stream without initial accumulator', function(done) {\n    const source = pull_stream.values([]);\n    const reducer = (acc, val) => acc + val;\n\n    pull_stream(\n      source,\n      reduce(reducer, function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, null); // no initial value and no data\n        done();\n      })\n    );\n  });\n\n  it('should handle error from source', function(done) {\n    const source = (abort, cb) => cb(new Error('test error'));\n    const reducer = (acc, val) => acc + val;\n\n    pull_stream(\n      source,\n      reduce(reducer, 0, function(err, result) {\n        assert(err instanceof Error);\n        assert.strictEqual(err.message, 'test error');\n        done();\n      })\n    );\n  });\n\n  it('should work with curried version (2 arguments)', function(done) {\n    const source = pull_stream.values([1, 2, 3]);\n    const reducer = (acc, val) => (acc || 0) + val;\n    const reduceFn = reduce(reducer);\n\n    pull_stream(\n      source,\n      reduceFn(function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, 6); // 1 + 2 + 3\n        done();\n      })\n    );\n  });\n\n  it('should handle complex reduction operations', function(done) {\n    const source = pull_stream.values([{value: 1}, {value: 2}, {value: 3}]);\n    const reducer = (acc, obj) => {\n      acc = acc || {sum: 0, count: 0};\n      acc.sum += obj.value;\n      acc.count++;\n      return acc;\n    };\n\n    pull_stream(\n      source,\n      reduce(reducer, function(err, result) {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, {\n          sum: 6,\n          count: 3\n        });\n        done();\n      })\n    );\n  });\n});\n```\n\nThis test suite covers:\n1. Basic reduction with an initial accumulator\n2. Reduction without an initial accumulator\n3. Empty stream handling with and without initial accumulator\n4. Error handling\n5. Curried version of the function (2-argument form)\n6. Complex reduction operations with objects\n\nEach test uses Node's assert module for assertions and follows Mocha's describe/it structure. The tests verify both the happy path and edge cases of the reduce function."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 205,
+      "completion_tokens": 906,
+      "total_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 205
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "keys",
+  "tp_access_path": "pull-stream.keys",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.keys` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction (object) {\n  return values(Object.keys(object))\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 133,
+    "completion_tokens": 651,
+    "total_tokens": 784,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 133
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:23:56+00:00",
+  "response": {
+    "id": "01a19221437c232c0ccfa892566229bb",
+    "object": "chat.completion",
+    "created": 1793453016,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.keys` function step by step:\n\n1. **Function Purpose**: The function takes an object and returns a pull-stream of its keys by:\n   - Getting the object's keys with `Object.keys()`\n   - Passing them to a `values` function (which likely creates a pull-stream source)\n\n2. **Input Analysis**:\n   - Normal Case: Object with some properties\n   - Edge Cases:\n     - Empty object\n     - Non-object input (should throw/error)\n     - Null/undefined input (should throw/error)\n     - Inherited properties (should only include own properties)\n\n3. **Expected Behavior**:\n   - For valid objects: Should return a stream that emits each key\n   - For invalid inputs: Should throw an error\n\n4. **Testing Approach**:\n   - Test with regular objects\n   - Test edge cases\n   - Verify the stream emits expected values in order\n   - Verify error cases\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull = require('pull-stream');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.keys', () => {\n  it('should return a stream of object keys', (done) => {\n    const obj = { a: 1, b: 2, c: 3 };\n    pull(\n      pull_stream.keys(obj),\n      pull.collect((err, keys) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(keys, ['a', 'b', 'c']);\n        done();\n      })\n    );\n  });\n\n  it('should return empty stream for empty object', (done) => {\n    pull(\n      pull_stream.keys({}),\n      pull.collect((err, keys) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(keys, []);\n        done();\n      })\n    );\n  });\n\n  it('should only include own properties', (done) => {\n    const parent = { a: 1 };\n    const child = Object.create(parent);\n    child.b = 2;\n    \n    pull(\n      pull_stream.keys(child),\n      pull.collect((err, keys) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(keys, ['b']);\n        done();\n      })\n    );\n  });\n\n  it('should throw error for non-object input', () => {\n    assert.throws(() => pull_stream.keys(42), TypeError);\n    assert.throws(() => pull_stream.keys('string'), TypeError);\n    assert.throws(() => pull_stream.keys(null), TypeError);\n    assert.throws(() => pull_stream.keys(undefined), TypeError);\n  });\n});\n```\n\nThe tests cover:\n1. Normal case with a regular object\n2. Empty object case\n3. Inheritance case (only own properties)\n4. Error cases for invalid inputs\n\nThe tests use pull-stream's `collect` to gather all values from the stream and verify them. Error cases are tested using `assert.throws`. The test assumes the `values` function referenced in the implementation is part of pull-stream's internal functionality that creates a proper source stream."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 133,
+      "completion_tokens": 651,
+      "total_tokens": 784,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 133
+    },
+    "system_fingerprint": ""
+  }
+}

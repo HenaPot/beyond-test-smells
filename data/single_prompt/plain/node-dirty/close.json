@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dirty",
+  "target": "close",
+  "tp_access_path": "dirty.Dirty.prototype.close",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.close` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nclose() {\n    if (this._queue.size || this._inFlightWrites > 0) {\n      this.once('drain', () => this.close());\n      return;\n    }\n    if (this._readStream) this._readStream.destroy();\n    if (this._writeStream) this._writeStream.end(() => this._writeStream.destroy());\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 157,
+    "completion_tokens": 804,
+    "total_tokens": 961,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 157
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:45:51+00:00",
+  "response": {
+    "id": "01a191fe3e5e335443d8094bcd09aaf2",
+    "object": "chat.completion",
+    "created": 1793450721,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `dirty.Dirty.prototype.close` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\nconst fs = require('fs');\nconst path = require('path');\n\ndescribe('dirty.Dirty.prototype.close', function() {\n  let db;\n  const testDbPath = path.join(__dirname, 'test.db');\n\n  beforeEach(function() {\n    // Create a new Dirty instance for each test\n    db = dirty(testDbPath);\n  });\n\n  afterEach(function(done) {\n    // Clean up test file after each test\n    if (fs.existsSync(testDbPath)) {\n      fs.unlink(testDbPath, done);\n    } else {\n      done();\n    }\n  });\n\n  it('should close immediately when queue is empty', function(done) {\n    db.close();\n    assert.ok(true, 'close completed without errors');\n    done();\n  });\n\n  it('should wait for drain event when queue is not empty', function(done) {\n    // Add something to the queue\n    db.set('test', 'value');\n    \n    let drainEmitted = false;\n    \n    db.on('drain', () => {\n      drainEmitted = true;\n    });\n\n    db.close();\n    \n    // Verify it didn't close immediately\n    process.nextTick(() => {\n      assert.strictEqual(drainEmitted, false, 'drain should not be emitted immediately');\n      \n      // Simulate queue processing completion\n      db.emit('drain');\n      \n      process.nextTick(() => {\n        assert.strictEqual(drainEmitted, true, 'drain should be emitted after queue processing');\n        done();\n      });\n    });\n  });\n\n  it('should destroy read stream if it exists', function(done) {\n    // Force creation of read stream\n    db.get('nonexistent', () => {\n      assert.ok(db._readStream, 'read stream should exist');\n      \n      let destroyed = false;\n      db._readStream.destroy = () => {\n        destroyed = true;\n      };\n      \n      db.close();\n      \n      process.nextTick(() => {\n        assert.strictEqual(destroyed, true, 'read stream should be destroyed');\n        done();\n      });\n    });\n  });\n\n  it('should end and destroy write stream if it exists', function(done) {\n    // Force creation of write stream\n    db.set('test', 'value', () => {\n      assert.ok(db._writeStream, 'write stream should exist');\n      \n      let ended = false;\n      let destroyed = false;\n      \n      db._writeStream.end = (cb) => {\n        ended = true;\n        cb();\n      };\n      \n      db._writeStream.destroy = () => {\n        destroyed = true;\n      };\n      \n      db.close();\n      \n      process.nextTick(() => {\n        assert.strictEqual(ended, true, 'write stream should be ended');\n        assert.strictEqual(destroyed, true, 'write stream should be destroyed');\n        done();\n      });\n    });\n  });\n\n  it('should handle case when both streams are null', function(done) {\n    db._readStream = null;\n    db._writeStream = null;\n    \n    assert.doesNotThrow(() => {\n      db.close();\n      done();\n    });\n  });\n});\n```\n\nThis test suite covers the main scenarios of the `close` function:\n1. Immediate closing when queue is empty\n2. Waiting for drain event when queue is not empty\n3. Proper handling of read stream destruction\n4. Proper handling of write stream ending and destruction\n5. Edge case when both streams are null\n\nThe tests use a temporary database file that gets cleaned up after each test. The tests verify both the synchronous aspects (like immediate behavior) and asynchronous aspects (like waiting for events) of the function."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 157,
+      "completion_tokens": 804,
+      "total_tokens": 961,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 157
+    },
+    "system_fingerprint": ""
+  }
+}

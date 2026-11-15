@@ -1,0 +1,548 @@
+[
+  {
+    "name": "copySync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/copy/copy-sync.js",
+    "start": {
+      "line": 9,
+      "column": 0,
+      "index": 234
+    },
+    "end": {
+      "line": 33,
+      "column": 1,
+      "index": 1231
+    }
+  },
+  {
+    "name": "copy",
+    "filePath": "/UT/dataset/node-fs-extra/lib/copy/copy.js",
+    "start": {
+      "line": 10,
+      "column": 0,
+      "index": 249
+    },
+    "end": {
+      "line": 43,
+      "column": 1,
+      "index": 1396
+    }
+  },
+  {
+    "name": "emptyDirSync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/empty/index.js",
+    "start": {
+      "line": 20,
+      "column": 0,
+      "index": 421
+    },
+    "end": {
+      "line": 32,
+      "column": 1,
+      "index": 645
+    }
+  },
+  {
+    "name": "createFile",
+    "filePath": "/UT/dataset/node-fs-extra/lib/ensure/file.js",
+    "start": {
+      "line": 8,
+      "column": 0,
+      "index": 153
+    },
+    "end": {
+      "line": 38,
+      "column": 1,
+      "index": 815
+    }
+  },
+  {
+    "name": "createFileSync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/ensure/file.js",
+    "start": {
+      "line": 40,
+      "column": 0,
+      "index": 817
+    },
+    "end": {
+      "line": 61,
+      "column": 1,
+      "index": 1390
+    }
+  },
+  {
+    "name": "createLink",
+    "filePath": "/UT/dataset/node-fs-extra/lib/ensure/link.js",
+    "start": {
+      "line": 10,
+      "column": 0,
+      "index": 251
+    },
+    "end": {
+      "line": 37,
+      "column": 1,
+      "index": 778
+    }
+  },
+  {
+    "name": "createLinkSync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/ensure/link.js",
+    "start": {
+      "line": 39,
+      "column": 0,
+      "index": 780
+    },
+    "end": {
+      "line": 59,
+      "column": 1,
+      "index": 1297
+    }
+  },
+  {
+    "name": "symlinkPaths",
+    "filePath": "/UT/dataset/node-fs-extra/lib/ensure/symlink-paths.js",
+    "start": {
+      "line": 31,
+      "column": 0,
+      "index": 1610
+    },
+    "end": {
+      "line": 68,
+      "column": 1,
+      "index": 2353
+    }
+  },
+  {
+    "name": "symlinkPathsSync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/ensure/symlink-paths.js",
+    "start": {
+      "line": 70,
+      "column": 0,
+      "index": 2355
+    },
+    "end": {
+      "line": 96,
+      "column": 1,
+      "index": 3028
+    }
+  },
+  {
+    "name": "symlinkType",
+    "filePath": "/UT/dataset/node-fs-extra/lib/ensure/symlink-type.js",
+    "start": {
+      "line": 6,
+      "column": 0,
+      "index": 89
+    },
+    "end": {
+      "line": 17,
+      "column": 1,
+      "index": 308
+    }
+  },
+  {
+    "name": "symlinkTypeSync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/ensure/symlink-type.js",
+    "start": {
+      "line": 19,
+      "column": 0,
+      "index": 310
+    },
+    "end": {
+      "line": 29,
+      "column": 1,
+      "index": 524
+    }
+  },
+  {
+    "name": "createSymlink",
+    "filePath": "/UT/dataset/node-fs-extra/lib/ensure/symlink.js",
+    "start": {
+      "line": 16,
+      "column": 0,
+      "index": 409
+    },
+    "end": {
+      "line": 41,
+      "column": 1,
+      "index": 1020
+    }
+  },
+  {
+    "name": "createSymlinkSync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/ensure/symlink.js",
+    "start": {
+      "line": 43,
+      "column": 0,
+      "index": 1022
+    },
+    "end": {
+      "line": 62,
+      "column": 1,
+      "index": 1646
+    }
+  },
+  {
+    "name": "exists",
+    "filePath": "/UT/dataset/node-fs-extra/lib/fs/index.js",
+    "start": {
+      "line": 65,
+      "column": 17,
+      "index": 1302
+    },
+    "end": {
+      "line": 72,
+      "column": 1,
+      "index": 1499
+    }
+  },
+  {
+    "name": "read",
+    "filePath": "/UT/dataset/node-fs-extra/lib/fs/index.js",
+    "start": {
+      "line": 76,
+      "column": 15,
+      "index": 1622
+    },
+    "end": {
+      "line": 86,
+      "column": 1,
+      "index": 2001
+    }
+  },
+  {
+    "name": "write",
+    "filePath": "/UT/dataset/node-fs-extra/lib/fs/index.js",
+    "start": {
+      "line": 93,
+      "column": 16,
+      "index": 2229
+    },
+    "end": {
+      "line": 104,
+      "column": 1,
+      "index": 2559
+    }
+  },
+  {
+    "name": "readv",
+    "filePath": "/UT/dataset/node-fs-extra/lib/fs/index.js",
+    "start": {
+      "line": 109,
+      "column": 16,
+      "index": 2705
+    },
+    "end": {
+      "line": 120,
+      "column": 1,
+      "index": 3034
+    }
+  },
+  {
+    "name": "writev",
+    "filePath": "/UT/dataset/node-fs-extra/lib/fs/index.js",
+    "start": {
+      "line": 125,
+      "column": 17,
+      "index": 3182
+    },
+    "end": {
+      "line": 136,
+      "column": 1,
+      "index": 3519
+    }
+  },
+  {
+    "name": "outputJsonSync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/json/output-json-sync.js",
+    "start": {
+      "line": 6,
+      "column": 0,
+      "index": 116
+    },
+    "end": {
+      "line": 10,
+      "column": 1,
+      "index": 242
+    }
+  },
+  {
+    "name": "outputJson",
+    "filePath": "/UT/dataset/node-fs-extra/lib/json/output-json.js",
+    "start": {
+      "line": 6,
+      "column": 0,
+      "index": 112
+    },
+    "end": {
+      "line": 10,
+      "column": 1,
+      "index": 247
+    }
+  },
+  {
+    "name": "makeDir",
+    "filePath": "/UT/dataset/node-fs-extra/lib/mkdirs/make-dir.js",
+    "start": {
+      "line": 11,
+      "column": 25,
+      "index": 269
+    },
+    "end": {
+      "line": 18,
+      "column": 1,
+      "index": 392
+    }
+  },
+  {
+    "name": "makeDirSync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/mkdirs/make-dir.js",
+    "start": {
+      "line": 20,
+      "column": 29,
+      "index": 423
+    },
+    "end": {
+      "line": 27,
+      "column": 1,
+      "index": 544
+    }
+  },
+  {
+    "name": "checkPath",
+    "filePath": "/UT/dataset/node-fs-extra/lib/mkdirs/utils.js",
+    "start": {
+      "line": 11,
+      "column": 27,
+      "index": 1322
+    },
+    "end": {
+      "line": 21,
+      "column": 1,
+      "index": 1654
+    }
+  },
+  {
+    "name": "ifCrossDeviceEnabled",
+    "filePath": "/UT/dataset/node-fs-extra/lib/move/__tests__/cross-device-utils.js",
+    "start": {
+      "line": 19,
+      "column": 24,
+      "index": 548
+    },
+    "end": {
+      "line": 19,
+      "column": 66,
+      "index": 590
+    }
+  },
+  {
+    "name": "moveSync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/move/move-sync.js",
+    "start": {
+      "line": 10,
+      "column": 0,
+      "index": 262
+    },
+    "end": {
+      "line": 18,
+      "column": 1,
+      "index": 643
+    }
+  },
+  {
+    "name": "move",
+    "filePath": "/UT/dataset/node-fs-extra/lib/move/move.js",
+    "start": {
+      "line": 11,
+      "column": 0,
+      "index": 274
+    },
+    "end": {
+      "line": 26,
+      "column": 1,
+      "index": 838
+    }
+  },
+  {
+    "name": "outputFile",
+    "filePath": "/UT/dataset/node-fs-extra/lib/output-file/index.js",
+    "start": {
+      "line": 9,
+      "column": 0,
+      "index": 209
+    },
+    "end": {
+      "line": 17,
+      "column": 1,
+      "index": 416
+    }
+  },
+  {
+    "name": "outputFileSync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/output-file/index.js",
+    "start": {
+      "line": 19,
+      "column": 0,
+      "index": 418
+    },
+    "end": {
+      "line": 26,
+      "column": 1,
+      "index": 588
+    }
+  },
+  {
+    "name": "pathExists",
+    "filePath": "/UT/dataset/node-fs-extra/lib/path-exists/index.js",
+    "start": {
+      "line": 5,
+      "column": 0,
+      "index": 88
+    },
+    "end": {
+      "line": 7,
+      "column": 1,
+      "index": 179
+    }
+  },
+  {
+    "name": "remove",
+    "filePath": "/UT/dataset/node-fs-extra/lib/remove/index.js",
+    "start": {
+      "line": 6,
+      "column": 0,
+      "index": 96
+    },
+    "end": {
+      "line": 8,
+      "column": 1,
+      "index": 190
+    }
+  },
+  {
+    "name": "removeSync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/remove/index.js",
+    "start": {
+      "line": 10,
+      "column": 0,
+      "index": 192
+    },
+    "end": {
+      "line": 12,
+      "column": 1,
+      "index": 274
+    }
+  },
+  {
+    "name": "checkPaths",
+    "filePath": "/UT/dataset/node-fs-extra/lib/util/stat.js",
+    "start": {
+      "line": 35,
+      "column": 0,
+      "index": 900
+    },
+    "end": {
+      "line": 61,
+      "column": 1,
+      "index": 1919
+    }
+  },
+  {
+    "name": "checkPathsSync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/util/stat.js",
+    "start": {
+      "line": 63,
+      "column": 0,
+      "index": 1921
+    },
+    "end": {
+      "line": 89,
+      "column": 1,
+      "index": 2936
+    }
+  },
+  {
+    "name": "checkParentPaths",
+    "filePath": "/UT/dataset/node-fs-extra/lib/util/stat.js",
+    "start": {
+      "line": 95,
+      "column": 0,
+      "index": 3190
+    },
+    "end": {
+      "line": 113,
+      "column": 1,
+      "index": 3762
+    }
+  },
+  {
+    "name": "checkParentPathsSync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/util/stat.js",
+    "start": {
+      "line": 115,
+      "column": 0,
+      "index": 3764
+    },
+    "end": {
+      "line": 130,
+      "column": 1,
+      "index": 4333
+    }
+  },
+  {
+    "name": "areIdentical",
+    "filePath": "/UT/dataset/node-fs-extra/lib/util/stat.js",
+    "start": {
+      "line": 132,
+      "column": 0,
+      "index": 4335
+    },
+    "end": {
+      "line": 134,
+      "column": 1,
+      "index": 4482
+    }
+  },
+  {
+    "name": "isSrcSubdir",
+    "filePath": "/UT/dataset/node-fs-extra/lib/util/stat.js",
+    "start": {
+      "line": 138,
+      "column": 0,
+      "index": 4580
+    },
+    "end": {
+      "line": 142,
+      "column": 1,
+      "index": 4804
+    }
+  },
+  {
+    "name": "utimesMillis",
+    "filePath": "/UT/dataset/node-fs-extra/lib/util/utimes.js",
+    "start": {
+      "line": 6,
+      "column": 0,
+      "index": 89
+    },
+    "end": {
+      "line": 25,
+      "column": 1,
+      "index": 462
+    }
+  },
+  {
+    "name": "utimesMillisSync",
+    "filePath": "/UT/dataset/node-fs-extra/lib/util/utimes.js",
+    "start": {
+      "line": 27,
+      "column": 0,
+      "index": 464
+    },
+    "end": {
+      "line": 31,
+      "column": 1,
+      "index": 612
+    }
+  }
+]

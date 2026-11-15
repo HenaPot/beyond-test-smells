@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-dirty",
+  "target": "set",
+  "tp_access_path": "dirty.Dirty.prototype.set",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.set` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nset(key, val, cb) {\n    if (val === undefined) {\n      this._data.delete(key);\n    } else {\n      this._data.set(key, val);\n    }\n    if (this.path) {\n      const cbs = this._queue.get(key) || [];\n      if (cb) cbs.push(cb);\n      this._queue.set(key, cbs);\n      this._flush();\n    } else {\n      setImmediate(() => { if (cb) cb(); this.emit('drain'); });\n    }\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 235,
+    "completion_tokens": 881,
+    "total_tokens": 1116,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 235
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:49:44+00:00",
+  "response": {
+    "id": "01a19201c562111f3f702ca9a54e7f28",
+    "object": "chat.completion",
+    "created": 1793450952,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `dirty.Dirty.prototype.set` function first:\n\nWhat the function does:\n1. Sets or deletes a key-value pair in `this._data` (Map-like structure)\n2. If a path exists (this.path), it queues callbacks and triggers a flush\n3. Otherwise, executes callbacks immediately via setImmediate\n4. Emits 'drain' event when done\n\nKey scenarios to test:\n1. Setting a key-value pair (basic functionality)\n2. Deleting by setting value to undefined\n3. Callback behavior with and without path\n4. Multiple callbacks for same key\n5. Emit 'drain' event verification\n6. Edge cases: null/undefined keys, non-function callbacks\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\nconst { EventEmitter } = require('events');\n\ndescribe('dirty.Dirty.prototype.set', function() {\n  let db;\n\n  beforeEach(function() {\n    db = new dirty.Dirty();\n    // Mock _data since it's normally created in constructor\n    db._data = new Map();\n    db._queue = new Map();\n  });\n\n  it('should set a key-value pair in _data', function() {\n    db.set('name', 'Alice');\n    assert.strictEqual(db._data.get('name'), 'Alice');\n  });\n\n  it('should delete key when value is undefined', function() {\n    db._data.set('age', 30);\n    db.set('age', undefined);\n    assert.strictEqual(db._data.has('age'), false);\n  });\n\n  it('should execute callback immediately when no path is set', function(done) {\n    let callbackCalled = false;\n    db.set('city', 'Paris', () => {\n      callbackCalled = true;\n    });\n    \n    setImmediate(() => {\n      assert.strictEqual(callbackCalled, true);\n      done();\n    });\n  });\n\n  it('should queue callback when path is set', function(done) {\n    db.path = '/tmp/test.db'; // Fake path to trigger queue behavior\n    let callbackCalled = false;\n    \n    db.set('country', 'France', () => {\n      callbackCalled = true;\n    });\n    \n    // Verify callback was queued but not called yet\n    assert.strictEqual(callbackCalled, false);\n    assert.strictEqual(db._queue.get('country').length, 1);\n    \n    // Mock _flush to complete the test\n    db._flush = () => {\n      setImmediate(() => {\n        assert.strictEqual(callbackCalled, true);\n        done();\n      });\n    };\n  });\n\n  it('should support multiple callbacks for same key', function(done) {\n    db.path = '/tmp/test.db';\n    let callbacksCalled = 0;\n    \n    const callback = () => callbacksCalled++;\n    db.set('multi', 'test', callback);\n    db.set('multi', 'test', callback);\n    \n    assert.strictEqual(db._queue.get('multi').length, 2);\n    \n    db._flush = () => {\n      setImmediate(() => {\n        assert.strictEqual(callbacksCalled, 2);\n        done();\n      });\n    };\n  });\n\n  it('should emit drain event after operation', function(done) {\n    const dbWithEvents = new EventEmitter();\n    dbWithEvents._data = new Map();\n    dbWithEvents._queue = new Map();\n    dbWithEvents.set = dirty.Dirty.prototype.set.bind(dbWithEvents);\n    \n    dbWithEvents.on('drain', () => done());\n    dbWithEvents.set('event', 'test');\n  });\n\n  it('should handle null/undefined keys', function() {\n    db.set(null, 'value');\n    assert.strictEqual(db._data.get(null), 'value');\n    \n    db.set(undefined, 'value');\n    assert.strictEqual(db._data.get(undefined), 'value');\n  });\n\n  it('should not throw when callback is not a function', function() {\n    assert.doesNotThrow(() => {\n      db.set('safe', 'test', 'not a function');\n    });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 235,
+      "completion_tokens": 881,
+      "total_tokens": 1116,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 235
+    },
+    "system_fingerprint": ""
+  }
+}

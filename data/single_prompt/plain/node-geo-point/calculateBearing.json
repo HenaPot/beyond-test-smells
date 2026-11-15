@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "calculateBearing",
+  "tp_access_path": "geo-point.GeoPoint.calculateBearing",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.calculateBearing` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ncalculateBearing(point1, point2) {\n        const φ1 = deg2rad(point1.latitude), φ2 = deg2rad(point2.latitude);\n        const Δλ = deg2rad(point2.longitude - point1.longitude);\n        // see http://mathforum.org/library/drmath/view/55417.html\n        const y = sin(Δλ) * cos(φ2);\n        const x = cos(φ1) * sin(φ2) - sin(φ1) * cos(φ2) * cos(Δλ);\n        const θ = atan2(y, x);\n        return (rad2deg(θ) + 360) % 360;\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 232,
+    "completion_tokens": 916,
+    "total_tokens": 1148,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 232
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:54:50+00:00",
+  "response": {
+    "id": "01a19206885cd6c84195c62d10fd23de",
+    "object": "chat.completion",
+    "created": 1793451264,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `calculateBearing` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.calculateBearing', function() {\n    it('should return 0 for bearing due north', function() {\n        const point1 = new geo_point.GeoPoint(40.0, -75.0);\n        const point2 = new geo_point.GeoPoint(41.0, -75.0); // Directly north\n        const bearing = point1.calculateBearing(point1, point2);\n        assert.strictEqual(Math.round(bearing), 0);\n    });\n\n    it('should return 90 for bearing due east', function() {\n        const point1 = new geo_point.GeoPoint(40.0, -75.0);\n        const point2 = new geo_point.GeoPoint(40.0, -74.0); // Directly east\n        const bearing = point1.calculateBearing(point1, point2);\n        assert.strictEqual(Math.round(bearing), 90);\n    });\n\n    it('should return 180 for bearing due south', function() {\n        const point1 = new geo_point.GeoPoint(40.0, -75.0);\n        const point2 = new geo_point.GeoPoint(39.0, -75.0); // Directly south\n        const bearing = point1.calculateBearing(point1, point2);\n        assert.strictEqual(Math.round(bearing), 180);\n    });\n\n    it('should return 270 for bearing due west', function() {\n        const point1 = new geo_point.GeoPoint(40.0, -75.0);\n        const point2 = new geo_point.GeoPoint(40.0, -76.0); // Directly west\n        const bearing = point1.calculateBearing(point1, point2);\n        assert.strictEqual(Math.round(bearing), 270);\n    });\n\n    it('should return 45 for bearing northeast', function() {\n        const point1 = new geo_point.GeoPoint(40.0, -75.0);\n        const point2 = new geo_point.GeoPoint(41.0, -74.0); // Northeast\n        const bearing = point1.calculateBearing(point1, point2);\n        assert.strictEqual(Math.round(bearing), 45);\n    });\n\n    it('should return correct bearing for antipodal points', function() {\n        const point1 = new geo_point.GeoPoint(40.0, -75.0);\n        const point2 = new geo_point.GeoPoint(-40.0, 105.0); // Antipodal point\n        const bearing = point1.calculateBearing(point1, point2);\n        // Bearing to antipodal point is theoretically undefined, but function should return something\n        assert.ok(bearing >= 0 && bearing <= 360);\n    });\n\n    it('should handle same point (return 0)', function() {\n        const point1 = new geo_point.GeoPoint(40.0, -75.0);\n        const bearing = point1.calculateBearing(point1, point1);\n        assert.strictEqual(Math.round(bearing), 0);\n    });\n\n    it('should return values between 0 and 360 degrees', function() {\n        const point1 = new geo_point.GeoPoint(40.0, -75.0);\n        const point2 = new geo_point.GeoPoint(-40.0, 75.0);\n        const bearing = point1.calculateBearing(point1, point2);\n        assert.ok(bearing >= 0 && bearing < 360);\n    });\n});\n```\n\nThis test suite includes:\n1. Tests for the four cardinal directions (north, east, south, west)\n2. A test for a northeast bearing\n3. A test for antipodal points (though the bearing is technically undefined)\n4. A test for the same point (should return 0)\n5. A test to verify the output is always between 0 and 360 degrees\n\nNote that we're using `Math.round()` for the assertions because floating-point calculations might result in very small deviations from whole numbers. The tests verify both the correctness of the calculations and the proper behavior of the function in edge cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 232,
+      "completion_tokens": 916,
+      "total_tokens": 1148,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 232
+    },
+    "system_fingerprint": ""
+  }
+}

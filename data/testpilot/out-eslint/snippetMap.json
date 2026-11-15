@@ -1,0 +1,324 @@
+[
+  [
+    "Linter",
+    [
+      "const Linter = require(\"eslint\").Linter;\nconst linter1 = new Linter({ cwd: \"path/to/project\" });\nconst linter2 = new Linter();",
+      "const Linter = require(\"eslint\").Linter;\nconst linter = new Linter();\n\nconst messages = linter.verify(\n\t\"var foo;\",\n\t{\n\t\trules: {\n\t\t\tsemi: 2,\n\t\t},\n\t},\n\t{ filename: \"foo.js\" },\n);",
+      "const Linter = require(\"eslint\").Linter,\n\tlinter = new Linter(),\n\tSourceCode = require(\"eslint\").SourceCode;\n\nconst code = new SourceCode(\"var foo = bar;\", ast);\n\nconst messages = linter.verify(\n\tcode,\n\t{\n\t\trules: {\n\t\t\tsemi: 2,\n\t\t},\n\t},\n\t{ filename: \"foo.js\" },\n);",
+      "const Linter = require(\"eslint\").Linter;\nconst linter = new Linter();\n\nconst messages = linter.verify(\n\t\"var foo = bar; // eslint-disable-line -- Need to suppress\",\n\t{\n\t\trules: {\n\t\t\tsemi: [\"error\", \"never\"],\n\t\t},\n\t},\n\t{ filename: \"foo.js\" },\n);\nconst suppressedMessages = linter.getSuppressedMessages();\n\nconsole.log(suppressedMessages[0].suppressions); // [{ \"kind\": \"directive\", \"justification\": \"Need to suppress\" }]",
+      "const Linter = require(\"eslint\").Linter;\nconst linter = new Linter();\n\nconst messages = linter.verify(\n\t\"var foo = bar;\",\n\t{\n\t\trules: {\n\t\t\tsemi: 2,\n\t\t},\n\t},\n\t{ filename: \"foo.js\" },\n);\n\nconst code = linter.getSourceCode();\n\nconsole.log(code.text); // \"var foo = bar;\"",
+      "const Linter = require(\"eslint\").Linter;\nconst linter = new Linter();\n\nconst messages = linter.verifyAndFix(\"var foo\", {\n\trules: {\n\t\tsemi: 2,\n\t},\n});",
+      "const Linter = require(\"eslint\").Linter;\nconst linter = new Linter();\n\nlinter.version; // => '9.0.0'",
+      "const Linter = require(\"eslint\").Linter;\nconst linter = new Linter({ flags: [\"x_feature\"] });\n\nconsole.log(linter.hasFlag(\"x_feature\")); // true",
+      "const { ESLint, Linter } = require(\"eslint\");\n\nconst eslint = new ESLint({\n\tflags: [\"flag_one\", \"flag_two\"],\n});\n\nconst linter = new Linter({\n\tflags: [\"flag_one\", \"flag_two\"],\n});",
+      "const { Linter } = require(\"eslint\");\nconst linter = new Linter();",
+      "const linter = new Linter({ configType: \"eslintrc\" });\n\nlinter.verify(code, {\n\tparserOptions: {\n\t\tecmaVersion: 6,\n\t},\n});\n\nlinter.getRules();"
+    ]
+  ],
+  [
+    "hasFlag",
+    [
+      "if (eslint.hasFlag(\"x_feature\")) {\n\t// handle flag\n}",
+      "if (eslint.hasFlag(\"x_feature\")) {\n\t// handle flag\n}",
+      "const Linter = require(\"eslint\").Linter;\nconst linter = new Linter({ flags: [\"x_feature\"] });\n\nconsole.log(linter.hasFlag(\"x_feature\")); // true",
+      "const Linter = require(\"eslint\").Linter;\nconst linter = new Linter({ flags: [\"x_feature\"] });\n\nconsole.log(linter.hasFlag(\"x_feature\")); // true"
+    ]
+  ],
+  [
+    "verify",
+    [
+      "const Linter = require(\"eslint\").Linter;\nconst linter = new Linter();\n\nconst messages = linter.verify(\n\t\"var foo;\",\n\t{\n\t\trules: {\n\t\t\tsemi: 2,\n\t\t},\n\t},\n\t{ filename: \"foo.js\" },\n);",
+      "const Linter = require(\"eslint\").Linter,\n\tlinter = new Linter(),\n\tSourceCode = require(\"eslint\").SourceCode;\n\nconst code = new SourceCode(\"var foo = bar;\", ast);\n\nconst messages = linter.verify(\n\tcode,\n\t{\n\t\trules: {\n\t\t\tsemi: 2,\n\t\t},\n\t},\n\t{ filename: \"foo.js\" },\n);",
+      "const Linter = require(\"eslint\").Linter;\nconst linter = new Linter();\n\nconst messages = linter.verify(\n\t\"var foo = bar; // eslint-disable-line -- Need to suppress\",\n\t{\n\t\trules: {\n\t\t\tsemi: [\"error\", \"never\"],\n\t\t},\n\t},\n\t{ filename: \"foo.js\" },\n);\nconst suppressedMessages = linter.getSuppressedMessages();\n\nconsole.log(suppressedMessages[0].suppressions); // [{ \"kind\": \"directive\", \"justification\": \"Need to suppress\" }]",
+      "const Linter = require(\"eslint\").Linter;\nconst linter = new Linter();\n\nconst messages = linter.verify(\n\t\"var foo = bar;\",\n\t{\n\t\trules: {\n\t\t\tsemi: 2,\n\t\t},\n\t},\n\t{ filename: \"foo.js\" },\n);\n\nconst code = linter.getSourceCode();\n\nconsole.log(code.text); // \"var foo = bar;\"",
+      "/*eslint no-unreachable-loop: \"error\"*/\n\nwhile (foo) {\n    doSomething(foo);\n    foo = foo.parent;\n    break;\n}\n\nfunction verifyList(head) {\n    let item = head;\n    do {\n        if (verify(item)) {\n            return true;\n        } else {\n            return false;\n        }\n    } while (item);\n}\n\nfunction findSomething(arr) {",
+      "/*eslint no-unreachable-loop: \"error\"*/\n\nwhile (foo) {\n    doSomething(foo);\n    foo = foo.parent;\n}\n\nfunction verifyList(head) {\n    let item = head;\n    do {\n        if (verify(item)) {\n            item = item.next;\n        } else {\n            return false;\n        }\n    } while (item);\n\n    return true;\n}\n",
+      "// eslintrc config format\nlinter.verify(code, {\n\tparserOptions: {\n\t\tecmaVersion: 6,\n\t},\n});\n\n// flat config format\nlinter.verify(code, {\n\tlanguageOptions: {\n\t\tecmaVersion: 6,\n\t},\n});",
+      "// eslintrc mode\nlinter.defineRule(\"my-rule1\", myRule1);\nlinter.defineRules({\n\t\"my-rule2\": myRule2,\n\t\"my-rule3\": myRule3,\n});\nlinter.defineParser(\"my-parser\", myParser);\nlinter.verify(code, {\n\trules: {\n\t\t\"my-rule1\": \"error\",\n\t\t\"my-rule2\": \"error\",\n\t\t\"my-rule3\": \"error\",\n\t},\n\tparser: \"my-parser\",\n});\n\n// flat config mode\nlinter.verify(code, {\n\tplugins: {\n\t\t\"my-plugin-foo\": {",
+      "const linter = new Linter({ configType: \"eslintrc\" });\n\nlinter.verify(code, {\n\tparserOptions: {\n\t\tecmaVersion: 6,\n\t},\n});\n\nlinter.getRules();"
+    ]
+  ],
+  [
+    "getSourceCode",
+    [
+      "const Linter = require(\"eslint\").Linter;\nconst linter = new Linter();\n\nconst messages = linter.verify(\n\t\"var foo = bar;\",\n\t{\n\t\trules: {\n\t\t\tsemi: 2,\n\t\t},\n\t},\n\t{ filename: \"foo.js\" },\n);\n\nconst code = linter.getSourceCode();\n\nconsole.log(code.text); // \"var foo = bar;\""
+    ]
+  ],
+  [
+    "getTimes",
+    []
+  ],
+  [
+    "getFixPassCount",
+    []
+  ],
+  [
+    "getSuppressedMessages",
+    [
+      "const Linter = require(\"eslint\").Linter;\nconst linter = new Linter();\n\nconst messages = linter.verify(\n\t\"var foo = bar; // eslint-disable-line -- Need to suppress\",\n\t{\n\t\trules: {\n\t\t\tsemi: [\"error\", \"never\"],\n\t\t},\n\t},\n\t{ filename: \"foo.js\" },\n);\nconst suppressedMessages = linter.getSuppressedMessages();\n\nconsole.log(suppressedMessages[0].suppressions); // [{ \"kind\": \"directive\", \"justification\": \"Need to suppress\" }]"
+    ]
+  ],
+  [
+    "defineRule",
+    [
+      "// eslintrc mode\nlinter.defineRule(\"my-rule1\", myRule1);\nlinter.defineRules({\n\t\"my-rule2\": myRule2,\n\t\"my-rule3\": myRule3,\n});\nlinter.defineParser(\"my-parser\", myParser);\nlinter.verify(code, {\n\trules: {\n\t\t\"my-rule1\": \"error\",\n\t\t\"my-rule2\": \"error\",\n\t\t\"my-rule3\": \"error\",\n\t},\n\tparser: \"my-parser\",\n});\n\n// flat config mode\nlinter.verify(code, {\n\tplugins: {\n\t\t\"my-plugin-foo\": {"
+    ]
+  ],
+  [
+    "defineRules",
+    [
+      "// eslintrc mode\nlinter.defineRule(\"my-rule1\", myRule1);\nlinter.defineRules({\n\t\"my-rule2\": myRule2,\n\t\"my-rule3\": myRule3,\n});\nlinter.defineParser(\"my-parser\", myParser);\nlinter.verify(code, {\n\trules: {\n\t\t\"my-rule1\": \"error\",\n\t\t\"my-rule2\": \"error\",\n\t\t\"my-rule3\": \"error\",\n\t},\n\tparser: \"my-parser\",\n});\n\n// flat config mode\nlinter.verify(code, {\n\tplugins: {\n\t\t\"my-plugin-foo\": {"
+    ]
+  ],
+  [
+    "getRules",
+    [
+      "const linter = new Linter({ configType: \"eslintrc\" });\n\nlinter.verify(code, {\n\tparserOptions: {\n\t\tecmaVersion: 6,\n\t},\n});\n\nlinter.getRules();"
+    ]
+  ],
+  [
+    "defineParser",
+    [
+      "// eslintrc mode\nlinter.defineRule(\"my-rule1\", myRule1);\nlinter.defineRules({\n\t\"my-rule2\": myRule2,\n\t\"my-rule3\": myRule3,\n});\nlinter.defineParser(\"my-parser\", myParser);\nlinter.verify(code, {\n\trules: {\n\t\t\"my-rule1\": \"error\",\n\t\t\"my-rule2\": \"error\",\n\t\t\"my-rule3\": \"error\",\n\t},\n\tparser: \"my-parser\",\n});\n\n// flat config mode\nlinter.verify(code, {\n\tplugins: {\n\t\t\"my-plugin-foo\": {"
+    ]
+  ],
+  [
+    "verifyAndFix",
+    [
+      "const Linter = require(\"eslint\").Linter;\nconst linter = new Linter();\n\nconst messages = linter.verifyAndFix(\"var foo\", {\n\trules: {\n\t\tsemi: 2,\n\t},\n});"
+    ]
+  ],
+  [
+    "loadESLint",
+    [
+      "const { loadESLint } = require(\"eslint\");\n\n// loads the default ESLint that the CLI would use based on process.cwd()\nconst DefaultESLint = await loadESLint();\n\n// loads the flat config version specifically\nconst FlatESLint = await loadESLint({ useFlatConfig: true });\n\n// loads the legacy version specifically\nconst LegacyESLint = await loadESLint({ useFlatConfig: false });",
+      "// loads the default ESLint that the CLI would use based on process.cwd()\nconst DefaultESLint = await loadESLint();\nconst eslint = new DefaultESLint();",
+      "// loads the default ESLint that the CLI would use based on process.cwd()\nconst DefaultESLint = await loadESLint();\n\nif (DefaultESLint.configType === \"flat\") {\n\t// do something specific to flat config\n}"
+    ]
+  ],
+  [
+    "ESLint",
+    [
+      "const { ESLint } = require(\"eslint\");\n\n(async function main() {\n\t// 1. Create an instance.\n\tconst eslint = new ESLint({ stats: true, fix: true });\n\n\t// 2. Lint files.\n\tconst results = await eslint.lintFiles([\"file-to-fix.js\"]);\n\n\t// 3. Format the results.\n\tconst formatter = await eslint.loadFormatter(\"json\");\n\tconst resultText = formatter.format(results);\n\n\t// 4. Output it.\n\tconsole.log(resultText);\n})().catch(error => {\n\tprocess.exitCode = 1;\n\tconsole.error(error);\n});",
+      "// example-eslint-integration.js\n\nconst { ESLint } = require(\"eslint\");\n\n// Create an instance of ESLint with the configuration passed to the function\nfunction createESLintInstance(overrideConfig) {\n\treturn new ESLint({\n\t\toverrideConfigFile: true,\n\t\toverrideConfig,\n\t\tfix: true,\n\t});\n}",
+      "const { ESLint } = require(\"eslint\");\n\n// Create an instance of ESLint with the configuration passed to the function\nfunction createESLintInstance(overrideConfig) {\n\treturn new ESLint({\n\t\toverrideConfigFile: true,\n\t\toverrideConfig,\n\t\tfix: true,\n\t});\n}\n\n// Lint the specified files and return the results\nasync function lintAndFix(eslint, filePaths) {\n\tconst results = await eslint.lintFiles(filePaths);\n\n\t// Apply automatic fixes and output fixed code\n\tawait ESLint.outputFixes(results);\n\n\treturn results;\n}",
+      "const { ESLint } = require(\"eslint\");\n\n(async function main() {\n\t// 1. Create an instance.\n\tconst eslint = new ESLint();\n\n\t// 2. Lint files.\n\tconst results = await eslint.lintFiles([\"lib/**/*.js\"]);\n\n\t// 3. Format the results.\n\tconst formatter = await eslint.loadFormatter(\"stylish\");\n\tconst resultText = formatter.format(results);\n\n\t// 4. Output it.\n\tconsole.log(resultText);\n})().catch(error => {\n\tprocess.exitCode = 1;\n\tconsole.error(error);\n});",
+      "const { ESLint } = require(\"eslint\");\n\n(async function main() {\n\t// 1. Create an instance with the `fix` option.\n\tconst eslint = new ESLint({ fix: true });\n\n\t// 2. Lint files. This doesn't modify target files.\n\tconst results = await eslint.lintFiles([\"lib/**/*.js\"]);\n\n\t// 3. Modify the files with the fixed code.\n\tawait ESLint.outputFixes(results);\n\n\t// 4. Format the results.\n\tconst formatter = await eslint.loadFormatter(\"stylish\");\n\tconst resultText = formatter.format(results);\n\n\t// 5. Output it.\n\tconsole.log(resultText);\n})().catch(error => {\n\tprocess.exitCode = 1;",
+      "const { ESLint } = require(\"eslint\");\n\nconst testCode = `\n  const name = \"eslint\";\n  if(true) {\n    console.log(\"constant condition warning\")\n  };\n`;\n\n(async function main() {\n\t// 1. Create an instance\n\tconst eslint = new ESLint({\n\t\toverrideConfigFile: true,\n\t\toverrideConfig: {\n\t\t\tlanguageOptions: {\n\t\t\t\tecmaVersion: 2018,\n\t\t\t\tsourceType: \"commonjs\",\n\t\t\t},\n\t\t},\n\t});",
+      "const { ESLint, Linter } = require(\"eslint\");\n\nconst eslint = new ESLint({\n\tflags: [\"flag_one\", \"flag_two\"],\n});\n\nconst linter = new Linter({\n\tflags: [\"flag_one\", \"flag_two\"],\n});"
+    ]
+  ],
+  [
+    "getRulesMetaForResults",
+    [
+      "const results = await eslint.lintFiles(patterns);\nconst rulesMeta = eslint.getRulesMetaForResults(results);"
+    ]
+  ],
+  [
+    "lintFiles",
+    [
+      "const { ESLint } = require(\"eslint\");\n\n(async function main() {\n\t// 1. Create an instance.\n\tconst eslint = new ESLint({ stats: true, fix: true });\n\n\t// 2. Lint files.\n\tconst results = await eslint.lintFiles([\"file-to-fix.js\"]);\n\n\t// 3. Format the results.\n\tconst formatter = await eslint.loadFormatter(\"json\");\n\tconst resultText = formatter.format(results);\n\n\t// 4. Output it.\n\tconsole.log(resultText);\n})().catch(error => {\n\tprocess.exitCode = 1;\n\tconsole.error(error);\n});",
+      "// example-eslint-integration.js\n\n// ... previous step's code to instantiate the ESLint instance\n\n// Lint the specified files and return the results\nasync function lintAndFix(eslint, filePaths) {\n\tconst results = await eslint.lintFiles(filePaths);\n\n\t// Apply automatic fixes and output fixed code\n\tawait ESLint.outputFixes(results);\n\n\treturn results;\n}",
+      "// example-eslint-integration.js\n\n// Put previous functions all together\nasync function lintFiles(filePaths) {\n\t// The ESLint configuration. Alternatively, you could load the configuration\n\t// from a .eslintrc file or just use the default config.\n\tconst overrideConfig = {\n\t\tlanguageOptions: {\n\t\t\tecmaVersion: 2018,\n\t\t\tsourceType: \"commonjs\",\n\t\t},\n\t\trules: {\n\t\t\t\"no-console\": \"error\",\n\t\t\t\"no-unused-vars\": \"warn\",\n\t\t},\n\t};\n\n\tconst eslint = createESLintInstance(overrideConfig);\n\tconst results = await lintAndFix(eslint, filePaths);\n\treturn outputLintingResults(results);",
+      "const { ESLint } = require(\"eslint\");\n\n// Create an instance of ESLint with the configuration passed to the function\nfunction createESLintInstance(overrideConfig) {\n\treturn new ESLint({\n\t\toverrideConfigFile: true,\n\t\toverrideConfig,\n\t\tfix: true,\n\t});\n}\n\n// Lint the specified files and return the results\nasync function lintAndFix(eslint, filePaths) {\n\tconst results = await eslint.lintFiles(filePaths);\n\n\t// Apply automatic fixes and output fixed code\n\tawait ESLint.outputFixes(results);\n\n\treturn results;\n}",
+      "const { ESLint } = require(\"eslint\");\n\n(async function main() {\n\t// 1. Create an instance.\n\tconst eslint = new ESLint();\n\n\t// 2. Lint files.\n\tconst results = await eslint.lintFiles([\"lib/**/*.js\"]);\n\n\t// 3. Format the results.\n\tconst formatter = await eslint.loadFormatter(\"stylish\");\n\tconst resultText = formatter.format(results);\n\n\t// 4. Output it.\n\tconsole.log(resultText);\n})().catch(error => {\n\tprocess.exitCode = 1;\n\tconsole.error(error);\n});",
+      "const { ESLint } = require(\"eslint\");\n\n(async function main() {\n\t// 1. Create an instance with the `fix` option.\n\tconst eslint = new ESLint({ fix: true });\n\n\t// 2. Lint files. This doesn't modify target files.\n\tconst results = await eslint.lintFiles([\"lib/**/*.js\"]);\n\n\t// 3. Modify the files with the fixed code.\n\tawait ESLint.outputFixes(results);\n\n\t// 4. Format the results.\n\tconst formatter = await eslint.loadFormatter(\"stylish\");\n\tconst resultText = formatter.format(results);\n\n\t// 5. Output it.\n\tconsole.log(resultText);\n})().catch(error => {\n\tprocess.exitCode = 1;",
+      "const results = await eslint.lintFiles(patterns);\nconst rulesMeta = eslint.getRulesMetaForResults(results);"
+    ]
+  ],
+  [
+    "lintText",
+    []
+  ],
+  [
+    "loadFormatter",
+    [
+      "const { ESLint } = require(\"eslint\");\n\n(async function main() {\n\t// 1. Create an instance.\n\tconst eslint = new ESLint({ stats: true, fix: true });\n\n\t// 2. Lint files.\n\tconst results = await eslint.lintFiles([\"file-to-fix.js\"]);\n\n\t// 3. Format the results.\n\tconst formatter = await eslint.loadFormatter(\"json\");\n\tconst resultText = formatter.format(results);\n\n\t// 4. Output it.\n\tconsole.log(resultText);\n})().catch(error => {\n\tprocess.exitCode = 1;\n\tconsole.error(error);\n});",
+      "const { ESLint } = require(\"eslint\");\n\n(async function main() {\n\t// 1. Create an instance.\n\tconst eslint = new ESLint();\n\n\t// 2. Lint files.\n\tconst results = await eslint.lintFiles([\"lib/**/*.js\"]);\n\n\t// 3. Format the results.\n\tconst formatter = await eslint.loadFormatter(\"stylish\");\n\tconst resultText = formatter.format(results);\n\n\t// 4. Output it.\n\tconsole.log(resultText);\n})().catch(error => {\n\tprocess.exitCode = 1;\n\tconsole.error(error);\n});",
+      "const { ESLint } = require(\"eslint\");\n\n(async function main() {\n\t// 1. Create an instance with the `fix` option.\n\tconst eslint = new ESLint({ fix: true });\n\n\t// 2. Lint files. This doesn't modify target files.\n\tconst results = await eslint.lintFiles([\"lib/**/*.js\"]);\n\n\t// 3. Modify the files with the fixed code.\n\tawait ESLint.outputFixes(results);\n\n\t// 4. Format the results.\n\tconst formatter = await eslint.loadFormatter(\"stylish\");\n\tconst resultText = formatter.format(results);\n\n\t// 5. Output it.\n\tconsole.log(resultText);\n})().catch(error => {\n\tprocess.exitCode = 1;"
+    ]
+  ],
+  [
+    "calculateConfigForFile",
+    []
+  ],
+  [
+    "findConfigFile",
+    []
+  ],
+  [
+    "isPathIgnored",
+    []
+  ],
+  [
+    "outputFixes",
+    [
+      "// example-eslint-integration.js\n\n// ... previous step's code to instantiate the ESLint instance\n\n// Lint the specified files and return the results\nasync function lintAndFix(eslint, filePaths) {\n\tconst results = await eslint.lintFiles(filePaths);\n\n\t// Apply automatic fixes and output fixed code\n\tawait ESLint.outputFixes(results);\n\n\treturn results;\n}",
+      "const { ESLint } = require(\"eslint\");\n\n// Create an instance of ESLint with the configuration passed to the function\nfunction createESLintInstance(overrideConfig) {\n\treturn new ESLint({\n\t\toverrideConfigFile: true,\n\t\toverrideConfig,\n\t\tfix: true,\n\t});\n}\n\n// Lint the specified files and return the results\nasync function lintAndFix(eslint, filePaths) {\n\tconst results = await eslint.lintFiles(filePaths);\n\n\t// Apply automatic fixes and output fixed code\n\tawait ESLint.outputFixes(results);\n\n\treturn results;\n}",
+      "const { ESLint } = require(\"eslint\");\n\n(async function main() {\n\t// 1. Create an instance with the `fix` option.\n\tconst eslint = new ESLint({ fix: true });\n\n\t// 2. Lint files. This doesn't modify target files.\n\tconst results = await eslint.lintFiles([\"lib/**/*.js\"]);\n\n\t// 3. Modify the files with the fixed code.\n\tawait ESLint.outputFixes(results);\n\n\t// 4. Format the results.\n\tconst formatter = await eslint.loadFormatter(\"stylish\");\n\tconst resultText = formatter.format(results);\n\n\t// 5. Output it.\n\tconsole.log(resultText);\n})().catch(error => {\n\tprocess.exitCode = 1;"
+    ]
+  ],
+  [
+    "getErrorResults",
+    []
+  ],
+  [
+    "RuleTester",
+    [
+      "// enforce-foo-bar.test.js\nconst { RuleTester } = require(\"eslint\");\nconst fooBarRule = require(\"./enforce-foo-bar\");\n\nconst ruleTester = new RuleTester({\n\t// Must use at least ecmaVersion 2015 because\n\t// that's when `const` variables were introduced.\n\tlanguageOptions: { ecmaVersion: 2015 },\n});\n\n// Throws error if the tests in ruleTester.run() do not pass\nruleTester.run(\n\t\"enforce-foo-bar\", // rule name\n\tfooBarRule, // rule code\n\t{\n\t\t// checks\n\t\t// 'valid' checks cases that should pass\n\t\tvalid: [\n\t\t\t{\n\t\t\t\tcode: \"const foo = 'bar';\",",
+      "// avoid-name.test.js\n\nvar rule = require(\"../../../lib/rules/avoid-name\");\nvar RuleTester = require(\"eslint\").RuleTester;\n\nvar ruleTester = new RuleTester();\nruleTester.run(\"avoid-name\", rule, {\n\tvalid: [\"bar\", \"baz\"],\n\tinvalid: [\n\t\t{\n\t\t\tcode: \"foo\",\n\t\t\terrors: [\n\t\t\t\t{\n\t\t\t\t\tmessageId: \"avoidName\",\n\t\t\t\t},\n\t\t\t],\n\t\t},\n\t],\n});",
+      "\"use strict\";\n\nconst rule = require(\"../../../lib/rules/my-rule\"),\n\tRuleTester = require(\"eslint\").RuleTester;\n\nconst ruleTester = new RuleTester();\n\nruleTester.run(\"my-rule\", rule, {\n\tvalid: [\n\t\t{\n\t\t\tcode: \"var foo = true\",\n\t\t\toptions: [{ allowFoo: true }],\n\t\t},\n\t],\n\n\tinvalid: [\n\t\t{\n\t\t\tcode: \"var invalidVariable = true\",\n\t\t\terrors: [{ message: \"Unexpected invalid variable.\" }],\n\t\t},",
+      "\"use strict\";\n\nconst RuleTester = require(\"eslint\").RuleTester,\n\ttest = require(\"my-test-runner\"),\n\tmyRule = require(\"../../../lib/rules/my-rule\");\n\nRuleTester.describe = function (text, method) {\n\tRuleTester.it.title = text;\n\treturn method.call(this);\n};\n\nRuleTester.it = function (text, method) {\n\ttest(RuleTester.it.title + \": \" + text, method);\n};\n\n// then use RuleTester as documented\n\nconst ruleTester = new RuleTester();\n\nruleTester.run(\"my-rule\", myRule, {",
+      "var rule = require(\"../../../lib/rules/your-rule\"),\n\tRuleTester = require(\"eslint\").RuleTester;\n\nvar ruleTester = new RuleTester();\nruleTester.run(\"your-rule\", rule, {\n\tvalid: [],\n\tinvalid: [],\n});",
+      "var ruleTester = new RuleTester();\nruleTester.run(\"no-var\", rule, {\n\tvalid: [\n\t\t{\n\t\t\tcode: \"let x;\",\n\t\t\tparserOptions: { ecmaVersion: 6 },\n\t\t},\n\t],\n});"
+    ]
+  ],
+  [
+    "run",
+    [
+      "ruleTester.run(\"my-rule\", myRule, {\n\tvalid: [\n\t\tRuleTester.only(\"const valid = 42;\"),\n\t\t// Other valid cases\n\t],\n\tinvalid: [\n\t\t{\n\t\t\tcode: \"const invalid = 42;\",\n\t\t\tonly: true,\n\t\t},\n\t\t// Other invalid cases\n\t],\n});",
+      "// enforce-foo-bar.test.js\nconst { RuleTester } = require(\"eslint\");\nconst fooBarRule = require(\"./enforce-foo-bar\");\n\nconst ruleTester = new RuleTester({\n\t// Must use at least ecmaVersion 2015 because\n\t// that's when `const` variables were introduced.\n\tlanguageOptions: { ecmaVersion: 2015 },\n});\n\n// Throws error if the tests in ruleTester.run() do not pass\nruleTester.run(\n\t\"enforce-foo-bar\", // rule name\n\tfooBarRule, // rule code\n\t{\n\t\t// checks\n\t\t// 'valid' checks cases that should pass\n\t\tvalid: [\n\t\t\t{\n\t\t\t\tcode: \"const foo = 'bar';\",",
+      "// avoid-name.test.js\n\nvar rule = require(\"../../../lib/rules/avoid-name\");\nvar RuleTester = require(\"eslint\").RuleTester;\n\nvar ruleTester = new RuleTester();\nruleTester.run(\"avoid-name\", rule, {\n\tvalid: [\"bar\", \"baz\"],\n\tinvalid: [\n\t\t{\n\t\t\tcode: \"foo\",\n\t\t\terrors: [\n\t\t\t\t{\n\t\t\t\t\tmessageId: \"avoidName\",\n\t\t\t\t},\n\t\t\t],\n\t\t},\n\t],\n});",
+      "\"use strict\";\n\nconst rule = require(\"../../../lib/rules/my-rule\"),\n\tRuleTester = require(\"eslint\").RuleTester;\n\nconst ruleTester = new RuleTester();\n\nruleTester.run(\"my-rule\", rule, {\n\tvalid: [\n\t\t{\n\t\t\tcode: \"var foo = true\",\n\t\t\toptions: [{ allowFoo: true }],\n\t\t},\n\t],\n\n\tinvalid: [\n\t\t{\n\t\t\tcode: \"var invalidVariable = true\",\n\t\t\terrors: [{ message: \"Unexpected invalid variable.\" }],\n\t\t},",
+      "ruleTester.run(\"my-rule-for-no-foo\", rule, {\n\tvalid: [],\n\tinvalid: [\n\t\t{\n\t\t\tcode: \"var foo;\",\n\t\t\toutput: \"var bar;\",\n\t\t\terrors: [\n\t\t\t\t{\n\t\t\t\t\tmessageId: \"shouldBeBar\",\n\t\t\t\t\tline: 1,\n\t\t\t\t\tcolumn: 5,\n\t\t\t\t},\n\t\t\t],\n\t\t},\n\t],\n});",
+      "ruleTester.run(\"my-rule-for-no-foo\", rule, {\n\tvalid: [],\n\tinvalid: [\n\t\t{\n\t\t\tcode: \"var foo;\",\n\t\t\terrors: [\n\t\t\t\t{\n\t\t\t\t\tsuggestions: [\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\tdesc: \"Rename identifier 'foo' to 'bar'\",\n\t\t\t\t\t\t\toutput: \"var bar;\",\n\t\t\t\t\t\t},\n\t\t\t\t\t],\n\t\t\t\t},\n\t\t\t],\n\t\t},\n\t],\n});",
+      "ruleTester.run(\"my-rule-for-no-foo\", rule, {\n\tvalid: [],\n\tinvalid: [\n\t\t{\n\t\t\tcode: \"var foo;\",\n\t\t\terrors: [\n\t\t\t\t{\n\t\t\t\t\tsuggestions: [\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\tmessageId: \"renameFoo\",\n\t\t\t\t\t\t\tdata: { newName: \"bar\" },\n\t\t\t\t\t\t\toutput: \"var bar;\",\n\t\t\t\t\t\t},\n\t\t\t\t\t],\n\t\t\t\t},\n\t\t\t],\n\t\t},\n\t],\n});",
+      "\"use strict\";\n\nconst RuleTester = require(\"eslint\").RuleTester,\n\ttest = require(\"my-test-runner\"),\n\tmyRule = require(\"../../../lib/rules/my-rule\");\n\nRuleTester.describe = function (text, method) {\n\tRuleTester.it.title = text;\n\treturn method.call(this);\n};\n\nRuleTester.it = function (text, method) {\n\ttest(RuleTester.it.title + \": \" + text, method);\n};\n\n// then use RuleTester as documented\n\nconst ruleTester = new RuleTester();\n\nruleTester.run(\"my-rule\", myRule, {",
+      "var rule = require(\"../../../lib/rules/your-rule\"),\n\tRuleTester = require(\"eslint\").RuleTester;\n\nvar ruleTester = new RuleTester();\nruleTester.run(\"your-rule\", rule, {\n\tvalid: [],\n\tinvalid: [],\n});",
+      "var ruleTester = new RuleTester();\nruleTester.run(\"no-var\", rule, {\n\tvalid: [\n\t\t{\n\t\t\tcode: \"let x;\",\n\t\t\tparserOptions: { ecmaVersion: 6 },\n\t\t},\n\t],\n});"
+    ]
+  ],
+  [
+    "setDefaultConfig",
+    []
+  ],
+  [
+    "getDefaultConfig",
+    []
+  ],
+  [
+    "resetDefaultConfig",
+    []
+  ],
+  [
+    "only",
+    [
+      "ruleTester.run(\"my-rule\", myRule, {\n\tvalid: [\n\t\tRuleTester.only(\"const valid = 42;\"),\n\t\t// Other valid cases\n\t],\n\tinvalid: [\n\t\t{\n\t\t\tcode: \"const invalid = 42;\",\n\t\t\tonly: true,\n\t\t},\n\t\t// Other invalid cases\n\t],\n});"
+    ]
+  ],
+  [
+    "SourceCode",
+    [
+      "const SourceCode = require(\"eslint\").SourceCode;\n\nconst code = new SourceCode(\"var foo = bar;\", ast);",
+      "const SourceCode = require(\"eslint\").SourceCode;\n\nconst code = new SourceCode(\"\\uFEFFvar foo = bar;\", ast);\n\nassert(code.hasBOM === true);\nassert(code.text === \"var foo = bar;\");",
+      "const Linter = require(\"eslint\").Linter,\n\tlinter = new Linter(),\n\tSourceCode = require(\"eslint\").SourceCode;\n\nconst code = new SourceCode(\"var foo = bar;\", ast);\n\nconst messages = linter.verify(\n\tcode,\n\t{\n\t\trules: {\n\t\t\tsemi: 2,\n\t\t},\n\t},\n\t{ filename: \"foo.js\" },\n);",
+      "var SourceCode = require(\"eslint\").SourceCode;\n\nvar code = new SourceCode(\"\\uFEFFvar foo = bar;\", ast);\n\nassert(code.hasBOM === true);\nassert(code.text === \"var foo = bar;\");",
+      "var ast = yourParser.parse(text.replace(/^\\uFEFF/, \"\"), options);\nvar sourceCode = new SourceCode(text, ast);"
+    ]
+  ],
+  [
+    "getText",
+    [
+      "// get all source\nvar source = sourceCode.getText();\n\n// get source for just this AST node\nvar nodeSource = sourceCode.getText(node);\n\n// get source for AST node plus previous two characters\nvar nodeSourceWithPrev = sourceCode.getText(node, 2);\n\n// get source for AST node plus following two characters\nvar nodeSourceWithFollowing = sourceCode.getText(node, 0, 2);"
+    ]
+  ],
+  [
+    "getLines",
+    []
+  ],
+  [
+    "getAllComments",
+    [
+      "sourceCode.getAllComments().filter(comment => comment.type === \"Line\");\nsourceCode.getAllComments().filter(comment => comment.type === \"Block\");"
+    ]
+  ],
+  [
+    "getJSDocComment",
+    []
+  ],
+  [
+    "getNodeByRangeIndex",
+    []
+  ],
+  [
+    "isSpaceBetween",
+    []
+  ],
+  [
+    "isSpaceBetweenTokens",
+    []
+  ],
+  [
+    "getLocFromIndex",
+    []
+  ],
+  [
+    "getIndexFromLoc",
+    []
+  ],
+  [
+    "getScope",
+    [
+      "var globalScope = context.getScope();\nglobalScope.through.forEach(function (reference) {\n\tif (reference.identifier.name === \"window\") {\n\t\tcheckForWindow(reference);\n\t}\n});",
+      "var globalScope = context.getScope();\nvar variable = globalScope.set.get(\"window\");\nif (variable) {\n\tvariable.references.forEach(checkForWindow);\n}"
+    ]
+  ],
+  [
+    "getDeclaredVariables",
+    [
+      "function hasCb(node, context) {\n\tif (node.type.indexOf(\"Function\") !== -1) {\n\t\tconst sourceCode = context.sourceCode;\n\t\treturn sourceCode.getDeclaredVariables(node).some(function (v) {\n\t\t\treturn v.type === \"Parameter\" && v.name === \"cb\";\n\t\t});\n\t}\n\treturn false;\n}\n\nfunction isCbCalled(info) {\n\treturn info.cbCalled;\n}\n\nmodule.exports = {\n\tmeta: {\n\t\t// ...\n\t},\n\tcreate(context) {\n\t\tlet funcInfo;"
+    ]
+  ],
+  [
+    "getAncestors",
+    []
+  ],
+  [
+    "isGlobalReference",
+    []
+  ],
+  [
+    "getLoc",
+    []
+  ],
+  [
+    "getRange",
+    []
+  ],
+  [
+    "markVariableAsUsed",
+    [
+      "module.exports = {\n\tcreate: function (context) {\n\t\tvar sourceCode = context.sourceCode;\n\n\t\treturn {\n\t\t\tReturnStatement(node) {\n\t\t\t\t// look in the scope of the function for myCustomVar and mark as used\n\t\t\t\tsourceCode.markVariableAsUsed(\"myCustomVar\", node);\n\n\t\t\t\t// or: look in the global scope for myCustomVar and mark as used\n\t\t\t\tsourceCode.markVariableAsUsed(\"myCustomVar\");\n\t\t\t},\n\t\t};\n\t\t// ...\n\t},\n};"
+    ]
+  ],
+  [
+    "getInlineConfigNodes",
+    []
+  ],
+  [
+    "getDisableDirectives",
+    []
+  ],
+  [
+    "applyLanguageOptions",
+    []
+  ],
+  [
+    "applyInlineConfig",
+    []
+  ],
+  [
+    "finalize",
+    []
+  ],
+  [
+    "traverse",
+    []
+  ],
+  [
+    "splitLines",
+    [
+      "const SourceCode = require(\"eslint\").SourceCode;\n\nconst code = \"var a = 1;\\nvar b = 2;\";\n\n// split code into an array\nconst codeLines = SourceCode.splitLines(code);\n\n/*\n    Value of codeLines will be\n    [\n        \"var a = 1;\",\n        \"var b = 2;\"\n    ]\n */"
+    ]
+  ]
+]

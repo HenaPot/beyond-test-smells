@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "empty",
+  "tp_access_path": "pull-stream.empty",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.empty` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction empty () {\n  return function (abort, cb) {\n    cb(true)\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 141,
+    "completion_tokens": 620,
+    "total_tokens": 761,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 141
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:17:15+00:00",
+  "response": {
+    "id": "01a1921b26ea7f7894ce68d42fcea4dc",
+    "object": "chat.completion",
+    "created": 1793452615,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.empty` function first:\n\nUnderstanding the function:\n1. The function `empty()` returns a pull-stream source function.\n2. The returned source function takes two parameters: `abort` and `cb` (callback).\n3. When called, it immediately calls the callback with `true`, indicating the stream has ended.\n4. This creates an empty/ended stream with no values.\n\nKey behaviors to test:\n1. The returned function should be a valid pull-stream source (callback-based).\n2. It should immediately end the stream (call cb with true on first call).\n3. It should ignore any abort signals since the stream is already ended.\n4. Subsequent calls should also end (behavior consistency).\n\nEdge cases:\n1. What if callback is not a function (though pull-stream internals ensure it is)\n2. Behavior with different abort values (though not relevant since stream ends immediately)\n\nTest approach:\n1. Verify the returned function is a function\n2. Verify it calls cb with true immediately\n3. Verify multiple calls all end the stream\n4. Verify abort parameter has no effect\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.empty', () => {\n  it('should return a function', () => {\n    const source = pull_stream.empty();\n    assert.strictEqual(typeof source, 'function');\n  });\n\n  it('should immediately end the stream (call cb with true)', (done) => {\n    const source = pull_stream.empty();\n    source(null, (end) => {\n      assert.strictEqual(end, true);\n      done();\n    });\n  });\n\n  it('should end the stream regardless of abort signal', (done) => {\n    const source = pull_stream.empty();\n    source(true, (end) => {\n      assert.strictEqual(end, true);\n      done();\n    });\n  });\n\n  it('should consistently end the stream on multiple calls', (done) => {\n    const source = pull_stream.empty();\n    let callCount = 0;\n\n    source(null, (end) => {\n      assert.strictEqual(end, true);\n      callCount++;\n    });\n\n    source(null, (end) => {\n      assert.strictEqual(end, true);\n      callCount++;\n      assert.strictEqual(callCount, 2);\n      done();\n    });\n  });\n\n  it('should ignore the abort parameter completely', (done) => {\n    const source = pull_stream.empty();\n    \n    // Test with different abort values\n    const testAbortValues = [true, false, null, undefined, 'abort', 42];\n    let testsCompleted = 0;\n\n    testAbortValues.forEach(abort => {\n      source(abort, (end) => {\n        assert.strictEqual(end, true);\n        testsCompleted++;\n        if (testsCompleted === testAbortValues.length) {\n          done();\n        }\n      });\n    });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 141,
+      "completion_tokens": 620,
+      "total_tokens": 761,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 141
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,169 @@
+item,batch,problems,assertion_roulette,eager_test,magic_number,conditional_test_logic,exception_handling,sensitive_equality,real_files_or_network,indirect_testing,sleepy_test,duplicate_assert,general_fixture,no_assertion,minutes,notes
+1,1,describe is very hard to read because it is just the name of the function it is testing,y,n,y,n,n,n,n,n,n,n,n,n,4,unblinded in 3.9 check
+2,1,nested describe blocks with improper string explanation : 3 describes and only 1 test in the most nested describe; poor readability,y,n,y,n,n,n,n,n,n,n,n,n,4,unblinded in 3.9 check
+3,1,attmempted testing - code outside of a describe and it blocks,n,n,n,n,y,n,n,n,y,n,n,n,5,unblinded in 3.9 check
+4,1,"long test with only 1 assertion and many test steps with lots of other functions beaing called, closer to higher level testing than unit testing",n,n,n,y,y,n,y,n,n,n,n,n,5,
+5,1,unreadable describe block; multiple different stubs working together making things unreadable; uses a library the project doesn't install,y,n,n,n,n,n,n,n,n,n,n,n,5,
+6,1,"test does too much, closer to higher order testing",n,n,n,n,n,n,n,n,n,n,n,n,3,
+7,1,too many comments making the test unreadable; test is actually a placeholder and doesn't test real functionality; the assertion can never pass,n,n,n,n,n,n,n,n,n,n,n,n,3,
+8,1,much closer to higher order testing; test does too much,n,n,y,y,y,n,y,n,n,n,n,n,3,db
+9,1,calls a project function with the wrong arguments,n,n,n,n,n,n,n,n,n,n,n,n,1,
+10,1,more similar to higher order testing,y,n,y,n,y,n,n,n,n,n,n,n,3,
+11,1,assertion called inside a callback; not readable,n,n,n,n,n,n,n,n,n,n,n,n,4,
+12,1,more similar to higher order testing; looping inside the test could've been done in beforeAll or beforeEach hooks,y,n,y,y,n,n,n,n,n,n,n,n,2,db
+13,1,test data could've been outside of the it block in hooks or above test; assertions in a loop which also has potential to be a parametrized test instead; any crash satisfies the error check,n,y,n,y,n,n,n,n,n,n,n,n,3,
+14,1,logging/checking  with console.log,n,n,n,y,n,n,n,n,n,n,n,n,3,
+15,1,initialization of test variables could've been done in hooks or otherwise outside of the test block; unreadable test; many nested callbacks -> closer to higher order testing,n,n,n,y,n,n,n,n,n,y,n,n,3,
+16,1,tests no functions from the project - placeholder test; calls a function the project doesn't have,n,n,n,n,n,n,n,n,n,n,n,n,2,
+17,1,"test does too much more similar to higher order testing, assertions called in a callback function; testing outside of an assertion",y,y,n,y,y,n,n,n,n,n,n,n,5,
+18,1,defines its own copies of project functions,n,n,n,n,n,n,n,n,n,n,n,n,3,
+19,1,test closer to higher order testing,y,n,n,n,n,n,y,n,n,n,n,n,2,
+20,1,,y,n,y,n,n,n,n,n,n,n,n,n,2,
+21,2,more like higher order testing,n,n,n,y,y,n,y,n,n,n,n,n,2,
+22,2,,n,n,n,n,n,n,n,n,n,n,n,n,1,
+23,2,,n,n,n,n,n,n,n,n,n,n,n,n,1,
+24,2,assertion in a loop -> this has potential to be a parametrized test instead,n,n,n,y,n,n,n,n,n,n,n,n,3,
+25,2,logging with console log; unreadable test; uses random input,y,n,y,y,n,n,n,n,n,n,n,n,2,
+26,2,placeholder test no executable statements inside it block; overcommented test,n,n,n,n,n,n,n,n,n,n,n,y,2,
+27,2,checks JavaScript not the project,n,n,n,n,n,n,n,n,n,n,n,n,1,
+28,2,uses a library the project doesn't install,n,n,n,n,n,n,n,n,n,n,y,n,3,
+29,2,defining a function inside it (test) block (and using it),n,n,n,y,n,n,n,n,n,n,n,n,3,
+30,2,,n,n,n,n,n,n,n,n,n,n,n,n,2,borderline magic number case because array of numeric literals is in assertion
+31,2,assertion in a callback function,n,n,n,n,n,n,n,n,n,n,n,n,3,
+32,2,,n,n,n,n,n,n,n,n,n,n,n,n,1,
+33,2,unreadable test; defines its own copies of project functions,n,n,n,y,n,n,n,n,n,n,n,n,5,general fixture borderline -> function defined in fixture not used in test
+34,2,,n,n,n,n,n,n,y,n,n,n,n,n,3,conditional test logic borderline case (if in before hook)
+35,2,nested assertions inside a callback function,y,n,n,n,n,n,y,n,n,n,n,n,5,
+36,2,describe string too vague,n,n,y,n,n,n,n,n,n,n,n,n,2,
+37,2,,y,n,y,n,n,n,n,n,n,n,n,n,4,
+38,2,,y,n,y,n,n,n,n,n,n,n,n,n,1,
+39,2,writes to a private field,n,n,n,n,n,n,n,n,n,n,n,n,3,db
+40,2,assertion in a callback,n,n,n,n,n,n,n,n,n,n,n,n,2,db
+41,3,,n,n,y,n,n,n,n,n,n,n,n,n,1,
+42,3,test does too much outside of assertions; an assertion is skipped when a condition fails,n,n,y,y,n,n,n,n,n,n,n,n,5,
+43,3,creates directories inside the test; assertion in a then chain; hard to read; uses a library the project doesn't install; errors are swallowed so the cases pass without checking anything,n,y,n,y,y,n,y,n,n,n,n,n,4,one of least readable tests - lots of callbacks inside the test
+44,3,assertions in callbacks,n,n,y,n,n,n,n,n,n,y,n,n,2,
+45,3,,y,n,n,n,n,n,n,n,n,n,n,n,1,
+46,3,,n,n,y,n,n,n,n,n,n,n,n,n,1,
+47,3,,y,n,n,n,n,n,n,n,n,n,n,n,2,
+48,3,overcommented test making it unreadable; test is doing too much; resembles higher order testing much more; accepts either of two results (km or metres),n,n,n,y,y,n,n,n,n,n,n,n,3,
+49,3,function definition inside a describe block; assertion inside a function; calls a project function with the wrong arguments,n,n,n,n,n,n,n,n,n,n,n,n,3,
+50,3,candidate for parametrized testing,y,n,n,n,n,n,n,n,n,n,n,n,2,
+51,3,,n,n,n,n,n,n,n,n,n,n,n,n,1,
+52,3,does not call any functions from the project,n,n,n,n,n,n,n,n,n,n,n,y,1,empty test aka no assertions in the it block
+53,3,"assertions have messages but they are very poorly written and do not mean much, they are not descriptive; should be a parametrized or otherwise broken down in multiple tests",n,y,n,y,n,n,n,n,n,n,n,n,3,
+54,3,parametrized test candidate; assertion in a loop; test does too much; any crash satisfies the error check; expected values changed to match what the code returned,n,y,n,y,n,n,n,n,n,n,n,n,2,
+55,3,placeholder test that runs nothing from the project; overcommented,n,n,n,n,n,n,n,n,n,n,n,y,1,
+56,3,,y,n,n,n,n,n,y,n,n,n,n,n,2,
+57,3,multiple test cases in a single it (test block); this shouldve been broken down into multiple tests,y,y,y,n,n,n,n,n,n,n,n,n,2,here both eager test and assertion rulette point to a big problem
+58,3,,n,n,n,n,n,y,n,n,n,n,n,n,1,requires further judgement whether its a problem given that this is testing of toString
+59,3,any crash satisfies the error check,n,n,n,n,n,n,n,n,n,n,n,n,1,
+60,3,,y,n,n,n,n,n,n,n,n,n,n,n,1,
+61,4,"function definition inside describe block; frail test that asserts that long setup ""doesNotThrow""; tests a hand-made mock of the class instead of the class; builds private fields by hand",n,n,n,n,n,n,n,n,n,n,n,n,2,
+62,4,test is much more akin to higher order testing; overrides a private field,n,y,n,n,n,n,y,n,n,n,n,n,3,db
+63,4,"more similar to higher order testing; parts of the test should be before and after hooks, test does too much",n,n,n,y,y,n,y,n,n,n,n,n,3,
+64,4,placeholder test with no executable statements; lots of comments,n,n,n,n,n,n,n,n,n,n,n,y,1,
+65,4,assertions in callbacks,y,n,n,n,n,n,n,n,n,n,n,n,4,
+66,4,"assert.throws takes a callback in which there is a loop expecting to throw an error at every iteration, however the assertion is satisfied if at least one iteration ends up throwing the error -> this is subpar testing; writes to a private field",n,n,n,y,y,n,n,n,n,n,n,n,4,db
+67,4,placeholder test with lots of comments; it block has no executable statements,n,n,n,n,n,n,n,n,n,n,n,y,1,
+68,4,closer to higher order testing; assertion in a callback function,y,n,n,y,n,n,n,n,n,y,n,n,3,
+69,4,placeholder function with executable statements and assertions however no functions from the project are called; contains a function inside a describe block,y,n,n,n,n,n,n,n,n,n,n,n,3,
+70,4,placeholder function; it block has no executable statements,n,n,n,n,n,n,n,n,n,n,n,y,1,for some reason despite it being a placeholder test describe and it blocks are not also commented out
+71,4,test does too much; more similar to higher order testing; candidate for parametrized testing; expected values are guesses,n,n,y,y,y,n,n,n,n,n,n,n,3,
+72,4,,n,n,n,n,n,n,n,n,n,n,n,n,2,
+73,4,"multiple test cases in one test block, this should've been split to multiple tests; comments explain what the assertions do, making comments candidates for assertion messages",y,n,y,n,n,n,n,n,n,y,n,n,3,
+74,4,test is much more like higher order testing,y,n,n,n,n,n,y,y,n,n,n,n,3,db; these tests test db functionality because thats what the project created
+75,4,,n,n,n,n,n,n,n,n,n,n,n,n,1,
+76,4,closer to higher order testing; lots of comments making the test less readable; cleanup in test that should be in a hook; test is doing too much,n,n,y,y,y,n,y,n,n,n,n,n,4,db
+77,4,,n,n,n,n,n,n,n,n,n,n,n,n,1,
+78,4,closer to higher order testing; assertions in callbacks,y,n,n,n,y,n,y,n,n,n,y,n,3,borderline sensitive equality case: inside assertion toISOString() where day is compared to a string representation
+79,4,,n,n,n,n,n,n,n,n,n,n,n,n,2,
+80,4,assertions in callback functions,y,y,y,n,n,n,n,n,n,n,n,n,3,
+81,5,describe block is not descriptive enough,n,n,y,n,n,n,n,n,n,n,n,n,2,
+82,5,cleanup behaviour in test block; setup in test which is candidate for before hook; overcommented test making it unreadable,n,n,y,y,y,n,y,n,n,n,n,n,5,db
+83,5,assertion in a callback,y,n,y,n,n,n,n,n,n,n,n,n,2,
+84,5,,y,n,y,n,n,n,y,n,n,n,n,n,2,db
+85,5,assertions in callbacks; test closer to higher order testing,y,n,n,n,n,n,y,y,n,y,n,n,3,db
+86,5,assertions in callback,y,n,n,n,n,n,n,n,n,n,n,n,2,
+87,5,assertion in callback,n,n,n,y,y,n,n,n,n,n,n,n,2,
+88,5,unreadable due to function definition inside describe; describe not sufficiently descriptive; needs an earlier test to set things up,n,n,n,n,n,n,y,n,n,n,n,n,3,exception handling borderline case (exception handling in describe block in before hook)
+89,5,function definition in describe block that is then unused in it block; any crash satisfies the error check,y,n,n,n,n,n,n,n,n,n,n,n,2,
+90,5,,y,n,y,n,n,n,n,n,n,n,n,n,2,db
+91,5,"too many comments making test unreadable; cleanup in test, candidate for after hooks; closer to higher order testing",y,y,n,y,n,n,y,n,n,n,n,n,3,db
+92,5,test is doing too much; multiple test cases crammed into one it (test) block that should be multiple tests; too many comments making readability worse,y,n,n,n,n,n,n,n,n,n,n,n,3,
+93,5,,n,n,n,n,n,n,y,n,n,n,n,n,1,
+94,5,assertions in callback,y,n,n,n,n,n,n,n,n,n,n,n,2,
+95,5,too many comments making test less readable; too many calculations in assertion making it less readable and overly complex,n,n,n,n,y,n,n,n,n,n,n,n,2,
+96,5,setup calls a function the project doesn't have,n,n,n,n,n,n,n,n,n,n,n,n,1,
+97,5,setup calls a function the project doesn't have,n,n,n,n,n,n,n,n,n,n,n,n,1,
+98,5,too many comments making test less readable; calls a function the project doesn't have,n,n,n,n,n,n,n,n,n,n,n,n,2,
+99,5,,y,n,n,n,n,n,n,n,n,n,n,n,1,
+100,5,describe is not as descriptive as it could be,n,n,n,n,n,n,n,n,n,n,n,n,2,
+101,6,,y,n,y,n,n,n,n,n,n,n,n,n,1,
+102,6,describe block should be more descriptive; uses a library the project doesn't install,n,n,n,n,n,n,n,n,n,n,n,n,3,filesystem usage borderline case: the test uses path.resolve('filepath) to hold absolute path; there is also an imageDownloader (stub) so i think that is fine; what is really asserted is whether the stub maintains the given absolute path; stubs are facilitaed by sinon and proxyquire
+103,6,"too many comments, making test less readable",n,n,n,n,y,n,y,n,n,n,n,n,3,
+104,6,placeholder test with all statements commented out; describe not descriptive enough,n,n,n,n,n,n,n,n,n,n,n,y,2,
+105,6,,y,n,n,n,n,n,n,n,n,n,n,n,2,
+106,6,"cleanup in test, should be in a hook; assertions in a callback",y,n,n,y,y,n,y,n,n,n,n,n,3,
+107,6,assertion in a callback,n,n,n,y,y,n,n,n,n,n,n,n,3,
+108,6,comments make the test less readable; setup and cleanup in test when they should be in hooks,n,y,n,y,y,n,y,n,n,n,n,n,4,
+109,6,assertion in a callback,y,n,n,n,n,n,n,n,n,n,n,n,3,
+110,6,describe string should be more descriptive,y,n,y,n,n,n,n,n,n,n,n,n,2,
+111,6,assertion in a callback; frail assertion; the mock never reaches the code under test,y,n,n,n,n,n,n,n,n,n,y,n,5,
+112,6,this is more like higher order testing,y,n,n,n,n,n,y,n,n,n,n,n,5,
+113,6,describe should be more descriptive; a stub is set up but never connected to anything,n,n,n,n,n,n,n,n,n,n,y,n,3,
+114,6,many comments make the test unreadable; the setup is done in the test instead of in a hook,n,n,n,y,y,n,n,n,n,n,n,n,2,
+115,6,multiple test cases in one it (test) block that should be multiple tests with different inputs,y,n,y,n,n,n,n,n,n,n,n,n,2,
+116,6,the mock never reaches the code under test,y,n,n,n,n,n,y,n,n,n,y,n,2,borderline case of sensitive equality (use of JSON.stringify(obj))
+117,6,,n,n,n,n,n,n,n,n,n,n,n,n,1,
+118,6,assertion in callback,y,y,y,n,n,n,n,n,n,n,n,n,2,
+119,6,describe string is undescriptive,n,n,n,n,y,n,n,n,n,n,n,y,3,
+120,6,too many comments making the test unreadable; test does too much,y,y,y,y,n,n,n,n,n,n,n,n,3,
+121,7,multiple test cases put in just one test block; too many comments making the test less readable,n,y,y,n,n,n,n,n,n,n,n,n,2,
+122,7,assertion in a callback function,y,n,n,n,n,n,n,n,n,n,n,n,2,
+123,7,assertion in a callback function; setup and cleanup in test when they should be in a hook,n,n,n,y,y,n,y,n,n,n,n,n,3,db
+124,7,comments make test less readable; assertion in a callback; cleanup in test instead of a hook,n,n,n,y,y,n,y,n,n,n,n,n,3,
+125,7,,n,n,n,n,y,n,n,n,n,n,n,y,3,
+126,7,assertions in callback,y,n,n,n,n,n,n,n,n,n,n,n,2,
+127,7,,n,n,n,n,n,n,n,n,n,n,n,n,1,
+128,7,comments making test less readable; describe string should be more descriptive,n,n,n,n,y,n,y,n,n,n,n,n,3,
+129,7,describe string could be more descriptive; assertion in callback,n,n,n,n,n,n,n,n,n,n,n,n,2,
+130,7,describe string should be more descriptive; uses a library the project doesn't install,y,n,n,n,n,n,n,n,n,n,n,n,2,
+131,7,describe string could be more descriptive; frail assertion; the mock never reaches the code under test,y,n,n,n,n,n,n,n,n,n,n,n,3,
+132,7,function definition in describe block; calls a project function with the wrong arguments,n,n,n,n,n,n,n,n,n,n,n,n,2,
+133,7,closer to higher order testing,n,n,n,n,n,n,y,n,n,n,n,y,2,
+134,7,frail assertion; the mock never reaches the code under test,n,n,n,n,n,n,n,n,n,n,n,n,2,
+135,7,too many comments making the test file unreadable; assertions in callback function; the mock never reaches the code under test; defines its own copy of a project function,y,n,n,n,n,n,n,n,n,n,n,n,3,"eager test borderline case: two assertions, both in a callback; one is on error the other is on result"
+136,7,comments make the test less readable,y,n,n,n,n,n,y,n,n,n,n,n,3,
+137,7,the test resembles higher order testing; assertions in a callback,y,n,n,y,n,n,n,n,y,n,n,n,3,
+138,7,comments make the test script less readable; function definition inside test block,n,n,n,y,y,n,n,n,y,n,n,n,3,
+139,7,,n,n,n,n,n,n,y,n,n,n,n,n,3,
+140,7,function definition inside a test,n,n,n,y,n,n,n,n,n,n,n,n,3,
+141,8,comments make the test less readable,n,n,n,n,y,n,n,n,n,n,n,n,2,
+142,8,"describe string not descriptive enough; multiple test cases in the same it (test) block with different inputs, this is a candidate for a parametrized test",y,n,n,n,n,n,n,n,n,n,n,n,3,
+143,8,setup calls a function the project doesn't have,n,n,n,n,y,n,n,n,n,n,n,n,3,
+144,8,assertion in a callback; defines its own copies of project helpers,n,n,n,n,n,n,n,n,y,n,n,n,2,
+145,8,too many comments making the test less readable; multiple test cases crammed into one test block; any crash satisfies the error check,n,y,n,n,n,n,n,n,n,y,n,n,5,this is not a candidate for parametrized testing
+146,8,,y,n,n,n,n,n,n,n,n,n,n,n,1,
+147,8,describe string not descriptive at all,n,n,n,n,n,n,n,n,n,n,n,n,2,
+148,8,describe string not descriptive at all,y,n,y,n,n,n,n,n,n,n,n,n,3,
+149,8,assertions in a callback,y,n,n,n,n,n,y,n,n,n,n,n,2,
+150,8,assertions in a callback,n,n,y,y,n,n,n,n,n,n,n,n,2,
+151,8,assertions in a callback; function definition inside test block,y,n,y,y,n,n,n,n,n,n,n,n,3,
+152,8,assertion in a callback,n,n,y,n,n,n,n,n,n,n,n,n,2,
+153,8,the mock never reaches the code under test,y,n,n,n,n,n,n,n,n,n,n,n,3,
+154,8,function definition inside describe block; assertions in a callback,n,n,y,n,n,n,y,n,n,n,n,n,3,
+155,8,,n,n,n,n,n,n,n,n,n,n,n,n,1,
+156,8,cleanup outside of hook; function definition in describe block; needs an earlier test to set things up,y,n,y,y,n,n,y,n,n,n,n,n,3,
+157,8,assertion in a callback; uses random input,n,n,n,n,n,n,n,n,n,n,n,n,2,
+158,8,"too many comments making the test less readable; multiple test cases put in one test block, this is a parametrized test candidate",n,n,n,n,n,n,n,n,n,n,n,n,3,no eager test because no new functionality is being tested
+159,8,empty it block with no executable statements; describe and it strings are not descriptive,n,n,n,n,n,n,n,n,n,n,n,y,2,
+160,8,too many comments make the test less readable; test data initialization candidate for before hooks,n,n,n,n,y,n,n,n,n,n,n,n,3,
+161,9,too many comments making the test less readable; cleanup in test block when it should be in a hook; assertions in a callback; test does too much; reads a private field the wrong way,y,y,n,y,n,n,y,n,n,n,n,n,4,db
+162,9,assertion in a callback,y,n,n,n,y,n,y,n,n,n,n,n,2,
+163,9,commented out executable steps of before hook; describe is not as descriptive; a lot of comments making everything less readable; passes because the class is null not because of input checking,n,n,n,n,n,n,n,n,n,n,n,n,2,
+164,9,setup calls a function the project doesn't have,n,n,n,n,n,n,n,n,n,n,n,n,2,mocks for network and filesystem operations
+165,9,,n,n,n,n,n,n,y,n,n,n,n,n,1,
+166,9,,n,n,n,n,n,n,n,n,n,n,n,n,2,
+167,9,placeholder test with no executable statements; describe and it blocks do not have descriptive strings,n,n,n,n,n,n,n,n,n,n,n,y,1,
+168,9,assertions in a callback,n,n,n,n,y,n,y,n,n,n,n,n,4,

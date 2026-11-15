@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "concat",
+  "tp_access_path": "pull-stream.concat",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.concat` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction concat (cb) {\n  return reduce(function (a, b) {\n    return a + b\n  }, '', cb)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 105,
+    "completion_tokens": 585,
+    "total_tokens": 690,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 105
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:14:08+00:00",
+  "response": {
+    "id": "01a192184e64ce53df94474cbadde1bc",
+    "object": "chat.completion",
+    "created": 1793452429,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.concat` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst pull = require('pull-stream');\n\ndescribe('pull_stream.concat', () => {\n  it('should concatenate an empty stream', (done) => {\n    pull(\n      pull.values([]),\n      pull_stream.concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, '');\n        done();\n      })\n    );\n  });\n\n  it('should concatenate a single string', (done) => {\n    pull(\n      pull.values(['hello']),\n      pull_stream.concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, 'hello');\n        done();\n      })\n    );\n  });\n\n  it('should concatenate multiple strings', (done) => {\n    pull(\n      pull.values(['hello', ' ', 'world', '!']),\n      pull_stream.concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, 'hello world!');\n        done();\n      })\n    );\n  });\n\n  it('should handle error in the stream', (done) => {\n    const testError = new Error('test error');\n    pull(\n      pull.values(['hello', testError, 'world']),\n      pull_stream.concat((err, result) => {\n        assert.strictEqual(err, testError);\n        assert.strictEqual(result, undefined);\n        done();\n      })\n    );\n  });\n\n  it('should work with non-string values by converting them to strings', (done) => {\n    pull(\n      pull.values([1, 2, 3]),\n      pull_stream.concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, '123');\n        done();\n      })\n    );\n  });\n\n  it('should handle mixed string and non-string values', (done) => {\n    pull(\n      pull.values(['value:', 42, true, null]),\n      pull_stream.concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, 'value:42true');\n        done();\n      })\n    );\n  });\n});\n```\n\nThis test suite covers:\n1. Empty stream case\n2. Single string case\n3. Multiple strings concatenation\n4. Error handling\n5. Non-string values (numbers)\n6. Mixed string and non-string values\n\nNote that we're using both `pull-stream` (required as `pull`) and `pull_stream` to match your original code. The tests use pull-stream's `values` source to create test streams. Each test verifies both the successful concatenation and proper error handling where applicable."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 105,
+      "completion_tokens": 585,
+      "total_tokens": 690,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 105
+    },
+    "system_fingerprint": ""
+  }
+}

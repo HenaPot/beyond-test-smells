@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "filterNot",
+  "tp_access_path": "pull-stream.filterNot",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.filterNot` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction filterNot (test) {\n  test = tester(test)\n  return filter(function (data) { return !test(data) })\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 105,
+    "completion_tokens": 834,
+    "total_tokens": 939,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 105
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:19:31+00:00",
+  "response": {
+    "id": "01a1921d11125684a34d346b108f18d8",
+    "object": "chat.completion",
+    "created": 1793452741,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.filterNot` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { Readable, drain } = pull_stream;\n\ndescribe('pull_stream.filterNot', () => {\n  it('should filter out items that pass the test', (done) => {\n    const test = (x) => x > 5;\n    const input = [1, 6, 2, 7, 3, 8, 4, 9, 5];\n    const expected = [1, 2, 3, 4, 5];\n\n    pull_stream(\n      Readable(input),\n      pull_stream.filterNot(test),\n      drain((actual) => {\n        assert.deepStrictEqual(actual, expected);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty arrays', (done) => {\n    const test = (x) => x !== null;\n    const input = [];\n    const expected = [];\n\n    pull_stream(\n      Readable(input),\n      pull_stream.filterNot(test),\n      drain((actual) => {\n        assert.deepStrictEqual(actual, expected);\n        done();\n      })\n    );\n  });\n\n  it('should work with string tests', (done) => {\n    const test = 'active';\n    const input = [\n      { name: 'Alice', active: true },\n      { name: 'Bob', active: false },\n      { name: 'Charlie', active: true },\n      { name: 'Dave', active: false }\n    ];\n    const expected = [\n      { name: 'Bob', active: false },\n      { name: 'Dave', active: false }\n    ];\n\n    pull_stream(\n      Readable(input),\n      pull_stream.filterNot(test),\n      drain((actual) => {\n        assert.deepStrictEqual(actual, expected);\n        done();\n      })\n    );\n  });\n\n  it('should work with function tests', (done) => {\n    const test = (x) => x % 2 === 0;\n    const input = [1, 2, 3, 4, 5, 6];\n    const expected = [1, 3, 5];\n\n    pull_stream(\n      Readable(input),\n      pull_stream.filterNot(test),\n      drain((actual) => {\n        assert.deepStrictEqual(actual, expected);\n        done();\n      })\n    );\n  });\n\n  it('should work with object tests', (done) => {\n    const test = { active: true };\n    const input = [\n      { name: 'Alice', active: true },\n      { name: 'Bob', active: false },\n      { name: 'Charlie', active: true },\n      { name: 'Dave', active: false }\n    ];\n    const expected = [\n      { name: 'Bob', active: false },\n      { name: 'Dave', active: false }\n    ];\n\n    pull_stream(\n      Readable(input),\n      pull_stream.filterNot(test),\n      drain((actual) => {\n        assert.deepStrictEqual(actual, expected);\n        done();\n      })\n    );\n  });\n});\n```\n\nThis test file includes the following test cases:\n1. Basic functionality - filters out numbers greater than 5\n2. Empty array input - ensures it handles empty inputs correctly\n3. String test - tests property name filtering\n4. Function test - verifies custom function filtering\n5. Object test - checks property matching functionality\n\nEach test follows the same pattern:\n1. Define the test predicate\n2. Define input data\n3. Define expected output\n4. Create a pull-stream pipeline that:\n   - Creates a readable from input\n   - Applies the filterNot\n   - Drains the results and compares with expected output\n5. Uses done() callback to handle async completion\n\nThe tests cover the main use cases of the filterNot function and its interaction with the tester() function that processes different test predicate types."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 105,
+      "completion_tokens": 834,
+      "total_tokens": 939,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 105
+    },
+    "system_fingerprint": ""
+  }
+}

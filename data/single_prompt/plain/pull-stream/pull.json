@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "pull",
+  "tp_access_path": "pull-stream",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction pull (a) {\n  var length = arguments.length\n  if (typeof a === 'function' && a.length === 1) {\n    var args = new Array(length)\n    for(var i = 0; i < length; i++)\n      args[i] = arguments[i]\n    return function (read) {\n      if (args == null) {\n        throw new TypeError(\"partial sink should only be called once!\")\n      }\n\n      // Grab the reference after the check, because it's always an array now\n      // (engines like that kind of consistency).\n      var ref = args\n      args = null\n\n      // Prioritize common case of small number of pulls.\n      switch (length) {\n      case 1: return pull(read, ref[0])\n      case 2: return pull(read, ref[0], ref[1])\n      case 3: return pull(read, ref[0], ref[1], ref[2])\n      case 4: return pull(read, ref[0], ref[1], ref[2], ref[3])\n      default:\n        ref.unshift(read)\n        return pull.apply(null, ref)\n      }\n    }\n  }\n\n  var read = a\n\n  if (read && typeof read.source === 'function') {\n    read = read.source\n  }\n\n  for (var i = 1; i < length; i++) {\n    var s = arguments[i]\n    if (typeof s === 'function') {\n      read = s(read)\n    } else if (s && typeof s === 'object') {\n      s.sink(read)\n      read = s.source\n    }\n  }\n\n  return read\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 422,
+    "completion_tokens": 1007,
+    "total_tokens": 1429,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 422
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:29:21+00:00",
+  "response": {
+    "id": "01a1922615b85ee21024da1bee14d195",
+    "object": "chat.completion",
+    "created": 1793453332,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull = require('pull-stream').pull;\n\ndescribe('pull-stream', function() {\n  describe('pull()', function() {\n    it('should handle simple single transform function', function() {\n      const transform = (read) => {\n        return function next(end, cb) {\n          read(end, (end, data) => {\n            if (end) return cb(end);\n            cb(null, data + '!');\n          });\n        };\n      };\n\n      const source = (abort, cb) => {\n        cb(null, 'hello');\n      };\n\n      const stream = pull(source, transform);\n      stream(null, (end, data) => {\n        assert.strictEqual(end, null);\n        assert.strictEqual(data, 'hello!');\n      });\n    });\n\n    it('should handle multiple transform functions', function() {\n      const upper = (read) => {\n        return function next(end, cb) {\n          read(end, (end, data) => {\n            if (end) return cb(end);\n            cb(null, data.toUpperCase());\n          });\n        };\n      };\n\n      const exclaim = (read) => {\n        return function next(end, cb) {\n          read(end, (end, data) => {\n            if (end) return cb(end);\n            cb(null, data + '!');\n          });\n        };\n      };\n\n      const source = (abort, cb) => {\n        cb(null, 'hello');\n      };\n\n      const stream = pull(source, upper, exclaim);\n      stream(null, (end, data) => {\n        assert.strictEqual(end, null);\n        assert.strictEqual(data, 'HELLO!');\n      });\n    });\n\n    it('should handle object-style duplex streams', function() {\n      const duplex = {\n        sink: function(read) {\n          this.source = (abort, cb) => {\n            read(abort, (end, data) => {\n              if (end) return cb(end);\n              cb(null, data + ' processed');\n            });\n          };\n        }\n      };\n\n      const source = (abort, cb) => {\n        cb(null, 'input');\n      };\n\n      const stream = pull(source, duplex);\n      stream(null, (end, data) => {\n        assert.strictEqual(end, null);\n        assert.strictEqual(data, 'input processed');\n      });\n    });\n\n    it('should handle partial sink application', function() {\n      const transform = function(read) {\n        return function next(end, cb) {\n          read(end, (end, data) => {\n            if (end) return cb(end);\n            cb(null, data + ' transformed');\n          });\n        };\n      };\n\n      const partial = pull(transform);\n      assert.strictEqual(typeof partial, 'function');\n\n      const source = (abort, cb) => {\n        cb(null, 'data');\n      };\n\n      const stream = partial(source);\n      stream(null, (end, data) => {\n        assert.strictEqual(end, null);\n        assert.strictEqual(data, 'data transformed');\n      });\n    });\n\n    it('should throw when calling partial sink multiple times', function() {\n      const transform = function(read) {\n        return function next(end, cb) {\n          read(end, cb);\n        };\n      };\n\n      const partial = pull(transform);\n      const source = (abort, cb) => cb(null, 'data');\n\n      // First call should work\n      partial(source);\n\n      // Second call should throw\n      assert.throws(() => {\n        partial(source);\n      }, TypeError);\n    });\n\n    it('should handle source objects with .source property', function() {\n      const sourceObj = {\n        source: (abort, cb) => {\n          cb(null, 'from object');\n        }\n      };\n\n      const transform = (read) => {\n        return function next(end, cb) {\n          read(end, (end, data) => {\n            if (end) return cb(end);\n            cb(null, data + '!');\n          });\n        };\n      };\n\n      const stream = pull(sourceObj, transform);\n      stream(null, (end, data) => {\n        assert.strictEqual(end, null);\n        assert.strictEqual(data, 'from object!');\n      });\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. Basic single transform function\n2. Multiple transform functions in sequence\n3. Object-style duplex streams\n4. Partial sink application\n5. Error case for multiple calls to partial sink\n6. Handling source objects with .source property\n\nThe tests verify both happy paths and error cases while demonstrating different ways to use the pull-stream API. Each test follows the Arrange-Act-Assert pattern and uses Node's assert module for verification."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 422,
+      "completion_tokens": 1007,
+      "total_tokens": 1429,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 422
+    },
+    "system_fingerprint": ""
+  }
+}

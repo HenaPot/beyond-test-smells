@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "once",
+  "tp_access_path": "pull-stream.once",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.once` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction once (value, onAbort) {\n  return function (abort, cb) {\n    if(abort)\n      return abortCb(cb, abort, onAbort)\n    if(value != null) {\n      var _value = value; value = null\n      cb(null, _value)\n    } else\n      cb(true)\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 153,
+    "completion_tokens": 719,
+    "total_tokens": 872,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 153
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:28:25+00:00",
+  "response": {
+    "id": "01a19225586168f16b6a2fe3668e5c77",
+    "object": "chat.completion",
+    "created": 1793453283,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.once` function using Mocha and Node's assert module:\n\n```js\nconst pull_stream = require('pull-stream');\nconst assert = require('assert');\n\ndescribe('pull_stream.once', function() {\n  it('should emit the value once and then end', function(done) {\n    const testValue = 'test-value';\n    const source = pull_stream.once(testValue);\n\n    source(null, function next(end, data) {\n      if (end === true) {\n        // Stream ended after first value\n        done();\n      } else if (end) {\n        done(new Error('Stream errored: ' + end));\n      } else {\n        assert.strictEqual(data, testValue);\n        // Call again to verify it ends\n        source(null, next);\n      }\n    });\n  });\n\n  it('should handle null value correctly', function(done) {\n    const source = pull_stream.once(null);\n\n    source(null, function next(end, data) {\n      if (end === true) {\n        done(new Error('Stream ended immediately with null value'));\n      } else if (end) {\n        done(new Error('Stream errored: ' + end));\n      } else {\n        assert.strictEqual(data, null);\n        // Call again to verify it ends\n        source(null, function(end) {\n          assert.strictEqual(end, true);\n          done();\n        });\n      }\n    });\n  });\n\n  it('should end immediately on subsequent calls', function(done) {\n    const source = pull_stream.once('value');\n\n    // First call gets the value\n    source(null, function(end, data) {\n      assert.strictEqual(data, 'value');\n      \n      // Second call should end\n      source(null, function(end) {\n        assert.strictEqual(end, true);\n        done();\n      });\n    });\n  });\n\n  it('should call onAbort when aborted', function(done) {\n    let abortCalled = false;\n    const onAbort = function(err) {\n      abortCalled = true;\n      assert.strictEqual(err, 'abort-error');\n    };\n\n    const source = pull_stream.once('value', onAbort);\n\n    source('abort-error', function(end) {\n      assert.strictEqual(end, 'abort-error');\n      assert.strictEqual(abortCalled, true);\n      done();\n    });\n  });\n\n  it('should handle undefined value correctly', function(done) {\n    const source = pull_stream.once(undefined);\n\n    source(null, function next(end, data) {\n      if (end === true) {\n        done(new Error('Stream ended immediately with undefined value'));\n      } else if (end) {\n        done(new Error('Stream errored: ' + end));\n      } else {\n        assert.strictEqual(data, undefined);\n        // Call again to verify it ends\n        source(null, function(end) {\n          assert.strictEqual(end, true);\n          done();\n        });\n      }\n    });\n  });\n});\n```\n\nThis test file includes tests for:\n1. Basic functionality - emits the value once then ends\n2. Handling of null values\n3. Behavior on subsequent calls (should end)\n4. Proper abort handling with onAbort callback\n5. Handling of undefined values\n\nAll tests follow the standard Mocha structure and use Node's assert module for assertions. The tests verify both the happy path and edge cases of the `once` function."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 153,
+      "completion_tokens": 719,
+      "total_tokens": 872,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 153
+    },
+    "system_fingerprint": ""
+  }
+}

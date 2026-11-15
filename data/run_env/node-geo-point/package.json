@@ -1,0 +1,57 @@
+{
+  "name": "geo-point",
+  "version": "2.0.2",
+  "description": "geo point",
+  "main": "build",
+  "types": "build",
+  "scripts": {
+    "test": "nyc mocha -r ts-node/register src/*.spec.ts",
+    "build": "tsc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rainder/node-geo-point.git"
+  },
+  "keywords": [
+    "geo",
+    "point",
+    "struct"
+  ],
+  "author": "Andrius Skerla",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/rainder/node-geo-point/issues"
+  },
+  "homepage": "https://github.com/rainder/node-geo-point#readme",
+  "dependencies": {
+    "compute-deg2rad": "^1.0.0",
+    "compute-rad2deg": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.3",
+    "@types/mocha": "^9.1.1",
+    "c8": "^10.1.3",
+    "chai": "^4.5.0",
+    "mocha": "^10.8.2",
+    "nyc": "^15.1.0",
+    "sinon": "^21.0.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.6",
+    "typescript": "^4.9.5"
+  },
+  "nyc": {
+    "extension": [
+      ".ts"
+    ],
+    "reporter": [
+      "html",
+      "text-summary"
+    ],
+    "exclude": [
+      "node_modules",
+      "coverage",
+      "src/*.spec.ts"
+    ],
+    "all": true
+  }
+}

@@ -1,0 +1,786 @@
+[
+  {
+    "name": "toArray",
+    "filePath": "/UT/dataset/mindjs/packages/common/src/utils/array.utils.js",
+    "start": {
+      "line": 8,
+      "column": 0,
+      "index": 143
+    },
+    "end": {
+      "line": 10,
+      "column": 1,
+      "index": 213
+    }
+  },
+  {
+    "name": "isDevEnvironment",
+    "filePath": "/UT/dataset/mindjs/packages/common/src/utils/env.utils.js",
+    "start": {
+      "line": 5,
+      "column": 0,
+      "index": 74
+    },
+    "end": {
+      "line": 7,
+      "column": 1,
+      "index": 180
+    }
+  },
+  {
+    "name": "isPromise",
+    "filePath": "/UT/dataset/mindjs/packages/common/src/utils/function.utils.js",
+    "start": {
+      "line": 8,
+      "column": 0,
+      "index": 125
+    },
+    "end": {
+      "line": 10,
+      "column": 1,
+      "index": 231
+    }
+  },
+  {
+    "name": "isAsyncFunction",
+    "filePath": "/UT/dataset/mindjs/packages/common/src/utils/function.utils.js",
+    "start": {
+      "line": 17,
+      "column": 0,
+      "index": 338
+    },
+    "end": {
+      "line": 23,
+      "column": 1,
+      "index": 468
+    }
+  },
+  {
+    "name": "isArrowFunction",
+    "filePath": "/UT/dataset/mindjs/packages/common/src/utils/function.utils.js",
+    "start": {
+      "line": 30,
+      "column": 0,
+      "index": 527
+    },
+    "end": {
+      "line": 32,
+      "column": 1,
+      "index": 601
+    }
+  },
+  {
+    "name": "injectSync",
+    "filePath": "/UT/dataset/mindjs/packages/common/src/utils/inject.utils.js",
+    "start": {
+      "line": 17,
+      "column": 0,
+      "index": 262
+    },
+    "end": {
+      "line": 32,
+      "column": 1,
+      "index": 597
+    }
+  },
+  {
+    "name": "injectOneSync",
+    "filePath": "/UT/dataset/mindjs/packages/common/src/utils/inject.utils.js",
+    "start": {
+      "line": 41,
+      "column": 0,
+      "index": 728
+    },
+    "end": {
+      "line": 44,
+      "column": 1,
+      "index": 910
+    }
+  },
+  {
+    "name": "injectSyncFromTree",
+    "filePath": "/UT/dataset/mindjs/packages/common/src/utils/inject.utils.js",
+    "start": {
+      "line": 53,
+      "column": 0,
+      "index": 1050
+    },
+    "end": {
+      "line": 61,
+      "column": 1,
+      "index": 1341
+    }
+  },
+  {
+    "name": "injectAsync",
+    "filePath": "/UT/dataset/mindjs/packages/common/src/utils/inject.utils.js",
+    "start": {
+      "line": 69,
+      "column": 0,
+      "index": 1414
+    },
+    "end": {
+      "line": 71,
+      "column": 1,
+      "index": 1541
+    }
+  },
+  {
+    "name": "injectOneAsync",
+    "filePath": "/UT/dataset/mindjs/packages/common/src/utils/inject.utils.js",
+    "start": {
+      "line": 80,
+      "column": 0,
+      "index": 1639
+    },
+    "end": {
+      "line": 82,
+      "column": 1,
+      "index": 1772
+    }
+  },
+  {
+    "name": "invokeFn",
+    "filePath": "/UT/dataset/mindjs/packages/common/src/utils/invoke.utils.js",
+    "start": {
+      "line": 12,
+      "column": 0,
+      "index": 364
+    },
+    "end": {
+      "line": 35,
+      "column": 1,
+      "index": 779
+    }
+  },
+  {
+    "name": "invokeOn",
+    "filePath": "/UT/dataset/mindjs/packages/common/src/utils/invoke.utils.js",
+    "start": {
+      "line": 44,
+      "column": 0,
+      "index": 889
+    },
+    "end": {
+      "line": 52,
+      "column": 1,
+      "index": 1080
+    }
+  },
+  {
+    "name": "invokeAll",
+    "filePath": "/UT/dataset/mindjs/packages/common/src/utils/invoke.utils.js",
+    "start": {
+      "line": 60,
+      "column": 0,
+      "index": 1282
+    },
+    "end": {
+      "line": 71,
+      "column": 1,
+      "index": 1593
+    }
+  },
+  {
+    "name": "invokeOnAll",
+    "filePath": "/UT/dataset/mindjs/packages/common/src/utils/invoke.utils.js",
+    "start": {
+      "line": 80,
+      "column": 0,
+      "index": 1799
+    },
+    "end": {
+      "line": 90,
+      "column": 1,
+      "index": 2089
+    }
+  },
+  {
+    "name": "isModuleWithProviders",
+    "filePath": "/UT/dataset/mindjs/packages/core/src/lib/utils/index.js",
+    "start": {
+      "line": 7,
+      "column": 0,
+      "index": 118
+    },
+    "end": {
+      "line": 13,
+      "column": 1,
+      "index": 329
+    }
+  },
+  {
+    "name": "stubMiddleware",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/constants.js",
+    "start": {
+      "line": 1,
+      "column": 23,
+      "index": 23
+    },
+    "end": {
+      "line": 1,
+      "column": 50,
+      "index": 50
+    }
+  },
+  {
+    "name": "KoaRoutersInitializer",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/initializers/index.js",
+    "start": {
+      "line": 8,
+      "column": 0,
+      "index": 213
+    },
+    "end": {
+      "line": 23,
+      "column": 1,
+      "index": 568
+    }
+  },
+  {
+    "name": "init",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/initializers/index.js",
+    "start": {
+      "line": 16,
+      "column": 2,
+      "index": 354
+    },
+    "end": {
+      "line": 22,
+      "column": 3,
+      "index": 566
+    }
+  },
+  {
+    "name": "KoaRouterMiddlewareInitializer",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/initializers/index.js",
+    "start": {
+      "line": 25,
+      "column": 0,
+      "index": 570
+    },
+    "end": {
+      "line": 36,
+      "column": 1,
+      "index": 808
+    }
+  },
+  {
+    "name": "KoaRouteMounter",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/initializers/index.js",
+    "start": {
+      "line": 38,
+      "column": 0,
+      "index": 810
+    },
+    "end": {
+      "line": 56,
+      "column": 1,
+      "index": 1202
+    }
+  },
+  {
+    "name": "mount",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/initializers/index.js",
+    "start": {
+      "line": 46,
+      "column": 2,
+      "index": 937
+    },
+    "end": {
+      "line": 55,
+      "column": 3,
+      "index": 1200
+    }
+  },
+  {
+    "name": "KoaMiddlewareInitializer",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/initializers/index.js",
+    "start": {
+      "line": 58,
+      "column": 0,
+      "index": 1204
+    },
+    "end": {
+      "line": 69,
+      "column": 1,
+      "index": 1445
+    }
+  },
+  {
+    "name": "mindPlatformKoa",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/koa.platform.js",
+    "start": {
+      "line": 97,
+      "column": 0,
+      "index": 2857
+    },
+    "end": {
+      "line": 99,
+      "column": 1,
+      "index": 3007
+    }
+  },
+  {
+    "name": "KoaServerNetListener",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/listeners/index.js",
+    "start": {
+      "line": 9,
+      "column": 0,
+      "index": 279
+    },
+    "end": {
+      "line": 57,
+      "column": 1,
+      "index": 1391
+    }
+  },
+  {
+    "name": "parameters",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/listeners/index.js",
+    "start": {
+      "line": 10,
+      "column": 2,
+      "index": 310
+    },
+    "end": {
+      "line": 15,
+      "column": 3,
+      "index": 427
+    }
+  },
+  {
+    "name": "appPort",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/listeners/index.js",
+    "start": {
+      "line": 29,
+      "column": 2,
+      "index": 628
+    },
+    "end": {
+      "line": 34,
+      "column": 3,
+      "index": 802
+    }
+  },
+  {
+    "name": "listen",
+    "filePath": "/UT/dataset/mindjs/samples/03-koa-platform-multi-module-app/src/app/app.listeners.js",
+    "start": {
+      "line": 24,
+      "column": 2,
+      "index": 482
+    },
+    "end": {
+      "line": 61,
+      "column": 3,
+      "index": 1465
+    }
+  },
+  {
+    "name": "KoaServerErrorListener",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/listeners/index.js",
+    "start": {
+      "line": 59,
+      "column": 0,
+      "index": 1393
+    },
+    "end": {
+      "line": 79,
+      "column": 1,
+      "index": 1985
+    }
+  },
+  {
+    "name": "koaHelmetMWFactory",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/middleware/index.js",
+    "start": {
+      "line": 22,
+      "column": 0,
+      "index": 567
+    },
+    "end": {
+      "line": 24,
+      "column": 1,
+      "index": 649
+    }
+  },
+  {
+    "name": "koaLoggerMWFactory",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/middleware/index.js",
+    "start": {
+      "line": 33,
+      "column": 0,
+      "index": 826
+    },
+    "end": {
+      "line": 36,
+      "column": 1,
+      "index": 961
+    }
+  },
+  {
+    "name": "koaCompressMWFactory",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/middleware/index.js",
+    "start": {
+      "line": 43,
+      "column": 0,
+      "index": 1101
+    },
+    "end": {
+      "line": 45,
+      "column": 1,
+      "index": 1191
+    }
+  },
+  {
+    "name": "koaBodyParserMWFactory",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/middleware/index.js",
+    "start": {
+      "line": 52,
+      "column": 0,
+      "index": 1337
+    },
+    "end": {
+      "line": 54,
+      "column": 1,
+      "index": 1435
+    }
+  },
+  {
+    "name": "koaHealthMWFactory",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/middleware/index.js",
+    "start": {
+      "line": 65,
+      "column": 0,
+      "index": 1707
+    },
+    "end": {
+      "line": 74,
+      "column": 1,
+      "index": 2086
+    }
+  },
+  {
+    "name": "koaCORSMWFactory",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/middleware/index.js",
+    "start": {
+      "line": 81,
+      "column": 0,
+      "index": 2218
+    },
+    "end": {
+      "line": 86,
+      "column": 1,
+      "index": 2338
+    }
+  },
+  {
+    "name": "koaServeStaticMWFactory",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/middleware/index.js",
+    "start": {
+      "line": 96,
+      "column": 0,
+      "index": 2523
+    },
+    "end": {
+      "line": 102,
+      "column": 1,
+      "index": 2726
+    }
+  },
+  {
+    "name": "initMiddlewareOn",
+    "filePath": "/UT/dataset/mindjs/packages/platform-koa/src/utils/index.js",
+    "start": {
+      "line": 11,
+      "column": 0,
+      "index": 212
+    },
+    "end": {
+      "line": 17,
+      "column": 1,
+      "index": 424
+    }
+  },
+  {
+    "name": "RoutingModule",
+    "filePath": "/UT/dataset/mindjs/packages/routing/src/routing.module.js",
+    "start": {
+      "line": 104,
+      "column": 0,
+      "index": 2782
+    },
+    "end": {
+      "line": 404,
+      "column": 1,
+      "index": 11757
+    }
+  },
+  {
+    "name": "forRoot",
+    "filePath": "/UT/dataset/mindjs/packages/routing/src/routing.module.js",
+    "start": {
+      "line": 143,
+      "column": 2,
+      "index": 4171
+    },
+    "end": {
+      "line": 163,
+      "column": 3,
+      "index": 4647
+    }
+  },
+  {
+    "name": "resolveAndInitRouters",
+    "filePath": "/UT/dataset/mindjs/packages/routing/src/routing.module.js",
+    "start": {
+      "line": 170,
+      "column": 2,
+      "index": 4720
+    },
+    "end": {
+      "line": 193,
+      "column": 3,
+      "index": 5296
+    }
+  },
+  {
+    "name": "initRouters",
+    "filePath": "/UT/dataset/mindjs/packages/routing/src/routing.module.js",
+    "start": {
+      "line": 201,
+      "column": 2,
+      "index": 5386
+    },
+    "end": {
+      "line": 212,
+      "column": 3,
+      "index": 5845
+    }
+  },
+  {
+    "name": "mountRoutes",
+    "filePath": "/UT/dataset/mindjs/packages/routing/src/routing.module.js",
+    "start": {
+      "line": 276,
+      "column": 2,
+      "index": 7842
+    },
+    "end": {
+      "line": 291,
+      "column": 3,
+      "index": 8508
+    }
+  },
+  {
+    "name": "normalizeRoutePath",
+    "filePath": "/UT/dataset/mindjs/packages/routing/src/utils/index.js",
+    "start": {
+      "line": 8,
+      "column": 0,
+      "index": 125
+    },
+    "end": {
+      "line": 10,
+      "column": 1,
+      "index": 235
+    }
+  },
+  {
+    "name": "isValidMiddlewareList",
+    "filePath": "/UT/dataset/mindjs/packages/routing/src/utils/index.js",
+    "start": {
+      "line": 17,
+      "column": 30,
+      "index": 332
+    },
+    "end": {
+      "line": 22,
+      "column": 1,
+      "index": 429
+    }
+  },
+  {
+    "name": "isRoutingModule",
+    "filePath": "/UT/dataset/mindjs/packages/routing/src/utils/index.js",
+    "start": {
+      "line": 29,
+      "column": 0,
+      "index": 477
+    },
+    "end": {
+      "line": 31,
+      "column": 1,
+      "index": 564
+    }
+  },
+  {
+    "name": "parseEnv",
+    "filePath": "/UT/dataset/mindjs/packages/testing/src/utils/index.js",
+    "start": {
+      "line": 6,
+      "column": 0,
+      "index": 90
+    },
+    "end": {
+      "line": 18,
+      "column": 1,
+      "index": 271
+    }
+  },
+  {
+    "name": "AppRoutersInitializer",
+    "filePath": "/UT/dataset/mindjs/samples/01-koa-simple-app/src/app.initializers.js",
+    "start": {
+      "line": 3,
+      "column": 0,
+      "index": 55
+    },
+    "end": {
+      "line": 10,
+      "column": 1,
+      "index": 259
+    }
+  },
+  {
+    "name": "AppMiddlewareInitializer",
+    "filePath": "/UT/dataset/mindjs/samples/01-koa-simple-app/src/app.initializers.js",
+    "start": {
+      "line": 12,
+      "column": 0,
+      "index": 261
+    },
+    "end": {
+      "line": 19,
+      "column": 1,
+      "index": 458
+    }
+  },
+  {
+    "name": "AppRouterMiddlewareInitializer",
+    "filePath": "/UT/dataset/mindjs/samples/01-koa-simple-app/src/app.initializers.js",
+    "start": {
+      "line": 21,
+      "column": 0,
+      "index": 460
+    },
+    "end": {
+      "line": 28,
+      "column": 1,
+      "index": 669
+    }
+  },
+  {
+    "name": "AppRouteMounter",
+    "filePath": "/UT/dataset/mindjs/samples/02-koa-platform-simple-app/src/app.initializers.js",
+    "start": {
+      "line": 3,
+      "column": 0,
+      "index": 55
+    },
+    "end": {
+      "line": 10,
+      "column": 1,
+      "index": 263
+    }
+  },
+  {
+    "name": "EnableProxyAppInitializer",
+    "filePath": "/UT/dataset/mindjs/samples/01-koa-simple-app/src/app.initializers.js",
+    "start": {
+      "line": 39,
+      "column": 0,
+      "index": 877
+    },
+    "end": {
+      "line": 58,
+      "column": 1,
+      "index": 1236
+    }
+  },
+  {
+    "name": "AppServerListener",
+    "filePath": "/UT/dataset/mindjs/samples/03-koa-platform-multi-module-app/src/app/app.listeners.js",
+    "start": {
+      "line": 7,
+      "column": 0,
+      "index": 192
+    },
+    "end": {
+      "line": 62,
+      "column": 1,
+      "index": 1467
+    }
+  },
+  {
+    "name": "AppServerErrorListener",
+    "filePath": "/UT/dataset/mindjs/samples/01-koa-simple-app/src/app.listeners.js",
+    "start": {
+      "line": 43,
+      "column": 0,
+      "index": 890
+    },
+    "end": {
+      "line": 56,
+      "column": 1,
+      "index": 1242
+    }
+  },
+  {
+    "name": "HelloWorldHandlerResolver",
+    "filePath": "/UT/dataset/mindjs/samples/01-koa-simple-app/src/handlers.resolvers.js",
+    "start": {
+      "line": 3,
+      "column": 0,
+      "index": 51
+    },
+    "end": {
+      "line": 12,
+      "column": 1,
+      "index": 291
+    }
+  },
+  {
+    "name": "resolve",
+    "filePath": "/UT/dataset/mindjs/samples/01-koa-simple-app/src/middleware.resolvers.js",
+    "start": {
+      "line": 19,
+      "column": 2,
+      "index": 324
+    },
+    "end": {
+      "line": 27,
+      "column": 3,
+      "index": 586
+    }
+  },
+  {
+    "name": "AddExclamationMarkMiddlewareResolver",
+    "filePath": "/UT/dataset/mindjs/samples/01-koa-simple-app/src/middleware.resolvers.js",
+    "start": {
+      "line": 5,
+      "column": 0,
+      "index": 106
+    },
+    "end": {
+      "line": 28,
+      "column": 1,
+      "index": 588
+    }
+  },
+  {
+    "name": "LogOutTimeMiddlewareResolver",
+    "filePath": "/UT/dataset/mindjs/samples/01-koa-simple-app/src/middleware.resolvers.js",
+    "start": {
+      "line": 30,
+      "column": 0,
+      "index": 590
+    },
+    "end": {
+      "line": 40,
+      "column": 1,
+      "index": 869
+    }
+  }
+]

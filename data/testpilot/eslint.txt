@@ -1,0 +1,337 @@
+nohup: ignoring input
+[dotenv@17.2.0] injecting env (2) from .env (tip: ⚙️  override existing env vars with { override: true })
+[15.07.2025 11:34.55.992] [WARN]  Warning: --strictResponses has no effect when not using --responses
+[15.07.2025 11:34.55.993] [LOG]   Using GPT API at https://api.siliconflow.cn/v1/chat/completions
+[15.07.2025 11:34.55.996] [LOG]   Running experiment for eslint
+[15.07.2025 11:34.55.997] [LOG]   Exploring API
+[15.07.2025 11:34.57.471] [LOG]   Extracting snippets
+[15.07.2025 11:34.57.924] [LOG]   Generating tests
+[15.07.2025 11:35.15.262] [LOG]   test_0.js (for eslint.Linter at temperature 0.7, 11 snippets available): PASSED
+[15.07.2025 11:35.43.457] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorOXHytU/report.json'
+[15.07.2025 11:35.43.459] [LOG]   test_1.js (for eslint.Linter at temperature 0.7, 11 snippets available): FAILED
+[15.07.2025 11:35.43.479] [ERROR] (node:60004) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }) will be removed. Use fs.rm(path, { recursive: true }) instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[15.07.2025 11:36.07.311] [LOG]   test_2.js (for eslint.Linter at temperature 0.7, 11 snippets available): FAILED
+[15.07.2025 11:36.27.903] [LOG]   test_3.js (for eslint.Linter at temperature 0.7, 11 snippets available): FAILED
+[15.07.2025 11:36.53.249] [LOG]   test_4.js (for eslint.Linter at temperature 0.7, 11 snippets available): PASSED
+[15.07.2025 11:37.17.703] [LOG]   test_5.js (for eslint.Linter at temperature 0.7, 11 snippets available): FAILED
+[15.07.2025 11:37.44.092] [LOG]   test_6.js (for eslint.Linter at temperature 0.7, 11 snippets available): FAILED
+[15.07.2025 11:38.01.977] [LOG]   test_7.js (for eslint.Linter.prototype.hasFlag at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 11:38.18.019] [LOG]   test_8.js (for eslint.Linter.prototype.hasFlag at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 11:38.37.323] [LOG]   test_9.js (for eslint.Linter.prototype.hasFlag at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 11:38.54.686] [LOG]   test_10.js (for eslint.Linter.prototype.hasFlag at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 11:39.11.103] [LOG]   test_11.js (for eslint.Linter.prototype.hasFlag at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 11:39.30.595] [LOG]   test_12.js (for eslint.Linter.prototype.hasFlag at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 11:39.45.605] [LOG]   test_13.js (for eslint.Linter.prototype.hasFlag at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 11:40.02.676] [LOG]   test_14.js (for eslint.Linter.prototype.hasFlag at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 11:40.15.979] [LOG]   test_15.js (for eslint.Linter.prototype.verify at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 11:40.39.985] [LOG]   test_16.js (for eslint.Linter.prototype.verify at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 11:41.05.798] [LOG]   test_17.js (for eslint.Linter.prototype.verify at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 11:41.44.027] [LOG]   test_18.js (for eslint.Linter.prototype.verify at temperature 0.7, 9 snippets available): FAILED
+[15.07.2025 11:42.06.133] [LOG]   test_19.js (for eslint.Linter.prototype.verify at temperature 0.7, 9 snippets available): PASSED
+[15.07.2025 11:42.21.456] [LOG]   test_20.js (for eslint.Linter.prototype.getSourceCode at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:42.35.368] [LOG]   test_21.js (for eslint.Linter.prototype.getSourceCode at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:42.49.701] [LOG]   test_22.js (for eslint.Linter.prototype.getSourceCode at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:43.09.173] [LOG]   test_23.js (for eslint.Linter.prototype.getSourceCode at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:43.24.589] [LOG]   test_24.js (for eslint.Linter.prototype.getSourceCode at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:43.40.355] [LOG]   test_25.js (for eslint.Linter.prototype.getTimes at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 11:43.53.763] [LOG]   test_26.js (for eslint.Linter.prototype.getTimes at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 11:44.10.383] [LOG]   test_27.js (for eslint.Linter.prototype.getTimes at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 11:44.23.741] [LOG]   test_28.js (for eslint.Linter.prototype.getFixPassCount at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 11:44.40.787] [LOG]   test_29.js (for eslint.Linter.prototype.getFixPassCount at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 11:44.55.797] [LOG]   test_30.js (for eslint.Linter.prototype.getFixPassCount at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 11:45.12.809] [LOG]   test_31.js (for eslint.Linter.prototype.getSuppressedMessages at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:45.31.324] [LOG]   test_32.js (for eslint.Linter.prototype.getSuppressedMessages at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:45.52.431] [LOG]   test_33.js (for eslint.Linter.prototype.getSuppressedMessages at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:46.11.173] [LOG]   test_34.js (for eslint.Linter.prototype.getSuppressedMessages at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:46.31.675] [LOG]   test_35.js (for eslint.Linter.prototype.getSuppressedMessages at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:46.52.424] [LOG]   test_36.js (for eslint.Linter.prototype.getSuppressedMessages at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:47.11.161] [LOG]   test_37.js (for eslint.Linter.prototype.defineRule at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:47.26.612] [LOG]   test_38.js (for eslint.Linter.prototype.defineRule at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:47.45.773] [LOG]   test_39.js (for eslint.Linter.prototype.defineRule at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:48.06.551] [LOG]   test_40.js (for eslint.Linter.prototype.defineRule at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:48.28.929] [LOG]   test_41.js (for eslint.Linter.prototype.defineRule at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:48.46.519] [LOG]   test_42.js (for eslint.Linter.prototype.defineRule at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:49.09.071] [LOG]   test_43.js (for eslint.Linter.prototype.defineRule at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:49.21.929] [LOG]   test_44.js (for eslint.Linter.prototype.defineRules at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:49.36.717] [LOG]   test_45.js (for eslint.Linter.prototype.defineRules at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:49.53.375] [LOG]   test_46.js (for eslint.Linter.prototype.defineRules at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:50.10.820] [LOG]   test_47.js (for eslint.Linter.prototype.defineRules at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:50.30.767] [LOG]   test_48.js (for eslint.Linter.prototype.defineRules at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:50.56.314] [LOG]   test_49.js (for eslint.Linter.prototype.defineRules at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:51.10.827] [LOG]   test_50.js (for eslint.Linter.prototype.getRules at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:51.26.675] [LOG]   test_51.js (for eslint.Linter.prototype.getRules at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:51.43.726] [LOG]   test_52.js (for eslint.Linter.prototype.getRules at temperature 0.7, 1 snippets available): PENDING
+[15.07.2025 11:52.04.038] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorWlt8iX/report.json'
+[15.07.2025 11:52.04.039] [LOG]   test_53.js (for eslint.Linter.prototype.getRules at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:52.20.817] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorhUpbTe/report.json'
+[15.07.2025 11:52.20.818] [LOG]   test_54.js (for eslint.Linter.prototype.getRules at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:52.37.254] [LOG]   test_55.js (for eslint.Linter.prototype.getRules at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:52.52.287] [LOG]   test_56.js (for eslint.Linter.prototype.getRules at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:53.11.907] [LOG]   test_57.js (for eslint.Linter.prototype.getRules at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:53.28.109] [LOG]   test_58.js (for eslint.Linter.prototype.defineParser at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:53.41.435] [LOG]   test_59.js (for eslint.Linter.prototype.defineParser at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:54.00.854] [LOG]   test_60.js (for eslint.Linter.prototype.defineParser at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:54.24.702] [LOG]   test_61.js (for eslint.Linter.prototype.defineParser at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:54.48.391] [LOG]   test_62.js (for eslint.Linter.prototype.defineParser at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:55.07.218] [LOG]   test_63.js (for eslint.Linter.prototype.defineParser at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:55.30.539] [LOG]   test_64.js (for eslint.Linter.prototype.defineParser at temperature 0.7, 1 snippets available): PENDING
+[15.07.2025 11:55.47.003] [LOG]   test_65.js (for eslint.Linter.prototype.verifyAndFix at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:56.05.001] [LOG]   test_66.js (for eslint.Linter.prototype.verifyAndFix at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:56.26.976] [LOG]   test_67.js (for eslint.Linter.prototype.verifyAndFix at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 11:56.49.117] [LOG]   test_68.js (for eslint.Linter.prototype.verifyAndFix at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:57.07.524] [LOG]   test_69.js (for eslint.Linter.prototype.verifyAndFix at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 11:57.20.978] [LOG]   test_70.js (for eslint.loadESLint at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 11:57.40.497] [LOG]   test_71.js (for eslint.loadESLint at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 11:58.05.598] [LOG]   test_72.js (for eslint.loadESLint at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 11:58.32.867] [LOG]   test_73.js (for eslint.loadESLint at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 11:58.49.073] [LOG]   test_74.js (for eslint.loadESLint at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 11:59.04.691] [LOG]   test_75.js (for eslint.loadESLint at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 11:59.19.605] [LOG]   test_76.js (for eslint.loadESLint at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 11:59.35.341] [LOG]   test_77.js (for eslint.loadESLint at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 11:59.50.683] [LOG]   test_78.js (for eslint.loadESLint at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 12:00.08.220] [LOG]   test_79.js (for eslint.loadESLint at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 12:00.21.393] [LOG]   test_80.js (for eslint.ESLint at temperature 0.7, 7 snippets available): PASSED
+[15.07.2025 12:00.40.024] [LOG]   test_81.js (for eslint.ESLint at temperature 0.7, 7 snippets available): PASSED
+[15.07.2025 12:01.02.869] [LOG]   test_82.js (for eslint.ESLint at temperature 0.7, 7 snippets available): PASSED
+[15.07.2025 12:01.22.349] [LOG]   test_83.js (for eslint.ESLint at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 12:01.47.606] [LOG]   test_84.js (for eslint.ESLint at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 12:02.02.926] [LOG]   test_85.js (for eslint.ESLint.prototype.getRulesMetaForResults at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:02.19.544] [LOG]   test_86.js (for eslint.ESLint.prototype.getRulesMetaForResults at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:02.44.722] [LOG]   test_87.js (for eslint.ESLint.prototype.getRulesMetaForResults at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:03.09.531] [LOG]   test_88.js (for eslint.ESLint.prototype.getRulesMetaForResults at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:03.37.487] [LOG]   test_89.js (for eslint.ESLint.prototype.getRulesMetaForResults at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:03.55.051] [LOG]   test_90.js (for eslint.ESLint.prototype.getRulesMetaForResults at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:04.14.879] [LOG]   test_91.js (for eslint.ESLint.prototype.getRulesMetaForResults at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:04.34.639] [LOG]   test_92.js (for eslint.ESLint.prototype.getRulesMetaForResults at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:04.50.874] [LOG]   test_93.js (for eslint.ESLint.prototype.hasFlag at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 12:05.05.089] [LOG]   test_94.js (for eslint.ESLint.prototype.hasFlag at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 12:05.21.486] [LOG]   test_95.js (for eslint.ESLint.prototype.hasFlag at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 12:05.44.167] [LOG]   test_96.js (for eslint.ESLint.prototype.hasFlag at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 12:06.07.377] [LOG]   test_97.js (for eslint.ESLint.prototype.hasFlag at temperature 0.7, 4 snippets available): PASSED
+[15.07.2025 12:06.33.979] [LOG]   test_98.js (for eslint.ESLint.prototype.hasFlag at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 12:06.50.794] [LOG]   test_99.js (for eslint.ESLint.prototype.hasFlag at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 12:07.11.787] [LOG]   test_100.js (for eslint.ESLint.prototype.hasFlag at temperature 0.7, 4 snippets available): FAILED
+[15.07.2025 12:07.27.821] [LOG]   test_101.js (for eslint.ESLint.prototype.lintFiles at temperature 0.7, 7 snippets available): PASSED
+[15.07.2025 12:07.45.709] [LOG]   test_102.js (for eslint.ESLint.prototype.lintFiles at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 12:08.09.395] [LOG]   test_103.js (for eslint.ESLint.prototype.lintFiles at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 12:08.37.064] [LOG]   test_104.js (for eslint.ESLint.prototype.lintFiles at temperature 0.7, 7 snippets available): FAILED
+[15.07.2025 12:09.03.623] [LOG]   test_105.js (for eslint.ESLint.prototype.lintFiles at temperature 0.7, 7 snippets available): PASSED
+[15.07.2025 12:09.21.780] [LOG]   test_106.js (for eslint.ESLint.prototype.lintFiles at temperature 0.7, 7 snippets available): PASSED
+[15.07.2025 12:09.39.375] [LOG]   test_107.js (for eslint.ESLint.prototype.lintText at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:10.10.443] [LOG]   test_108.js (for eslint.ESLint.prototype.lintText at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:10.43.659] [LOG]   test_109.js (for eslint.ESLint.prototype.lintText at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:11.05.771] [LOG]   test_110.js (for eslint.ESLint.prototype.lintText at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:11.19.193] [LOG]   test_111.js (for eslint.ESLint.prototype.loadFormatter at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 12:11.38.885] [LOG]   test_112.js (for eslint.ESLint.prototype.loadFormatter at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 12:11.56.537] [LOG]   test_113.js (for eslint.ESLint.prototype.loadFormatter at temperature 0.7, 3 snippets available): PASSED
+[15.07.2025 12:12.16.425] [LOG]   test_114.js (for eslint.ESLint.prototype.loadFormatter at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 12:12.39.239] [LOG]   test_115.js (for eslint.ESLint.prototype.loadFormatter at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 12:12.51.900] [LOG]   test_116.js (for eslint.ESLint.prototype.calculateConfigForFile at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:13.15.505] [LOG]   test_117.js (for eslint.ESLint.prototype.calculateConfigForFile at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:13.44.039] [LOG]   test_118.js (for eslint.ESLint.prototype.calculateConfigForFile at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:14.08.887] [LOG]   test_119.js (for eslint.ESLint.prototype.calculateConfigForFile at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:14.28.191] [LOG]   test_120.js (for eslint.ESLint.prototype.findConfigFile at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:14.46.181] [LOG]   test_121.js (for eslint.ESLint.prototype.findConfigFile at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:15.08.870] [LOG]   test_122.js (for eslint.ESLint.prototype.findConfigFile at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:15.24.949] [LOG]   test_123.js (for eslint.ESLint.prototype.isPathIgnored at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:15.40.341] [LOG]   test_124.js (for eslint.ESLint.prototype.isPathIgnored at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:15.57.554] [LOG]   test_125.js (for eslint.ESLint.prototype.isPathIgnored at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:16.13.636] [LOG]   test_126.js (for eslint.ESLint.outputFixes at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 12:16.39.359] [LOG]   test_127.js (for eslint.ESLint.outputFixes at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 12:17.14.187] [LOG]   test_128.js (for eslint.ESLint.outputFixes at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 12:17.34.455] [LOG]   test_129.js (for eslint.ESLint.outputFixes at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 12:18.00.059] [LOG]   test_130.js (for eslint.ESLint.outputFixes at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 12:18.23.339] [LOG]   test_131.js (for eslint.ESLint.outputFixes at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 12:18.51.467] [LOG]   test_132.js (for eslint.ESLint.outputFixes at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 12:19.22.703] [LOG]   test_133.js (for eslint.ESLint.outputFixes at temperature 0.7, 3 snippets available): FAILED
+[15.07.2025 12:19.36.865] [LOG]   test_134.js (for eslint.ESLint.getErrorResults at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:20.03.785] [LOG]   test_135.js (for eslint.ESLint.getErrorResults at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:20.16.971] [LOG]   test_136.js (for eslint.RuleTester at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 12:20.37.503] [LOG]   test_137.js (for eslint.RuleTester at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 12:20.55.853] [LOG]   test_138.js (for eslint.RuleTester at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 12:21.14.497] [LOG]   test_139.js (for eslint.RuleTester at temperature 0.7, 6 snippets available): PASSED
+[15.07.2025 12:21.28.213] [LOG]   test_140.js (for eslint.RuleTester.prototype.run at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 12:21.44.713] [LOG]   test_141.js (for eslint.RuleTester.prototype.run at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 12:22.05.617] [LOG]   test_142.js (for eslint.RuleTester.prototype.run at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 12:22.28.411] [LOG]   test_143.js (for eslint.RuleTester.prototype.run at temperature 0.7, 10 snippets available): FAILED
+[15.07.2025 12:22.48.232] [LOG]   test_144.js (for eslint.RuleTester.prototype.run at temperature 0.7, 10 snippets available): PASSED
+[15.07.2025 12:23.07.553] [LOG]   test_145.js (for eslint.RuleTester.setDefaultConfig at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:23.22.541] [LOG]   test_146.js (for eslint.RuleTester.setDefaultConfig at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:23.38.681] [LOG]   test_147.js (for eslint.RuleTester.getDefaultConfig at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:23.53.162] [LOG]   test_148.js (for eslint.RuleTester.getDefaultConfig at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:24.10.158] [LOG]   test_149.js (for eslint.RuleTester.getDefaultConfig at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:24.23.297] [LOG]   test_150.js (for eslint.RuleTester.resetDefaultConfig at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:24.37.214] [LOG]   test_151.js (for eslint.RuleTester.resetDefaultConfig at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:24.54.791] [LOG]   test_152.js (for eslint.RuleTester.resetDefaultConfig at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:25.09.051] [LOG]   test_153.js (for eslint.RuleTester.only at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 12:25.25.037] [LOG]   test_154.js (for eslint.RuleTester.only at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 12:25.41.645] [LOG]   test_155.js (for eslint.RuleTester.only at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 12:25.56.021] [LOG]   test_156.js (for eslint.RuleTester.only at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 12:26.13.057] [LOG]   test_157.js (for eslint.SourceCode at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 12:26.39.895] [LOG]   test_158.js (for eslint.SourceCode at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 12:27.08.641] [LOG]   test_159.js (for eslint.SourceCode at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 12:27.40.582] [LOG]   test_160.js (for eslint.SourceCode at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 12:28.00.376] [LOG]   test_161.js (for eslint.SourceCode at temperature 0.7, 5 snippets available): FAILED
+[15.07.2025 12:28.21.145] [LOG]   test_162.js (for eslint.SourceCode at temperature 0.7, 5 snippets available): PASSED
+[15.07.2025 12:28.38.834] [LOG]   test_163.js (for eslint.SourceCode.prototype.getText at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:29.00.003] [LOG]   test_164.js (for eslint.SourceCode.prototype.getText at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:29.23.339] [LOG]   test_165.js (for eslint.SourceCode.prototype.getText at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:29.43.444] [LOG]   test_166.js (for eslint.SourceCode.prototype.getText at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:30.06.059] [LOG]   test_167.js (for eslint.SourceCode.prototype.getText at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:30.26.283] [LOG]   test_168.js (for eslint.SourceCode.prototype.getText at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:30.51.843] [LOG]   test_169.js (for eslint.SourceCode.prototype.getText at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:31.24.610] [LOG]   test_170.js (for eslint.SourceCode.prototype.getText at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:31.44.146] [LOG]   test_171.js (for eslint.SourceCode.prototype.getLines at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:31.58.623] [LOG]   test_172.js (for eslint.SourceCode.prototype.getLines at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:32.16.833] [LOG]   test_173.js (for eslint.SourceCode.prototype.getLines at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:32.38.211] [LOG]   test_174.js (for eslint.SourceCode.prototype.getLines at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:32.51.816] [LOG]   test_175.js (for eslint.SourceCode.prototype.getAllComments at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:33.07.339] [LOG]   test_176.js (for eslint.SourceCode.prototype.getAllComments at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:33.30.861] [LOG]   test_177.js (for eslint.SourceCode.prototype.getAllComments at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 12:33.46.839] [LOG]   test_178.js (for eslint.SourceCode.prototype.getAllComments at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:34.04.535] [LOG]   test_179.js (for eslint.SourceCode.prototype.getAllComments at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:34.20.799] [LOG]   test_180.js (for eslint.SourceCode.prototype.getAllComments at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:34.42.807] [LOG]   test_181.js (for eslint.SourceCode.prototype.getAllComments at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:35.05.127] [LOG]   test_182.js (for eslint.SourceCode.prototype.getAllComments at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:35.23.987] [LOG]   test_183.js (for eslint.SourceCode.prototype.getJSDocComment at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:35.51.066] [LOG]   test_184.js (for eslint.SourceCode.prototype.getJSDocComment at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:36.20.967] [LOG]   test_185.js (for eslint.SourceCode.prototype.getJSDocComment at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:36.42.579] [LOG]   test_186.js (for eslint.SourceCode.prototype.getJSDocComment at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:36.57.941] [LOG]   test_187.js (for eslint.SourceCode.prototype.getNodeByRangeIndex at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:37.23.381] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatoryTdobB/report.json'
+[15.07.2025 12:37.23.383] [LOG]   test_188.js (for eslint.SourceCode.prototype.getNodeByRangeIndex at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:37.51.165] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorZcQTGY/report.json'
+[15.07.2025 12:37.51.167] [LOG]   test_189.js (for eslint.SourceCode.prototype.getNodeByRangeIndex at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:38.07.125] [LOG]   test_190.js (for eslint.SourceCode.prototype.isSpaceBetween at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:38.27.403] [LOG]   test_191.js (for eslint.SourceCode.prototype.isSpaceBetween at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:38.46.139] [LOG]   test_192.js (for eslint.SourceCode.prototype.isSpaceBetween at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:39.02.372] [LOG]   test_193.js (for eslint.SourceCode.prototype.isSpaceBetweenTokens at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:39.26.124] [LOG]   test_194.js (for eslint.SourceCode.prototype.isSpaceBetweenTokens at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:39.47.087] [LOG]   test_195.js (for eslint.SourceCode.prototype.isSpaceBetweenTokens at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:40.05.042] [LOG]   test_196.js (for eslint.SourceCode.prototype.getLocFromIndex at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:40.30.215] [LOG]   test_197.js (for eslint.SourceCode.prototype.getLocFromIndex at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:41.02.387] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validator3nIrUZ/report.json'
+[15.07.2025 12:41.02.390] [LOG]   test_198.js (for eslint.SourceCode.prototype.getLocFromIndex at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:41.23.595] [LOG]   test_199.js (for eslint.SourceCode.prototype.getLocFromIndex at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:41.41.646] [LOG]   test_200.js (for eslint.SourceCode.prototype.getIndexFromLoc at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:42.03.829] [LOG]   test_201.js (for eslint.SourceCode.prototype.getIndexFromLoc at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:42.32.981] [LOG]   test_202.js (for eslint.SourceCode.prototype.getIndexFromLoc at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:42.55.974] [LOG]   test_203.js (for eslint.SourceCode.prototype.getIndexFromLoc at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:43.16.467] [LOG]   test_204.js (for eslint.SourceCode.prototype.getScope at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 12:43.41.851] [LOG]   test_205.js (for eslint.SourceCode.prototype.getScope at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 12:44.13.623] [LOG]   test_206.js (for eslint.SourceCode.prototype.getScope at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 12:44.36.315] [LOG]   test_207.js (for eslint.SourceCode.prototype.getScope at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 12:45.09.662] [LOG]   test_208.js (for eslint.SourceCode.prototype.getScope at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 12:45.33.832] [LOG]   test_209.js (for eslint.SourceCode.prototype.getScope at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 12:45.48.541] [LOG]   test_210.js (for eslint.SourceCode.prototype.getScope at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 12:46.09.595] [LOG]   test_211.js (for eslint.SourceCode.prototype.getScope at temperature 0.7, 2 snippets available): FAILED
+[15.07.2025 12:46.24.801] [LOG]   test_212.js (for eslint.SourceCode.prototype.getDeclaredVariables at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 12:46.42.411] [LOG]   test_213.js (for eslint.SourceCode.prototype.getDeclaredVariables at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:47.19.734] [LOG]   test_214.js (for eslint.SourceCode.prototype.getDeclaredVariables at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:47.36.389] [LOG]   test_215.js (for eslint.SourceCode.prototype.getDeclaredVariables at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 12:47.53.301] [WARN]  Error parsing coverage report: Error: ENOENT: no such file or directory, open '/tmp/mocha-validatorvL9Lww/report.json'
+[15.07.2025 12:47.53.303] [LOG]   test_216.js (for eslint.SourceCode.prototype.getDeclaredVariables at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:48.18.551] [LOG]   test_217.js (for eslint.SourceCode.prototype.getDeclaredVariables at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:48.40.919] [LOG]   test_218.js (for eslint.SourceCode.prototype.getAncestors at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:49.00.015] [LOG]   test_219.js (for eslint.SourceCode.prototype.getAncestors at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:49.22.887] [LOG]   test_220.js (for eslint.SourceCode.prototype.getAncestors at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:49.46.619] [LOG]   test_221.js (for eslint.SourceCode.prototype.getAncestors at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:50.03.834] [LOG]   test_222.js (for eslint.SourceCode.prototype.isGlobalReference at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:50.34.184] [LOG]   test_223.js (for eslint.SourceCode.prototype.isGlobalReference at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:51.06.279] [LOG]   test_224.js (for eslint.SourceCode.prototype.isGlobalReference at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:51.23.409] [LOG]   test_225.js (for eslint.SourceCode.prototype.getLoc at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:51.37.225] [LOG]   test_226.js (for eslint.SourceCode.prototype.getLoc at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:51.54.642] [LOG]   test_227.js (for eslint.SourceCode.prototype.getLoc at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:52.10.579] [LOG]   test_228.js (for eslint.SourceCode.prototype.getRange at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:52.26.651] [LOG]   test_229.js (for eslint.SourceCode.prototype.getRange at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:52.49.111] [LOG]   test_230.js (for eslint.SourceCode.prototype.getRange at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:53.06.535] [LOG]   test_231.js (for eslint.SourceCode.prototype.getRange at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:53.22.137] [LOG]   test_232.js (for eslint.SourceCode.prototype.markVariableAsUsed at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 12:53.43.377] [LOG]   test_233.js (for eslint.SourceCode.prototype.markVariableAsUsed at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:54.05.691] [LOG]   test_234.js (for eslint.SourceCode.prototype.markVariableAsUsed at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:54.28.126] [LOG]   test_235.js (for eslint.SourceCode.prototype.markVariableAsUsed at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:54.47.916] [LOG]   test_236.js (for eslint.SourceCode.prototype.markVariableAsUsed at temperature 0.7, 1 snippets available): FAILED
+[15.07.2025 12:55.09.381] [LOG]   test_237.js (for eslint.SourceCode.prototype.markVariableAsUsed at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 12:55.27.871] [LOG]   test_238.js (for eslint.SourceCode.prototype.getInlineConfigNodes at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:55.50.447] [LOG]   test_239.js (for eslint.SourceCode.prototype.getInlineConfigNodes at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:56.16.578] [LOG]   test_240.js (for eslint.SourceCode.prototype.getInlineConfigNodes at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:56.38.037] [LOG]   test_241.js (for eslint.SourceCode.prototype.getInlineConfigNodes at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:56.59.144] [LOG]   test_242.js (for eslint.SourceCode.prototype.getDisableDirectives at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:57.21.018] [LOG]   test_243.js (for eslint.SourceCode.prototype.getDisableDirectives at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:57.43.748] [LOG]   test_244.js (for eslint.SourceCode.prototype.getDisableDirectives at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:58.04.312] [LOG]   test_245.js (for eslint.SourceCode.prototype.getDisableDirectives at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:58.18.933] [LOG]   test_246.js (for eslint.SourceCode.prototype.applyLanguageOptions at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:58.40.042] [LOG]   test_247.js (for eslint.SourceCode.prototype.applyLanguageOptions at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:59.01.797] [LOG]   test_248.js (for eslint.SourceCode.prototype.applyLanguageOptions at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 12:59.20.144] [LOG]   test_249.js (for eslint.SourceCode.prototype.applyInlineConfig at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 12:59.50.419] [LOG]   test_250.js (for eslint.SourceCode.prototype.applyInlineConfig at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:00.20.983] [LOG]   test_251.js (for eslint.SourceCode.prototype.applyInlineConfig at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:00.36.668] [LOG]   test_252.js (for eslint.SourceCode.prototype.finalize at temperature 0.7, 0 snippets available): PASSED
+[15.07.2025 13:01.05.847] [LOG]   test_253.js (for eslint.SourceCode.prototype.finalize at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:01.39.559] [LOG]   test_254.js (for eslint.SourceCode.prototype.finalize at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:02.01.607] [LOG]   test_255.js (for eslint.SourceCode.prototype.traverse at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:02.22.539] [LOG]   test_256.js (for eslint.SourceCode.prototype.traverse at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:02.42.621] [LOG]   test_257.js (for eslint.SourceCode.prototype.traverse at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:03.05.330] [LOG]   test_258.js (for eslint.SourceCode.prototype.traverse at temperature 0.7, 0 snippets available): FAILED
+[15.07.2025 13:03.22.357] [LOG]   test_259.js (for eslint.SourceCode.splitLines at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:03.36.793] [LOG]   test_260.js (for eslint.SourceCode.splitLines at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:03.53.885] [LOG]   test_261.js (for eslint.SourceCode.splitLines at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:04.06.988] [LOG]   test_262.js (for eslint.SourceCode.splitLines at temperature 0.7, 1 snippets available): PASSED
+[15.07.2025 13:04.20.768] [LOG]   85 passed, 176 failed, 2 pending, 0 other
+[15.07.2025 13:04.20.769] [LOG]   API coverage:
+[15.07.2025 13:04.20.769] [LOG]     eslint.Linter: [32m✓test_0.js[0m, [31m✗test_1.js[0m, [31m✗test_2.js[0m, [31m✗test_3.js[0m, [32m✓test_4.js[0m, [31m✗test_5.js[0m, [31m✗test_6.js[0m
+[15.07.2025 13:04.20.769] [LOG]     eslint.Linter.prototype.hasFlag: [31m✗test_7.js[0m, [31m✗test_8.js[0m, [31m✗test_9.js[0m, [31m✗test_10.js[0m, [31m✗test_11.js[0m, [31m✗test_12.js[0m, [31m✗test_13.js[0m, [31m✗test_14.js[0m
+[15.07.2025 13:04.20.770] [LOG]     eslint.Linter.prototype.verify: [32m✓test_15.js[0m, [32m✓test_16.js[0m, [31m✗test_17.js[0m, [31m✗test_18.js[0m, [32m✓test_19.js[0m
+[15.07.2025 13:04.20.770] [LOG]     eslint.Linter.prototype.getSourceCode: [31m✗test_20.js[0m, [32m✓test_21.js[0m, [32m✓test_22.js[0m, [31m✗test_23.js[0m, [32m✓test_24.js[0m
+[15.07.2025 13:04.20.770] [LOG]     eslint.Linter.prototype.getTimes: [31m✗test_25.js[0m, [32m✓test_26.js[0m, [31m✗test_27.js[0m
+[15.07.2025 13:04.20.770] [LOG]     eslint.Linter.prototype.getFixPassCount: [32m✓test_28.js[0m, [31m✗test_29.js[0m, [32m✓test_30.js[0m
+[15.07.2025 13:04.20.770] [LOG]     eslint.Linter.prototype.getSuppressedMessages: [32m✓test_31.js[0m, [31m✗test_32.js[0m, [32m✓test_33.js[0m, [32m✓test_34.js[0m, [31m✗test_35.js[0m, [31m✗test_36.js[0m
+[15.07.2025 13:04.20.770] [LOG]     eslint.Linter.prototype.defineRule: [32m✓test_37.js[0m, [31m✗test_38.js[0m, [32m✓test_39.js[0m, [31m✗test_40.js[0m, [32m✓test_41.js[0m, [31m✗test_42.js[0m, [31m✗test_43.js[0m
+[15.07.2025 13:04.20.770] [LOG]     eslint.Linter.prototype.defineRules: [32m✓test_44.js[0m, [32m✓test_45.js[0m, [31m✗test_46.js[0m, [31m✗test_47.js[0m, [31m✗test_48.js[0m, [31m✗test_49.js[0m
+[15.07.2025 13:04.20.770] [LOG]     eslint.Linter.prototype.getRules: [31m✗test_50.js[0m, [31m✗test_51.js[0m, [35m❓test_52.js[0m, [31m✗test_53.js[0m, [31m✗test_54.js[0m, [32m✓test_55.js[0m, [31m✗test_56.js[0m, [31m✗test_57.js[0m
+[15.07.2025 13:04.20.770] [LOG]     eslint.Linter.prototype.defineParser: [32m✓test_58.js[0m, [31m✗test_59.js[0m, [31m✗test_60.js[0m, [31m✗test_61.js[0m, [31m✗test_62.js[0m, [31m✗test_63.js[0m, [35m❓test_64.js[0m
+[15.07.2025 13:04.20.770] [LOG]     eslint.Linter.prototype.verifyAndFix: [32m✓test_65.js[0m, [32m✓test_66.js[0m, [31m✗test_67.js[0m, [32m✓test_68.js[0m, [32m✓test_69.js[0m
+[15.07.2025 13:04.20.770] [LOG]     eslint.loadESLint: [31m✗test_70.js[0m, [32m✓test_71.js[0m, [31m✗test_72.js[0m, [31m✗test_73.js[0m, [32m✓test_74.js[0m, [32m✓test_75.js[0m, [32m✓test_76.js[0m, [32m✓test_77.js[0m, [31m✗test_78.js[0m, [32m✓test_79.js[0m
+[15.07.2025 13:04.20.770] [LOG]     eslint.ESLint: [32m✓test_80.js[0m, [32m✓test_81.js[0m, [32m✓test_82.js[0m, [31m✗test_83.js[0m, [31m✗test_84.js[0m
+[15.07.2025 13:04.20.771] [LOG]     eslint.ESLint.prototype.getRulesMetaForResults: [31m✗test_85.js[0m, [31m✗test_86.js[0m, [31m✗test_87.js[0m, [31m✗test_88.js[0m, [31m✗test_89.js[0m, [31m✗test_90.js[0m, [31m✗test_91.js[0m, [31m✗test_92.js[0m
+[15.07.2025 13:04.20.771] [LOG]     eslint.ESLint.prototype.hasFlag: [31m✗test_93.js[0m, [31m✗test_94.js[0m, [32m✓test_95.js[0m, [31m✗test_96.js[0m, [32m✓test_97.js[0m, [31m✗test_98.js[0m, [31m✗test_99.js[0m, [31m✗test_100.js[0m
+[15.07.2025 13:04.20.771] [LOG]     eslint.ESLint.prototype.lintFiles: [32m✓test_101.js[0m, [31m✗test_102.js[0m, [31m✗test_103.js[0m, [31m✗test_104.js[0m, [32m✓test_105.js[0m, [32m✓test_106.js[0m
+[15.07.2025 13:04.20.771] [LOG]     eslint.ESLint.prototype.lintText: [31m✗test_107.js[0m, [31m✗test_108.js[0m, [31m✗test_109.js[0m, [31m✗test_110.js[0m
+[15.07.2025 13:04.20.771] [LOG]     eslint.ESLint.prototype.loadFormatter: [32m✓test_111.js[0m, [32m✓test_112.js[0m, [32m✓test_113.js[0m, [31m✗test_114.js[0m, [31m✗test_115.js[0m
+[15.07.2025 13:04.20.771] [LOG]     eslint.ESLint.prototype.calculateConfigForFile: [31m✗test_116.js[0m, [31m✗test_117.js[0m, [31m✗test_118.js[0m, [31m✗test_119.js[0m
+[15.07.2025 13:04.20.771] [LOG]     eslint.ESLint.prototype.findConfigFile: [31m✗test_120.js[0m, [32m✓test_121.js[0m, [31m✗test_122.js[0m
+[15.07.2025 13:04.20.771] [LOG]     eslint.ESLint.prototype.isPathIgnored: [32m✓test_123.js[0m, [31m✗test_124.js[0m, [31m✗test_125.js[0m
+[15.07.2025 13:04.20.771] [LOG]     eslint.ESLint.outputFixes: [31m✗test_126.js[0m, [31m✗test_127.js[0m, [31m✗test_128.js[0m, [31m✗test_129.js[0m, [31m✗test_130.js[0m, [31m✗test_131.js[0m, [31m✗test_132.js[0m, [31m✗test_133.js[0m
+[15.07.2025 13:04.20.771] [LOG]     eslint.ESLint.getErrorResults: [32m✓test_134.js[0m, [32m✓test_135.js[0m
+[15.07.2025 13:04.20.771] [LOG]     eslint.RuleTester: [32m✓test_136.js[0m, [32m✓test_137.js[0m, [32m✓test_138.js[0m, [32m✓test_139.js[0m
+[15.07.2025 13:04.20.771] [LOG]     eslint.RuleTester.prototype.run: [32m✓test_140.js[0m, [32m✓test_141.js[0m, [32m✓test_142.js[0m, [31m✗test_143.js[0m, [32m✓test_144.js[0m
+[15.07.2025 13:04.20.771] [LOG]     eslint.RuleTester.setDefaultConfig: [32m✓test_145.js[0m, [32m✓test_146.js[0m
+[15.07.2025 13:04.20.771] [LOG]     eslint.RuleTester.getDefaultConfig: [32m✓test_147.js[0m, [31m✗test_148.js[0m, [31m✗test_149.js[0m
+[15.07.2025 13:04.20.772] [LOG]     eslint.RuleTester.resetDefaultConfig: [32m✓test_150.js[0m, [31m✗test_151.js[0m, [31m✗test_152.js[0m
+[15.07.2025 13:04.20.772] [LOG]     eslint.RuleTester.only: [32m✓test_153.js[0m, [32m✓test_154.js[0m, [32m✓test_155.js[0m, [32m✓test_156.js[0m
+[15.07.2025 13:04.20.772] [LOG]     eslint.SourceCode: [32m✓test_157.js[0m, [31m✗test_158.js[0m, [32m✓test_159.js[0m, [32m✓test_160.js[0m, [31m✗test_161.js[0m, [32m✓test_162.js[0m
+[15.07.2025 13:04.20.772] [LOG]     eslint.SourceCode.prototype.getText: [31m✗test_163.js[0m, [31m✗test_164.js[0m, [31m✗test_165.js[0m, [31m✗test_166.js[0m, [31m✗test_167.js[0m, [31m✗test_168.js[0m, [31m✗test_169.js[0m, [31m✗test_170.js[0m
+[15.07.2025 13:04.20.772] [LOG]     eslint.SourceCode.prototype.getLines: [31m✗test_171.js[0m, [31m✗test_172.js[0m, [32m✓test_173.js[0m, [31m✗test_174.js[0m
+[15.07.2025 13:04.20.772] [LOG]     eslint.SourceCode.prototype.getAllComments: [31m✗test_175.js[0m, [31m✗test_176.js[0m, [32m✓test_177.js[0m, [31m✗test_178.js[0m, [31m✗test_179.js[0m, [31m✗test_180.js[0m, [31m✗test_181.js[0m, [31m✗test_182.js[0m
+[15.07.2025 13:04.20.772] [LOG]     eslint.SourceCode.prototype.getJSDocComment: [31m✗test_183.js[0m, [31m✗test_184.js[0m, [31m✗test_185.js[0m, [31m✗test_186.js[0m
+[15.07.2025 13:04.20.772] [LOG]     eslint.SourceCode.prototype.getNodeByRangeIndex: [32m✓test_187.js[0m, [31m✗test_188.js[0m, [31m✗test_189.js[0m
+[15.07.2025 13:04.20.772] [LOG]     eslint.SourceCode.prototype.isSpaceBetween: [32m✓test_190.js[0m, [31m✗test_191.js[0m, [31m✗test_192.js[0m
+[15.07.2025 13:04.20.772] [LOG]     eslint.SourceCode.prototype.isSpaceBetweenTokens: [32m✓test_193.js[0m, [31m✗test_194.js[0m, [31m✗test_195.js[0m
+[15.07.2025 13:04.20.772] [LOG]     eslint.SourceCode.prototype.getLocFromIndex: [31m✗test_196.js[0m, [31m✗test_197.js[0m, [31m✗test_198.js[0m, [31m✗test_199.js[0m
+[15.07.2025 13:04.20.772] [LOG]     eslint.SourceCode.prototype.getIndexFromLoc: [31m✗test_200.js[0m, [31m✗test_201.js[0m, [32m✓test_202.js[0m, [31m✗test_203.js[0m
+[15.07.2025 13:04.20.772] [LOG]     eslint.SourceCode.prototype.getScope: [31m✗test_204.js[0m, [31m✗test_205.js[0m, [31m✗test_206.js[0m, [31m✗test_207.js[0m, [31m✗test_208.js[0m, [31m✗test_209.js[0m, [31m✗test_210.js[0m, [31m✗test_211.js[0m
+[15.07.2025 13:04.20.772] [LOG]     eslint.SourceCode.prototype.getDeclaredVariables: [32m✓test_212.js[0m, [31m✗test_213.js[0m, [31m✗test_214.js[0m, [32m✓test_215.js[0m, [31m✗test_216.js[0m, [31m✗test_217.js[0m
+[15.07.2025 13:04.20.773] [LOG]     eslint.SourceCode.prototype.getAncestors: [31m✗test_218.js[0m, [31m✗test_219.js[0m, [31m✗test_220.js[0m, [31m✗test_221.js[0m
+[15.07.2025 13:04.20.773] [LOG]     eslint.SourceCode.prototype.isGlobalReference: [32m✓test_222.js[0m, [31m✗test_223.js[0m, [31m✗test_224.js[0m
+[15.07.2025 13:04.20.773] [LOG]     eslint.SourceCode.prototype.getLoc: [32m✓test_225.js[0m, [31m✗test_226.js[0m, [31m✗test_227.js[0m
+[15.07.2025 13:04.20.773] [LOG]     eslint.SourceCode.prototype.getRange: [31m✗test_228.js[0m, [31m✗test_229.js[0m, [31m✗test_230.js[0m, [31m✗test_231.js[0m
+[15.07.2025 13:04.20.773] [LOG]     eslint.SourceCode.prototype.markVariableAsUsed: [32m✓test_232.js[0m, [31m✗test_233.js[0m, [31m✗test_234.js[0m, [31m✗test_235.js[0m, [31m✗test_236.js[0m, [32m✓test_237.js[0m
+[15.07.2025 13:04.20.773] [LOG]     eslint.SourceCode.prototype.getInlineConfigNodes: [31m✗test_238.js[0m, [31m✗test_239.js[0m, [31m✗test_240.js[0m, [31m✗test_241.js[0m
+[15.07.2025 13:04.20.773] [LOG]     eslint.SourceCode.prototype.getDisableDirectives: [31m✗test_242.js[0m, [31m✗test_243.js[0m, [31m✗test_244.js[0m, [31m✗test_245.js[0m
+[15.07.2025 13:04.20.773] [LOG]     eslint.SourceCode.prototype.applyLanguageOptions: [32m✓test_246.js[0m, [31m✗test_247.js[0m, [31m✗test_248.js[0m
+[15.07.2025 13:04.20.773] [LOG]     eslint.SourceCode.prototype.applyInlineConfig: [32m✓test_249.js[0m, [31m✗test_250.js[0m, [31m✗test_251.js[0m
+[15.07.2025 13:04.20.773] [LOG]     eslint.SourceCode.prototype.finalize: [32m✓test_252.js[0m, [31m✗test_253.js[0m, [31m✗test_254.js[0m
+[15.07.2025 13:04.20.773] [LOG]     eslint.SourceCode.prototype.traverse: [31m✗test_255.js[0m, [31m✗test_256.js[0m, [31m✗test_257.js[0m, [31m✗test_258.js[0m
+[15.07.2025 13:04.20.773] [LOG]     eslint.SourceCode.splitLines: [32m✓test_259.js[0m, [32m✓test_260.js[0m, [32m✓test_261.js[0m, [32m✓test_262.js[0m
+[15.07.2025 13:04.22.553] [LOG]   37.57% statement coverage

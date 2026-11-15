@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "fromLngLatArray",
+  "tp_access_path": "geo-point.GeoPoint.fromLngLatArray",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.fromLngLatArray` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\nfromLngLatArray(array) {\n        return new GeoPoint(array[1], array[0]);\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 554,
+    "total_tokens": 660,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 106
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:59:57+00:00",
+  "response": {
+    "id": "01a1920b5f8c614a25f5edbcd039650d",
+    "object": "chat.completion",
+    "created": 1793451581,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `geo_point.GeoPoint.fromLngLatArray` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.fromLngLatArray', function() {\n    it('should create a GeoPoint with correct latitude and longitude from array', function() {\n        const array = [-73.935242, 40.730610]; // [longitude, latitude]\n        const point = geo_point.GeoPoint.fromLngLatArray(array);\n        \n        assert.strictEqual(point.lat, 40.730610);\n        assert.strictEqual(point.lng, -73.935242);\n    });\n\n    it('should handle integer values correctly', function() {\n        const array = [100, 50];\n        const point = geo_point.GeoPoint.fromLngLatArray(array);\n        \n        assert.strictEqual(point.lat, 50);\n        assert.strictEqual(point.lng, 100);\n    });\n\n    it('should handle negative values correctly', function() {\n        const array = [-180, -90];\n        const point = geo_point.GeoPoint.fromLngLatArray(array);\n        \n        assert.strictEqual(point.lat, -90);\n        assert.strictEqual(point.lng, -180);\n    });\n\n    it('should throw an error when array is undefined', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLngLatArray(undefined);\n        }, TypeError);\n    });\n\n    it('should throw an error when array is not an array', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLngLatArray('not an array');\n        }, TypeError);\n    });\n\n    it('should throw an error when array has less than 2 elements', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLngLatArray([100]);\n        }, Error);\n    });\n\n    it('should throw an error when array elements are not numbers', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLngLatArray(['a', 'b']);\n        }, TypeError);\n    });\n});\n```\n\nThis test suite includes:\n1. A basic happy path test with real-world coordinates\n2. Tests for integer values\n3. Tests for negative values\n4. Error cases for:\n   - Undefined input\n   - Non-array input\n   - Insufficient array length\n   - Non-number array elements\n\nThe tests verify both the correct conversion of array elements to GeoPoint properties and proper error handling for invalid inputs."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 106,
+      "completion_tokens": 554,
+      "total_tokens": 660,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 106
+    },
+    "system_fingerprint": ""
+  }
+}

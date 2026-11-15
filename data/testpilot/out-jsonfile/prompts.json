@@ -1,0 +1,337 @@
+{
+  "metaData": {
+    "packageName": "jsonfile",
+    "useDocSnippets": true,
+    "useCodeSnippets": false,
+    "numSnippets": "all",
+    "snippetLength": 20,
+    "numCompletions": 5
+  },
+  "prompts": [
+    {
+      "id": 0,
+      "file": "prompt_0.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.readFile', function() {\n    // Setup test file\n    let testFilePath = path.join(__dirname, 'test.json');\n    let testData = { key: 'value', number: 123, array: [1, 2, 3] };\n\n    before(function() {\n        // Create test file before tests\n        jsonfile.writeFileSync(testFilePath, testData);\n    });\n\n    after(function() {\n        // Clean up test file after tests\n        if (fs.existsSync(testFilePath)) {\n            fs.unlinkSync(testFilePath);\n        }\n    });\n\n    it('should read and parse JSON file correctly', function(done) {\n        jsonfile.readFile(testFilePath, function(err, data) {\n            try {\n                assert.ifError(err);\n                assert.deepStrictEqual(data, testData);\n                done();\n            } catch (assertErr) {\n                done(assertErr);\n            }\n        });\n    });\n});"
+      ],
+      "tests": [
+        "test_0.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 1,
+      "file": "prompt_1.js",
+      "temperature": 0.7,
+      "completions": [
+        "const mocha = require('mocha');\nconst assert = require('assert');\nconst jsonfile = require('jsonfile');\nconst fs = require('fs');\nconst path = require('path');\n\ndescribe('jsonfile.readFile', function() {\n  it('should read and parse JSON file correctly', function(done) {\n    // Setup test file\n    const testFilePath = path.join(__dirname, 'test.json');\n    const testData = { key: 'value', number: 123, array: [1, 2, 3] };\n    \n    // Write test file\n    fs.writeFile(testFilePath, JSON.stringify(testData), (writeErr) => {\n      if (writeErr) return done(writeErr);\n\n      // Test readFile\n      jsonfile.readFile(testFilePath, (readErr, data) => {\n        // Clean up test file\n        fs.unlink(testFilePath, (unlinkErr) => {\n          if (unlinkErr) console.error('Cleanup error:', unlinkErr);\n          \n          // Assertions\n          try {\n            assert.ifError(readErr);\n            assert.deepStrictEqual(data, testData);\n            done();\n          } catch (assertErr) {\n            done(assertErr);\n          }\n        });\n      });\n    });\n  });\n});"
+      ],
+      "tests": [
+        "test_1.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "file": "prompt_2.js",
+      "temperature": 0.7,
+      "completions": [
+        "const mocha = require('mocha');\nconst assert = require('assert');\nconst jsonfile = require('jsonfile');\nconst fs = require('fs');\nconst path = require('path');\n\ndescribe('jsonfile.readFile', function() {\n  // Setup a temporary test file\n  const testFilePath = path.join(__dirname, 'testfile.json');\n  const testData = { key: 'value', number: 123, array: [1, 2, 3] };\n\n  before(function(done) {\n    fs.writeFile(testFilePath, JSON.stringify(testData), done);\n  });\n\n  after(function(done) {\n    fs.unlink(testFilePath, done);\n  });\n\n  it('should read and parse JSON file correctly using both callback and promise patterns', function(done) {\n    // Test callback pattern\n    jsonfile.readFile(testFilePath, function(err, obj) {\n      if (err) return done(err);\n      \n      try {\n        assert.deepStrictEqual(obj, testData, 'Callback: Should return parsed object matching test data');\n        \n        // Test promise pattern\n        jsonfile.readFile(testFilePath)\n          .then(obj => {\n            assert.deepStrictEqual(obj, testData, 'Promise: Should return parsed object matching test data');\n            done();\n          })\n          .catch(done);\n      } catch (err) {\n        done(err);\n      }\n    });\n  });\n});"
+      ],
+      "tests": [
+        "test_2.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 1,
+          "test": 1,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 3,
+          "test": 3,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "file": "prompt_3.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.readFile', function() {\n  // Setup test file\n  const testFilePath = path.join(__dirname, 'test.json');\n  const testData = { test: 'data', value: 123 };\n  \n  before(function() {\n    // Create test file before tests run\n    fs.writeFileSync(testFilePath, JSON.stringify(testData));\n  });\n  \n  after(function() {\n    // Clean up test file after tests complete\n    if (fs.existsSync(testFilePath)) {\n      fs.unlinkSync(testFilePath);\n    }\n  });\n\n  it('should read and parse JSON file correctly with callback', function(done) {\n    jsonfile.readFile(testFilePath, function(err, obj) {\n      assert.ifError(err);\n      assert.deepStrictEqual(obj, testData);\n      done();\n    });\n  });\n\n  it('should read and parse JSON file correctly with promise', function() {\n    return jsonfile.readFile(testFilePath)\n      .then(obj => {\n        assert.deepStrictEqual(obj, testData);\n      });\n  });\n\n  it('should return error for non-existent file with callback', function(done) {\n    jsonfile.readFile('nonexistent.json', function(err, obj) {\n      assert(err);\n      assert.strictEqual(obj, undefined);\n      done();\n    });\n  });\n\n  it('should reject promise for non-existent file', function() {\n    return jsonfile.readFile('nonexistent.json')\n      .then(() => {\n        assert.fail('Promise should have been rejected');\n      })\n      .catch(err => {\n        assert(err);\n      });\n  });\n});"
+      ],
+      "tests": [
+        "test_3.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 0,
+          "test": 0,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "file": "prompt_4.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.readFile', function() {\n    it('should read and parse a JSON file correctly', function(done) {\n        // Setup test file\n        const testFilePath = path.join(__dirname, 'test.json');\n        const testData = { key: 'value', array: [1, 2, 3] };\n        \n        // Write test file\n        fs.writeFileSync(testFilePath, JSON.stringify(testData));\n        \n        // Test the readFile function\n        jsonfile.readFile(testFilePath, function(err, data) {\n            // Clean up test file\n            fs.unlinkSync(testFilePath);\n            \n            // Assertions\n            assert.ifError(err);\n            assert.strictEqual(typeof data, 'object');\n            assert.deepStrictEqual(data, testData);\n            \n            done();\n        });\n    });\n});"
+      ],
+      "tests": [
+        "test_4.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 5,
+      "file": "prompt_5.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.readFileSync', function() {\n  it('should read JSON file successfully and handle errors properly', function() {\n    // Setup test file\n    const testFilePath = path.join(__dirname, 'test.json');\n    const testData = { key: 'value' };\n    \n    // Test valid JSON reading\n    fs.writeFileSync(testFilePath, JSON.stringify(testData));\n    const result = jsonfile.readFileSync(testFilePath);\n    assert.deepStrictEqual(result, testData, 'Should read JSON file correctly');\n    \n    // Test invalid JSON reading with throws=true (default)\n    fs.writeFileSync(testFilePath, 'invalid json');\n    assert.throws(\n      () => jsonfile.readFileSync(testFilePath),\n      Error,\n      'Should throw error for invalid JSON when throws=true'\n    );\n    \n    // Test invalid JSON reading with throws=false\n    const nullResult = jsonfile.readFileSync(testFilePath, { throws: false });\n    assert.strictEqual(nullResult, null, 'Should return null for invalid JSON when throws=false');\n    \n    // Test non-existent file with throws=true (default)\n    const nonExistentPath = path.join(__dirname, 'nonexistent.json');\n    assert.throws(\n      () => jsonfile.readFileSync(nonExistentPath),\n      Error,\n      'Should throw error for non-existent file when throws=true'\n    );\n    \n    // Test non-existent file with throws=false\n    const nullResult2 = jsonfile.readFileSync(nonExistentPath, { throws: false });\n    assert.strictEqual(nullResult2, null, 'Should return null for non-existent file when throws=false');\n    \n    // Cleanup\n    try { fs.unlinkSync(testFilePath); } catch (e) {}\n  });\n});"
+      ],
+      "tests": [
+        "test_5.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 4,
+          "test": 4,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "file": "prompt_6.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.readFileSync', function() {\n  it('should correctly read and parse JSON file with proper assertions and error handling', function() {\n    // Setup test file\n    const testFilePath = path.join(__dirname, 'testfile.json');\n    const testData = { key: 'value', num: 42, arr: [1, 2, 3] };\n    \n    // Write test file\n    fs.writeFileSync(testFilePath, JSON.stringify(testData));\n    \n    // Test successful read\n    const result = jsonfile.readFileSync(testFilePath);\n    assert.deepStrictEqual(result, testData, 'Should return parsed JSON object');\n    \n    // Test with options\n    const resultWithOptions = jsonfile.readFileSync(testFilePath, { reviver: (k, v) => v });\n    assert.deepStrictEqual(resultWithOptions, testData, 'Should handle options parameter');\n    \n    // Test error handling\n    try {\n      jsonfile.readFileSync('/nonexistent/file.json');\n      assert.fail('Should have thrown error for nonexistent file');\n    } catch (err) {\n      assert.ok(err.message.includes('/nonexistent/file.json'), 'Error should include filename');\n    }\n    \n    // Test throws: false option\n    const nullResult = jsonfile.readFileSync('/nonexistent/file.json', { throws: false });\n    assert.strictEqual(nullResult, null, 'Should return null when throws: false and file not found');\n    \n    // Cleanup\n    fs.unlinkSync(testFilePath);\n  });\n});"
+      ],
+      "tests": [
+        "test_6.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 5,
+          "test": 5,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 7,
+          "test": 7,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "file": "prompt_7.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.readFileSync', function() {\n    // Create a temporary test file\n    let testFile = path.join(__dirname, 'test.json');\n    let testData = { key: 'value', num: 123, bool: true };\n    \n    before(function() {\n        // Write test data to file before tests\n        fs.writeFileSync(testFile, JSON.stringify(testData));\n    });\n\n    after(function() {\n        // Clean up after tests\n        if (fs.existsSync(testFile)) {\n            fs.unlinkSync(testFile);\n        }\n    });\n\n    it('should read a JSON file synchronously and parse contents correctly', function() {\n        // Test reading existing file\n        let result = jsonfile.readFileSync(testFile);\n        assert.deepStrictEqual(result, testData);\n\n        // Test error handling for non-existent file\n        assert.throws(() => {\n            jsonfile.readFileSync('nonexistent.json');\n        }, Error);\n\n        // Test error handling for invalid JSON\n        fs.writeFileSync(testFile, 'invalid json');\n        assert.throws(() => {\n            jsonfile.readFileSync(testFile);\n        }, Error);\n    });\n});"
+      ],
+      "tests": [
+        "test_7.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 4,
+          "test": 4,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "file": "prompt_8.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.readFile', function() {\n    // Setup: Create a temporary test file\n    let testFilePath = path.join(__dirname, 'testfile.json');\n    let testData = { key: 'value', num: 123, arr: [1, 2, 3] };\n    \n    before(function() {\n        fs.writeFileSync(testFilePath, JSON.stringify(testData));\n    });\n\n    // Cleanup: Remove temporary test file\n    after(function() {\n        if (fs.existsSync(testFilePath)) {\n            fs.unlinkSync(testFilePath);\n        }\n    });\n\n    it('should read and parse JSON file correctly', function(done) {\n        jsonfile.readFile(testFilePath, function(err, data) {\n            assert.ifError(err);\n            assert.deepStrictEqual(data, testData);\n            done();\n        });\n    });\n});"
+      ],
+      "tests": [
+        "test_8.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 9,
+      "file": "prompt_9.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.readFile', function() {\n  it('should read and parse JSON file correctly', function(done) {\n    // Setup test file\n    const testFilePath = path.join(__dirname, 'test.json');\n    const testData = { key: 'value', num: 123, arr: [1, 2, 3] };\n    \n    // Write test file\n    fs.writeFile(testFilePath, JSON.stringify(testData), function(err) {\n      if (err) return done(err);\n      \n      // Test readFile\n      jsonfile.readFile(testFilePath, function(err, data) {\n        // Clean up test file\n        fs.unlink(testFilePath, function(cleanupErr) {\n          if (cleanupErr) console.error('Cleanup error:', cleanupErr);\n          \n          // Assertions\n          try {\n            assert.ifError(err);\n            assert.deepStrictEqual(data, testData);\n            done();\n          } catch (assertErr) {\n            done(assertErr);\n          }\n        });\n      });\n    });\n  });\n});"
+      ],
+      "tests": [
+        "test_9.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 8,
+          "test": 8,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "file": "prompt_10.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\nlet tempfile = path.join(__dirname, 'temp-test-file.json');\n\ndescribe('jsonfile.readFile', function() {\n  beforeEach(function() {\n    // Create a test file before each test\n    fs.writeFileSync(tempfile, JSON.stringify({test: 'data'}));\n  });\n\n  afterEach(function() {\n    // Clean up test file after each test\n    if (fs.existsSync(tempfile)) {\n      fs.unlinkSync(tempfile);\n    }\n  });\n\n  it('should read JSON data from a file successfully', function(done) {\n    jsonfile.readFile(tempfile, function(err, data) {\n      assert.ifError(err);\n      assert.deepStrictEqual(data, {test: 'data'});\n      done();\n    });\n  });\n});"
+      ],
+      "tests": [
+        "test_10.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 9,
+          "test": 9,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 11,
+          "test": 11,
+          "refiner": "FunctionBodyIncluder"
+        },
+        {
+          "originalPrompt": 12,
+          "test": 12,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "file": "prompt_11.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\nlet temp = require('temp').track();\n\ndescribe('jsonfile.writeFile', function() {\n  it('should write an object to a JSON file with callback style', function(done) {\n    const tempFile = path.join(temp.mkdirSync(), 'test.json');\n    const testObj = { name: 'Test', value: 42 };\n    \n    jsonfile.writeFile(tempFile, testObj, function(err) {\n      if (err) return done(err);\n      \n      fs.readFile(tempFile, 'utf8', function(err, data) {\n        if (err) return done(err);\n        \n        try {\n          const parsed = JSON.parse(data);\n          assert.deepStrictEqual(parsed, testObj);\n          done();\n        } catch (parseErr) {\n          done(parseErr);\n        }\n      });\n    });\n  });\n});"
+      ],
+      "tests": [
+        "test_11.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 8,
+          "test": 8,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "file": "prompt_12.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.writeFile', function() {\n  it('should write an object to a JSON file with callback style', function(done) {\n    const tempFile = path.join(__dirname, 'temp-test.json');\n    const testObj = { name: 'Test', value: 42 };\n    \n    // Clean up any existing test file\n    if (fs.existsSync(tempFile)) {\n      fs.unlinkSync(tempFile);\n    }\n\n    jsonfile.writeFile(tempFile, testObj, function(err) {\n      if (err) return done(err);\n      \n      fs.readFile(tempFile, 'utf8', function(err, data) {\n        if (err) {\n          // Clean up before returning error\n          if (fs.existsSync(tempFile)) {\n            fs.unlinkSync(tempFile);\n          }\n          return done(err);\n        }\n        \n        try {\n          const parsed = JSON.parse(data);\n          assert.deepStrictEqual(parsed, testObj);\n          \n          // Clean up\n          if (fs.existsSync(tempFile)) {\n            fs.unlinkSync(tempFile);\n          }\n          done();\n        } catch (parseErr) {\n          // Clean up before returning error\n          if (fs.existsSync(tempFile)) {\n            fs.unlinkSync(tempFile);\n          }\n          done(parseErr);\n        }\n      });\n    });\n  });\n});"
+      ],
+      "tests": [
+        "test_12.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 11,
+          "test": 11,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "file": "prompt_13.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.readFile', function() {\n    it('should read JSON file correctly and handle errors', function(done) {\n        // Setup test file\n        const testFilePath = path.join(__dirname, 'testfile.json');\n        const testData = { key: 'value', num: 123 };\n        \n        // Write test file first\n        jsonfile.writeFileSync(testFilePath, testData);\n        \n        // Test reading valid JSON\n        jsonfile.readFile(testFilePath, function(err, data) {\n            if (err) {\n                // Cleanup and fail test\n                fs.unlinkSync(testFilePath);\n                return done(err);\n            }\n            \n            try {\n                assert.deepStrictEqual(data, testData, 'Should return exact JSON content');\n                \n                // Test error handling with invalid file\n                jsonfile.readFile('nonexistent.json', function(err) {\n                    try {\n                        assert.ok(err instanceof Error, 'Should return error for nonexistent file');\n                        \n                        // Cleanup\n                        fs.unlinkSync(testFilePath);\n                        done();\n                    } catch (assertErr) {\n                        // Cleanup before failing\n                        fs.unlinkSync(testFilePath);\n                        done(assertErr);\n                    }\n                });\n            } catch (assertErr) {\n                // Cleanup before failing\n                fs.unlinkSync(testFilePath);\n                done(assertErr);\n            }\n        });\n    });\n});"
+      ],
+      "tests": [
+        "test_13.js"
+      ],
+      "provenance": []
+    },
+    {
+      "id": 14,
+      "file": "prompt_14.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.readFile', function() {\n  it('should read and parse JSON file correctly', function(done) {\n    // Setup test file\n    const testFilePath = path.join(__dirname, 'testfile.json');\n    const testData = { key: 'value', number: 42, array: [1, 2, 3] };\n    \n    // Write test file\n    jsonfile.writeFileSync(testFilePath, testData);\n    \n    // Test readFile\n    jsonfile.readFile(testFilePath, function(err, obj) {\n      // Clean up test file\n      try {\n        fs.unlinkSync(testFilePath);\n      } catch (cleanupErr) {\n        // Continue even if cleanup fails\n      }\n      \n      // Assertions\n      assert.ifError(err);\n      assert.deepStrictEqual(obj, testData);\n      \n      done();\n    });\n  });\n});"
+      ],
+      "tests": [
+        "test_14.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 13,
+          "test": 13,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "file": "prompt_15.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\nlet temp = require('temp').track();\n\ndescribe('jsonfile.readFile', function() {\n  it('should read and parse JSON file correctly', function(done) {\n    // Setup: Create a temporary file with test data\n    const tempFile = path.join(temp.mkdirSync(), 'test.json');\n    const testData = { name: 'Test', value: 123 };\n    \n    // Write test data to file\n    fs.writeFileSync(tempFile, JSON.stringify(testData));\n    \n    // Test readFile\n    jsonfile.readFile(tempFile, function(err, obj) {\n      // Error handling\n      if (err) {\n        temp.cleanupSync();\n        return done(err);\n      }\n      \n      try {\n        // Assertions\n        assert.strictEqual(typeof obj, 'object');\n        assert.strictEqual(obj.name, 'Test');\n        assert.strictEqual(obj.value, 123);\n        \n        // Cleanup\n        temp.cleanupSync();\n        done();\n      } catch (assertErr) {\n        temp.cleanupSync();\n        done(assertErr);\n      }\n    });\n  });\n});"
+      ],
+      "tests": [
+        "test_15.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 14,
+          "test": 14,
+          "refiner": "SnippetIncluder"
+        },
+        {
+          "originalPrompt": 17,
+          "test": 17,
+          "refiner": "FunctionBodyIncluder"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "file": "prompt_16.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.writeFileSync', function() {\n  it('should write JSON data to file correctly with various options', function() {\n    // Create a temporary file path\n    const tempDir = path.join(__dirname, 'temp');\n    if (!fs.existsSync(tempDir)) {\n      fs.mkdirSync(tempDir);\n    }\n    const testFile = path.join(tempDir, 'test.json');\n    \n    // Test data\n    const testObj = { name: 'Test', value: 123 };\n    \n    // Test basic write\n    jsonfile.writeFileSync(testFile, testObj);\n    let fileContent = fs.readFileSync(testFile, 'utf8');\n    let parsedContent = JSON.parse(fileContent);\n    assert.deepStrictEqual(parsedContent, testObj);\n    \n    // Test with spaces option\n    jsonfile.writeFileSync(testFile, testObj, { spaces: 2 });\n    fileContent = fs.readFileSync(testFile, 'utf8');\n    parsedContent = JSON.parse(fileContent);\n    assert.deepStrictEqual(parsedContent, testObj);\n    assert(fileContent.includes('\\n'));\n    \n    // Test with EOL option\n    jsonfile.writeFileSync(testFile, testObj, { EOL: '\\r\\n' });\n    fileContent = fs.readFileSync(testFile, 'utf8');\n    assert(fileContent.includes('\\r\\n'));\n    \n    // Cleanup\n    fs.unlinkSync(testFile);\n    fs.rmdirSync(tempDir);\n  });\n});"
+      ],
+      "tests": [
+        "test_16.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 15,
+          "test": 15,
+          "refiner": "RetryWithError"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "file": "prompt_17.js",
+      "temperature": 0.7,
+      "completions": [
+        "let mocha = require('mocha');\nlet assert = require('assert');\nlet jsonfile = require('jsonfile');\nlet fs = require('fs');\nlet path = require('path');\n\ndescribe('jsonfile.readFile', function() {\n    it('should read and parse JSON file correctly', function(done) {\n        // Setup test file\n        const testFile = path.join(__dirname, 'test.json');\n        const testData = { name: 'Test', value: 123 };\n        \n        // Write test file first\n        jsonfile.writeFileSync(testFile, testData);\n        \n        // Test the readFile function\n        jsonfile.readFile(testFile, function(err, data) {\n            try {\n                // Clean up test file\n                fs.unlinkSync(testFile);\n                \n                // Assertions\n                assert.ifError(err);\n                assert.deepStrictEqual(data, testData);\n                \n                done();\n            } catch (cleanupErr) {\n                done(cleanupErr);\n            }\n        });\n    });\n});"
+      ],
+      "tests": [
+        "test_17.js"
+      ],
+      "provenance": [
+        {
+          "originalPrompt": 13,
+          "test": 13,
+          "refiner": "SnippetIncluder"
+        }
+      ]
+    }
+  ]
+}

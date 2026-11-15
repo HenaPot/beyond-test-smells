@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-dirty",
+  "target": "forEach",
+  "tp_access_path": "dirty.Dirty.prototype.forEach",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.forEach` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nforEach(fn) {\n    for (const [key, val] of this._data) {\n      if (fn(key, val) === false) break;\n    }\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 159,
+    "completion_tokens": 778,
+    "total_tokens": 937,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 159
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T12:47:09+00:00",
+  "response": {
+    "id": "01a191ff89d49efaa6bba09598a0bdad",
+    "object": "chat.completion",
+    "created": 1793450805,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `forEach` function step by step:\n\n1. **Function Purpose**: \n   - Iterates over all key-value pairs in the `_data` Map/collection\n   - Calls the provided callback `fn` for each pair with (key, value) arguments\n   - If callback returns `false`, stops the iteration early\n\n2. **Key Test Cases**:\n   - Basic: Should call callback for each key-value pair\n   - Early termination: Should stop when callback returns false\n   - Empty store: Shouldn't call callback when _data is empty\n   - Error cases: Should throw if callback isn't a function\n\n3. **Edge Cases**:\n   - Callback with other falsy values (0, \"\", null) - should continue\n   - Only false should terminate\n   - Non-existent _data property\n   - Callback that throws errors\n\n4. **Mocking**:\n   - Need to create Dirty instance and populate _data for testing\n   - Should verify callback was called with correct args\n   - Should verify iteration order (Map preserves insertion order)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\nconst Dirty = dirty.Dirty;\n\ndescribe('Dirty.prototype.forEach', function() {\n  let db;\n  \n  beforeEach(function() {\n    db = new Dirty();\n    // Manually populate internal _data Map since Dirty doesn't expose direct API\n    db._data = new Map([\n      ['key1', 'value1'],\n      ['key2', 'value2'],\n      ['key3', 'value3']\n    ]);\n  });\n\n  it('should call callback for each key-value pair', function() {\n    const calledWith = [];\n    db.forEach((key, val) => {\n      calledWith.push({ key, val });\n    });\n    \n    assert.deepStrictEqual(calledWith, [\n      { key: 'key1', val: 'value1' },\n      { key: 'key2', val: 'value2' },\n      { key: 'key3', val: 'value3' }\n    ]);\n  });\n\n  it('should stop iteration when callback returns false', function() {\n    const calledWith = [];\n    db.forEach((key, val) => {\n      calledWith.push({ key, val });\n      if (key === 'key2') return false;\n    });\n    \n    assert.deepStrictEqual(calledWith, [\n      { key: 'key1', val: 'value1' },\n      { key: 'key2', val: 'value2' }\n    ]);\n  });\n\n  it('should not stop for other falsy return values', function() {\n    const calledWith = [];\n    db.forEach((key, val) => {\n      calledWith.push({ key, val });\n      if (key === 'key2') return 0; // falsy but not false\n    });\n    \n    assert.strictEqual(calledWith.length, 3);\n  });\n\n  it('should handle empty database', function() {\n    db._data = new Map();\n    let called = false;\n    db.forEach(() => called = true);\n    assert.strictEqual(called, false);\n  });\n\n  it('should throw if callback is not a function', function() {\n    assert.throws(() => db.forEach(), TypeError);\n    assert.throws(() => db.forEach(null), TypeError);\n    assert.throws(() => db.forEach('not a function'), TypeError);\n  });\n\n  it('should propagate errors thrown by callback', function() {\n    const testError = new Error('Test error');\n    assert.throws(() => {\n      db.forEach(() => {\n        throw testError;\n      });\n    }, testError);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 159,
+      "completion_tokens": 778,
+      "total_tokens": 937,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 159
+    },
+    "system_fingerprint": ""
+  }
+}

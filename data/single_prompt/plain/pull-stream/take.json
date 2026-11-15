@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "take",
+  "tp_access_path": "pull-stream.take",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.take` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction take (test, opts) {\n  opts = opts || {}\n  var last = opts.last || false // whether the first item for which !test(item) should still pass\n  var ended = false\n  if('number' === typeof test) {\n    last = true\n    var n = test; test = function () {\n      return --n\n    }\n  }\n\n  return function (read) {\n\n    function terminate (cb) {\n      read(true, function (err) {\n        last = false; cb(err || true)\n      })\n    }\n\n    return function (end, cb) {\n      if(ended && !end) last ? terminate(cb) : cb(ended)\n      else if(ended = end) read(ended, cb)\n      else\n        read(null, function (end, data) {\n          if(ended = ended || end) {\n            //last ? terminate(cb) :\n            cb(ended)\n          }\n          else if(!test(data)) {\n            ended = true\n            last ? cb(null, data) : terminate(cb)\n          }\n          else\n            cb(null, data)\n        })\n    }\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 318,
+    "completion_tokens": 853,
+    "total_tokens": 1171,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 318
+  },
+  "code_block_found": true,
+  "created_utc": "2026-10-31T13:31:45+00:00",
+  "response": {
+    "id": "01a19228578f183b0397b2816ed3b419",
+    "object": "chat.completion",
+    "created": 1793453480,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.take` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull = require('pull-stream');\nconst take = require('pull-stream').take;\n\ndescribe('pull-stream.take', function() {\n  it('should take first n items when number is provided', function(done) {\n    pull(\n      pull.values([1, 2, 3, 4, 5]),\n      take(3),\n      pull.collect(function(err, arr) {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, [1, 2, 3]);\n        done();\n      })\n    );\n  });\n\n  it('should end stream when test function returns false', function(done) {\n    pull(\n      pull.values([1, 3, 5, 7, 9, 2, 4]),\n      take(function(x) { return x % 2 === 1; }), // take odd numbers until first even\n      pull.collect(function(err, arr) {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, [1, 3, 5, 7, 9]);\n        done();\n      })\n    );\n  });\n\n  it('should include first failing item when last:true', function(done) {\n    pull(\n      pull.values([1, 3, 5, 7, 9, 2, 4]),\n      take(function(x) { return x % 2 === 1; }, { last: true }),\n      pull.collect(function(err, arr) {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, [1, 3, 5, 7, 9, 2]);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty streams', function(done) {\n    pull(\n      pull.values([]),\n      take(5),\n      pull.collect(function(err, arr) {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, []);\n        done();\n      })\n    );\n  });\n\n  it('should handle immediate end', function(done) {\n    const source = function(abort, cb) {\n      cb(true); // end immediately\n    };\n\n    pull(\n      source,\n      take(5),\n      pull.collect(function(err, arr) {\n        assert.strictEqual(err, true);\n        assert.deepStrictEqual(arr, []);\n        done();\n      })\n    );\n  });\n\n  it('should propagate errors', function(done) {\n    const source = function(abort, cb) {\n      cb(new Error('test error'));\n    };\n\n    pull(\n      source,\n      take(5),\n      pull.collect(function(err, arr) {\n        assert(err instanceof Error);\n        assert.strictEqual(err.message, 'test error');\n        assert.deepStrictEqual(arr, []);\n        done();\n      })\n    );\n  });\n\n  it('should handle abort correctly', function(done) {\n    let aborted = false;\n    const source = function(abort, cb) {\n      if (abort) {\n        aborted = true;\n        return cb(abort);\n      }\n      cb(null, 1);\n    };\n\n    const stream = pull(\n      source,\n      take(1)\n    );\n\n    stream(null, function() {\n      stream(true, function(err) {\n        assert.ifError(err);\n        assert(aborted);\n        done();\n      });\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. Basic number-based taking\n2. Function-based taking with immediate termination\n3. Function-based taking with `last: true` option\n4. Empty stream handling\n5. Immediate end handling\n6. Error propagation\n7. Abort handling\n\nThe tests use pull-stream's `values` to create a source stream, `take` as the transform, and `collect` to verify the results. They cover both the numeric and functional test cases, as well as various edge cases like empty streams and error conditions."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 318,
+      "completion_tokens": 853,
+      "total_tokens": 1171,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 318
+    },
+    "system_fingerprint": ""
+  }
+}
