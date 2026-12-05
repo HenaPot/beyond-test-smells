@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "storeOptionsAsProperties",
+  "tp_access_path": "commander.Command.prototype.storeOptionsAsProperties",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.storeOptionsAsProperties` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstoreOptionsAsProperties(storeAsProperties = true) {\n    if (this.options.length) {\n      throw new Error('call .storeOptionsAsProperties() before adding options');\n    }\n    if (Object.keys(this._optionValues).length) {\n      throw new Error(\n        'call .storeOptionsAsProperties() before setting option values',\n      );\n    }\n    this._storeOptionsAsProperties = !!storeAsProperties;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 173,
+    "completion_tokens": 558,
+    "total_tokens": 731,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 173
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:23:14+00:00",
+  "response": {
+    "id": "01a213bb4e3f0fe53f0c4129372bc0a9",
+    "object": "chat.completion",
+    "created": 1795627372,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `storeOptionsAsProperties` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.storeOptionsAsProperties', function() {\n  beforeEach(function() {\n    this.command = new commander.Command();\n  });\n\n  it('should set _storeOptionsAsProperties to true when called with no argument', function() {\n    this.command.storeOptionsAsProperties();\n    assert.strictEqual(this.command._storeOptionsAsProperties, true);\n  });\n\n  it('should set _storeOptionsAsProperties to true when called with true', function() {\n    this.command.storeOptionsAsProperties(true);\n    assert.strictEqual(this.command._storeOptionsAsProperties, true);\n  });\n\n  it('should set _storeOptionsAsProperties to false when called with false', function() {\n    this.command.storeOptionsAsProperties(false);\n    assert.strictEqual(this.command._storeOptionsAsProperties, false);\n  });\n\n  it('should return the command instance for chaining', function() {\n    const result = this.command.storeOptionsAsProperties();\n    assert.strictEqual(result, this.command);\n  });\n\n  it('should throw when called after adding options', function() {\n    this.command.option('-f, --foo');\n    assert.throws(\n      () => this.command.storeOptionsAsProperties(),\n      /call .storeOptionsAsProperties\\(\\) before adding options/\n    );\n  });\n\n  it('should throw when called after setting option values', function() {\n    this.command._optionValues = { foo: 'bar' };\n    assert.throws(\n      () => this.command.storeOptionsAsProperties(),\n      /call .storeOptionsAsProperties\\(\\) before setting option values/\n    );\n  });\n\n  it('should handle falsy values correctly', function() {\n    this.command.storeOptionsAsProperties(0);\n    assert.strictEqual(this.command._storeOptionsAsProperties, false);\n    this.command.storeOptionsAsProperties('');\n    assert.strictEqual(this.command._storeOptionsAsProperties, false);\n    this.command.storeOptionsAsProperties(null);\n    assert.strictEqual(this.command._storeOptionsAsProperties, false);\n  });\n});\n```\n\nThis test file covers:\n1. Default behavior (no argument)\n2. Explicit true/false values\n3. Return value for chaining\n4. Error cases when called after adding options or setting values\n5. Handling of falsy values\n6. Each test is properly isolated with a fresh command instance in beforeEach\n\nThe tests use Node's assert module for assertions and follow standard Mocha structure with describe/it blocks. All test cases are synchronous since the function doesn't involve any async operations."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 173,
+      "completion_tokens": 558,
+      "total_tokens": 731,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 173
+    },
+    "system_fingerprint": ""
+  }
+}

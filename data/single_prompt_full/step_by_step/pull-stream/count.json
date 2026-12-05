@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "count",
+  "tp_access_path": "pull-stream.count",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.count` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction count (max) {\n  var i = 0; max = max || Infinity\n  return function (end, cb) {\n    if(end) return cb && cb(end)\n    if(i > max)\n      return cb(true)\n    cb(null, i++)\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 178,
+    "completion_tokens": 810,
+    "total_tokens": 988,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 178
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:36:25+00:00",
+  "response": {
+    "id": "01a2146c09e36be8f3a369317a4ad775",
+    "object": "chat.completion",
+    "created": 1795638954,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's the step-by-step reasoning before writing the tests:\n\n1. **Function Purpose**: `pull_stream.count` is a pull-stream source that emits numbers in sequence (starting from 0) until reaching a specified maximum (or infinitely if no maximum is provided).\n\n2. **Inputs and Behavior**:\n   - Without arguments: counts infinitely (0, 1, 2, ...)\n   - With `max` argument: counts from 0 up to and including `max` (0, 1, ..., max)\n   - When stream ends (receives `end=true`): should terminate\n   - When count exceeds `max`: should end with `true` (pull-stream end signal)\n\n3. **Edge Cases**:\n   - `max = 0`: should immediately end after emitting 0\n   - `max = -1`: should immediately end (since we start at 0)\n   - Non-numeric `max`: should treat as Infinity due to `||` operator\n   - Multiple calls to the returned function: should maintain counter state\n\n4. **Expected Outputs**:\n   - Each call should return the next number in sequence\n   - Should properly handle stream termination\n   - Should respect the max limit\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.count', () => {\n  it('should count infinitely when no max is provided', () => {\n    const source = pull_stream.count();\n    let i = 0;\n    // Test first 100 values\n    while (i < 100) {\n      source(null, (end, value) => {\n        assert.strictEqual(end, null);\n        assert.strictEqual(value, i);\n        i++;\n      });\n    }\n  });\n\n  it('should count up to and including max', () => {\n    const max = 5;\n    const source = pull_stream.count(max);\n    const expected = [0, 1, 2, 3, 4, 5];\n    let i = 0;\n    \n    while (i <= max) {\n      source(null, (end, value) => {\n        if (i === max) {\n          assert.strictEqual(value, max);\n          // Next call should end\n          source(null, (end, value) => {\n            assert.strictEqual(end, true);\n          });\n        } else {\n          assert.strictEqual(end, null);\n          assert.strictEqual(value, expected[i]);\n        }\n        i++;\n      });\n    }\n  });\n\n  it('should immediately end when max is 0', () => {\n    const source = pull_stream.count(0);\n    source(null, (end, value) => {\n      assert.strictEqual(end, null);\n      assert.strictEqual(value, 0);\n      // Next call should end\n      source(null, (end, value) => {\n        assert.strictEqual(end, true);\n      });\n    });\n  });\n\n  it('should immediately end when max is negative', () => {\n    const source = pull_stream.count(-1);\n    source(null, (end, value) => {\n      assert.strictEqual(end, true);\n    });\n  });\n\n  it('should handle stream termination', () => {\n    const source = pull_stream.count();\n    source(true, (end, value) => {\n      assert.strictEqual(end, true);\n    });\n  });\n\n  it('should treat non-numeric max as Infinity', () => {\n    const source = pull_stream.count('not a number');\n    let i = 0;\n    // Test first 5 values to verify it's counting\n    while (i < 5) {\n      source(null, (end, value) => {\n        assert.strictEqual(end, null);\n        assert.strictEqual(value, i);\n        i++;\n      });\n    }\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 178,
+      "completion_tokens": 810,
+      "total_tokens": 988,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 178
+    },
+    "system_fingerprint": ""
+  }
+}

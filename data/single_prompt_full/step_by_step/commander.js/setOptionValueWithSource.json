@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "setOptionValueWithSource",
+  "tp_access_path": "commander.Command.prototype.setOptionValueWithSource",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.setOptionValueWithSource` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nsetOptionValueWithSource(key, value, source) {\n    if (this._storeOptionsAsProperties) {\n      this[key] = value;\n    } else {\n      this._optionValues[key] = value;\n    }\n    this._optionValueSources[key] = source;\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 188,
+    "completion_tokens": 858,
+    "total_tokens": 1046,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 188
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:21:19+00:00",
+  "response": {
+    "id": "01a213b971065943b1871fd7d5b37e96",
+    "object": "chat.completion",
+    "created": 1795627250,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and plan the tests:\n\nAnalysis:\n1. Function purpose: Sets an option value and tracks its source, supporting two storage modes:\n   - `_storeOptionsAsProperties`: true → stores directly on the command object\n   - `_storeOptionsAsProperties`: false → stores in `_optionValues` object\n   - Always records the source in `_optionValueSources`\n\n2. Key test scenarios:\n   - Both storage modes should work\n   - Values should be stored correctly in the right location\n   - Source should always be recorded\n   - Returns `this` for chaining\n   - Edge cases:\n     - Null/undefined values\n     - Non-string keys\n     - Overwriting existing values\n\n3. Test structure:\n   - Setup a command instance for testing\n   - Test both storage modes\n   - Verify value storage location\n   - Verify source tracking\n   - Verify return value\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.setOptionValueWithSource', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command('test');\n    // Initialize required internal properties\n    command._optionValues = {};\n    command._optionValueSources = {};\n  });\n\n  describe('when _storeOptionsAsProperties is false', function() {\n    beforeEach(function() {\n      command._storeOptionsAsProperties = false;\n    });\n\n    it('should store value in _optionValues', function() {\n      command.setOptionValueWithSource('debug', true, 'cli');\n      assert.strictEqual(command._optionValues.debug, true);\n    });\n\n    it('should store source in _optionValueSources', function() {\n      command.setOptionValueWithSource('port', 3000, 'config');\n      assert.strictEqual(command._optionValueSources.port, 'config');\n    });\n\n    it('should return the command instance for chaining', function() {\n      const result = command.setOptionValueWithSource('verbose', false, 'default');\n      assert.strictEqual(result, command);\n    });\n\n    it('should handle null and undefined values', function() {\n      command.setOptionValueWithSource('nullValue', null, 'cli');\n      command.setOptionValueWithSource('undefinedValue', undefined, 'default');\n      assert.strictEqual(command._optionValues.nullValue, null);\n      assert.strictEqual(command._optionValues.undefinedValue, undefined);\n    });\n\n    it('should overwrite existing values', function() {\n      command.setOptionValueWithSource('timeout', 1000, 'default');\n      command.setOptionValueWithSource('timeout', 2000, 'cli');\n      assert.strictEqual(command._optionValues.timeout, 2000);\n      assert.strictEqual(command._optionValueSources.timeout, 'cli');\n    });\n  });\n\n  describe('when _storeOptionsAsProperties is true', function() {\n    beforeEach(function() {\n      command._storeOptionsAsProperties = true;\n    });\n\n    it('should store value directly on the command object', function() {\n      command.setOptionValueWithSource('silent', true, 'env');\n      assert.strictEqual(command.silent, true);\n    });\n\n    it('should still store source in _optionValueSources', function() {\n      command.setOptionValueWithSource('color', 'blue', 'config');\n      assert.strictEqual(command._optionValueSources.color, 'config');\n    });\n\n    it('should handle numeric keys', function() {\n      command.setOptionValueWithSource('1', 'one', 'cli');\n      assert.strictEqual(command['1'], 'one');\n      assert.strictEqual(command._optionValueSources['1'], 'cli');\n    });\n\n    it('should handle symbol keys', function() {\n      const sym = Symbol('test');\n      command.setOptionValueWithSource(sym, 'symbol-value', 'default');\n      assert.strictEqual(command[sym], 'symbol-value');\n      assert.strictEqual(command._optionValueSources[sym], 'default');\n    });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 188,
+      "completion_tokens": 858,
+      "total_tokens": 1046,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 188
+    },
+    "system_fingerprint": ""
+  }
+}

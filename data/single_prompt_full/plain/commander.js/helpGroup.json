@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "helpGroup",
+  "tp_access_path": "commander.Command.prototype.helpGroup",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.helpGroup` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nhelpGroup(heading) {\n    if (heading === undefined) return this._helpGroupHeading ?? '';\n    this._helpGroupHeading = heading;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 477,
+    "total_tokens": 592,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 115
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:47:22+00:00",
+  "response": {
+    "id": "01a2139a7c0be2336b08bf38f9d57bb1",
+    "object": "chat.completion",
+    "created": 1795625221,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `helpGroup` function from the `commander` package:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.helpGroup', () => {\n  let command;\n\n  beforeEach(() => {\n    // Create a fresh command instance for each test\n    command = new commander.Command();\n  });\n\n  it('should return empty string when no group heading is set', () => {\n    const result = command.helpGroup();\n    assert.strictEqual(result, '');\n  });\n\n  it('should set and get the help group heading', () => {\n    const heading = 'Custom Group';\n    const result = command.helpGroup(heading);\n    \n    // Verify fluent interface returns the command instance\n    assert.strictEqual(result, command);\n    \n    // Verify the heading was set\n    const retrievedHeading = command.helpGroup();\n    assert.strictEqual(retrievedHeading, heading);\n  });\n\n  it('should overwrite existing help group heading', () => {\n    const initialHeading = 'Initial Group';\n    const newHeading = 'New Group';\n    \n    command.helpGroup(initialHeading);\n    command.helpGroup(newHeading);\n    \n    const retrievedHeading = command.helpGroup();\n    assert.strictEqual(retrievedHeading, newHeading);\n  });\n\n  it('should return empty string when heading is explicitly set to undefined', () => {\n    command.helpGroup('Some Group');\n    command.helpGroup(undefined);\n    \n    const result = command.helpGroup();\n    assert.strictEqual(result, '');\n  });\n\n  it('should maintain chainability when setting the heading', () => {\n    const result = command.helpGroup('Group').helpGroup('Another Group');\n    assert.strictEqual(result, command);\n  });\n});\n```\n\nThis test suite covers:\n1. The default case with no heading set\n2. Setting and getting a heading\n3. Overwriting an existing heading\n4. Explicitly setting to undefined\n5. The fluent interface/chainability\n6. Uses beforeEach to ensure fresh state for each test\n\nThe tests use Node's built-in assert module and follow Mocha's describe/it structure. Each test focuses on a specific aspect of the function's behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 115,
+      "completion_tokens": 477,
+      "total_tokens": 592,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 115
+    },
+    "system_fingerprint": ""
+  }
+}

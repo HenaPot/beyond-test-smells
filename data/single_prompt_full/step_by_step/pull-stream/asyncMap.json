@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "asyncMap",
+  "tp_access_path": "pull-stream.asyncMap",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.asyncMap` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction asyncMap (map) {\n  if(!map) return id\n  map = prop(map)\n  var busy = false, abortCb, aborted\n  return function (read) {\n    return function next (abort, cb) {\n      if(aborted) return cb(aborted)\n      if(abort) {\n        aborted = abort\n        if(!busy) read(abort, function (err) {\n          //incase the source has already ended normally,\n          //we should pass our own error.\n          cb(abort)\n        })\n        else read(abort, function (err) {\n          //if we are still busy, wait for the mapper to complete.\n          if(busy) abortCb = cb\n          else cb(abort)\n        })\n      }\n      else\n        read(null, function (end, data) {\n          if(end) cb(end)\n          else if(aborted) cb(aborted)\n          else {\n            busy = true\n            map(data, function (err, data) {\n              busy = false\n              if(aborted) {\n                cb(aborted)\n                abortCb && abortCb(aborted)\n              }\n              else if(err) next (err, cb)\n              else cb(null, data)\n            })\n          }\n        })\n    }\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 406,
+    "completion_tokens": 1231,
+    "total_tokens": 1637,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 406
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:32:32+00:00",
+  "response": {
+    "id": "01a214684b5891c6cd07ffe2045d58a8",
+    "object": "chat.completion",
+    "created": 1795638709,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.asyncMap` function and determine what tests we need:\n\n1. **Function Purpose**: \n   - It's a higher-order function that transforms a pull-stream by applying an async mapping function to each element\n   - Handles normal values, errors, and abort signals\n   - Maintains proper backpressure (only one async operation at a time)\n\n2. **Key Test Cases**:\n   - Basic functionality: mapping values correctly\n   - Error handling:\n     - Async map function error\n     - Source stream error\n   - Abort behavior:\n     - Immediate abort\n     - Abort during async operation\n   - Backpressure behavior (only one async op at a time)\n   - Edge cases:\n     - Empty source stream\n     - Null/undefined mapping function\n     - Synchronous mapping function\n\n3. **Expected Behaviors**:\n   - Should propagate mapped values in order\n   - Should propagate errors from either source or mapper\n   - Should properly handle abort signals anytime\n   - Should maintain single-operation-at-a-time behavior\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst asyncMap = pull_stream.asyncMap;\n\ndescribe('pull-stream.asyncMap', () => {\n  it('should map values asynchronously', (done) => {\n    const source = pull_stream.values([1, 2, 3]);\n    const mapper = (x, cb) => process.nextTick(() => cb(null, x * 2));\n    \n    pull_stream(\n      source,\n      asyncMap(mapper),\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [2, 4, 6]);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty source', (done) => {\n    const source = pull_stream.values([]);\n    const mapper = (x, cb) => process.nextTick(() => cb(null, x));\n    \n    pull_stream(\n      source,\n      asyncMap(mapper),\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, []);\n        done();\n      })\n    );\n  });\n\n  it('should propagate mapper errors', (done) => {\n    const source = pull_stream.values([1, 2, 3]);\n    const mapper = (x, cb) => process.nextTick(() => cb(new Error('mapper error')));\n    \n    pull_stream(\n      source,\n      asyncMap(mapper),\n      pull_stream.collect((err) => {\n        assert(err instanceof Error);\n        assert.strictEqual(err.message, 'mapper error');\n        done();\n      })\n    );\n  });\n\n  it('should propagate source errors', (done) => {\n    const source = (abort, cb) => cb(new Error('source error'));\n    const mapper = (x, cb) => process.nextTick(() => cb(null, x));\n    \n    pull_stream(\n      source,\n      asyncMap(mapper),\n      pull_stream.collect((err) => {\n        assert(err instanceof Error);\n        assert.strictEqual(err.message, 'source error');\n        done();\n      })\n    );\n  });\n\n  it('should handle immediate abort', (done) => {\n    const source = pull_stream.values([1, 2, 3]);\n    const mapper = (x, cb) => process.nextTick(() => cb(null, x));\n    const abortError = new Error('aborted');\n    \n    pull_stream(\n      source,\n      asyncMap(mapper),\n      pull_stream.collect((err) => {\n        assert.strictEqual(err, abortError);\n        done();\n      })\n    )(abortError);\n  });\n\n  it('should handle abort during async operation', (done) => {\n    let mapped = false;\n    const source = pull_stream.values([1]);\n    const mapper = (x, cb) => setTimeout(() => {\n      mapped = true;\n      cb(null, x);\n    }, 50);\n    const abortError = new Error('aborted');\n    \n    const stream = pull_stream(\n      source,\n      asyncMap(mapper),\n      pull_stream.collect((err) => {\n        assert.strictEqual(err, abortError);\n        assert.strictEqual(mapped, false, 'should not complete mapping after abort');\n        done();\n      })\n    );\n    \n    // Give mapper time to start but not complete\n    setTimeout(() => stream(abortError), 10);\n  });\n\n  it('should process one item at a time', (done) => {\n    const items = [1, 2, 3];\n    const source = pull_stream.values(items);\n    let active = 0;\n    \n    const mapper = (x, cb) => {\n      active++;\n      assert.strictEqual(active, 1, 'only one async operation should be active');\n      process.nextTick(() => {\n        active--;\n        cb(null, x);\n      });\n    };\n    \n    pull_stream(\n      source,\n      asyncMap(mapper),\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, items);\n        done();\n      })\n    );\n  });\n\n  it('should return identity function when no mapper provided', () => {\n    const result = asyncMap();\n    assert.strictEqual(result, pull_stream.through);\n  });\n});\n```\n\nThis test suite covers:\n- Basic mapping functionality\n- Error cases from both source and mapper\n- Different abort scenarios\n- Backpressure/sequential processing guarantee\n- Edge cases like empty input and missing mapper\n- Correct identity function behavior when no mapper is provided\n\nThe tests use pull-stream's built-in helpers like `values` and `collect` to create test sources and verify outputs. Each test verifies both the happy path and error conditions with appropriate assertions."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 406,
+      "completion_tokens": 1231,
+      "total_tokens": 1637,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 406
+    },
+    "system_fingerprint": ""
+  }
+}

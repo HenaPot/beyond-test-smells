@@ -1,35 +1,46 @@
 #!/usr/bin/env python3
 """
-Step 7: run each sampled test alone in Docker -> output/pilot/runs.csv, output/pilot/run_logs/.
-Usage: python scripts/run_tests.py freeze --dataset DIR | build | one <test_id> | all | summary
+Step 7: run each sampled test alone in Docker -> output/<study>/runs.csv, output/<study>/run_logs/.
+Usage: python scripts/run_tests.py freeze --dataset DIR | build | smoke | one <test_id> | all | summary
 """
-import argparse, csv, hashlib, json, shutil, subprocess, sys, time
+import argparse, csv, hashlib, json, random, shutil, subprocess, sys, time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from config import BASE, LABELS, PILOT, PILOT_PROJECTS as PROJECTS, RAW
-from draw_pilot_sample import contexts, drawable
+from config import BASE, LABELS, MANIFEST, RESULTS, RAW, S, STUDY, WORK, labelled_row
+from draw_sample import contexts, drawable
 
-IMAGE = "pilot-runner"
+IMAGE = f"{STUDY}-runner"
+PROJECTS = S.projects
 ENV_DIR = RAW / "run_env"
 IMAGE_DIR = BASE / "scripts" / "run_image"
-RUNS = PILOT / "runs.csv"
-LOGS = PILOT / "run_logs"
+RUNS = RESULTS / "runs.csv"
+LOGS = RESULTS / "run_logs"
 FIELDS = ["item", "test_id", "status", "detail", "n_tests", "n_passed", "n_failed", "exit_code", "seconds"]
 ENV_FILES = ["package.json", "package-lock.json"]
 GEO_FILES = ["src/geo-point.ts", "src/index.ts", "tsconfig.json"]
 OUTER_TIMEOUT = 120  # seconds; run_one.mjs stops a test after 60
+HUMAN_RUNNER = {
+    "pull-stream": ("tape", []), "node-graceful-fs": ("tap", []), "node-uneval": ("tap", []),
+    "image-downloader": ("jest", []), "commander.js": ("jest", []), "q": ("jasmine", []),
+    "jszip": ("qunit", ["--require", "./test/helpers/test-utils.js", "--require", "./test/helpers/node-test-utils.js"]),
+    "express": ("mocha", ["--require", "test/support/env", "--check-leaks"]),
+    "node-fs-extra": ("mocha", ["--timeout", "30000"]),
+    "bluebird": ("mocha", ["--require", "/opt/run/bluebird_setup.cjs", "--timeout", "300000"]),
+}
 
 
 def freeze(dataset):
-    """Copy the environment files into data/run_env/ and add their checksums. Refuses to overwrite."""
+    """Copy the environment files of the study's projects that data/run_env/ doesn't have yet, add their checksums."""
     src = Path(dataset)
     if "baseline" in src.parts:
         sys.exit("Use the dataset folder, never baseline/.")
-    if ENV_DIR.exists():
-        sys.exit(f"{ENV_DIR} already exists; not overwriting it.")
+    todo = [p for p in PROJECTS if not (ENV_DIR / p).exists()]
+    if not todo:
+        print(f"{ENV_DIR} already holds every project of the {STUDY} study; nothing to add.")
+        return
     copies = []
-    for p in PROJECTS:
+    for p in todo:
         for name in ENV_FILES + (GEO_FILES if p == "node-geo-point" else []):
             f = src / p / name
             if f.exists():
@@ -45,13 +56,18 @@ def freeze(dataset):
         lines.append(f"{hashlib.sha256(dst.read_bytes()).hexdigest()} *./{dst.relative_to(RAW).as_posix()}\n")
     with (RAW / "SHA256SUMS").open("a", encoding="utf-8", newline="\n") as fh:
         fh.writelines(lines)
-    print(f"{len(copies)} files -> {ENV_DIR}; {len(lines)} checksums added to {RAW / 'SHA256SUMS'}")
+    no_lock = [p for p in todo if not (ENV_DIR / p / "package-lock.json").exists()]
+    print(f"{len(copies)} files of {len(todo)} projects -> {ENV_DIR}; {len(lines)} checksums added to "
+          f"{RAW / 'SHA256SUMS'}. Without a lockfile: {', '.join(no_lock) or 'none'}")
 
 
 def build():
-    if not ENV_DIR.exists():
-        sys.exit("Run `python scripts/run_tests.py freeze` first.")
+    missing = [p for p in PROJECTS if not (ENV_DIR / p / "package.json").exists()]
+    if missing:
+        sys.exit(f"{ENV_DIR} lacks {', '.join(missing)}. Run first: python scripts/run_tests.py freeze --dataset "
+                 "<JSTestCraft's dataset/dataset/dataset folder>")
     subprocess.run(["docker", "build", "-t", IMAGE, "--build-context", f"env={ENV_DIR}",
+                    "--build-arg", f"PROJECTS={' '.join(PROJECTS)}",
                     "-f", str(IMAGE_DIR / "Dockerfile"), str(IMAGE_DIR)], check=True)
     record_env()
 
@@ -60,41 +76,40 @@ def record_env():
     image_id = subprocess.run(["docker", "images", "--no-trunc", "-q", IMAGE], capture_output=True, text=True,
                               check=True).stdout.strip()
     versions = subprocess.run(["docker", "run", "--rm", "--network", "none", IMAGE, "sh", "-c",
-                               "node --version; for f in /UT/versions/*.json; do echo \"== $f\"; cat \"$f\"; done"],
+                               "node --version; for f in /UT/versions/*.json /UT/versions/*.txt; do "
+                               "[ -f \"$f\" ] && echo \"== $f\" && cat \"$f\"; done; true"],
                               capture_output=True, text=True, check=True).stdout
-    PILOT.mkdir(parents=True, exist_ok=True)
-    (PILOT / "run_env.txt").write_text(f"{IMAGE} image ID: {image_id}\n{versions}", encoding="utf-8")
-    print(f"Image ID {image_id}\n-> {PILOT / 'run_env.txt'}")
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    (RESULTS / "run_env.txt").write_text(f"{IMAGE} image ID: {image_id}\n{versions}", encoding="utf-8")
+    print(f"Image ID {image_id}\n-> {RESULTS / 'run_env.txt'}")
 
 
 def check_image():
     if subprocess.run(["docker", "image", "inspect", IMAGE], capture_output=True).returncode != 0:
-        sys.exit(f"No {IMAGE} image. Start Docker Desktop, then run `python scripts/run_tests.py build`.")
+        sys.exit(f"No {IMAGE} image. Start Docker Desktop, then run: "
+                 f"python scripts/run_all.py --study {STUDY} --only run-image")
 
 
-def destination(t):
+def run_paths():
+    return {m["file_id"]: m["run_path"] for m in json.loads(MANIFEST.read_text(encoding="utf-8"))}
+
+
+def destination(t, paths):
     """Where the test's file sits in the project. Human files keep their place in the repository."""
-    if t["source"] != "human":
-        return "test/" + t["file_id"].split("__", 2)[2].replace("__", "/")
-    rel = t["file_id"].split("__", 2)[2].replace("__", "/")
-    return rel if "/" in rel else "test/" + rel  # crawler-url-parser, image-downloader: stored without test/
+    return paths[t["file_id"]]
 
 
 def framework_for(t):
-    """tape, or mocha as JSTestCraft ran the generated tests. Human tests of a project whose own test command is"""
-    if t["framework"] == "tape":
-        return "tape"
+    """mocha, as JSTestCraft ran the generated tests; human tests with their project's own runner (HUMAN_RUNNER)."""
     if t["source"] == "human":
-        pkg = json.loads((ENV_DIR / t["project"] / "package.json").read_text(encoding="utf-8"))
-        if pkg.get("scripts", {}).get("test", "").split(" ")[0] == "jest":
-            return "jest"
-    return "mocha"
+        return HUMAN_RUNNER.get(t["project"], ("mocha", []))
+    return "mocha", []
 
 
-def execute(name, t, code):
-    framework = framework_for(t)
+def execute(name, t, code, paths):
+    framework, extra = framework_for(t)
     cmd = ["docker", "run", "-i", "--rm", "--name", name, "--network", "none", "--memory", "2g", IMAGE,
-           "node", "/opt/run/run_one.mjs", t["project"], destination(t), framework]
+           "node", "/opt/run/run_one.mjs", t["project"], destination(t, paths), framework, *extra]
     start = time.time()
     try:
         r = subprocess.run(cmd, input=code.encode("utf-8"), capture_output=True, timeout=OUTER_TIMEOUT)
@@ -115,11 +130,11 @@ def pass_a_done():
     text = sheet.read_bytes().decode("utf-8-sig")
     sep = ";" if text.split("\n")[0].count(";") > text.split("\n")[0].count(",") else ","
     rows = list(csv.DictReader(text.splitlines(), delimiter=sep))
-    return bool(rows) and all((r.get("minutes") or "").strip() for r in rows)
+    return bool(rows) and all(labelled_row(r) for r in rows)
 
 
 def sampled():
-    return list(csv.DictReader((PILOT / "sample.csv").open(encoding="utf-8")))
+    return list(csv.DictReader((RESULTS / "sample.csv").open(encoding="utf-8")))
 
 
 def run_one(test_id, after_pass_a):
@@ -130,8 +145,33 @@ def run_one(test_id, after_pass_a):
         sys.exit("That test is in the sample, so its result stays hidden until Pass A is finished. Pick another.")
     check_image()
     ctx = contexts([(test_id, "")], tests)[test_id]
-    result, log, seconds = execute("pilot_one", tests[test_id], ctx["code"])
+    result, log, seconds = execute(f"{STUDY}_one", tests[test_id], ctx["code"], run_paths())
     print(f"--- code that ran ---\n{ctx['code']}\n\n--- output ---\n{log}\n--- result ({seconds} s) ---\n{result}")
+
+
+def smoke():
+    check_image()
+    tests = drawable()
+    hidden = {r["test_id"] for r in sampled()} if (RESULTS / "sample.csv").exists() else set()
+    cells = defaultdict(list)
+    for tid, t in tests.items():
+        if tid not in hidden and t["pending"] != "1":
+            cells[(t["source"], t["project"])].append(tid)
+    rng = random.Random(S.seed)
+    picks = [(key, rng.choice(sorted(ids))) for key, ids in sorted(cells.items())]
+    ctx = contexts([(tid, "") for _, tid in picks], tests)
+    paths, out = run_paths(), WORK / "smoke"
+    out.mkdir(parents=True, exist_ok=True)
+    print(f"One test per source x project, never a sampled one ({len(picks)} runs; logs in {out}):")
+    statuses = Counter()
+    for n, ((source, project), tid) in enumerate(picks, 1):
+        result, log, seconds = execute(f"{STUDY}_smoke_{n}", tests[tid], ctx[tid]["code"], paths)
+        (out / f"{source}__{project}.txt").write_text(f"{tid}\n\n{ctx[tid]['code']}\n\n{log[:200000]}",
+                                                      encoding="utf-8")
+        status = result["status"] if result else "no result"
+        statuses[status] += 1
+        print(f"  {source:13}{project:20}{status:10}{(result or {}).get('detail', '')[:90]}")
+    print("  " + ", ".join(f"{s}: {n}" for s, n in statuses.most_common()))
 
 
 def run_all():
@@ -141,7 +181,7 @@ def run_all():
     done = {r["item"]: r["test_id"] for r in csv.DictReader(RUNS.open(encoding="utf-8"))} if RUNS.exists() else {}
     stale = [r["item"] for r in items if done.get(r["item"], r["test_id"]) != r["test_id"]]
     if stale or done.keys() - {r["item"] for r in items}:
-        sys.exit(f"Stop: {RUNS} holds results for other tests than {PILOT / 'sample.csv'} "
+        sys.exit(f"Stop: {RUNS} holds results for other tests than {RESULTS / 'sample.csv'} "
                  f"(e.g. items {stale[:5]}). Nothing was run.")
     todo = [r for r in items if r["item"] not in done]
     print(f"{len(done)} done, {len(todo)} to run. Don't open runs.csv or run_logs/ until Pass A is finished.")
@@ -149,6 +189,7 @@ def run_all():
         return
     record_env()
     ctx = contexts([(r["test_id"], "") for r in todo], tests)
+    paths, width = run_paths(), 4 if len(items) > 999 else 3
     LOGS.mkdir(parents=True, exist_ok=True)
     new_file = not RUNS.exists()
     broken = 0
@@ -158,8 +199,9 @@ def run_all():
             w.writeheader()
         for n, r in enumerate(todo, 1):
             print(f"\r  {n} of {len(todo)}", end="", flush=True)
-            result, log, seconds = execute(f"pilot_item_{r['item']}", tests[r["test_id"]], ctx[r["test_id"]]["code"])
-            (LOGS / f"item_{int(r['item']):03}.txt").write_text(log[:200000], encoding="utf-8")
+            result, log, seconds = execute(f"{STUDY}_item_{r['item']}", tests[r["test_id"]],
+                                           ctx[r["test_id"]]["code"], paths)
+            (LOGS / f"item_{int(r['item']):0{width}}.txt").write_text(log[:200000], encoding="utf-8")
             if result is None:  # Docker itself failed: no result to record for this test
                 broken += 1
                 if broken == 3:
@@ -197,8 +239,8 @@ def summary(force):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Pilot step 7: run the sampled tests in Docker.")
-    ap.add_argument("step", choices=["freeze", "build", "one", "all", "summary"])
+    ap = argparse.ArgumentParser(description="Step 7: run the sampled tests in Docker (the study comes from STUDY).")
+    ap.add_argument("step", choices=["freeze", "build", "smoke", "one", "all", "summary"])
     ap.add_argument("test_id", nargs="?", help="for `one`")
     ap.add_argument("--dataset", help="for `freeze`: JSTestCraft's dataset/dataset/dataset folder")
     ap.add_argument("--after-pass-a", action="store_true", help="for `one`: allow a sampled test once Pass A is finished")
@@ -210,6 +252,8 @@ def main():
         freeze(args.dataset)
     elif args.step == "build":
         build()
+    elif args.step == "smoke":
+        smoke()
     elif args.step == "one":
         if not args.test_id:
             sys.exit("usage: python scripts/run_tests.py one <test_id>")

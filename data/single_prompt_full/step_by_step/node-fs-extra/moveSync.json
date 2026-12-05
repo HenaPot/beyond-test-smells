@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "moveSync",
+  "tp_access_path": "fs-extra.moveSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.moveSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction moveSync (src, dest, opts) {\n  opts = opts || {}\n  const overwrite = opts.overwrite || opts.clobber || false\n\n  const { srcStat, isChangingCase = false } = stat.checkPathsSync(src, dest, 'move', opts)\n  stat.checkParentPathsSync(src, srcStat, dest, 'move')\n  if (!isParentRoot(dest)) mkdirpSync(path.dirname(dest))\n  return doRename(src, dest, overwrite, isChangingCase)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 237,
+    "completion_tokens": 1303,
+    "total_tokens": 1540,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 237
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:50:11+00:00",
+  "response": {
+    "id": "01a2144178625a739759c80926567480",
+    "object": "chat.completion",
+    "created": 1795636164,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `fs_extra.moveSync` function first:\n\nWhat it does:\n1. Moves a file/directory from src to dest synchronously\n2. Handles cases where the destination parent directories need creation\n3. Handles case-sensitive renames on case-insensitive filesystems\n4. Allows overwriting existing files with options\n\nKey behaviors to test:\n1. Basic file move (happy path)\n2. Directory move (happy path)\n3. Overwrite behavior when enabled/disabled\n4. Case-changing renames\n5. Error cases:\n   - Source doesn't exist\n   - Destination parent doesn't exist (should create)\n   - Moving across devices (should error)\n   - No overwrite but dest exists\n6. Options handling (overwrite vs clobber)\n\nEdge cases:\n- Source = destination\n- Root directory moves\n- Special characters in paths\n- Permissions issues\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\nconst { tmpdir } = require('os');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('fs_extra.moveSync', () => {\n  let testDir;\n  let srcFile, destFile;\n  let srcDir, destDir;\n\n  beforeEach(() => {\n    testDir = path.join(tmpdir(), `fs_extra_test_${Date.now()}`);\n    fs.mkdirSync(testDir);\n\n    srcFile = path.join(testDir, 'source.txt');\n    destFile = path.join(testDir, 'dest.txt');\n    fs.writeFileSync(srcFile, 'hello');\n\n    srcDir = path.join(testDir, 'source_dir');\n    destDir = path.join(testDir, 'dest_dir');\n    fs.mkdirSync(srcDir);\n    fs.writeFileSync(path.join(srcDir, 'file.txt'), 'content');\n  });\n\n  afterEach(() => {\n    try {\n      fs.rmSync(testDir, { recursive: true, force: true });\n    } catch {}\n  });\n\n  it('should move a file successfully', () => {\n    fs_extra.moveSync(srcFile, destFile);\n    assert.strictEqual(fs.existsSync(srcFile), false);\n    assert.strictEqual(fs.existsSync(destFile), true);\n    assert.strictEqual(fs.readFileSync(destFile, 'utf8'), 'hello');\n  });\n\n  it('should move a directory successfully', () => {\n    fs_extra.moveSync(srcDir, destDir);\n    assert.strictEqual(fs.existsSync(srcDir), false);\n    assert.strictEqual(fs.existsSync(destDir), true);\n    assert.strictEqual(fs.existsSync(path.join(destDir, 'file.txt')), true);\n  });\n\n  it('should throw when source does not exist', () => {\n    assert.throws(() => {\n      fs_extra.moveSync(path.join(testDir, 'nonexistent'), destFile);\n    }, /no such file or directory/);\n  });\n\n  it('should create parent directories if needed', () => {\n    const nestedDest = path.join(testDir, 'nested', 'dir', 'dest.txt');\n    fs_extra.moveSync(srcFile, nestedDest);\n    assert.strictEqual(fs.existsSync(nestedDest), true);\n  });\n\n  it('should throw when destination exists without overwrite', () => {\n    fs.writeFileSync(destFile, 'existing');\n    assert.throws(() => {\n      fs_extra.moveSync(srcFile, destFile);\n    }, /dest already exists/);\n  });\n\n  it('should overwrite when enabled via overwrite option', () => {\n    fs.writeFileSync(destFile, 'existing');\n    fs_extra.moveSync(srcFile, destFile, { overwrite: true });\n    assert.strictEqual(fs.readFileSync(destFile, 'utf8'), 'hello');\n  });\n\n  it('should overwrite when enabled via clobber option', () => {\n    fs.writeFileSync(destFile, 'existing');\n    fs_extra.moveSync(srcFile, destFile, { clobber: true });\n    assert.strictEqual(fs.readFileSync(destFile, 'utf8'), 'hello');\n  });\n\n  it('should handle case-changing rename on case-insensitive systems', () => {\n    if (process.platform === 'win32' || process.platform === 'darwin') {\n      const upperFile = path.join(testDir, 'SOURCE.txt');\n      fs_extra.moveSync(srcFile, upperFile);\n      assert.strictEqual(fs.existsSync(srcFile), false);\n      assert.strictEqual(fs.existsSync(upperFile), true);\n    } else {\n      this.skip(); // Only relevant for case-insensitive filesystems\n    }\n  });\n\n  it('should throw when trying to move across devices', () => {\n    // This is tricky to test reliably, so we'll mock it\n    const originalStatSync = fs.statSync;\n    fs.statSync = (path) => {\n      const stat = originalStatSync(path);\n      if (path === srcFile) stat.dev = 1;\n      else stat.dev = 2;\n      return stat;\n    };\n\n    assert.throws(() => {\n      fs_extra.moveSync(srcFile, destFile);\n    }, /can't move across devices/);\n\n    fs.statSync = originalStatSync;\n  });\n\n  it('should throw with invalid options', () => {\n    assert.throws(() => {\n      fs_extra.moveSync(srcFile, destFile, { overwrite: 'invalid' });\n    }, /Expected \"overwrite\" to be a boolean/);\n  });\n});\n```\n\nThe tests cover all the key scenarios I identified:\n- Happy paths for files and directories\n- Error conditions\n- Edge cases\n- Options validation\n- Platform-specific behavior (case sensitivity)\n- Mocked cross-device move test\n\nThe beforeEach/afterEach handles test isolation by creating a fresh temporary directory for each test and cleaning up afterward.\n\nSome tests could be added for additional edge cases (symbolic links, permissions, etc.), but this covers the core functionality well."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 237,
+      "completion_tokens": 1303,
+      "total_tokens": 1540,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 237
+    },
+    "system_fingerprint": ""
+  }
+}

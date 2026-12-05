@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "parse",
+  "tp_access_path": "commander.Command.prototype.parse",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.parse` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nparse(argv, parseOptions) {\n    this._prepareForParse();\n    const userArgs = this._prepareUserArgs(argv, parseOptions);\n    this._parseCommand([], userArgs);\n\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 122,
+    "completion_tokens": 670,
+    "total_tokens": 792,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 122
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:10:06+00:00",
+  "response": {
+    "id": "01a213af351336d47b9e3b47febfe01f",
+    "object": "chat.completion",
+    "created": 1795626579,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.parse` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.parse', function() {\n  let cmd;\n\n  beforeEach(function() {\n    // Create a fresh command instance before each test\n    cmd = new commander.Command();\n  });\n\n  it('should return the command instance for chaining', function() {\n    const result = cmd.parse([]);\n    assert.strictEqual(result, cmd);\n  });\n\n  it('should parse empty arguments array', function() {\n    cmd.parse([]);\n    assert.deepStrictEqual(cmd.args, []);\n    assert.deepStrictEqual(cmd.processedArgs, []);\n  });\n\n  it('should parse simple arguments', function() {\n    cmd.parse(['node', 'script.js', 'arg1', 'arg2']);\n    assert.deepStrictEqual(cmd.args, ['arg1', 'arg2']);\n  });\n\n  it('should accept parseOptions argument', function() {\n    cmd.parse(['node', 'script.js', '--option'], { from: 'user' });\n    assert.deepStrictEqual(cmd.args, ['--option']);\n  });\n\n  it('should handle command with options', function() {\n    cmd.option('--verbose');\n    cmd.parse(['node', 'script.js', '--verbose']);\n    assert.strictEqual(cmd.opts().verbose, true);\n  });\n\n  it('should handle command with arguments', function() {\n    cmd.argument('<file>');\n    cmd.parse(['node', 'script.js', 'test.txt']);\n    assert.strictEqual(cmd.processedArgs[0], 'test.txt');\n  });\n\n  it('should handle combined options and arguments', function() {\n    cmd.option('--output <dir>');\n    cmd.argument('<file>');\n    cmd.parse(['node', 'script.js', '--output', 'dist', 'input.txt']);\n    assert.strictEqual(cmd.opts().output, 'dist');\n    assert.strictEqual(cmd.processedArgs[0], 'input.txt');\n  });\n\n  it('should parse from process.argv when no arguments provided', function() {\n    // Mock process.argv for this test\n    const originalArgv = process.argv;\n    process.argv = ['node', 'script.js', 'defaultArg'];\n\n    try {\n      cmd.parse();\n      assert.deepStrictEqual(cmd.args, ['defaultArg']);\n    } finally {\n      // Restore original process.argv\n      process.argv = originalArgv;\n    }\n  });\n});\n```\n\nThis test suite covers:\n1. Basic parsing functionality\n2. Chaining behavior (returning the command instance)\n3. Different argument patterns\n4. Options parsing\n5. Argument parsing\n6. Combination of options and arguments\n7. Default behavior when no arguments are provided\n8. The parseOptions parameter\n\nThe tests use the beforeEach hook to ensure each test starts with a fresh command instance. The suite includes both simple cases and more complex scenarios to verify the function's behavior.\n\nNote that the last test temporarily modifies process.argv and restores it afterward to avoid affecting other tests or the test runner itself."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 122,
+      "completion_tokens": 670,
+      "total_tokens": 792,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 122
+    },
+    "system_fingerprint": ""
+  }
+}

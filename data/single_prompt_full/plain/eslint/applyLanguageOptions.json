@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "applyLanguageOptions",
+  "tp_access_path": "eslint.SourceCode.prototype.applyLanguageOptions",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.applyLanguageOptions` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\napplyLanguageOptions(languageOptions) {\n\t\t/*\n\t\t * Add configured globals and language globals\n\t\t *\n\t\t * Using Object.assign instead of object spread for performance reasons\n\t\t * https://github.com/eslint/eslint/issues/16302\n\t\t */\n\t\tconst configGlobals = Object.assign(\n\t\t\tObject.create(null), // https://github.com/eslint/eslint/issues/18363\n\t\t\tgetGlobalsForEcmaVersion(languageOptions.ecmaVersion),\n\t\t\tlanguageOptions.sourceType === \"commonjs\"\n\t\t\t\t? globals.commonjs\n\t\t\t\t: void 0,\n\t\t\tlanguageOptions.globals,\n\t\t);\n\t\tconst varsCache = this[caches].get(\"vars\");\n\n\t\tvarsCache.set(\"configGlobals\", configGlobals);\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 250,
+    "completion_tokens": 1202,
+    "total_tokens": 1452,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 250
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:02:06+00:00",
+  "response": {
+    "id": "01a213de85671ad2e7f585aa6bc21b73",
+    "object": "chat.completion",
+    "created": 1795629680,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `applyLanguageOptions` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('eslint.SourceCode.prototype.applyLanguageOptions', () => {\n    let sourceCode;\n\n    beforeEach(() => {\n        // Create a new SourceCode instance for each test\n        sourceCode = new eslint.SourceCode('', {});\n    });\n\n    it('should merge ecmaVersion globals, commonjs globals, and custom globals', () => {\n        const languageOptions = {\n            ecmaVersion: 5,\n            sourceType: 'commonjs',\n            globals: {\n                customGlobal: true\n            }\n        };\n\n        sourceCode.applyLanguageOptions(languageOptions);\n\n        const varsCache = sourceCode[caches].get('vars');\n        const configGlobals = varsCache.get('configGlobals');\n\n        // Check ecmaVersion globals (ES5)\n        assert.strictEqual(typeof configGlobals.JSON, 'object');\n        assert.strictEqual(typeof configGlobals.Math, 'object');\n        \n        // Check commonjs globals\n        assert.strictEqual(configGlobals.require, true);\n        assert.strictEqual(configGlobals.exports, true);\n        \n        // Check custom globals\n        assert.strictEqual(configGlobals.customGlobal, true);\n    });\n\n    it('should not include commonjs globals when sourceType is not commonjs', () => {\n        const languageOptions = {\n            ecmaVersion: 6,\n            sourceType: 'module',\n            globals: {}\n        };\n\n        sourceCode.applyLanguageOptions(languageOptions);\n\n        const varsCache = sourceCode[caches].get('vars');\n        const configGlobals = varsCache.get('configGlobals');\n\n        // ES6 globals should be present\n        assert.strictEqual(typeof configGlobals.Promise, 'function');\n        \n        // CommonJS globals should not be present\n        assert.strictEqual(configGlobals.require, undefined);\n        assert.strictEqual(configGlobals.exports, undefined);\n    });\n\n    it('should handle no custom globals', () => {\n        const languageOptions = {\n            ecmaVersion: 5,\n            sourceType: 'script'\n        };\n\n        sourceCode.applyLanguageOptions(languageOptions);\n\n        const varsCache = sourceCode[caches].get('vars');\n        const configGlobals = varsCache.get('configGlobals');\n\n        // ES5 globals should be present\n        assert.strictEqual(typeof configGlobals.Date, 'function');\n        \n        // No custom globals should be present\n        assert.strictEqual(Object.keys(configGlobals).every(key => \n            key in getGlobalsForEcmaVersion(5)\n        ), true);\n    });\n\n    it('should create a null-prototype object', () => {\n        const languageOptions = {\n            ecmaVersion: 2020,\n            sourceType: 'module'\n        };\n\n        sourceCode.applyLanguageOptions(languageOptions);\n\n        const varsCache = sourceCode[caches].get('vars');\n        const configGlobals = varsCache.get('configGlobals');\n\n        assert.strictEqual(Object.getPrototypeOf(configGlobals), null);\n    });\n\n    it('should handle ecmaVersion being undefined', () => {\n        const languageOptions = {\n            sourceType: 'script',\n            globals: {\n                testGlobal: true\n            }\n        };\n\n        sourceCode.applyLanguageOptions(languageOptions);\n\n        const varsCache = sourceCode[caches].get('vars');\n        const configGlobals = varsCache.get('configGlobals');\n\n        // Should still get custom globals\n        assert.strictEqual(configGlobals.testGlobal, true);\n        \n        // Should not have any ecmaVersion-specific globals\n        assert.strictEqual(configGlobals.JSON, undefined);\n        assert.strictEqual(configGlobals.Promise, undefined);\n    });\n});\n\n// Helper function to access the private caches symbol\nconst caches = Object.getOwnPropertySymbols(eslint.SourceCode.prototype)\n    .find(symbol => symbol.toString() === 'Symbol(caches)');\n\n// Mock implementation of getGlobalsForEcmaVersion for testing purposes\nfunction getGlobalsForEcmaVersion(ecmaVersion) {\n    const globals = {};\n    \n    if (ecmaVersion >= 5) {\n        Object.assign(globals, {\n            JSON: {},\n            Math: {},\n            Date: function() {},\n            parseInt: function() {},\n            parseFloat: function() {}\n        });\n    }\n    \n    if (ecmaVersion >= 6) {\n        Object.assign(globals, {\n            Promise: function() {},\n            Symbol: function() {},\n            Map: function() {},\n            Set: function() {}\n        });\n    }\n    \n    if (ecmaVersion >= 2020) {\n        Object.assign(globals, {\n            globalThis: {}\n        });\n    }\n    \n    return globals;\n}\n```\n\nThis test file:\n\n1. Tests the basic functionality of merging different types of globals\n2. Verifies the behavior with different source types\n3. Checks the null-prototype requirement\n4. Tests edge cases like undefined ecmaVersion\n5. Includes a mock implementation of getGlobalsForEcmaVersion for testing purposes\n6. Uses the actual private caches symbol from the SourceCode prototype\n\nNote that the test uses a mock implementation of `getGlobalsForEcmaVersion` since the real implementation is internal to ESLint. In a real-world scenario, you might want to extract this mock to a separate helper file for reuse across tests."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 250,
+      "completion_tokens": 1202,
+      "total_tokens": 1452,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 250
+    },
+    "system_fingerprint": ""
+  }
+}

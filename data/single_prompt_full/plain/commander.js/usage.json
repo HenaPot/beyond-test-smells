@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "usage",
+  "tp_access_path": "commander.Command.prototype.usage",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.usage` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nusage(str) {\n    if (str === undefined) {\n      if (this._usage) return this._usage;\n\n      const args = this.registeredArguments.map((arg) => {\n        return humanReadableArgName(arg);\n      });\n      return []\n        .concat(\n          this.options.length || this._helpOption !== null ? '[options]' : [],\n          this.commands.length ? '[command]' : [],\n          this.registeredArguments.length ? args : [],\n        )\n        .join(' ');\n    }\n\n    this._usage = str;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 196,
+    "completion_tokens": 581,
+    "total_tokens": 777,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 196
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:43:45+00:00",
+  "response": {
+    "id": "01a213ce159acf93ce6d43b8217bb80b",
+    "object": "chat.completion",
+    "created": 1795628602,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.usage` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.usage', () => {\n  let command;\n\n  beforeEach(() => {\n    command = new commander.Command();\n  });\n\n  describe('when no usage string is set', () => {\n    it('should return empty string when command has no arguments or options', () => {\n      assert.strictEqual(command.usage(), '');\n    });\n\n    it('should include [options] when command has options', () => {\n      command.option('-f, --foo', 'foo option');\n      assert.strictEqual(command.usage(), '[options]');\n    });\n\n    it('should include [command] when command has subcommands', () => {\n      command.command('sub');\n      assert.strictEqual(command.usage(), '[command]');\n    });\n\n    it('should include argument names when command has arguments', () => {\n      command.argument('<file>');\n      assert.strictEqual(command.usage(), 'file');\n    });\n\n    it('should combine all parts in correct order', () => {\n      command\n        .option('-f, --foo', 'foo option')\n        .command('sub')\n        .argument('<file>')\n        .argument('[output]');\n      assert.strictEqual(command.usage(), '[options] [command] file output');\n    });\n  });\n\n  describe('when usage string is set', () => {\n    it('should return the set usage string', () => {\n      const expected = 'custom usage string';\n      command.usage(expected);\n      assert.strictEqual(command.usage(), expected);\n    });\n\n    it('should return the command instance for method chaining', () => {\n      const result = command.usage('custom');\n      assert.strictEqual(result, command);\n    });\n\n    it('should override generated usage string', () => {\n      command\n        .option('-f, --foo', 'foo option')\n        .command('sub')\n        .usage('custom');\n      assert.strictEqual(command.usage(), 'custom');\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. The default behavior when no usage string is set:\n   - Empty command\n   - Commands with options\n   - Commands with subcommands\n   - Commands with arguments\n   - Combination of all elements\n\n2. The behavior when a custom usage string is set:\n   - Returns the custom string\n   - Maintains method chaining\n   - Overrides any generated usage string\n\nThe tests use beforeEach to create a fresh command instance for each test, ensuring test isolation. The assert module is used to verify both the return values and method chaining behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 196,
+      "completion_tokens": 581,
+      "total_tokens": 777,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 196
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "nonUnique",
+  "tp_access_path": "pull-stream.nonUnique",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.nonUnique` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction nonUnique (field) {\n  return unique(field, true)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 138,
+    "completion_tokens": 810,
+    "total_tokens": 948,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 138
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:49:22+00:00",
+  "response": {
+    "id": "01a21477d502558bfb53443989356777",
+    "object": "chat.completion",
+    "created": 1795639727,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `pull_stream.nonUnique` function step by step:\n\n1. **Function Purpose**: \n   - It's a wrapper around the `unique` function with the second parameter set to `true`\n   - Based on the name and common usage patterns, it likely filters a stream to return only non-unique items\n   - The `field` parameter suggests it can work with both primitive values and object properties\n\n2. **Inputs and Edge Cases**:\n   - Primitive values (numbers, strings)\n   - Objects with the specified field\n   - Empty streams\n   - Undefined/null field cases\n   - Mixed data types\n   - Case sensitivity for strings\n\n3. **Expected Behavior**:\n   - With primitive values: should return duplicates\n   - With objects: should return objects with duplicate field values\n   - Empty stream: should return empty stream\n   - Undefined field: should compare entire objects/values\n   - Should preserve order of first occurrences\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull = require('pull-stream');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.nonUnique', () => {\n  it('should return non-unique primitive values', (done) => {\n    pull(\n      pull.values([1, 2, 2, 3, 4, 4, 4, 5]),\n      pull_stream.nonUnique(),\n      pull.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [2, 2, 4, 4, 4]);\n        done();\n      })\n    );\n  });\n\n  it('should return non-unique objects by field', (done) => {\n    const data = [\n      {id: 1, name: 'Alice'},\n      {id: 2, name: 'Bob'},\n      {id: 1, name: 'Alice2'},\n      {id: 3, name: 'Charlie'},\n      {id: 2, name: 'Bob2'}\n    ];\n\n    pull(\n      pull.values(data),\n      pull_stream.nonUnique('id'),\n      pull.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [\n          {id: 1, name: 'Alice2'},\n          {id: 2, name: 'Bob2'}\n        ]);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty stream', (done) => {\n    pull(\n      pull.values([]),\n      pull_stream.nonUnique(),\n      pull.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, []);\n        done();\n      })\n    );\n  });\n\n  it('should treat undefined field as whole object/value', (done) => {\n    const data = [\n      {id: 1},\n      {id: 1},\n      {id: 2},\n      {id: 1, extra: true},\n      {id: 2}\n    ];\n\n    pull(\n      pull.values(data),\n      pull_stream.nonUnique(),\n      pull.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [\n          {id: 1},\n          {id: 2}\n        ]);\n        done();\n      })\n    );\n  });\n\n  it('should handle mixed types when no field specified', (done) => {\n    pull(\n      pull.values(['a', 'a', 1, 1, '1', true, true, false]),\n      pull_stream.nonUnique(),\n      pull.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, ['a', 1, true]);\n        done();\n      })\n    );\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 138,
+      "completion_tokens": 810,
+      "total_tokens": 948,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 138
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "calculateBearing",
+  "tp_access_path": "geo-point.GeoPoint.calculateBearing",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.calculateBearing` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ncalculateBearing(point1, point2) {\n        const φ1 = deg2rad(point1.latitude), φ2 = deg2rad(point2.latitude);\n        const Δλ = deg2rad(point2.longitude - point1.longitude);\n        // see http://mathforum.org/library/drmath/view/55417.html\n        const y = sin(Δλ) * cos(φ2);\n        const x = cos(φ1) * sin(φ2) - sin(φ1) * cos(φ2) * cos(Δλ);\n        const θ = atan2(y, x);\n        return (rad2deg(θ) + 360) % 360;\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 276,
+    "completion_tokens": 1187,
+    "total_tokens": 1463,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 276
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:08:16+00:00",
+  "response": {
+    "id": "01a214520baa944fc1cf7e039b1a3998",
+    "object": "chat.completion",
+    "created": 1795637251,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `calculateBearing` function and its test cases first:\n\nFunction Analysis:\n1. Purpose: Calculates the initial bearing (azimuth) between two geographic points in degrees (0-360°)\n2. Parameters: Two GeoPoint objects with latitude/longitude properties\n3. Key Cases to Test:\n   - Standard case with coordinates in different quadrants\n   - North-to-North bearing (should be 0°)\n   - East-to-East bearing (should be 90°)\n   - South-to-South bearing (should be 180°)\n   - West-to-West bearing (should be 270°)\n   - Same point (should return 0° but might be any value since bearing is undefined)\n   - Antipodal points (points exactly opposite each other on Earth)\n   - Edge cases near poles and date line\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.calculateBearing', function() {\n    const GeoPoint = geo_point.GeoPoint;\n\n    // Helper function to compare floating point numbers with precision\n    function almostEqual(actual, expected, epsilon = 1e-6) {\n        return Math.abs(actual - expected) < epsilon;\n    }\n\n    it('should return 0° for bearing due North', function() {\n        const point1 = new GeoPoint(45, -75);\n        const point2 = new GeoPoint(46, -75);\n        const bearing = point1.calculateBearing(point2);\n        assert.ok(almostEqual(bearing, 0), `Expected ~0°, got ${bearing}°`);\n    });\n\n    it('should return 90° for bearing due East', function() {\n        const point1 = new GeoPoint(45, -75);\n        const point2 = new GeoPoint(45, -74);\n        const bearing = point1.calculateBearing(point2);\n        assert.ok(almostEqual(bearing, 90), `Expected ~90°, got ${bearing}°`);\n    });\n\n    it('should return 180° for bearing due South', function() {\n        const point1 = new GeoPoint(45, -75);\n        const point2 = new GeoPoint(44, -75);\n        const bearing = point1.calculateBearing(point2);\n        assert.ok(almostEqual(bearing, 180), `Expected ~180°, got ${bearing}°`);\n    });\n\n    it('should return 270° for bearing due West', function() {\n        const point1 = new GeoPoint(45, -75);\n        const point2 = new GeoPoint(45, -76);\n        const bearing = point1.calculateBearing(point2);\n        assert.ok(almostEqual(bearing, 270), `Expected ~270°, got ${bearing}°`);\n    });\n\n    it('should return correct bearing for NE direction', function() {\n        const point1 = new GeoPoint(0, 0);\n        const point2 = new GeoPoint(1, 1);\n        const bearing = point1.calculateBearing(point2);\n        assert.ok(almostEqual(bearing, 45), `Expected ~45°, got ${bearing}°`);\n    });\n\n    it('should handle same point (undefined bearing)', function() {\n        const point1 = new GeoPoint(45, -75);\n        const bearing = point1.calculateBearing(point1);\n        // While technically undefined, the function returns 0\n        assert.equal(bearing, 0);\n    });\n\n    it('should handle antipodal points (exactly opposite)', function() {\n        const point1 = new GeoPoint(45, -75);\n        const point2 = new GeoPoint(-45, 105);\n        const bearing = point1.calculateBearing(point2);\n        // Bearing from point1 to its antipode point2 should be South-ish\n        assert.ok(bearing >= 170 && bearing <= 190, `Expected ~180°, got ${bearing}°`);\n    });\n\n    it('should handle points near North pole', function() {\n        const point1 = new GeoPoint(89, 0);\n        const point2 = new GeoPoint(89, 90);\n        const bearing = point1.calculateBearing(point2);\n        assert.ok(almostEqual(bearing, 90), `Expected ~90°, got ${bearing}°`);\n    });\n\n    it('should handle crossing date line', function() {\n        const point1 = new GeoPoint(45, 179);\n        const point2 = new GeoPoint(45, -179);\n        const bearing = point1.calculateBearing(point2);\n        assert.ok(almostEqual(bearing, 90), `Expected ~90°, got ${bearing}°`);\n    });\n\n    it('should handle points in southern hemisphere', function() {\n        const point1 = new GeoPoint(-45, -75);\n        const point2 = new GeoPoint(-45, -74);\n        const bearing = point1.calculateBearing(point2);\n        assert.ok(almostEqual(bearing, 90), `Expected ~90°, got ${bearing}°`);\n    });\n});\n```\n\nThe test file includes:\n1. Tests for all cardinal directions\n2. Edge cases like same point, antipodal points, and polar regions\n3. Date line crossing\n4. Southern hemisphere verification\n5. A helper function for floating point comparison\n6. Clear assertions with error messages\n\nEach test verifies a specific aspect of the bearing calculation, and together they provide good coverage of the function's behavior. The floating point comparison helper is used because bearing calculations involve trigonometric functions that may produce small floating point errors."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 276,
+      "completion_tokens": 1187,
+      "total_tokens": 1463,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 276
+    },
+    "system_fingerprint": ""
+  }
+}

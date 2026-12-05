@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "copy",
+  "tp_access_path": "fs-extra.copy",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.copy` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 185,
+    "completion_tokens": 921,
+    "total_tokens": 1106,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 185
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:37:30+00:00",
+  "response": {
+    "id": "01a21436172a30ffe61056675edf94f0",
+    "object": "chat.completion",
+    "created": 1795635419,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function first:\n\n1. **Function Behavior Analysis**:\n   - This appears to be a wrapper function that handles both callback and Promise-based usage of `fs_extra.copy`\n   - It checks if the last argument is a function (callback)\n   - If no callback, it directly calls `fn` (the original copy function) with all args\n   - If callback exists, it calls `fn` without the callback and wraps the Promise result to call the callback with (err, result) pattern\n\n2. **Key Test Cases**:\n   - Callback usage: should properly handle success and error cases\n   - Promise usage: should return a Promise when no callback provided\n   - Argument handling: should properly pass all arguments to underlying fn\n   - Error cases: should properly propagate errors in both callback and Promise modes\n\n3. **Edge Cases**:\n   - No arguments provided\n   - Invalid callback provided\n   - Underlying fn throws error\n   - Non-function passed as last argument\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst { stub } = require('sinon');\nconst { promisify } = require('util');\n\ndescribe('fs_extra.copy', function() {\n  let originalCopy;\n\n  before(function() {\n    // Save original implementation\n    originalCopy = fs_extra.copy;\n  });\n\n  afterEach(function() {\n    // Restore original after each test\n    fs_extra.copy = originalCopy;\n  });\n\n  it('should call underlying function with all args when no callback provided', function() {\n    const mockFn = stub().resolves('success');\n    fs_extra.copy = mockFn;\n\n    const result = fs_extra.copy('src', 'dest', { overwrite: true });\n    assert(mockFn.calledWithExactly('src', 'dest', { overwrite: true }));\n    assert(result instanceof Promise);\n  });\n\n  it('should properly handle callback style with success', function(done) {\n    const mockFn = stub().resolves('success');\n    fs_extra.copy = mockFn;\n\n    fs_extra.copy('src', 'dest', (err, result) => {\n      try {\n        assert.ifError(err);\n        assert.equal(result, 'success');\n        done();\n      } catch (e) {\n        done(e);\n      }\n    });\n  });\n\n  it('should properly handle callback style with error', function(done) {\n    const error = new Error('Copy failed');\n    const mockFn = stub().rejects(error);\n    fs_extra.copy = mockFn;\n\n    fs_extra.copy('src', 'dest', (err, result) => {\n      try {\n        assert.equal(err, error);\n        assert.equal(result, undefined);\n        done();\n      } catch (e) {\n        done(e);\n      }\n    });\n  });\n\n  it('should work with promisify', async function() {\n    const mockFn = stub().resolves('promisified');\n    fs_extra.copy = mockFn;\n\n    const copyAsync = promisify(fs_extra.copy);\n    const result = await copyAsync('src', 'dest');\n    assert.equal(result, 'promisified');\n  });\n\n  it('should handle non-function last argument as Promise call', function() {\n    const mockFn = stub().resolves('no-callback');\n    fs_extra.copy = mockFn;\n\n    const result = fs_extra.copy('src', 'dest', { option: true });\n    assert(result instanceof Promise);\n    assert(mockFn.calledWithExactly('src', 'dest', { option: true }));\n  });\n\n  it('should throw if underlying function throws synchronously', function() {\n    const error = new Error('Sync error');\n    const mockFn = stub().throws(error);\n    fs_extra.copy = mockFn;\n\n    assert.throws(() => fs_extra.copy('src', 'dest'), error);\n  });\n});\n```\n\nThe test file includes:\n1. Tests for both callback and Promise usage patterns\n2. Error case handling\n3. Promisify compatibility check\n4. Argument passing verification\n5. Synchronous error case\n6. Clean test isolation using sinon stubs\n\nEach test case verifies a specific behavior while maintaining clean state between tests. The use of stubs allows us to control the underlying function's behavior without actually performing filesystem operations."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 185,
+      "completion_tokens": 921,
+      "total_tokens": 1106,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 185
+    },
+    "system_fingerprint": ""
+  }
+}

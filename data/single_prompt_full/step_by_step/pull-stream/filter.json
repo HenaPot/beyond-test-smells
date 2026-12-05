@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "filter",
+  "tp_access_path": "pull-stream.filter",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.filter` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction filter (test) {\n  //regexp\n  test = tester(test)\n  return function (read) {\n    return function next (end, cb) {\n      var sync, loop = true\n      while(loop) {\n        loop = false\n        sync = true\n        read(end, function (end, data) {\n          if(!end && !test(data))\n            return sync ? loop = true : next(end, cb)\n          cb(end, data)\n        })\n        sync = false\n      }\n    }\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 231,
+    "completion_tokens": 912,
+    "total_tokens": 1143,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 231
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:40:40+00:00",
+  "response": {
+    "id": "01a2146fd2f66efe4b647ed570c9ffd7",
+    "object": "chat.completion",
+    "created": 1795639202,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.filter` function and plan the tests before writing them:\n\nAnalysis:\n1. Purpose: This is a pull-stream operator that filters values from a source stream based on a test function.\n2. Behavior:\n   - Takes a test function (or regex) that determines if a value should pass through\n   - Returns a function that wraps a source stream reader\n   - Only passes through values that satisfy the test\n   - Maintains proper async/sync behavior via the `sync` and `loop` flags\n3. Key test cases:\n   - Basic filtering with function predicate\n   - Filtering with regex pattern\n   - Empty/ended stream handling\n   - Error handling\n   - Edge cases: null/undefined values\n   - Sync vs async behavior verification\n\nImportant edge cases:\n- Test function throws an error\n- Empty input stream\n- Non-function/regex test parameter\n- Stream ending mid-filter\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { filter } = pull_stream;\n\ndescribe('pull-stream.filter', () => {\n  it('should filter values using a function predicate', (done) => {\n    const source = pull_stream.values([1, 2, 3, 4, 5]);\n    const isEven = (x) => x % 2 === 0;\n    const filtered = pull_stream(\n      source,\n      filter(isEven),\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [2, 4]);\n        done();\n      })\n    );\n  });\n\n  it('should filter values using a regex', (done) => {\n    const source = pull_stream.values(['foo', 'bar', 'baz']);\n    const filtered = pull_stream(\n      source,\n      filter(/^b/),\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, ['bar', 'baz']);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty streams', (done) => {\n    const source = pull_stream.values([]);\n    const isEven = (x) => x % 2 === 0;\n    const filtered = pull_stream(\n      source,\n      filter(isEven),\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, []);\n        done();\n      })\n    );\n  });\n\n  it('should pass through stream end', (done) => {\n    const source = pull_stream.values([1]);\n    let ended = false;\n    const testStream = filter(() => false)(source);\n    testStream(null, function (end) {\n      ended = true;\n      assert.equal(end, true);\n      done();\n    });\n  });\n\n  it('should handle errors from test function', (done) => {\n    const source = pull_stream.values([1]);\n    const testStream = filter(() => {\n      throw new Error('test error');\n    })(source);\n    testStream(null, function (err) {\n      assert(err instanceof Error);\n      assert.equal(err.message, 'test error');\n      done();\n    });\n  });\n\n  it('should handle null/undefined values', (done) => {\n    const source = pull_stream.values([null, undefined, 0, false]);\n    const testStream = filter((x) => x !== undefined)(source);\n    pull_stream(\n      testStream,\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [null, 0, false]);\n        done();\n      })\n    );\n  });\n\n  it('should throw for invalid test parameter', () => {\n    assert.throws(() => {\n      filter(123);\n    }, /function or regex/);\n  });\n});\n```\n\nThe tests cover:\n1. Basic filtering with function predicate\n2. Regex pattern matching\n3. Empty stream handling\n4. Stream termination behavior\n5. Error propagation from test function\n6. Edge cases with null/undefined values\n7. Input validation for the test parameter\n\nEach test verifies both the happy path and important edge cases while maintaining proper async behavior expectations. The tests use Mocha's async capabilities and Node's assert module for assertions."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 231,
+      "completion_tokens": 912,
+      "total_tokens": 1143,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 231
+    },
+    "system_fingerprint": ""
+  }
+}

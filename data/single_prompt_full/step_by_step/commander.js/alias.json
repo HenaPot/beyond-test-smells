@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "alias",
+  "tp_access_path": "commander.Command.prototype.alias",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.alias` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nalias(alias) {\n    if (alias === undefined) return this._aliases[0]; // just return first, for backwards compatibility\n\n    /** @type {Command} */\n    // eslint-disable-next-line @typescript-eslint/no-this-alias\n    let command = this;\n    if (\n      this.commands.length !== 0 &&\n      this.commands[this.commands.length - 1]._executableHandler\n    ) {\n      // assume adding alias for last added executable subcommand, rather than this\n      command = this.commands[this.commands.length - 1];\n    }\n\n    if (alias === command._name)\n      throw new Error(\"Command alias can't be the same as its name\");\n    const matchingCommand = this.parent?._findCommand(alias);\n    if (matchingCommand) {\n      // c.f. _registerCommand\n      const existingCmd = [matchingCommand.name()]\n        .concat(matchingCommand.aliases())\n        .join('|');\n      throw new Error(\n        `cannot add alias '${alias}' to command '${this.name()}' as already have command '${existingCmd}'`,\n      );\n    }\n\n    command._aliases.push(alias);\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 382,
+    "completion_tokens": 799,
+    "total_tokens": 1181,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 382
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:08:08+00:00",
+  "response": {
+    "id": "01a21376325294f61738a337bfe802c3",
+    "object": "chat.completion",
+    "created": 1795622843,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `alias` function step by step:\n\n1. **Function Purpose**: Adds an alias to a command or returns the first alias if called without arguments (backward compatibility).\n\n2. **Key Behaviors to Test**:\n   - When called without arguments: returns first alias\n   - When adding an alias: adds to command's _aliases array\n   - Special case for executable subcommands: alias goes to last executable subcommand\n   - Validation checks:\n     - Cannot alias to same as command name\n     - Cannot conflict with existing command names/aliases in parent\n   - Returns `this` for chaining\n\n3. **Edge Cases**:\n   - No existing aliases\n   - Multiple aliases\n   - With and without parent command\n   - With and without executable subcommands\n   - Name conflict cases\n\n4. **Input Scenarios**:\n   - undefined input (getter mode)\n   - string input (setter mode)\n   - duplicate name\n   - conflicting command/alias\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.alias', function() {\n  it('should return first alias when called without arguments', function() {\n    const cmd = new commander.Command('test');\n    cmd._aliases = ['t1', 't2'];\n    assert.strictEqual(cmd.alias(), 't1');\n  });\n\n  it('should add alias to command', function() {\n    const cmd = new commander.Command('test');\n    cmd.alias('t');\n    assert.deepStrictEqual(cmd._aliases, ['t']);\n  });\n\n  it('should return this for chaining', function() {\n    const cmd = new commander.Command('test');\n    assert.strictEqual(cmd.alias('t'), cmd);\n  });\n\n  it('should add alias to last executable subcommand if present', function() {\n    const cmd = new commander.Command('test');\n    const subCmd = new commander.Command('sub');\n    subCmd._executableHandler = true;\n    cmd.addCommand(subCmd);\n    cmd.alias('s');\n    assert.deepStrictEqual(subCmd._aliases, ['s']);\n    assert.deepStrictEqual(cmd._aliases, []);\n  });\n\n  it('should throw when alias matches command name', function() {\n    const cmd = new commander.Command('test');\n    assert.throws(() => cmd.alias('test'), \n      /Command alias can't be the same as its name/);\n  });\n\n  it('should throw when alias conflicts with parent command', function() {\n    const parent = new commander.Command('parent');\n    const conflictingCmd = new commander.Command('conflict');\n    parent.addCommand(conflictingCmd);\n    const cmd = new commander.Command('test');\n    parent.addCommand(cmd);\n    assert.throws(() => cmd.alias('conflict'), \n      /cannot add alias 'conflict' to command 'test' as already have command 'conflict'/);\n  });\n\n  it('should handle multiple aliases correctly', function() {\n    const cmd = new commander.Command('test');\n    cmd.alias('t1').alias('t2');\n    assert.deepStrictEqual(cmd._aliases, ['t1', 't2']);\n  });\n\n  it('should work when no aliases exist (getter mode)', function() {\n    const cmd = new commander.Command('test');\n    cmd._aliases = [];\n    assert.strictEqual(cmd.alias(), undefined);\n  });\n\n  it('should not check parent conflicts when no parent', function() {\n    const cmd = new commander.Command('test');\n    cmd.alias('alias-no-parent');\n    assert.deepStrictEqual(cmd._aliases, ['alias-no-parent']);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 382,
+      "completion_tokens": 799,
+      "total_tokens": 1181,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 382
+    },
+    "system_fingerprint": ""
+  }
+}

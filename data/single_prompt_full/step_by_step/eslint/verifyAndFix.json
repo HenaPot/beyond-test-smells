@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "verifyAndFix",
+  "tp_access_path": "eslint.Linter.prototype.verifyAndFix",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.verifyAndFix` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nverifyAndFix(text, config, options) {\n\t\tlet messages,\n\t\t\tfixedResult,\n\t\t\tfixed = false,\n\t\t\tpassNumber = 0,\n\t\t\tcurrentText = text,\n\t\t\tsecondPreviousText,\n\t\t\tpreviousText;\n\t\tconst debugTextDescription =\n\t\t\t(options && options.filename) || `${text.slice(0, 10)}...`;\n\t\tconst shouldFix =\n\t\t\toptions && typeof options.fix !== \"undefined\" ? options.fix : true;\n\t\tconst stats = options?.stats;\n\n\t\tconst slots = internalSlotsMap.get(this);\n\n\t\t// Remove lint times from the last run.\n\t\tif (stats) {\n\t\t\tdelete slots.times;\n\t\t\tslots.fixPasses = 0;\n\t\t}\n\n\t\t/**\n\t\t * This loop continues until one of the following is true:\n\t\t *\n\t\t * 1. No more fixes have been applied.\n\t\t * 2. Ten passes have been made.\n\t\t *\n\t\t * That means anytime a fix is successfully applied, there will be another pass.\n\t\t * Essentially, guaranteeing a minimum of two passes.\n\t\t */\n\t\tdo {\n\t\t\tpassNumber++;\n\t\t\tlet tTotal;\n\n\t\t\tif (stats) {\n\t\t\t\ttTotal = startTime();\n\t\t\t}\n\n\t\t\tdebug(\n\t\t\t\t`Linting code for ${debugTextDescription} (pass ${passNumber})`,\n\t\t\t);\n\t\t\tmessages = this.verify(currentText, config, options);\n\n\t\t\tdebug(\n\t\t\t\t`Generating fixed text for ${debugTextDescription} (pass ${passNumber})`,\n\t\t\t);\n\t\t\tlet t;\n\n\t\t\tif (stats) {\n\t\t\t\tt = startTime();\n\t\t\t}\n\n\t\t\tfixedResult = SourceCodeFixer.applyFixes(\n\t\t\t\tcurrentText,\n\t\t\t\tmessages,\n\t\t\t\tshouldFix,\n\t\t\t);\n\n\t\t\tif (stats) {\n\t\t\t\tif (fixedResult.fixed) {\n\t\t\t\t\tconst time = endTime(t);\n\n\t\t\t\t\tstoreTime(time, { type: \"fix\" }, slots);\n\t\t\t\t\tslots.fixPasses++;\n\t\t\t\t} else {\n\t\t\t\t\tstoreTime(0, { type: \"fix\" }, slots);\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t/*\n\t\t\t * stop if there are any syntax errors.\n\t\t\t * 'fixedResult.output' is a empty string.\n\t\t\t */\n\t\t\tif (messages.length === 1 && messages[0].fatal) {\n\t\t\t\tbreak;\n\t\t\t}\n\n\t\t\t// keep track if any fixes were ever applied - important for return value\n\t\t\tfixed = fixed || fixedResult.fixed;\n\n\t\t\t// update to use the fixed output instead of the original text\n\t\t\tsecondPreviousText = previousText;\n\t\t\tpreviousText = currentText;\n\t\t\tcurrentText = fixedResult.output;\n\n\t\t\tif (stats) {\n\t\t\t\ttTotal = endTime(tTotal);\n\t\t\t\tconst passIndex = slots.times.passes.length - 1;\n\n\t\t\t\tslots.times.passes[passIndex].total = tTotal;\n\t\t\t}\n\n\t\t\t// Stop if we've made a circular fix\n\t\t\tif (\n\t\t\t\tpassNumber > 1 &&\n\t\t\t\tcurrentText.length === secondPreviousText.length &&\n\t\t\t\tcurrentText === secondPreviousText\n\t\t\t) {\n\t\t\t\tdebug(\n\t\t\t\t\t`Circular fixes detected after pass ${passNumber}. Exiting fix loop.`,\n\t\t\t\t);\n\t\t\t\tslots.warningService.emitCircularFixesWarning(\n\t\t\t\t\toptions?.filename ?? \"text\",\n\t\t\t\t);\n\t\t\t\tbreak;\n\t\t\t}\n\t\t} while (fixedResult.fixed && passNumber < MAX_AUTOFIX_PASSES);\n\n\t\t/*\n\t\t * If the last result had fixes, we need to lint again to be sure we have\n\t\t * the most up-to-date information.\n\t\t */\n\t\tif (fixedResult.fixed) {\n\t\t\tlet tTotal;\n\n\t\t\tif (stats) {\n\t\t\t\ttTotal = startTime();\n\t\t\t}\n\n\t\t\tfixedResult.messages = this.verify(currentText, config, options);\n\n\t\t\tif (stats) {\n\t\t\t\tstoreTime(0, { type: \"fix\" }, slots);\n\t\t\t\tslots.times.passes.at(-1).total = endTime(tTotal);\n\t\t\t}\n\t\t}\n\n\t\t// ensure the last result properly reflects if fixes were done\n\t\tfixedResult.fixed = fixed;\n\t\tfixedResult.output = currentText;\n\n\t\treturn fixedResult;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 1035,
+    "completion_tokens": 1204,
+    "total_tokens": 2239,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1035
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:02:47+00:00",
+  "response": {
+    "id": "01a214161e14e8a5d9c9a939bfb34fcc",
+    "object": "chat.completion",
+    "created": 1795633323,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `verifyAndFix` function first:\n\n1. **Function Purpose**: This function takes code text, config, and options, then:\n   - Lints the code (verify)\n   - Applies fixes if possible (applyFixes)\n   - Repeats until no more fixes are needed or max passes reached\n   - Returns fixed code and messages\n\n2. **Key Behaviors**:\n   - Handles basic lint-and-fix cycles\n   - Tracks statistics if options.stats is true\n   - Detects circular fixes (infinite loops)\n   - Handles fatal errors (syntax errors)\n   - Respects options.fix to enable/disable fixing\n   - Limits to MAX_AUTOFIX_PASSES (10) iterations\n\n3. **Important Test Cases**:\n   - Basic case with fixable errors\n   - Case with unfixable errors\n   - Case with syntax errors (fatal)\n   - Case with circular fixes\n   - Case with stats enabled\n   - Case with fixes disabled\n   - Edge cases (empty input, no config)\n\n4. **Expected Outputs**:\n   - Should return object with:\n     - output: fixed code\n     - messages: array of lint messages\n     - fixed: boolean if fixes were applied\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\nconst linter = new Linter();\n\ndescribe('Linter.prototype.verifyAndFix', () => {\n    it('should fix fixable errors', () => {\n        const code = 'var foo = \"bar\";';\n        const config = { rules: { 'no-var': 'error' } };\n        const result = linter.verifyAndFix(code, config);\n\n        assert.strictEqual(result.fixed, true);\n        assert.strictEqual(result.output, 'let foo = \"bar\";');\n        assert.ok(result.messages.length === 0);\n    });\n\n    it('should not fix unfixable errors', () => {\n        const code = 'console.log(\"hello\")';\n        const config = { rules: { 'no-console': 'error' } };\n        const result = linter.verifyAndFix(code, config);\n\n        assert.strictEqual(result.fixed, false);\n        assert.strictEqual(result.output, code);\n        assert.ok(result.messages.length > 0);\n    });\n\n    it('should stop on fatal errors', () => {\n        const code = 'const foo = ;';\n        const config = { rules: {} };\n        const result = linter.verifyAndFix(code, config);\n\n        assert.strictEqual(result.fixed, false);\n        assert.strictEqual(result.output, '');\n        assert.ok(result.messages.length === 1);\n        assert.strictEqual(result.messages[0].fatal, true);\n    });\n\n    it('should detect circular fixes', () => {\n        // Mock SourceCodeFixer to simulate circular fixes\n        const originalApplyFixes = Linter.prototype.verifyAndFix.getSourceCodeFixer().applyFixes;\n        let callCount = 0;\n        \n        Linter.prototype.verifyAndFix.getSourceCodeFixer().applyFixes = (text) => {\n            callCount++;\n            return {\n                fixed: true,\n                output: callCount % 2 === 1 ? 'let foo = \"bar\";' : 'var foo = \"bar\";',\n                messages: []\n            };\n        };\n\n        const code = 'var foo = \"bar\";';\n        const config = { rules: {} };\n        const result = linter.verifyAndFix(code, config);\n\n        // Restore original\n        Linter.prototype.verifyAndFix.getSourceCodeFixer().applyFixes = originalApplyFixes;\n\n        assert.strictEqual(result.fixed, true);\n        assert.ok(callCount > 1);\n    });\n\n    it('should respect options.fix = false', () => {\n        const code = 'var foo = \"bar\";';\n        const config = { rules: { 'no-var': 'error' } };\n        const result = linter.verifyAndFix(code, config, { fix: false });\n\n        assert.strictEqual(result.fixed, false);\n        assert.strictEqual(result.output, code);\n        assert.ok(result.messages.length > 0);\n    });\n\n    it('should collect stats when options.stats is true', () => {\n        const code = 'var foo = \"bar\";';\n        const config = { rules: { 'no-var': 'error' } };\n        const result = linter.verifyAndFix(code, config, { stats: true });\n\n        assert.strictEqual(result.fixed, true);\n        const slots = eslint.linter.internalSlotsMap.get(linter);\n        assert.ok(slots.times);\n        assert.ok(slots.fixPasses > 0);\n    });\n\n    it('should handle empty input', () => {\n        const code = '';\n        const config = { rules: {} };\n        const result = linter.verifyAndFix(code, config);\n\n        assert.strictEqual(result.fixed, false);\n        assert.strictEqual(result.output, '');\n        assert.ok(Array.isArray(result.messages));\n    });\n});\n```\n\nNote: The circular fixes test mocks the SourceCodeFixer temporarily to simulate the circular behavior. In a real implementation, you might need to adjust this based on the actual SourceCodeFixer API.\n\nThe tests cover:\n- Normal operation with fixable rules\n- Unfixable rules\n- Syntax errors\n- Circular fix detection\n- Disabled fixes\n- Stats collection\n- Edge cases (empty input)\n\nEach test verifies both the return values and side effects where applicable."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1035,
+      "completion_tokens": 1204,
+      "total_tokens": 2239,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 1035
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getJSDocComment",
+  "tp_access_path": "eslint.SourceCode.prototype.getJSDocComment",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getJSDocComment` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetJSDocComment(node) {\n\t\t/**\n\t\t * Checks for the presence of a JSDoc comment for the given node and returns it.\n\t\t * @param {ASTNode} astNode The AST node to get the comment for.\n\t\t * @returns {Token|null} The Block comment token containing the JSDoc comment\n\t\t *      for the given node or null if not found.\n\t\t * @private\n\t\t */\n\t\tconst findJSDocComment = astNode => {\n\t\t\tconst tokenBefore = this.getTokenBefore(astNode, {\n\t\t\t\tincludeComments: true,\n\t\t\t});\n\n\t\t\tif (\n\t\t\t\ttokenBefore &&\n\t\t\t\tisCommentToken(tokenBefore) &&\n\t\t\t\ttokenBefore.type === \"Block\" &&\n\t\t\t\ttokenBefore.value.charAt(0) === \"*\" &&\n\t\t\t\tastNode.loc.start.line - tokenBefore.loc.end.line <= 1\n\t\t\t) {\n\t\t\t\treturn tokenBefore;\n\t\t\t}\n\n\t\t\treturn null;\n\t\t};\n\t\tlet parent = node.parent;\n\n\t\tswitch (node.type) {\n\t\t\tcase \"ClassDeclaration\":\n\t\t\tcase \"FunctionDeclaration\":\n\t\t\t\treturn findJSDocComment(\n\t\t\t\t\tlooksLikeExport(parent) ? parent : node,\n\t\t\t\t);\n\n\t\t\tcase \"ClassExpression\":\n\t\t\t\treturn findJSDocComment(parent.parent);\n\n\t\t\tcase \"ArrowFunctionExpression\":\n\t\t\tcase \"FunctionExpression\":\n\t\t\t\tif (\n\t\t\t\t\tparent.type !== \"CallExpression\" &&\n\t\t\t\t\tparent.type !== \"NewExpression\"\n\t\t\t\t) {\n\t\t\t\t\twhile (\n\t\t\t\t\t\t!this.getCommentsBefore(parent).length &&\n\t\t\t\t\t\t!/Function/u.test(parent.type) &&\n\t\t\t\t\t\tparent.type !== \"MethodDefinition\" &&\n\t\t\t\t\t\tparent.type !== \"Property\"\n\t\t\t\t\t) {\n\t\t\t\t\t\tparent = parent.parent;\n\n\t\t\t\t\t\tif (!parent) {\n\t\t\t\t\t\t\tbreak;\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\n\t\t\t\t\tif (\n\t\t\t\t\t\tparent &&\n\t\t\t\t\t\tparent.type !== \"FunctionDeclaration\" &&\n\t\t\t\t\t\tparent.type !== \"Program\"\n\t\t\t\t\t) {\n\t\t\t\t\t\treturn findJSDocComment(parent);\n\t\t\t\t\t}\n\t\t\t\t}\n\n\t\t\t\treturn findJSDocComment(node);\n\n\t\t\t// falls through\n\t\t\tdefault:\n\t\t\t\treturn null;\n\t\t}\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 571,
+    "completion_tokens": 1334,
+    "total_tokens": 1905,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 571
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:22:28+00:00",
+  "response": {
+    "id": "01a213f12b0eff692d1299979ab94361",
+    "object": "chat.completion",
+    "created": 1795630902,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `getJSDocComment` function and its behavior before writing tests:\n\n1. **Function Purpose**:\n   - Finds JSDoc comments (/** ... */) for various AST node types\n   - Returns the comment token or null if not found\n\n2. **Key Behaviors**:\n   - Works with different node types (Class/Func declarations, expressions, etc.)\n   - Checks comment position (must be directly before node with <=1 line gap)\n   - Comment must be a block comment starting with *\n   - Handles nested cases (like arrow functions inside other expressions)\n\n3. **Important Test Cases**:\n   - Nodes with valid JSDoc comments in correct position\n   - Nodes without comments\n   - Different node types (class/function declarations, expressions, etc.)\n   - Edge cases:\n     - Comment too far away (>1 line gap)\n     - Wrong comment type (line comment)\n     - Comments without *\n     - Nested function expressions\n     - Export declarations\n\n4. **Mocking Approach**:\n   - Need to mock AST nodes and tokens\n   - Mock source code methods like getTokenBefore and getCommentsBefore\n   - Create realistic node hierarchies\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('getJSDocComment', function() {\n    let sourceCode;\n\n    beforeEach(function() {\n        // Mock SourceCode instance with necessary methods\n        sourceCode = new eslint.SourceCode();\n        sourceCode.getTokenBefore = function(node, options) {\n            // Simple mock implementation - real tests would set this up per test\n            return this.tokenBefore || null;\n        };\n        sourceCode.getCommentsBefore = function() {\n            return this.commentsBefore || [];\n        };\n    });\n\n    function createNode(type, parent, loc = { start: { line: 5 }, end: { line: 5 } }) {\n        return { type, parent, loc };\n    }\n\n    function createComment(value, loc) {\n        return {\n            type: 'Block',\n            value,\n            loc\n        };\n    }\n\n    it('should return null for unsupported node types', function() {\n        const node = createNode('VariableDeclaration');\n        assert.strictEqual(sourceCode.getJSDocComment(node), null);\n    });\n\n    it('should find JSDoc for FunctionDeclaration', function() {\n        const node = createNode('FunctionDeclaration');\n        const comment = createComment('* JSDoc', { end: { line: 4 } });\n        sourceCode.tokenBefore = comment;\n\n        assert.strictEqual(sourceCode.getJSDocComment(node), comment);\n    });\n\n    it('should not find JSDoc if comment is too far away', function() {\n        const node = createNode('FunctionDeclaration');\n        const comment = createComment('* JSDoc', { end: { line: 3 } }); // 2 lines gap\n        sourceCode.tokenBefore = comment;\n\n        assert.strictEqual(sourceCode.getJSDocComment(node), null);\n    });\n\n    it('should not find JSDoc if comment doesnt start with asterisk', function() {\n        const node = createNode('FunctionDeclaration');\n        const comment = createComment(' Not JSDoc', { end: { line: 4 } });\n        sourceCode.tokenBefore = comment;\n\n        assert.strictEqual(sourceCode.getJSDocComment(node), null);\n    });\n\n    it('should find JSDoc for exported FunctionDeclaration', function() {\n        const parent = { type: 'ExportNamedDeclaration' };\n        const node = createNode('FunctionDeclaration', parent);\n        const comment = createComment('* JSDoc', { end: { line: 4 } });\n        sourceCode.tokenBefore = comment;\n\n        assert.strictEqual(sourceCode.getJSDocComment(node), comment);\n    });\n\n    it('should find JSDoc for ClassExpression in parent context', function() {\n        const grandParent = createNode('VariableDeclarator');\n        const parent = createNode('VariableDeclaration', grandParent);\n        const node = createNode('ClassExpression', parent);\n        const comment = createComment('* JSDoc', { end: { line: 4 } });\n        sourceCode.tokenBefore = comment;\n\n        assert.strictEqual(sourceCode.getJSDocComment(node), comment);\n    });\n\n    it('should handle FunctionExpression in object property', function() {\n        const parent = createNode('Property');\n        const node = createNode('FunctionExpression', parent);\n        const comment = createComment('* JSDoc', { end: { line: 4 } });\n        sourceCode.tokenBefore = comment;\n        sourceCode.commentsBefore = [comment];\n\n        assert.strictEqual(sourceCode.getJSDocComment(node), comment);\n    });\n\n    it('should return null for ArrowFunction in CallExpression', function() {\n        const parent = createNode('CallExpression');\n        const node = createNode('ArrowFunctionExpression', parent);\n        \n        assert.strictEqual(sourceCode.getJSDocComment(node), null);\n    });\n\n    it('should walk up parents for ArrowFunction until finding comments', function() {\n        const grandParent = createNode('VariableDeclarator');\n        const parent = createNode('VariableDeclaration', grandParent);\n        const node = createNode('ArrowFunctionExpression', parent);\n        const comment = createComment('* JSDoc', { end: { line: 4 } });\n        \n        sourceCode.commentsBefore = [comment];\n        sourceCode.tokenBefore = comment;\n\n        assert.strictEqual(sourceCode.getJSDocComment(node), comment);\n    });\n\n    it('should return null when walking up reaches Program', function() {\n        const parent = createNode('Program');\n        const node = createNode('ArrowFunctionExpression', parent);\n        \n        assert.strictEqual(sourceCode.getJSDocComment(node), null);\n    });\n});\n```\n\nThis test suite covers:\n1. Basic happy paths for different node types\n2. Comment position validation\n3. Comment format validation\n4. Different parent hierarchy scenarios\n5. Edge cases with exports and nested expressions\n6. Boundary conditions (reaching Program node)\n\nThe mocks are simplified - a real implementation might need more sophisticated AST node structures and token positioning, but this demonstrates the key test cases. You might want to add more specific test cases depending on your exact usage requirements."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 571,
+      "completion_tokens": 1334,
+      "total_tokens": 1905,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 571
+    },
+    "system_fingerprint": ""
+  }
+}

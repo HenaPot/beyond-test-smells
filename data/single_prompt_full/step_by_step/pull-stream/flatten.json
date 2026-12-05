@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "flatten",
+  "tp_access_path": "pull-stream.flatten",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.flatten` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction flatten () {\n  return function (read) {\n    var _read\n    return function (abort, cb) {\n      if (abort) { //abort the current stream, and then stream of streams.\n        _read ? _read(abort, function(err) {\n          read(err || abort, cb)\n        }) : read(abort, cb)\n      }\n      else if(_read) nextChunk()\n      else nextStream()\n\n      function nextChunk () {\n        _read(null, function (err, data) {\n          if (err) {\n            if (err === true) nextStream()\n            else read(true, function(abortErr) {\n              // TODO: what do we do with the abortErr?\n              cb(err)\n            })\n          }\n          else cb(null, data)\n        })\n      }\n      function nextStream () {\n        _read = null\n        read(null, function (end, stream) {\n          if(end)\n            return cb(end)\n          if(stream && 'object' === typeof stream)\n            stream = values(stream)\n          else if ('function' !== typeof stream)\n            stream = once(stream)\n          _read = stream\n          nextChunk()\n        })\n      }\n    }\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 383,
+    "completion_tokens": 946,
+    "total_tokens": 1329,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 383
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:43:53+00:00",
+  "response": {
+    "id": "01a21472e1614b3448c2d733dbcf5d6b",
+    "object": "chat.completion",
+    "created": 1795639403,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `flatten` function and plan the tests:\n\nWhat the function does:\n1. `flatten` is a pull-stream transform that takes a stream of streams and flattens it into a single stream of values\n2. It handles nested pull-streams by recursively reading from each inner stream until exhausted\n3. Key behaviors to test:\n   - Basic flattening of a stream of streams\n   - Error handling (abort cases)\n   - Empty streams\n   - Mixed input types (pull-streams, arrays, single values)\n   - Proper cleanup when aborting\n\nImportant edge cases:\n1. Empty input stream\n2. Stream containing empty streams\n3. Stream containing non-stream values\n4. Abort during inner stream reading\n5. Abort during outer stream reading\n6. Error conditions in inner/outer streams\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull = require('pull-stream');\nconst flatten = require('pull-stream').flatten;\n\ndescribe('pull-stream flatten', () => {\n  it('flattens a stream of streams into single stream', (done) => {\n    const source = [\n      pull.values([1, 2]),\n      pull.values([3, 4]),\n      pull.values([5])\n    ];\n\n    pull(\n      pull.values(source),\n      flatten(),\n      pull.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [1, 2, 3, 4, 5]);\n        done();\n      })\n    );\n  });\n\n  it('handles empty streams', (done) => {\n    const source = [\n      pull.values([]),\n      pull.values([1]),\n      pull.values([]),\n      pull.values([2, 3])\n    ];\n\n    pull(\n      pull.values(source),\n      flatten(),\n      pull.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [1, 2, 3]);\n        done();\n      })\n    );\n  });\n\n  it('handles mixed stream/non-stream values', (done) => {\n    const source = [\n      1,\n      pull.values([2, 3]),\n      'hello',\n      pull.values([4])\n    ];\n\n    pull(\n      pull.values(source),\n      flatten(),\n      pull.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [1, 2, 3, 'hello', 4]);\n        done();\n      })\n    );\n  });\n\n  it('propagates errors from inner streams', (done) => {\n    const error = new Error('test error');\n    const source = [\n      pull.values([1, 2]),\n      pull.error(error),\n      pull.values([3, 4])\n    ];\n\n    pull(\n      pull.values(source),\n      flatten(),\n      pull.collect((err, results) => {\n        assert.strictEqual(err, error);\n        done();\n      })\n    );\n  });\n\n  it('handles abort from consumer', (done) => {\n    const source = pull(\n      pull.values([\n        pull.values([1, 2, 3]),\n        pull.values([4, 5, 6])\n      ]),\n      flatten()\n    );\n\n    let count = 0;\n    source(null, function next(abort, cb) {\n      if (abort) return cb(abort);\n      count++;\n      if (count === 3) { // abort after reading 2 items\n        return source(true, function(err) {\n          assert.ifError(err);\n          done();\n        });\n      }\n      cb(null, function(err, data) {\n        assert.ifError(err);\n        next(null, cb);\n      });\n    });\n  });\n\n  it('handles empty input stream', (done) => {\n    pull(\n      pull.values([]),\n      flatten(),\n      pull.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, []);\n        done();\n      })\n    );\n  });\n});\n```\n\nThe tests cover:\n1. Basic functionality (first test)\n2. Empty stream handling (second and last tests)\n3. Mixed value types (third test)\n4. Error propagation (fourth test)\n5. Consumer abort (fifth test)\n\nEach test uses pull-stream's `collect` or manual reading to verify the behavior, and Node's assert module for verification. The tests should give good coverage of both happy paths and error cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 383,
+      "completion_tokens": 946,
+      "total_tokens": 1329,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 383
+    },
+    "system_fingerprint": ""
+  }
+}

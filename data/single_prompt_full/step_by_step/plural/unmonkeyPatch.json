@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "plural",
+  "target": "unmonkeyPatch",
+  "tp_access_path": "plural.unmonkeyPatch",
+  "package": "plural",
+  "prompt": "Write unit tests for the function `plural.unmonkeyPatch` from the npm package `plural`.\nLoad the package with: const plural = require('plural');\n\nHere is the function's code:\n```js\nfunction() {\n  String.prototype.plural = null;\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 131,
+    "completion_tokens": 616,
+    "total_tokens": 747,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 131
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:31:14+00:00",
+  "response": {
+    "id": "01a2146767af2257ef14781673be8f68",
+    "object": "chat.completion",
+    "created": 1795638650,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `plural.unmonkeyPatch` function step by step:\n\n1. **Function Purpose**: This function removes the `plural` method that was previously added to the String prototype (monkey-patched). It does this by setting `String.prototype.plural` to `null`.\n\n2. **Behavior to Test**:\n   - After calling `unmonkeyPatch`, `String.prototype.plural` should be `null`\n   - It shouldn't throw any errors when called\n   - It should work regardless of whether `plural` was previously monkey-patched or not\n\n3. **Edge Cases**:\n   - Calling it multiple times in a row should still work\n   - It shouldn't affect other String prototype methods\n   - It should properly clean up even if the plural function was modified after being patched\n\n4. **Test Approach**:\n   - Verify the `plural` property is removed from String prototype\n   - Verify no errors occur during execution\n   - Verify other String prototype methods remain intact\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst plural = require('plural');\n\ndescribe('plural.unmonkeyPatch', function() {\n  beforeEach(function() {\n    // Ensure the patch is applied before each test\n    if (typeof String.prototype.plural !== 'function') {\n      plural.monkeyPatch();\n    }\n  });\n\n  it('should remove the plural method from String prototype', function() {\n    plural.unmonkeyPatch();\n    assert.strictEqual(String.prototype.plural, null);\n  });\n\n  it('should not throw when called multiple times', function() {\n    plural.unmonkeyPatch();\n    assert.doesNotThrow(() => plural.unmonkeyPatch());\n    assert.strictEqual(String.prototype.plural, null);\n  });\n\n  it('should not affect other String prototype methods', function() {\n    const originalToString = String.prototype.toString;\n    plural.unmonkeyPatch();\n    assert.strictEqual(String.prototype.toString, originalToString);\n  });\n\n  it('should work even if plural was modified', function() {\n    String.prototype.plural = 'not a function';\n    plural.unmonkeyPatch();\n    assert.strictEqual(String.prototype.plural, null);\n  });\n\n  it('should make plural calls fail after unmonkeyPatch', function() {\n    plural.unmonkeyPatch();\n    assert.throws(() => 'test'.plural(), {\n      message: /plural is not a function/\n    });\n  });\n});\n```\n\nThis test suite:\n1. Ensures we start with a patched environment before each test\n2. Verifies the basic functionality of removing the plural method\n3. Tests edge cases like multiple calls and modified plural method\n4. Confirms it doesn't break other String functionality\n5. Checks that plural calls properly fail after unmonkeyPatch\n\nThe tests use Node's built-in assert module and follow Mocha's describe/it structure as requested. Each test focuses on one specific aspect of the function's behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 131,
+      "completion_tokens": 616,
+      "total_tokens": 747,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 131
+    },
+    "system_fingerprint": ""
+  }
+}

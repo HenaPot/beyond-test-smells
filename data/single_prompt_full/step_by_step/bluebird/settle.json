@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "settle",
+  "tp_access_path": "bluebird.settle",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.settle` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (promises) {\n    debug.deprecated(\".settle()\", \".reflect()\");\n    return new SettledPromiseArray(promises).promise();\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 156,
+    "completion_tokens": 1017,
+    "total_tokens": 1173,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 156
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:42:37+00:00",
+  "response": {
+    "id": "01a2135ef3aa00ce9b0f58617c57f2b5",
+    "object": "chat.completion",
+    "created": 1795621319,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `bluebird.settle` function step by step to understand how to test it effectively:\n\n1. **Function Behavior**:\n   - The function takes an array of promises as input\n   - It wraps them in a `SettledPromiseArray` and returns its promise\n   - It's marked as deprecated in favor of `.reflect()`\n   - It will settle all promises (resolve or reject) and wait for all to complete\n\n2. **Input Cases to Test**:\n   - Array of resolving promises\n   - Array of rejecting promises\n   - Mixed array of resolving/rejecting promises\n   - Empty array\n   - Non-array input (should throw)\n   - Array containing non-promise values\n\n3. **Expected Output**:\n   - Should always return a promise\n   - For valid inputs, should resolve with an array of settlement objects\n   - Each settlement object should indicate whether promise was fulfilled/rejected\n   - Should maintain input order in output\n   - For invalid inputs, should throw/reject\n\n4. **Edge Cases**:\n   - Null/undefined input\n   - Sparse arrays\n   - Non-promise thenables\n   - Synchronous values mixed with promises\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.settle', function() {\n  it('should resolve with settlement objects for resolved promises', function() {\n    const promises = [\n      bluebird.resolve(1),\n      bluebird.resolve(2)\n    ];\n    \n    return bluebird.settle(promises).then(function(results) {\n      assert.strictEqual(results.length, 2);\n      assert.strictEqual(results[0].isFulfilled(), true);\n      assert.strictEqual(results[0].value(), 1);\n      assert.strictEqual(results[1].isFulfilled(), true);\n      assert.strictEqual(results[1].value(), 2);\n    });\n  });\n\n  it('should resolve with settlement objects for rejected promises', function() {\n    const error = new Error('test error');\n    const promises = [\n      bluebird.reject(error),\n      bluebird.reject(new Error('another error'))\n    ];\n    \n    return bluebird.settle(promises).then(function(results) {\n      assert.strictEqual(results.length, 2);\n      assert.strictEqual(results[0].isRejected(), true);\n      assert.strictEqual(results[0].reason(), error);\n      assert.strictEqual(results[1].isRejected(), true);\n    });\n  });\n\n  it('should handle mixed resolved/rejected promises', function() {\n    const error = new Error('test error');\n    const promises = [\n      bluebird.resolve(1),\n      bluebird.reject(error),\n      bluebird.resolve(3)\n    ];\n    \n    return bluebird.settle(promises).then(function(results) {\n      assert.strictEqual(results.length, 3);\n      assert.strictEqual(results[0].isFulfilled(), true);\n      assert.strictEqual(results[1].isRejected(), true);\n      assert.strictEqual(results[2].isFulfilled(), true);\n    });\n  });\n\n  it('should work with empty array', function() {\n    return bluebird.settle([]).then(function(results) {\n      assert.strictEqual(results.length, 0);\n    });\n  });\n\n  it('should work with non-promise values', function() {\n    const promises = [1, 'test', null];\n    \n    return bluebird.settle(promises).then(function(results) {\n      assert.strictEqual(results.length, 3);\n      assert.strictEqual(results[0].isFulfilled(), true);\n      assert.strictEqual(results[0].value(), 1);\n      assert.strictEqual(results[1].isFulfilled(), true);\n      assert.strictEqual(results[1].value(), 'test');\n      assert.strictEqual(results[2].isFulfilled(), true);\n      assert.strictEqual(results[2].value(), null);\n    });\n  });\n\n  it('should reject when given non-array input', function() {\n    assert.throws(() => {\n      bluebird.settle({});\n    }, TypeError);\n  });\n\n  it('should maintain order of input promises', function() {\n    const promises = [\n      bluebird.delay(30).then(() => 3),\n      bluebird.delay(10).then(() => 1),\n      bluebird.delay(20).then(() => 2)\n    ];\n    \n    return bluebird.settle(promises).then(function(results) {\n      assert.strictEqual(results[0].value(), 3);\n      assert.strictEqual(results[1].value(), 1);\n      assert.strictEqual(results[2].value(), 2);\n    });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 156,
+      "completion_tokens": 1017,
+      "total_tokens": 1173,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 156
+    },
+    "system_fingerprint": ""
+  }
+}

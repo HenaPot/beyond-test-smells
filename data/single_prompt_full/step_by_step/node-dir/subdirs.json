@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-dir",
+  "target": "subdirs",
+  "tp_access_path": "node-dir.subdirs",
+  "package": "node-dir",
+  "prompt": "Write unit tests for the function `node_dir.subdirs` from the npm package `node-dir`.\nLoad the package with: const node_dir = require('node-dir');\n\nHere is the function's code:\n```js\nfunction subdirs(dir, callback, type, options) {\n  options = options || {}\n\n  const iCallback = function(err, subdirs) {\n    if (err) return callback(err);\n\n    if(type=='combine'){\n      subdirs = subdirs.files.concat(subdirs.dirs)\n    }\n    \n    if(options.sync)return subdirs\n\n    callback(null, subdirs);\n  }\n\n  const res = exports.files(dir, 'dir', iCallback, options)\n\n  if(options && options.sync){\n    return iCallback(null,res)\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 249,
+    "completion_tokens": 998,
+    "total_tokens": 1247,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 249
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:27:27+00:00",
+  "response": {
+    "id": "01a2142ccf2e8a26d3817cf7dd644bc6",
+    "object": "chat.completion",
+    "created": 1795634810,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `subdir.subdirs` function first:\n\n1. **Function Purpose**:\n   - Lists subdirectories (and optionally files) of a given directory\n   - Can operate synchronously or asynchronously\n   - Can return just dirs or combine dirs+files based on `type` parameter\n\n2. **Key Inputs/Parameters**:\n   - `dir`: Directory path to scan (must exist)\n   - `callback`: Function to call with results (unless sync)\n   - `type`: \n     - undefined: returns just directories (default)\n     - 'combine': returns both files and directories combined\n   - `options`:\n     - `sync`: boolean for synchronous operation\n     - Other options passed to underlying `files()` function\n\n3. **Edge Cases**:\n   - Non-existent directory (should error)\n   - Empty directory\n   - Directory with only files (no subdirs)\n   - Directory with nested subdirs\n   - Synchronous vs asynchronous operation\n   - Missing callback when not in sync mode\n   - Invalid type parameter\n\n4. **Expected Outputs**:\n   - Async: calls callback with (err, results)\n   - Sync: returns results directly\n   - Results format depends on `type` parameter\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst node_dir = require('node-dir');\n\ndescribe('node_dir.subdirs', function() {\n  const testDir = path.join(__dirname, 'test_dir');\n  const nestedDir = path.join(testDir, 'nested');\n  \n  // Setup test directory structure before all tests\n  before(function() {\n    if (!fs.existsSync(testDir)) {\n      fs.mkdirSync(testDir);\n      fs.mkdirSync(nestedDir);\n      fs.writeFileSync(path.join(testDir, 'file1.txt'), 'test');\n      fs.writeFileSync(path.join(nestedDir, 'file2.txt'), 'test');\n    }\n  });\n\n  // Clean up after all tests\n  after(function() {\n    if (fs.existsSync(testDir)) {\n      fs.rmSync(testDir, { recursive: true });\n    }\n  });\n\n  it('should return subdirectories asynchronously', function(done) {\n    node_dir.subdirs(testDir, function(err, dirs) {\n      assert.ifError(err);\n      assert(Array.isArray(dirs));\n      assert.strictEqual(dirs.length, 1);\n      assert.strictEqual(path.basename(dirs[0]), 'nested');\n      done();\n    });\n  });\n\n  it('should return combined files and dirs when type=\"combine\"', function(done) {\n    node_dir.subdirs(testDir, function(err, results) {\n      assert.ifError(err);\n      assert(Array.isArray(results));\n      assert(results.length >= 2); // at least file1 and nested dir\n      assert(results.some(item => path.basename(item) === 'file1.txt'));\n      assert(results.some(item => path.basename(item) === 'nested'));\n      done();\n    }, 'combine');\n  });\n\n  it('should return subdirectories synchronously', function() {\n    const dirs = node_dir.subdirs(testDir, null, null, { sync: true });\n    assert(Array.isArray(dirs));\n    assert.strictEqual(dirs.length, 1);\n    assert.strictEqual(path.basename(dirs[0]), 'nested');\n  });\n\n  it('should return empty array for directory with no subdirs', function(done) {\n    node_dir.subdirs(nestedDir, function(err, dirs) {\n      assert.ifError(err);\n      assert(Array.isArray(dirs));\n      assert.strictEqual(dirs.length, 0);\n      done();\n    });\n  });\n\n  it('should error for non-existent directory', function(done) {\n    node_dir.subdirs('/nonexistent/path', function(err) {\n      assert(err);\n      assert(err.code === 'ENOENT');\n      done();\n    });\n  });\n\n  it('should throw when missing callback in async mode', function() {\n    assert.throws(() => {\n      node_dir.subdirs(testDir);\n    }, /callback.*required/);\n  });\n\n  it('should ignore invalid type parameter', function(done) {\n    node_dir.subdirs(testDir, function(err, dirs) {\n      assert.ifError(err);\n      assert(Array.isArray(dirs));\n      assert.strictEqual(dirs.length, 1); // still returns just dirs\n      done();\n    }, 'invalid-type');\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 249,
+      "completion_tokens": 998,
+      "total_tokens": 1247,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 249
+    },
+    "system_fingerprint": ""
+  }
+}

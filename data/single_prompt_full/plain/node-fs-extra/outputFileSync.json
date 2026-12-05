@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "outputFileSync",
+  "tp_access_path": "fs-extra.outputFileSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.outputFileSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction outputFileSync (file, ...args) {\n  const dir = path.dirname(file)\n  if (!fs.existsSync(dir)) {\n    mkdir.mkdirsSync(dir)\n  }\n\n  fs.writeFileSync(file, ...args)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 134,
+    "completion_tokens": 675,
+    "total_tokens": 809,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 134
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:51:34+00:00",
+  "response": {
+    "id": "01a214430c78798fc6c4cd2bcd466078",
+    "object": "chat.completion",
+    "created": 1795636268,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file using Mocha and Node's assert module to test the `fs_extra.outputFileSync` function:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\nconst { describe, it, afterEach } = require('mocha');\n\ndescribe('fs_extra.outputFileSync', () => {\n  const testDir = path.join(__dirname, 'test-output');\n  const testFilePath = path.join(testDir, 'subdir', 'testfile.txt');\n  const testContent = 'Hello, World!';\n\n  afterEach(() => {\n    // Clean up test directory after each test\n    try {\n      fs.rmdirSync(testDir, { recursive: true });\n    } catch (err) {\n      if (err.code !== 'ENOENT') throw err;\n    }\n  });\n\n  it('should create directories and write file when parent directories do not exist', () => {\n    // Ensure test directory doesn't exist initially\n    assert.throws(() => fs.statSync(testDir), { code: 'ENOENT' });\n\n    fs_extra.outputFileSync(testFilePath, testContent);\n\n    // Verify file was created with correct content\n    assert.strictEqual(fs.readFileSync(testFilePath, 'utf8'), testContent);\n\n    // Verify parent directory was created\n    assert.doesNotThrow(() => fs.statSync(path.dirname(testFilePath)));\n  });\n\n  it('should write file when parent directories already exist', () => {\n    // Create parent directories first\n    fs.mkdirSync(path.dirname(testFilePath), { recursive: true });\n\n    fs_extra.outputFileSync(testFilePath, testContent);\n\n    // Verify file was created with correct content\n    assert.strictEqual(fs.readFileSync(testFilePath, 'utf8'), testContent);\n  });\n\n  it('should overwrite existing file', () => {\n    // Create initial file\n    fs.mkdirSync(path.dirname(testFilePath), { recursive: true });\n    fs.writeFileSync(testFilePath, 'Initial content');\n\n    fs_extra.outputFileSync(testFilePath, testContent);\n\n    // Verify file was overwritten with new content\n    assert.strictEqual(fs.readFileSync(testFilePath, 'utf8'), testContent);\n  });\n\n  it('should handle additional arguments passed to writeFileSync', () => {\n    const options = { encoding: 'utf16le' };\n    const testContentBuffer = Buffer.from(testContent, 'utf16le');\n\n    fs_extra.outputFileSync(testFilePath, testContent, options);\n\n    // Verify file was written with correct encoding\n    const fileContent = fs.readFileSync(testFilePath);\n    assert.deepStrictEqual(fileContent, testContentBuffer);\n  });\n});\n```\n\nThis test file includes:\n1. A cleanup after each test to remove the test directory\n2. Tests for creating directories when they don't exist\n3. Tests for writing to existing directories\n4. Tests for overwriting existing files\n5. Tests for handling additional arguments passed to writeFileSync\n\nThe tests verify both the file system operations and the content of the created files. The cleanup ensures each test starts with a clean slate."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 134,
+      "completion_tokens": 675,
+      "total_tokens": 809,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 134
+    },
+    "system_fingerprint": ""
+  }
+}

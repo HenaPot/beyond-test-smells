@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "isPathIgnored",
+  "tp_access_path": "eslint.ESLint.prototype.isPathIgnored",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.ESLint.prototype.isPathIgnored` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nasync isPathIgnored(filePath) {\n\t\tconst config = await this.calculateConfigForFile(filePath);\n\n\t\treturn config === void 0;\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 116,
+    "completion_tokens": 749,
+    "total_tokens": 865,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 116
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:38:53+00:00",
+  "response": {
+    "id": "01a214007a505776ed9eedef3312f254",
+    "object": "chat.completion",
+    "created": 1795631905,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `isPathIgnored` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst { ESLint } = require('eslint');\nconst path = require('path');\n\ndescribe('ESLint.prototype.isPathIgnored', () => {\n  let eslint;\n\n  beforeEach(() => {\n    eslint = new ESLint();\n  });\n\n  it('should return true for an ignored file path', async () => {\n    // Create a temporary file path that would typically be ignored by ESLint\n    const ignoredPath = path.join('node_modules', 'some-package', 'file.js');\n    \n    const isIgnored = await eslint.isPathIgnored(ignoredPath);\n    assert.strictEqual(isIgnored, true);\n  });\n\n  it('should return false for a non-ignored file path', async () => {\n    // Create a temporary file path that would not be ignored by ESLint\n    const nonIgnoredPath = path.join('src', 'index.js');\n    \n    const isIgnored = await eslint.isPathIgnored(nonIgnoredPath);\n    assert.strictEqual(isIgnored, false);\n  });\n\n  it('should handle relative paths correctly', async () => {\n    const relativePath = './test/some-file.js';\n    \n    const isIgnored = await eslint.isPathIgnored(relativePath);\n    // Just verify the function doesn't throw and returns a boolean\n    assert(typeof isIgnored === 'boolean');\n  });\n\n  it('should handle absolute paths correctly', async () => {\n    const absolutePath = path.resolve('test', 'some-file.js');\n    \n    const isIgnored = await eslint.isPathIgnored(absolutePath);\n    // Just verify the function doesn't throw and returns a boolean\n    assert(typeof isIgnored === 'boolean');\n  });\n\n  it('should return true when config is undefined', async () => {\n    // Mock calculateConfigForFile to return undefined\n    const originalMethod = eslint.calculateConfigForFile;\n    eslint.calculateConfigForFile = async () => undefined;\n    \n    const isIgnored = await eslint.isPathIgnored('any-path.js');\n    assert.strictEqual(isIgnored, true);\n    \n    // Restore original method\n    eslint.calculateConfigForFile = originalMethod;\n  });\n\n  it('should return false when config is defined', async () => {\n    // Mock calculateConfigForFile to return a config object\n    const originalMethod = eslint.calculateConfigForFile;\n    eslint.calculateConfigForFile = async () => ({ rules: {} });\n    \n    const isIgnored = await eslint.isPathIgnored('any-path.js');\n    assert.strictEqual(isIgnored, false);\n    \n    // Restore original method\n    eslint.calculateConfigForFile = originalMethod;\n  });\n});\n```\n\nThis test suite includes:\n1. A test for an ignored file path (typically in node_modules)\n2. A test for a non-ignored file path\n3. Tests for relative and absolute paths\n4. Tests that verify the function's behavior based on the return value of `calculateConfigForFile`\n\nNote that some tests rely on the default ESLint behavior (like ignoring node_modules), while others mock the `calculateConfigForFile` method to test specific scenarios. The tests cover both the happy path and edge cases.\n\nYou might need to adjust the file paths in the first two tests depending on your project's actual ESLint configuration or add a specific `.eslintignore` file to your test setup if you need more predictable results."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 116,
+      "completion_tokens": 749,
+      "total_tokens": 865,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 116
+    },
+    "system_fingerprint": ""
+  }
+}

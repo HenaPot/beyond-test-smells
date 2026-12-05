@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "argumentDescription",
+  "tp_access_path": "commander.Help.prototype.argumentDescription",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.argumentDescription` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nargumentDescription(argument) {\n    const extraInfo = [];\n    if (argument.argChoices) {\n      extraInfo.push(\n        // use stringify to match the display of the default value\n        `choices: ${argument.argChoices.map((choice) => JSON.stringify(choice)).join(', ')}`,\n      );\n    }\n    if (argument.defaultValue !== undefined) {\n      extraInfo.push(\n        `default: ${argument.defaultValueDescription || JSON.stringify(argument.defaultValue)}`,\n      );\n    }\n    if (extraInfo.length > 0) {\n      const extraDescription = `(${extraInfo.join(', ')})`;\n      if (argument.description) {\n        return `${argument.description} ${extraDescription}`;\n      }\n      return extraDescription;\n    }\n    return argument.description;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 291,
+    "completion_tokens": 852,
+    "total_tokens": 1143,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 291
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:14:17+00:00",
+  "response": {
+    "id": "01a2137bf8e0181012112b34915f83b1",
+    "object": "chat.completion",
+    "created": 1795623221,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `argumentDescription` function and plan the tests:\n\nAnalysis:\n1. The function takes an `argument` object and returns a formatted description string combining:\n   - The argument's description (if present)\n   - Any choices (if `argChoices` exists)\n   - Default value (if `defaultValue` exists)\n2. Key behaviors to test:\n   - With description only\n   - With choices only\n   - With default value only\n   - With both choices and default value\n   - With all three (description, choices, default)\n   - With no description but has choices/default\n   - With `defaultValueDescription` override\n   - Edge cases: empty object, missing properties\n\nTest cases needed:\n1. Empty argument object → returns undefined\n2. Only description → returns description\n3. Only choices → returns formatted choices string\n4. Only default value → returns formatted default string\n5. Choices and default → returns combined string\n6. Description and choices → returns combined string\n7. Description, choices, and default → returns combined string\n8. With defaultValueDescription → uses it instead of stringify\n9. No description but has choices/default → returns just extras\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.prototype.argumentDescription', function() {\n  const help = new Help();\n\n  it('should return undefined for empty argument', function() {\n    const result = help.argumentDescription({});\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should return just description when no extras', function() {\n    const argument = { description: 'test description' };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, 'test description');\n  });\n\n  it('should format choices when no description', function() {\n    const argument = { argChoices: ['a', 'b'] };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, '(choices: \"a\", \"b\")');\n  });\n\n  it('should format default value when no description', function() {\n    const argument = { defaultValue: 42 };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, '(default: 42)');\n  });\n\n  it('should combine choices and default value', function() {\n    const argument = { \n      argChoices: [1, 2],\n      defaultValue: 1\n    };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, '(choices: 1, 2, default: 1)');\n  });\n\n  it('should combine description with choices', function() {\n    const argument = {\n      description: 'Pick a number',\n      argChoices: [1, 2]\n    };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, 'Pick a number (choices: 1, 2)');\n  });\n\n  it('should combine all three when present', function() {\n    const argument = {\n      description: 'Pick a number',\n      argChoices: [1, 2],\n      defaultValue: 1\n    };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, 'Pick a number (choices: 1, 2, default: 1)');\n  });\n\n  it('should use defaultValueDescription when provided', function() {\n    const argument = {\n      defaultValue: 'complex value',\n      defaultValueDescription: 'config file'\n    };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, '(default: config file)');\n  });\n\n  it('should handle non-string choices', function() {\n    const argument = {\n      argChoices: [true, false],\n      defaultValue: true\n    };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, '(choices: true, false, default: true)');\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 291,
+      "completion_tokens": 852,
+      "total_tokens": 1143,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 291
+    },
+    "system_fingerprint": ""
+  }
+}

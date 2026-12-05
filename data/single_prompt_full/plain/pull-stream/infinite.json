@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "infinite",
+  "tp_access_path": "pull-stream.infinite",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.infinite` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction infinite (generate) {\n  generate = generate || Math.random\n  return function (end, cb) {\n    if(end) return cb && cb(end)\n    return cb(null, generate())\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 120,
+    "completion_tokens": 596,
+    "total_tokens": 716,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 120
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:44:15+00:00",
+  "response": {
+    "id": "01a214735c01077dc4e8892197eeb0c5",
+    "object": "chat.completion",
+    "created": 1795639434,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.infinite` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.infinite', () => {\n  it('should generate infinite values using default Math.random', (done) => {\n    const stream = pull_stream.infinite();\n    let count = 0;\n    \n    const read = function() {\n      stream(null, (end, value) => {\n        if (end) return done(new Error('Stream ended unexpectedly'));\n        \n        assert.strictEqual(typeof value, 'number');\n        assert.ok(value >= 0 && value < 1, 'Value should be between 0 and 1');\n        \n        count++;\n        if (count >= 5) {\n          return done();\n        }\n        read();\n      });\n    };\n    \n    read();\n  });\n\n  it('should use custom generator function when provided', (done) => {\n    const customValue = 42;\n    const customGenerator = () => customValue;\n    const stream = pull_stream.infinite(customGenerator);\n    \n    stream(null, (end, value) => {\n      if (end) return done(new Error('Stream ended unexpectedly'));\n      \n      assert.strictEqual(value, customValue);\n      done();\n    });\n  });\n\n  it('should handle stream end signal', (done) => {\n    const stream = pull_stream.infinite();\n    \n    stream(true, (end, value) => {\n      assert.strictEqual(end, true);\n      assert.strictEqual(value, undefined);\n      done();\n    });\n  });\n\n  it('should not call callback when no cb provided and stream ends', () => {\n    const stream = pull_stream.infinite();\n    \n    // This should not throw\n    stream(true);\n    \n    // Test passes if we get here\n    assert.ok(true);\n  });\n\n  it('should generate different values on each call', (done) => {\n    const stream = pull_stream.infinite();\n    const values = new Set();\n    \n    const read = function() {\n      stream(null, (end, value) => {\n        if (end) return done(new Error('Stream ended unexpectedly'));\n        \n        values.add(value);\n        \n        if (values.size < 3) {\n          return read();\n        }\n        \n        assert.strictEqual(values.size, 3, 'Should get 3 different values');\n        done();\n      });\n    };\n    \n    read();\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality with default Math.random generator\n2. Custom generator function usage\n3. Proper handling of stream end signal\n4. Behavior when no callback is provided\n5. Generation of different values on subsequent calls\n\nEach test follows Mocha's async pattern and uses Node's assert module for verification. The tests verify both the happy path and edge cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 120,
+      "completion_tokens": 596,
+      "total_tokens": 716,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 120
+    },
+    "system_fingerprint": ""
+  }
+}

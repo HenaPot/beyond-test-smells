@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "calculateConfigForFile",
+  "tp_access_path": "eslint.ESLint.prototype.calculateConfigForFile",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.ESLint.prototype.calculateConfigForFile` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nasync calculateConfigForFile(filePath) {\n\t\tif (!isNonEmptyString(filePath)) {\n\t\t\tthrow new Error(\"'filePath' must be a non-empty string\");\n\t\t}\n\t\tconst options = privateMembers.get(this).options;\n\t\tconst absolutePath = path.resolve(options.cwd, filePath);\n\t\tconst configs =\n\t\t\tawait this.#configLoader.loadConfigArrayForFile(absolutePath);\n\n\t\tif (!configs) {\n\t\t\tconst error = new Error(\"Could not find config file.\");\n\n\t\t\terror.messageTemplate = \"config-file-missing\";\n\t\t\tthrow error;\n\t\t}\n\n\t\treturn configs.getConfig(absolutePath);\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 265,
+    "completion_tokens": 909,
+    "total_tokens": 1174,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 265
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:03:58+00:00",
+  "response": {
+    "id": "01a213e0754a11e51d53ec2287b5fe9e",
+    "object": "chat.completion",
+    "created": 1795629807,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `calculateConfigForFile` function and its testing needs:\n\nKey Functionality:\n1. Takes a file path as input and calculates ESLint configuration for that file\n2. Validates input must be a non-empty string\n3. Resolves the path relative to ESLint's cwd option\n4. Loads configuration using configLoader\n5. Throws specific errors for missing config or invalid input\n\nImportant Test Cases:\n1. Happy path - valid file with existing config\n2. Invalid input cases:\n   - Empty string\n   - Non-string input\n   - Undefined/null input\n3. Missing config file case\n4. Path resolution (relative vs absolute paths)\n\nEdge Cases:\n- Files with no extension\n- Files in different directories\n- Special characters in paths\n\nMocking Strategy:\n- Need to mock configLoader since it's private\n- Should mock path resolution to avoid real filesystem ops\n- Need to control the cwd option\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst sinon = require('sinon');\nconst path = require('path');\nconst eslint = require('eslint');\n\ndescribe('ESLint.prototype.calculateConfigForFile', () => {\n  let ESLint;\n  let instance;\n  let configLoaderMock;\n  let privateMembers;\n\n  beforeEach(() => {\n    ESLint = eslint.ESLint;\n    privateMembers = new WeakMap();\n    configLoaderMock = {\n      loadConfigArrayForFile: sinon.stub().resolves({\n        getConfig: sinon.stub().returns({ rules: {} })\n      })\n    };\n\n    instance = new ESLint();\n    privateMembers.set(instance, {\n      options: { cwd: '/test/cwd' },\n      configLoader: configLoaderMock\n    });\n\n    // Mock private member access\n    sinon.stub(instance, 'configLoader').get(() => configLoaderMock);\n  });\n\n  afterEach(() => {\n    sinon.restore();\n  });\n\n  it('should return config for valid file path', async () => {\n    const result = await instance.calculateConfigForFile('test.js');\n    assert.deepStrictEqual(result, { rules: {} });\n    assert(configLoaderMock.loadConfigArrayForFile.calledWith('/test/cwd/test.js'));\n  });\n\n  it('should throw for empty string', async () => {\n    await assert.rejects(\n      () => instance.calculateConfigForFile(''),\n      { message: \"'filePath' must be a non-empty string\" }\n    );\n  });\n\n  it('should throw for non-string input', async () => {\n    await assert.rejects(\n      () => instance.calculateConfigForFile(123),\n      { message: \"'filePath' must be a non-empty string\" }\n    );\n  });\n\n  it('should throw for undefined input', async () => {\n    await assert.rejects(\n      () => instance.calculateConfigForFile(undefined),\n      { message: \"'filePath' must be a non-empty string\" }\n    );\n  });\n\n  it('should throw when config is missing', async () => {\n    configLoaderMock.loadConfigArrayForFile.resolves(null);\n    await assert.rejects(\n      () => instance.calculateConfigForFile('missing.js'),\n      {\n        message: 'Could not find config file.',\n        messageTemplate: 'config-file-missing'\n      }\n    );\n  });\n\n  it('should resolve relative paths correctly', async () => {\n    await instance.calculateConfigForFile('./subdir/file.js');\n    assert(configLoaderMock.loadConfigArrayForFile.calledWith('/test/cwd/subdir/file.js'));\n  });\n\n  it('should handle absolute paths correctly', async () => {\n    await instance.calculateConfigForFile('/absolute/path/file.js');\n    assert(configLoaderMock.loadConfigArrayForFile.calledWith('/absolute/path/file.js'));\n  });\n});\n```\n\nKey points about this test file:\n1. Uses sinon for mocking/stubbing\n2. Tests all major cases including happy path and error conditions\n3. Verifies path resolution behavior\n4. Checks error messages and types\n5. Tests both relative and absolute paths\n6. Mocks the private configLoader to control test behavior\n\nNote: The test needs sinon installed as a dev dependency. You might need to adjust the mocking approach slightly based on newer ESLint versions or your specific Node version."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 265,
+      "completion_tokens": 909,
+      "total_tokens": 1174,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 265
+    },
+    "system_fingerprint": ""
+  }
+}

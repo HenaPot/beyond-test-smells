@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "addHelpOption",
+  "tp_access_path": "commander.Command.prototype.addHelpOption",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.addHelpOption` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\naddHelpOption(option) {\n    this._helpOption = option;\n    this._initOptionGroup(option);\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 109,
+    "completion_tokens": 614,
+    "total_tokens": 723,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 109
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:03:28+00:00",
+  "response": {
+    "id": "01a21372458aff89c84c39b4662bdc5f",
+    "object": "chat.completion",
+    "created": 1795622586,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.addHelpOption` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.addHelpOption', function() {\n  beforeEach(function() {\n    // Create a new Command instance for each test\n    this.command = new commander.Command('test');\n  });\n\n  it('should set the _helpOption property', function() {\n    const option = '-h, --help';\n    this.command.addHelpOption(option);\n    assert.strictEqual(this.command._helpOption, option);\n  });\n\n  it('should return the command instance for chaining', function() {\n    const option = '--help';\n    const result = this.command.addHelpOption(option);\n    assert.strictEqual(result, this.command);\n  });\n\n  it('should initialize an option group with the help option', function() {\n    const option = '-h, --help';\n    this.command.addHelpOption(option);\n    \n    // Verify the option was added to the command\n    assert.strictEqual(this_command.options.length, 1);\n    const addedOption = this.command.options[0];\n    assert.strictEqual(addedOption.flags, option);\n    assert.strictEqual(addedOption.description, 'display help for command');\n    assert.strictEqual(addedOption.required, false);\n  });\n\n  it('should overwrite the existing help option when called multiple times', function() {\n    const firstOption = '-h, --help';\n    const secondOption = '--help';\n    \n    this.command.addHelpOption(firstOption);\n    assert.strictEqual(this.command._helpOption, firstOption);\n    assert.strictEqual(this.command.options.length, 1);\n    \n    this.command.addHelpOption(secondOption);\n    assert.strictEqual(this.command._helpOption, secondOption);\n    assert.strictEqual(this.command.options.length, 1); // Should still only have one option\n  });\n});\n```\n\nNote: There's a small typo in the third test (`this_command` should be `this.command`). Here's the corrected version of that test:\n\n```js\n  it('should initialize an option group with the help option', function() {\n    const option = '-h, --help';\n    this.command.addHelpOption(option);\n    \n    // Verify the option was added to the command\n    assert.strictEqual(this.command.options.length, 1);\n    const addedOption = this.command.options[0];\n    assert.strictEqual(addedOption.flags, option);\n    assert.strictEqual(addedOption.description, 'display help for command');\n    assert.strictEqual(addedOption.required, false);\n  });\n```\n\nThese tests cover:\n1. Setting the _helpOption property\n2. The chaining behavior (returning the command instance)\n3. The option group initialization\n4. The overwrite behavior when called multiple times"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 109,
+      "completion_tokens": 614,
+      "total_tokens": 723,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 109
+    },
+    "system_fingerprint": ""
+  }
+}

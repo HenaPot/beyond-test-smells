@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "formatItemList",
+  "tp_access_path": "commander.Help.prototype.formatItemList",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.formatItemList` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nformatItemList(heading, items, helper) {\n    if (items.length === 0) return [];\n\n    return [helper.styleTitle(heading), ...items, ''];\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 118,
+    "completion_tokens": 470,
+    "total_tokens": 588,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 118
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:40:48+00:00",
+  "response": {
+    "id": "01a21394825af72c12783a3264cd30cd",
+    "object": "chat.completion",
+    "created": 1795624830,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Help.prototype.formatItemList` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.prototype.formatItemList', function() {\n  let help;\n  const mockHelper = {\n    styleTitle: function(text) {\n      return `styled:${text}`;\n    }\n  };\n\n  beforeEach(function() {\n    help = new Help();\n  });\n\n  it('should return empty array when items are empty', function() {\n    const result = help.formatItemList('heading', [], mockHelper);\n    assert.deepStrictEqual(result, []);\n  });\n\n  it('should format item list with heading and empty line', function() {\n    const items = ['item1', 'item2'];\n    const result = help.formatItemList('Test Heading', items, mockHelper);\n    assert.deepStrictEqual(result, [\n      'styled:Test Heading',\n      'item1',\n      'item2',\n      ''\n    ]);\n  });\n\n  it('should handle single item correctly', function() {\n    const items = ['single'];\n    const result = help.formatItemList('Single', items, mockHelper);\n    assert.deepStrictEqual(result, [\n      'styled:Single',\n      'single',\n      ''\n    ]);\n  });\n\n  it('should use helper.styleTitle for heading', function() {\n    const items = ['test'];\n    const customHelper = {\n      styleTitle: function(text) {\n        return `CUSTOM:${text}`;\n      }\n    };\n    const result = help.formatItemList('Custom', items, customHelper);\n    assert.deepStrictEqual(result, [\n      'CUSTOM:Custom',\n      'test',\n      ''\n    ]);\n  });\n});\n```\n\nThis test suite covers:\n1. The empty items case (returns empty array)\n2. The basic functionality with multiple items\n3. The case with a single item\n4. Verification that the helper's styleTitle method is used properly\n\nThe tests use `deepStrictEqual` to verify both the content and structure of the returned arrays. The mock helper object simulates the actual helper that would be passed to the function in real usage."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 118,
+      "completion_tokens": 470,
+      "total_tokens": 588,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 118
+    },
+    "system_fingerprint": ""
+  }
+}

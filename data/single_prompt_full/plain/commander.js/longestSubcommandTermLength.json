@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "longestSubcommandTermLength",
+  "tp_access_path": "commander.Help.prototype.longestSubcommandTermLength",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.longestSubcommandTermLength` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nlongestSubcommandTermLength(cmd, helper) {\n    return helper.visibleCommands(cmd).reduce((max, command) => {\n      return Math.max(\n        max,\n        this.displayWidth(\n          helper.styleSubcommandTerm(helper.subcommandTerm(command)),\n        ),\n      );\n    }, 0);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 150,
+    "completion_tokens": 919,
+    "total_tokens": 1069,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 150
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:56:21+00:00",
+  "response": {
+    "id": "01a213a2832e8620fc74d4a2acc41668",
+    "object": "chat.completion",
+    "created": 1795625747,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `longestSubcommandTermLength` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst sinon = require('sinon');\n\ndescribe('commander.Help.prototype.longestSubcommandTermLength', () => {\n  let Help;\n  let helpInstance;\n  let helperMock;\n  let command;\n\n  beforeEach(() => {\n    Help = commander.Help.prototype;\n    helpInstance = new commander.Help();\n    helperMock = {\n      visibleCommands: sinon.stub(),\n      styleSubcommandTerm: sinon.stub(),\n      subcommandTerm: sinon.stub()\n    };\n    command = new commander.Command('test');\n  });\n\n  afterEach(() => {\n    sinon.restore();\n  });\n\n  it('should return 0 when no visible commands', () => {\n    helperMock.visibleCommands.returns([]);\n    const result = helpInstance.longestSubcommandTermLength(command, helperMock);\n    assert.strictEqual(result, 0);\n  });\n\n  it('should return the length of a single command', () => {\n    helperMock.visibleCommands.returns([{ name: 'subcommand1' }]);\n    helperMock.subcommandTerm.withArgs({ name: 'subcommand1' }).returns('subcommand1');\n    helperMock.styleSubcommandTerm.withArgs('subcommand1').returns('subcommand1');\n    \n    sinon.stub(helpInstance, 'displayWidth').withArgs('subcommand1').returns(10);\n    \n    const result = helpInstance.longestSubcommandTermLength(command, helperMock);\n    assert.strictEqual(result, 10);\n  });\n\n  it('should return the longest length among multiple commands', () => {\n    helperMock.visibleCommands.returns([\n      { name: 'short' },\n      { name: 'medium-length' },\n      { name: 'very-long-subcommand-name' }\n    ]);\n    \n    helperMock.subcommandTerm.withArgs({ name: 'short' }).returns('short');\n    helperMock.subcommandTerm.withArgs({ name: 'medium-length' }).returns('medium-length');\n    helperMock.subcommandTerm.withArgs({ name: 'very-long-subcommand-name' }).returns('very-long-subcommand-name');\n    \n    helperMock.styleSubcommandTerm.withArgs('short').returns('short');\n    helperMock.styleSubcommandTerm.withArgs('medium-length').returns('medium-length');\n    helperMock.styleSubcommandTerm.withArgs('very-long-subcommand-name').returns('very-long-subcommand-name');\n    \n    sinon.stub(helpInstance, 'displayWidth')\n      .withArgs('short').returns(5)\n      .withArgs('medium-length').returns(12)\n      .withArgs('very-long-subcommand-name').returns(21);\n    \n    const result = helpInstance.longestSubcommandTermLength(command, helperMock);\n    assert.strictEqual(result, 21);\n  });\n\n  it('should handle styled command terms correctly', () => {\n    helperMock.visibleCommands.returns([{ name: 'styled' }]);\n    helperMock.subcommandTerm.withArgs({ name: 'styled' }).returns('styled');\n    helperMock.styleSubcommandTerm.withArgs('styled').returns('\\x1B[1mstyled\\x1B[22m');\n    \n    sinon.stub(helpInstance, 'displayWidth')\n      .withArgs('\\x1B[1mstyled\\x1B[22m').returns(6); // should ignore ANSI codes\n    \n    const result = helpInstance.longestSubcommandTermLength(command, helperMock);\n    assert.strictEqual(result, 6);\n  });\n});\n```\n\nThis test file includes:\n1. Setup with sinon for mocking/stubbing\n2. Tests for:\n   - No visible commands (returns 0)\n   - Single command\n   - Multiple commands (returns the longest)\n   - Styled command terms (ANSI codes)\n3. Proper cleanup after each test\n\nNote that I've included sinon as it's very helpful for mocking/stubbing in tests. If you prefer not to use sinon, you could create manual mock objects instead.\n\nThe tests verify that:\n- The function properly delegates to the helper methods\n- It correctly calculates the maximum display width\n- It handles edge cases like no commands\n- Styled text is handled correctly (ANSI codes are ignored for width calculation)"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 150,
+      "completion_tokens": 919,
+      "total_tokens": 1069,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 150
+    },
+    "system_fingerprint": ""
+  }
+}

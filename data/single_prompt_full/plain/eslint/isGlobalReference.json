@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "isGlobalReference",
+  "tp_access_path": "eslint.SourceCode.prototype.isGlobalReference",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.isGlobalReference` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nisGlobalReference(node) {\n\t\tif (!node) {\n\t\t\tthrow new TypeError(\"Missing required argument: node.\");\n\t\t}\n\n\t\tconst cache = this[caches].get(\"isGlobalReference\");\n\n\t\tif (cache.has(node)) {\n\t\t\treturn cache.get(node);\n\t\t}\n\n\t\tif (node.type !== \"Identifier\") {\n\t\t\tcache.set(node, false);\n\t\t\treturn false;\n\t\t}\n\n\t\tconst variable = this.scopeManager.scopes[0].set.get(node.name);\n\n\t\tif (!variable || variable.defs.length > 0) {\n\t\t\tcache.set(node, false);\n\t\t\treturn false;\n\t\t}\n\n\t\tconst result = variable.references.some(\n\t\t\t({ identifier }) => identifier === node,\n\t\t);\n\t\tcache.set(node, result);\n\t\treturn result;\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 248,
+    "completion_tokens": 759,
+    "total_tokens": 1007,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 248
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:37:45+00:00",
+  "response": {
+    "id": "01a213ff5e8aeb5696dcf0946396aea7",
+    "object": "chat.completion",
+    "created": 1795631832,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `isGlobalReference` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { ESLint } = eslint;\nconst { SourceCode } = eslint;\n\ndescribe('SourceCode.prototype.isGlobalReference', function() {\n    let sourceCode;\n    const code = `\n        const local = 1;\n        globalVar = 2;\n        function test() {\n            const localVar = 3;\n        }\n    `;\n\n    before(function() {\n        const linter = new ESLint();\n        const results = linter.lintText(code, { \n            parserOptions: { ecmaVersion: 2020 },\n            rules: {}\n        });\n        const result = results[0];\n        sourceCode = new SourceCode(result.source, result.ast);\n    });\n\n    it('should throw TypeError when node is missing', function() {\n        assert.throws(\n            () => sourceCode.isGlobalReference(),\n            {\n                name: 'TypeError',\n                message: 'Missing required argument: node.'\n            }\n        );\n    });\n\n    it('should return false for non-Identifier nodes', function() {\n        const literalNode = sourceCode.ast.body[0].declarations[0].init;\n        assert.strictEqual(sourceCode.isGlobalReference(literalNode), false);\n    });\n\n    it('should return false for locally declared variables', function() {\n        const localVarNode = sourceCode.ast.body[0].declarations[0].id;\n        assert.strictEqual(sourceCode.isGlobalReference(localVarNode), false);\n    });\n\n    it('should return true for implicit global references', function() {\n        // Find the globalVar assignment node\n        const globalVarNode = sourceCode.ast.body[1].expression.left;\n        assert.strictEqual(sourceCode.isGlobalReference(globalVarNode), true);\n    });\n\n    it('should return false for function-scoped variables', function() {\n        const localVarNode = sourceCode.ast.body[2].body.body[0].declarations[0].id;\n        assert.strictEqual(sourceCode.isGlobalReference(localVarNode), false);\n    });\n\n    it('should cache results for subsequent calls', function() {\n        const globalVarNode = sourceCode.ast.body[1].expression.left;\n        const result1 = sourceCode.isGlobalReference(globalVarNode);\n        const result2 = sourceCode.isGlobalReference(globalVarNode);\n        assert.strictEqual(result1, result2);\n        \n        // Verify the cache was hit by modifying the AST and checking the same node\n        globalVarNode.name = 'modifiedName';\n        const result3 = sourceCode.isGlobalReference(globalVarNode);\n        assert.strictEqual(result3, result1, 'Cache should return same result even after modification');\n    });\n});\n```\n\nThis test file includes:\n\n1. Setup code that creates a `SourceCode` instance with a simple test case\n2. Tests for the error case when node is missing\n3. Tests for various node types (non-Identifier, local variables, global references)\n4. Verification of the caching behavior\n5. Uses Node's built-in assert module for assertions\n6. Follows Mocha's describe/it structure\n\nThe test covers all branches of the original function:\n- Missing node error case\n- Non-identifier nodes\n- Locally declared variables\n- Global references\n- Caching behavior\n\nNote that the test assumes the existence of a global scope manager and proper AST parsing, which is handled in the `before` hook by using ESLint to parse the test code."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 248,
+      "completion_tokens": 759,
+      "total_tokens": 1007,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 248
+    },
+    "system_fingerprint": ""
+  }
+}

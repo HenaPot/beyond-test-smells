@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "props",
+  "tp_access_path": "bluebird.props",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.props` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (promises) {\n    return props(promises);\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 90,
+    "completion_tokens": 655,
+    "total_tokens": 745,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 90
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:37:11+00:00",
+  "response": {
+    "id": "01a2135a2595b2aff7416247cbe33cb4",
+    "object": "chat.completion",
+    "created": 1795621004,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `bluebird.props` function using Mocha and Node's assert module:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.props', function() {\n  it('should resolve with an object containing resolved values', function() {\n    const promises = {\n      name: bluebird.resolve('Alice'),\n      age: bluebird.resolve(30),\n      isAdmin: bluebird.resolve(false)\n    };\n\n    return bluebird.props(promises)\n      .then(function(result) {\n        assert.deepStrictEqual(result, {\n          name: 'Alice',\n          age: 30,\n          isAdmin: false\n        });\n      });\n  });\n\n  it('should reject if any promise rejects', function() {\n    const promises = {\n      success: bluebird.resolve('ok'),\n      failure: bluebird.reject(new Error('Failed'))\n    };\n\n    return bluebird.props(promises)\n      .then(function() {\n        assert.fail('Should not resolve when any promise rejects');\n      })\n      .catch(function(err) {\n        assert.strictEqual(err.message, 'Failed');\n      });\n  });\n\n  it('should work with non-promise values', function() {\n    const values = {\n      id: 123,\n      name: 'Bob',\n      active: true\n    };\n\n    return bluebird.props(values)\n      .then(function(result) {\n        assert.deepStrictEqual(result, values);\n      });\n  });\n\n  it('should work with mixed promise and non-promise values', function() {\n    const mixed = {\n      id: 123,\n      name: bluebird.resolve('Carol'),\n      status: bluebird.resolve('active'),\n      active: true\n    };\n\n    return bluebird.props(mixed)\n      .then(function(result) {\n        assert.deepStrictEqual(result, {\n          id: 123,\n          name: 'Carol',\n          status: 'active',\n          active: true\n        });\n      });\n  });\n\n  it('should return empty object for empty input', function() {\n    return bluebird.props({})\n      .then(function(result) {\n        assert.deepStrictEqual(result, {});\n      });\n  });\n\n  it('should maintain property order', function() {\n    const promises = {\n      a: bluebird.delay(20).then(() => 1),\n      b: bluebird.resolve(2),\n      c: bluebird.delay(10).then(() => 3)\n    };\n\n    return bluebird.props(promises)\n      .then(function(result) {\n        assert.deepStrictEqual(Object.keys(result), ['a', 'b', 'c']);\n      });\n  });\n});\n```\n\nThis test file covers:\n1. Basic functionality with all resolved promises\n2. Error case when one promise rejects\n3. Non-promise values\n4. Mixed promise and non-promise values\n5. Empty input case\n6. Property order preservation\n\nThe tests use `deepStrictEqual` for object comparison and `strictEqual` for error message comparison. The tests also verify both successful and error cases, and demonstrate that the function works with different types of input values."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 90,
+      "completion_tokens": 655,
+      "total_tokens": 745,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 90
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "count",
+  "tp_access_path": "pull-stream.count",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.count` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction count (max) {\n  var i = 0; max = max || Infinity\n  return function (end, cb) {\n    if(end) return cb && cb(end)\n    if(i > max)\n      return cb(true)\n    cb(null, i++)\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 134,
+    "completion_tokens": 697,
+    "total_tokens": 831,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 134
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:35:54+00:00",
+  "response": {
+    "id": "01a2146ba2e4eb506ed9e5de5085bfe6",
+    "object": "chat.completion",
+    "created": 1795638928,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.count` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.count', () => {\n  it('should count from 0 to Infinity by default', (done) => {\n    const expected = [0, 1, 2, 3, 4]; // First 5 values\n    const actual = [];\n    const source = pull_stream.count();\n\n    function readNext() {\n      source(null, (end, value) => {\n        if (end === true) {\n          assert.fail('Stream should not end by default');\n          return done();\n        }\n        if (end) {\n          return done(end);\n        }\n\n        actual.push(value);\n        \n        if (actual.length === expected.length) {\n          assert.deepStrictEqual(actual, expected);\n          done();\n        } else {\n          readNext();\n        }\n      });\n    }\n\n    readNext();\n  });\n\n  it('should count from 0 to specified max value', (done) => {\n    const max = 5;\n    const expected = [0, 1, 2, 3, 4, 5];\n    const actual = [];\n    const source = pull_stream.count(max);\n\n    function readNext() {\n      source(null, (end, value) => {\n        if (end) {\n          assert.strictEqual(end, true);\n          assert.deepStrictEqual(actual, expected);\n          return done();\n        }\n\n        actual.push(value);\n        readNext();\n      });\n    }\n\n    readNext();\n  });\n\n  it('should end immediately if end signal is received', (done) => {\n    const source = pull_stream.count();\n    let callbackCalled = false;\n\n    source(true, (end, value) => {\n      callbackCalled = true;\n      assert.strictEqual(end, true);\n      assert.strictEqual(value, undefined);\n    });\n\n    // Ensure the callback was called synchronously\n    assert.ok(callbackCalled);\n    done();\n  });\n\n  it('should handle multiple reads correctly', (done) => {\n    const max = 3;\n    const expected = [0, 1, 2, 3];\n    const actual = [];\n    const source = pull_stream.count(max);\n\n    // Read all values at once\n    for (let i = 0; i <= max; i++) {\n      source(null, (end, value) => {\n        if (end) {\n          assert.strictEqual(end, true);\n        } else {\n          actual.push(value);\n        }\n\n        if (actual.length + (end ? 1 : 0) === expected.length + 1) {\n          assert.deepStrictEqual(actual, expected);\n          done();\n        }\n      });\n    }\n  });\n});\n```\n\nThis test file includes four test cases:\n\n1. Tests that the count function counts from 0 to Infinity by default\n2. Tests that it respects a specified maximum value\n3. Tests that it handles the end signal correctly\n4. Tests that multiple reads work as expected\n\nThe tests use Mocha's `describe`/`it` syntax and Node's `assert` module to verify the behavior. Each test handles the asynchronous nature of pull streams appropriately, either through recursive reading or by checking multiple callbacks."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 134,
+      "completion_tokens": 697,
+      "total_tokens": 831,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 134
+    },
+    "system_fingerprint": ""
+  }
+}

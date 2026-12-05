@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "bind",
+  "tp_access_path": "bluebird.bind",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.bind` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (thisArg, value) {\n    return Promise.resolve(value).bind(thisArg);\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 139,
+    "completion_tokens": 915,
+    "total_tokens": 1054,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 139
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:26:21+00:00",
+  "response": {
+    "id": "01a213501cb082983baf56f88579de51",
+    "object": "chat.completion",
+    "created": 1795620347,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `bluebird.bind` function step by step before writing the tests:\n\n1. **Function Purpose**:\n   - The function takes `thisArg` (context) and `value` (input value)\n   - It creates a resolved promise with `value` and binds `thisArg` as its context\n   - Essentially ensures promise resolution while maintaining context binding\n\n2. **Key Test Cases**:\n   - Basic functionality: binding a simple value\n   - Context binding: verify `this` is set correctly in promise handlers\n   - Edge cases:\n     - `null`/`undefined` inputs\n     - Non-promise values\n     - Error cases\n   - Type checking: ensure returns a Promise\n\n3. **Expected Behaviors**:\n   - Should return a Promise that resolves to `value`\n   - Should maintain the `this` context in then/catch handlers\n   - Should handle any input type (including promises)\n   - Should not throw for any input\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.bind', function() {\n  it('should return a promise bound to thisArg', function() {\n    const thisArg = { prop: 'test' };\n    const value = 'success';\n    const result = bluebird.bind(thisArg, value);\n\n    assert(result instanceof Promise, 'should return a Promise');\n    return result.then(function(res) {\n      assert.strictEqual(res, value);\n      assert.strictEqual(this.prop, 'test');\n    }.bind(thisArg));\n  });\n\n  it('should work with undefined values', function() {\n    const thisArg = {};\n    const result = bluebird.bind(thisArg, undefined);\n\n    return result.then(function(res) {\n      assert.strictEqual(res, undefined);\n      assert.strictEqual(this, thisArg);\n    }.bind(thisArg));\n  });\n\n  it('should work with null values', function() {\n    const thisArg = {};\n    const result = bluebird.bind(thisArg, null);\n\n    return result.then(function(res) {\n      assert.strictEqual(res, null);\n      assert.strictEqual(this, thisArg);\n    }.bind(thisArg));\n  });\n\n  it('should maintain context in promise chain', function() {\n    const thisArg = { count: 0 };\n    const increment = function() { this.count++; return this.count; };\n    \n    return bluebird.bind(thisArg, 0)\n      .then(increment.bind(thisArg))\n      .then(function(res) {\n        assert.strictEqual(res, 1);\n        assert.strictEqual(this.count, 1);\n      }.bind(thisArg));\n  });\n\n  it('should work with promise values', function() {\n    const thisArg = { name: 'bluebird' };\n    const promise = Promise.resolve('promise value');\n    const result = bluebird.bind(thisArg, promise);\n\n    return result.then(function(res) {\n      assert.strictEqual(res, 'promise value');\n      assert.strictEqual(this.name, 'bluebird');\n    }.bind(thisArg));\n  });\n\n  it('should work with non-object thisArg', function() {\n    const thisArg = 42; // primitive\n    const result = bluebird.bind(thisArg, 'value');\n\n    return result.then(function(res) {\n      assert.strictEqual(res, 'value');\n      // In strict mode, primitives won't be coerced to objects\n      assert.notStrictEqual(typeof this, 'object');\n    }.bind(thisArg));\n  });\n\n  it('should work with rejected promises', function() {\n    const thisArg = {};\n    const error = new Error('test error');\n    const rejectedPromise = Promise.reject(error);\n    const result = bluebird.bind(thisArg, rejectedPromise);\n\n    return result.catch(function(err) {\n      assert.strictEqual(err, error);\n      assert.strictEqual(this, thisArg);\n    }.bind(thisArg));\n  });\n});\n```\n\nThe tests cover:\n1. Basic binding functionality\n2. Edge cases with null/undefined\n3. Context maintenance in promise chains\n4. Promise inputs\n5. Non-object contexts\n6. Error cases with rejected promises\n\nEach test verifies both the resolved value and the correct `this` context binding. The tests use Mocha's promise return feature for async testing rather than callbacks."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 139,
+      "completion_tokens": 915,
+      "total_tokens": 1054,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 139
+    },
+    "system_fingerprint": ""
+  }
+}

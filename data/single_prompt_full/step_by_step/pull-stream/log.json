@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "log",
+  "tp_access_path": "pull-stream.log",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.log` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction log (done) {\n  return drain(function (data) {\n    console.log(data)\n  }, done)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 144,
+    "completion_tokens": 825,
+    "total_tokens": 969,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 144
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:46:59+00:00",
+  "response": {
+    "id": "01a21475852b3ac52feb667bb6657184",
+    "object": "chat.completion",
+    "created": 1795639576,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.log` function step by step before writing the tests:\n\nAnalysis:\n1. The function is a pull-stream sink (consumer) that logs each data item to console\n2. It uses `pull.drain` internally which:\n   - Automatically handles stream termination\n   - Calls `done` callback when stream ends or errors\n3. Inputs/Outputs:\n   - Input: Accepts a pull-stream source\n   - Output: Returns a sink that logs data to console\n4. Edge cases to test:\n   - Empty stream (should complete without error)\n   - Stream with various data types (should log each one)\n   - Error in stream (should propagate to done callback)\n   - No done callback provided (should still work)\n5. Testing considerations:\n   - Need to mock console.log to verify it's called correctly\n   - Need to verify done callback is called appropriately\n   - Should test both success and error cases\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst sinon = require('sinon');\n\ndescribe('pull_stream.log', function() {\n  let consoleStub;\n\n  beforeEach(function() {\n    // Mock console.log before each test\n    consoleStub = sinon.stub(console, 'log');\n  });\n\n  afterEach(function() {\n    // Restore console.log after each test\n    consoleStub.restore();\n  });\n\n  it('should log each data item to console', function(done) {\n    const source = pull_stream.values([1, 'a', {key: 'value'}]);\n    \n    pull_stream(\n      source,\n      pull_stream.log(function(err) {\n        assert.ifError(err);\n        \n        // Verify console.log was called for each item\n        assert.strictEqual(consoleStub.callCount, 3);\n        assert.deepStrictEqual(consoleStub.getCall(0).args, [1]);\n        assert.deepStrictEqual(consoleStub.getCall(1).args, ['a']);\n        assert.deepStrictEqual(consoleStub.getCall(2).args, [{key: 'value'}]);\n        \n        done();\n      })\n    );\n  });\n\n  it('should work with empty stream', function(done) {\n    const source = pull_stream.values([]);\n    \n    pull_stream(\n      source,\n      pull_stream.log(function(err) {\n        assert.ifError(err);\n        assert.strictEqual(consoleStub.callCount, 0);\n        done();\n      })\n    );\n  });\n\n  it('should propagate stream errors', function(done) {\n    const source = function(abort, cb) {\n      cb(new Error('test error'));\n    };\n    \n    pull_stream(\n      source,\n      pull_stream.log(function(err) {\n        assert(err);\n        assert.strictEqual(err.message, 'test error');\n        assert.strictEqual(consoleStub.callCount, 0);\n        done();\n      })\n    );\n  });\n\n  it('should work without done callback', function(done) {\n    const source = pull_stream.values(['test']);\n    \n    const sink = pull_stream.log();\n    let logged = false;\n    \n    consoleStub.callsFake(() => {\n      if (!logged) {\n        logged = true;\n        assert.strictEqual(consoleStub.callCount, 1);\n        assert.deepStrictEqual(consoleStub.getCall(0).args, ['test']);\n        done();\n      }\n    });\n    \n    pull_stream(source, sink);\n  });\n});\n```\n\nNote: This test uses Sinon.js for mocking console.log, which is a common practice for testing logging functionality. If you prefer not to use Sinon, you could replace the mock with a simple mock implementation using a plain function, though Sinon provides better assertion capabilities. The tests cover:\n1. Normal operation with various data types\n2. Empty stream case\n3. Error propagation\n4. Optional done callback case"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 144,
+      "completion_tokens": 825,
+      "total_tokens": 969,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 144
+    },
+    "system_fingerprint": ""
+  }
+}

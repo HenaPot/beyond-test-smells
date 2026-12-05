@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "applyLanguageOptions",
+  "tp_access_path": "eslint.SourceCode.prototype.applyLanguageOptions",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.applyLanguageOptions` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\napplyLanguageOptions(languageOptions) {\n\t\t/*\n\t\t * Add configured globals and language globals\n\t\t *\n\t\t * Using Object.assign instead of object spread for performance reasons\n\t\t * https://github.com/eslint/eslint/issues/16302\n\t\t */\n\t\tconst configGlobals = Object.assign(\n\t\t\tObject.create(null), // https://github.com/eslint/eslint/issues/18363\n\t\t\tgetGlobalsForEcmaVersion(languageOptions.ecmaVersion),\n\t\t\tlanguageOptions.sourceType === \"commonjs\"\n\t\t\t\t? globals.commonjs\n\t\t\t\t: void 0,\n\t\t\tlanguageOptions.globals,\n\t\t);\n\t\tconst varsCache = this[caches].get(\"vars\");\n\n\t\tvarsCache.set(\"configGlobals\", configGlobals);\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 294,
+    "completion_tokens": 1129,
+    "total_tokens": 1423,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 294
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:02:56+00:00",
+  "response": {
+    "id": "01a213df3b777fbbd2030b76843dcae9",
+    "object": "chat.completion",
+    "created": 1795629726,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `applyLanguageOptions` function step by step:\n\n1. **Function Purpose**:\n   - Applies language-specific configuration options to ESLint's SourceCode instance\n   - Mainly handles global variables based on:\n     - ECMAScript version\n     - Source type (commonjs or not)\n     - Custom globals provided in config\n\n2. **Key Inputs**:\n   - `languageOptions` object with:\n     - `ecmaVersion`: Determines base set of globals\n     - `sourceType`: If \"commonjs\", adds CommonJS globals\n     - `globals`: Custom globals to merge in\n\n3. **Edge Cases**:\n   - Missing ecmaVersion\n   - Different sourceType values\n   - Empty custom globals\n   - Non-object globals\n   - Null prototype handling (from Object.create(null))\n   - Merging order precedence (custom globals should override defaults)\n\n4. **Expected Behavior**:\n   - Should combine globals from all sources correctly\n   - Should handle missing options gracefully\n   - Should store result in varsCache under \"configGlobals\"\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\nconst { globals } = require('eslint/conf/globals');\n\ndescribe('SourceCode.prototype.applyLanguageOptions', () => {\n    let sourceCode;\n    let originalCache;\n\n    beforeEach(() => {\n        sourceCode = new SourceCode('', {});\n        originalCache = sourceCode[caches].get('vars');\n    });\n\n    afterEach(() => {\n        sourceCode[caches].get('vars').clear();\n    });\n\n    it('should combine globals from ecmaVersion and custom globals', () => {\n        const languageOptions = {\n            ecmaVersion: 5,\n            globals: { foo: true }\n        };\n\n        sourceCode.applyLanguageOptions(languageOptions);\n        const result = sourceCode[caches].get('vars').get('configGlobals');\n\n        assert.ok(result.foo);\n        assert.ok(result.Array); // From ES5 globals\n    });\n\n    it('should add commonjs globals when sourceType is commonjs', () => {\n        const languageOptions = {\n            ecmaVersion: 5,\n            sourceType: 'commonjs',\n            globals: {}\n        };\n\n        sourceCode.applyLanguageOptions(languageOptions);\n        const result = sourceCode[caches].get('vars').get('configGlobals');\n\n        assert.ok(result.module); // From commonjs globals\n        assert.ok(result.require); // From commonjs globals\n    });\n\n    it('should not add commonjs globals for non-commonjs source', () => {\n        const languageOptions = {\n            ecmaVersion: 5,\n            sourceType: 'script',\n            globals: {}\n        };\n\n        sourceCode.applyLanguageOptions(languageOptions);\n        const result = sourceCode[caches].get('vars').get('configGlobals');\n\n        assert.strictEqual(result.module, undefined);\n        assert.strictEqual(result.require, undefined);\n    });\n\n    it('should handle missing ecmaVersion', () => {\n        const languageOptions = {\n            globals: { foo: true }\n        };\n\n        sourceCode.applyLanguageOptions(languageOptions);\n        const result = sourceCode[caches].get('vars').get('configGlobals');\n\n        assert.ok(result.foo);\n        assert.strictEqual(Object.keys(result).length, 1);\n    });\n\n    it('should give precedence to custom globals', () => {\n        const languageOptions = {\n            ecmaVersion: 5,\n            globals: { Array: false } // Override native global\n        };\n\n        sourceCode.applyLanguageOptions(languageOptions);\n        const result = sourceCode[caches].get('vars').get('configGlobals');\n\n        assert.strictEqual(result.Array, false);\n    });\n\n    it('should handle empty globals object', () => {\n        const languageOptions = {\n            ecmaVersion: 5,\n            globals: {}\n        };\n\n        sourceCode.applyLanguageOptions(languageOptions);\n        const result = sourceCode[caches].get('vars').get('configGlobals');\n\n        assert.ok(result.Array); // From ES5 globals\n        assert.strictEqual(Object.keys(result).length > 0, true);\n    });\n\n    it('should create object with null prototype', () => {\n        const languageOptions = {\n            ecmaVersion: 5,\n            globals: { foo: true }\n        };\n\n        sourceCode.applyLanguageOptions(languageOptions);\n        const result = sourceCode[caches].get('vars').get('configGlobals');\n\n        assert.strictEqual(Object.getPrototypeOf(result), null);\n    });\n});\n```\n\nNote: The test uses `caches` which is a private symbol used internally by ESLint. In a real test environment, you might need to either:\n1. Access it via `require('eslint/lib/source-code/caches')` or similar internal path\n2. Mock the caching mechanism\n3. Use a different approach to verify the stored values\n\nThe exact way to access `caches` might depend on the ESLint version you're testing against. You may need to adjust this part based on the specific ESLint version's implementation details."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 294,
+      "completion_tokens": 1129,
+      "total_tokens": 1423,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 294
+    },
+    "system_fingerprint": ""
+  }
+}

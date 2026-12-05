@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "copyInheritedSettings",
+  "tp_access_path": "commander.Command.prototype.copyInheritedSettings",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.copyInheritedSettings` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ncopyInheritedSettings(sourceCommand) {\n    this._outputConfiguration = sourceCommand._outputConfiguration;\n    this._helpOption = sourceCommand._helpOption;\n    this._helpCommand = sourceCommand._helpCommand;\n    this._helpConfiguration = sourceCommand._helpConfiguration;\n    this._exitCallback = sourceCommand._exitCallback;\n    this._storeOptionsAsProperties = sourceCommand._storeOptionsAsProperties;\n    this._combineFlagAndOptionalValue =\n      sourceCommand._combineFlagAndOptionalValue;\n    this._allowExcessArguments = sourceCommand._allowExcessArguments;\n    this._enablePositionalOptions = sourceCommand._enablePositionalOptions;\n    this._showHelpAfterError = sourceCommand._showHelpAfterError;\n    this._showSuggestionAfterError = sourceCommand._showSuggestionAfterError;\n\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 303,
+    "completion_tokens": 1138,
+    "total_tokens": 1441,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 303
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:29:16+00:00",
+  "response": {
+    "id": "01a213899aedcd4c90e9e824c6bcc2d8",
+    "object": "chat.completion",
+    "created": 1795624115,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and testing approach step by step:\n\n1. **Function Purpose**: \n   - Copies various configuration settings from a source command to the current command\n   - Returns the current command (for chaining)\n   - This is typically used when creating subcommands that should inherit parent command settings\n\n2. **Key Aspects to Test**:\n   - All settings should be correctly copied from source to target\n   - The function should handle null/undefined source command\n   - The function should return the target command (this)\n   - Should verify no additional properties are copied beyond those explicitly listed\n\n3. **Edge Cases**:\n   - Source command is missing some properties\n   - Source command has extra properties (shouldn't be copied)\n   - Source command is null/undefined (should throw or handle gracefully)\n   - All properties are null/undefined (should copy as-is)\n\n4. **Test Strategy**:\n   - Create source command with known settings\n   - Create target command with different settings\n   - Verify all specified properties are copied\n   - Verify return value is target command\n   - Verify no extra properties are copied\n   - Test with null source command\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.copyInheritedSettings', function() {\n  it('should copy all specified settings from source to target', function() {\n    // Arrange\n    const sourceCommand = new commander.Command('source');\n    sourceCommand._outputConfiguration = { color: true };\n    sourceCommand._helpOption = true;\n    sourceCommand._helpCommand = true;\n    sourceCommand._helpConfiguration = { sortSubcommands: true };\n    sourceCommand._exitCallback = () => {};\n    sourceCommand._storeOptionsAsProperties = true;\n    sourceCommand._combineFlagAndOptionalValue = true;\n    sourceCommand._allowExcessArguments = true;\n    sourceCommand._enablePositionalOptions = true;\n    sourceCommand._showHelpAfterError = true;\n    sourceCommand._showSuggestionAfterError = true;\n    sourceCommand._extraProperty = 'should not be copied'; // Extra property to verify\n\n    const targetCommand = new commander.Command('target');\n    \n    // Act\n    const result = targetCommand.copyInheritedSettings(sourceCommand);\n\n    // Assert\n    assert.strictEqual(result, targetCommand, 'should return target command');\n    assert.deepStrictEqual(targetCommand._outputConfiguration, sourceCommand._outputConfiguration);\n    assert.strictEqual(targetCommand._helpOption, sourceCommand._helpOption);\n    assert.strictEqual(targetCommand._helpCommand, sourceCommand._helpCommand);\n    assert.deepStrictEqual(targetCommand._helpConfiguration, sourceCommand._helpConfiguration);\n    assert.strictEqual(targetCommand._exitCallback, sourceCommand._exitCallback);\n    assert.strictEqual(targetCommand._storeOptionsAsProperties, sourceCommand._storeOptionsAsProperties);\n    assert.strictEqual(targetCommand._combineFlagAndOptionalValue, sourceCommand._combineFlagAndOptionalValue);\n    assert.strictEqual(targetCommand._allowExcessArguments, sourceCommand._allowExcessArguments);\n    assert.strictEqual(targetCommand._enablePositionalOptions, sourceCommand._enablePositionalOptions);\n    assert.strictEqual(targetCommand._showHelpAfterError, sourceCommand._showHelpAfterError);\n    assert.strictEqual(targetCommand._showSuggestionAfterError, sourceCommand._showSuggestionAfterError);\n    assert.strictEqual(targetCommand._extraProperty, undefined, 'should not copy extra properties');\n  });\n\n  it('should handle null/undefined source properties', function() {\n    // Arrange\n    const sourceCommand = new commander.Command('source');\n    // Leave all properties undefined\n\n    const targetCommand = new commander.Command('target');\n    // Set some initial values\n    targetCommand._helpOption = true;\n    targetCommand._showHelpAfterError = true;\n\n    // Act\n    targetCommand.copyInheritedSettings(sourceCommand);\n\n    // Assert\n    assert.strictEqual(targetCommand._helpOption, undefined);\n    assert.strictEqual(targetCommand._showHelpAfterError, undefined);\n    // Verify a sampling of other properties\n    assert.strictEqual(targetCommand._outputConfiguration, undefined);\n    assert.strictEqual(targetCommand._exitCallback, undefined);\n  });\n\n  it('should throw when source command is null or undefined', function() {\n    // Arrange\n    const targetCommand = new commander.Command('target');\n\n    // Act & Assert\n    assert.throws(() => targetCommand.copyInheritedSettings(null), TypeError);\n    assert.throws(() => targetCommand.copyInheritedSettings(undefined), TypeError);\n  });\n\n  it('should not modify target properties not specified in source', function() {\n    // Arrange\n    const sourceCommand = new commander.Command('source');\n    sourceCommand._helpOption = true;\n    // Only set one property\n\n    const targetCommand = new commander.Command('target');\n    targetCommand._outputConfiguration = { color: false };\n    const originalOutputConfig = targetCommand._outputConfiguration;\n    targetCommand._extraProperty = 'should remain';\n\n    // Act\n    targetCommand.copyInheritedSettings(sourceCommand);\n\n    // Assert\n    assert.strictEqual(targetCommand._helpOption, true);\n    assert.strictEqual(targetCommand._outputConfiguration, originalOutputConfig);\n    assert.strictEqual(targetCommand._extraProperty, 'should remain');\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 303,
+      "completion_tokens": 1138,
+      "total_tokens": 1441,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 303
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "findConfigFile",
+  "tp_access_path": "eslint.ESLint.prototype.findConfigFile",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.ESLint.prototype.findConfigFile` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nfindConfigFile(filePath) {\n\t\tconst options = privateMembers.get(this).options;\n\n\t\t/*\n\t\t * Because the new config lookup scheme skips the current directory\n\t\t * and looks into the parent directories, we need to use a placeholder\n\t\t * directory to ensure the file in cwd is checked.\n\t\t */\n\t\tconst fakeCwd = path.join(options.cwd, \"__placeholder__\");\n\n\t\treturn this.#configLoader\n\t\t\t.findConfigFileForPath(filePath ?? fakeCwd)\n\t\t\t.catch(() => void 0);\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 197,
+    "completion_tokens": 674,
+    "total_tokens": 871,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 197
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:09:14+00:00",
+  "response": {
+    "id": "01a213e558c6ad31a99c254d2c85d6e0",
+    "object": "chat.completion",
+    "created": 1795630127,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `findConfigFile` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst path = require('path');\nconst sinon = require('sinon');\nconst eslint = require('eslint');\n\ndescribe('ESLint.prototype.findConfigFile', function() {\n    let ESLint;\n    let instance;\n    let configLoaderMock;\n\n    beforeEach(function() {\n        ESLint = eslint.ESLint;\n        instance = new ESLint();\n        configLoaderMock = {\n            findConfigFileForPath: sinon.stub().resolves('/path/to/config')\n        };\n\n        // Replace private configLoader with our mock\n        instance.#configLoader = configLoaderMock;\n    });\n\n    it('should call findConfigFileForPath with provided filePath when given', async function() {\n        const testPath = '/test/path/file.js';\n        await instance.findConfigFile(testPath);\n        \n        assert(configLoaderMock.findConfigFileForPath.calledOnce);\n        assert.strictEqual(configLoaderMock.findConfigFileForPath.firstCall.args[0], testPath);\n    });\n\n    it('should call findConfigFileForPath with fakeCwd when filePath is not provided', async function() {\n        const options = { cwd: '/current/working/dir' };\n        sinon.stub(privateMembers.get(instance), 'options').value(options);\n        \n        await instance.findConfigFile();\n        \n        const expectedFakeCwd = path.join(options.cwd, '__placeholder__');\n        assert(configLoaderMock.findConfigFileForPath.calledOnce);\n        assert.strictEqual(configLoaderMock.findConfigFileForPath.firstCall.args[0], expectedFakeCwd);\n    });\n\n    it('should return undefined when findConfigFileForPath rejects', async function() {\n        configLoaderMock.findConfigFileForPath.rejects(new Error('Not found'));\n        const result = await instance.findConfigFile('/test/path');\n        \n        assert.strictEqual(result, undefined);\n    });\n\n    it('should return config file path when findConfigFileForPath resolves', async function() {\n        const configPath = '/path/to/config/file';\n        configLoaderMock.findConfigFileForPath.resolves(configPath);\n        const result = await instance.findConfigFile('/test/path');\n        \n        assert.strictEqual(result, configPath);\n    });\n});\n\n// Helper to access private members (simplified version)\nconst privateMembers = new WeakMap();\nprivateMembers.set(eslint.ESLint.prototype, { options: {} });\n```\n\nNote: This test makes some assumptions about the implementation since we don't have access to the actual private members implementation. In a real-world scenario, you would need to:\n\n1. Properly handle the private members access (the test includes a simplified version)\n2. Adjust the mock setup based on the actual private structure of the ESLint class\n3. Potentially use something like `@babel/plugin-transform-private-property-in-object` if you need to test private class members directly\n\nYou may need to adjust the private members access part based on how ESLint actually implements its private fields. The test also uses sinon for stubbing, which you'll need to install as a dev dependency."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 197,
+      "completion_tokens": 674,
+      "total_tokens": 871,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 197
+    },
+    "system_fingerprint": ""
+  }
+}

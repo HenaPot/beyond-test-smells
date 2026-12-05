@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "styleDescriptionText",
+  "tp_access_path": "commander.Help.prototype.styleDescriptionText",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleDescriptionText` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleDescriptionText(str) {\n    return str;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 136,
+    "completion_tokens": 714,
+    "total_tokens": 850,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 136
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:29:55+00:00",
+  "response": {
+    "id": "01a213c0d1a23b3fcf7c6aec04be692f",
+    "object": "chat.completion",
+    "created": 1795627733,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `styleDescriptionText` function step by step:\n\n1. **Function Purpose**: \n   - Currently, it's a simple identity function that returns the input string unchanged\n   - Likely meant to be extended/modified later to apply styling to command descriptions\n\n2. **Inputs to Test**:\n   - Basic strings (empty, normal text, special characters)\n   - Strings with potential formatting needs\n   - Non-string inputs (should probably throw, but current implementation would pass them through)\n\n3. **Edge Cases**:\n   - Empty string\n   - String with whitespace\n   - String with ANSI codes (if styling is added later)\n   - Non-string inputs (numbers, objects, etc.)\n\n4. **Expected Behavior**:\n   - Current implementation: returns input exactly as is\n   - Future implementation might add styling, but tests should only verify current behavior\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Help.prototype.styleDescriptionText', function() {\n  let help;\n\n  beforeEach(function() {\n    help = new commander.Help();\n  });\n\n  it('should return empty string unchanged', function() {\n    const result = help.styleDescriptionText('');\n    assert.strictEqual(result, '');\n  });\n\n  it('should return plain text unchanged', function() {\n    const input = 'This is a plain text description';\n    const result = help.styleDescriptionText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should return whitespace-only string unchanged', function() {\n    const input = '   \\t\\n';\n    const result = help.styleDescriptionText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should return string with special characters unchanged', function() {\n    const input = 'Description with !@#$%^&*()_+-=[]{}\\\\|;:\\'\",.<>/?';\n    const result = help.styleDescriptionText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should return string with potential formatting unchanged', function() {\n    const input = 'Words with *stars* or _underscores_';\n    const result = help.styleDescriptionText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should return ANSI-formatted string unchanged', function() {\n    const input = '\\x1b[31mRed Text\\x1b[0m';\n    const result = help.styleDescriptionText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should pass through non-string inputs (current behavior)', function() {\n    const input = 12345;\n    const result = help.styleDescriptionText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should pass through object inputs (current behavior)', function() {\n    const input = { key: 'value' };\n    const result = help.styleDescriptionText(input);\n    assert.deepStrictEqual(result, input);\n  });\n});\n```\n\nThe tests cover:\n- Basic string handling\n- Edge cases (empty, whitespace)\n- Strings that might need styling later\n- Non-string inputs (testing current behavior, though this might change)\n- Each test verifies the exact input/output identity mapping\n\nNote that if the function is later modified to add styling or input validation, some of these tests (particularly the non-string input tests) might need to be updated or removed."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 136,
+      "completion_tokens": 714,
+      "total_tokens": 850,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 136
+    },
+    "system_fingerprint": ""
+  }
+}

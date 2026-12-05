@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-dirty",
+  "target": "update",
+  "tp_access_path": "dirty.Dirty.prototype.update",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.update` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nupdate(key, updater, cb) {\n    this.set(key, updater(this.get(key)), cb);\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 146,
+    "completion_tokens": 803,
+    "total_tokens": 949,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 146
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:36:31+00:00",
+  "response": {
+    "id": "01a214353b76b57eda24e88393ef1cff",
+    "object": "chat.completion",
+    "created": 1795635362,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's my step-by-step reasoning before writing the tests:\n\n1. **Function Analysis**:\n   - The `update` function takes a key, an updater function, and a callback\n   - It gets the current value for the key using `this.get()`\n   - It passes this value to the updater function\n   - It sets the new value returned by the updater using `this.set()`\n   - Finally calls the callback\n\n2. **Key Test Cases**:\n   - Updating an existing key (should modify value)\n   - Updating a non-existent key (should treat current value as undefined)\n   - Various return types from updater (primitives, objects)\n   - Error cases (invalid keys, non-function updaters)\n\n3. **Edge Cases**:\n   - Null/undefined keys\n   - Updater that throws an error\n   - Empty key strings\n   - Callback behavior verification\n\n4. **Expected Behaviors**:\n   - Should pass correct current value to updater\n   - Should store updater's return value\n   - Should call callback after completion\n   - Should handle errors appropriately\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\nconst { describe, it, beforeEach } = require('mocha');\n\ndescribe('Dirty.prototype.update', function() {\n  let db;\n\n  beforeEach(function() {\n    db = dirty();\n  });\n\n  it('should update existing key with new value', function(done) {\n    db.set('foo', 'bar');\n    db.update('foo', (current) => current + 'baz', function(err) {\n      assert.ifError(err);\n      assert.equal(db.get('foo'), 'barbaz');\n      done();\n    });\n  });\n\n  it('should handle non-existent keys by passing undefined to updater', function(done) {\n    db.update('nonexistent', (current) => {\n      assert.strictEqual(current, undefined);\n      return 'new value';\n    }, function(err) {\n      assert.ifError(err);\n      assert.equal(db.get('nonexistent'), 'new value');\n      done();\n    });\n  });\n\n  it('should store whatever value the updater returns', function(done) {\n    const testObj = { a: 1 };\n    db.update('obj', () => testObj, function(err) {\n      assert.ifError(err);\n      assert.strictEqual(db.get('obj'), testObj);\n      done();\n    });\n  });\n\n  it('should handle null/undefined keys', function(done) {\n    db.update(null, () => 'value', function(err) {\n      assert.ifError(err);\n      assert.equal(db.get(null), 'value');\n      done();\n    });\n  });\n\n  it('should propagate errors from the updater function', function(done) {\n    const testError = new Error('Updater error');\n    db.update('key', () => { throw testError; }, function(err) {\n      assert.strictEqual(err, testError);\n      done();\n    });\n  });\n\n  it('should require updater to be a function', function() {\n    assert.throws(() => {\n      db.update('key', 'not a function');\n    }, /updater must be a function/);\n  });\n\n  it('should call callback when provided', function(done) {\n    let callbackCalled = false;\n    db.update('key', (current) => {\n      assert.strictEqual(current, undefined);\n      return 'value';\n    }, function(err) {\n      callbackCalled = true;\n      assert.ifError(err);\n    });\n\n    // Callback should be async\n    assert.strictEqual(callbackCalled, false);\n    setTimeout(() => {\n      assert.strictEqual(callbackCalled, true);\n      done();\n    }, 10);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 146,
+      "completion_tokens": 803,
+      "total_tokens": 949,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 146
+    },
+    "system_fingerprint": ""
+  }
+}

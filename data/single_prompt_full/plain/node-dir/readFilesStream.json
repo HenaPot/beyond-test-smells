@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dir",
+  "target": "readFilesStream",
+  "tp_access_path": "node-dir.readFilesStream",
+  "package": "node-dir",
+  "prompt": "Write unit tests for the function `node_dir.readFilesStream` from the npm package `node-dir`.\nLoad the package with: const node_dir = require('node-dir');\n\nHere is the function's code:\n```js\nfunction readFilesStream(dir, options, callback, complete) {\n    if (typeof options === 'function') {\n        complete = callback;\n        callback = options;\n        options = {};\n    }\n    if (typeof options === 'string') options = {\n        encoding: options\n    };\n    options = extend({\n        recursive: true,\n        encoding: 'utf8',\n        doneOnErr: true\n    }, options);\n    var files = [];\n\n    var done = function(err) {\n        if (typeof complete === 'function') {\n            if (err) return complete(err);\n            complete(null, files);\n        }\n    };\n\n    fs.readdir(dir, function(err, list) {\n        if (err)  {\n            if (options.doneOnErr === true) {\n              if (err.code === 'EACCES') return done();\n              return done(err);\n            }\n        }\n        var i = 0;\n\n        if (options.reverse === true ||\n            (typeof options.sort == 'string' &&\n                (/reverse|desc/i).test(options.sort))) {\n            list = list.reverse();\n        } else if (options.sort !== false) list = list.sort();\n\n        (function next() {\n            var filename = list[i++];\n            if (!filename) return done(null, files);\n            var file = path.join(dir, filename);\n            fs.stat(file, function(err, stat) {\n                if (err && options.doneOnErr === true) return done(err);\n                if (stat && stat.isDirectory()) {\n                    if (options.recursive) {\n                        if (options.matchDir && !matches(filename, options.matchDir)) return next();\n                        if (options.excludeDir && matches(filename, options.excludeDir)) return next();\n                        readFilesStream(file, options, callback, function(err, sfiles) {\n                            if (err && options.doneOnErr === true) return done(err);\n                            files = files.concat(sfiles);\n                            next();\n                        });\n                    } else next();\n                } else if (stat && stat.isFile()) {\n                    if (options.match && !matches(filename, options.match)) return next();\n                    if (options.exclude && matches(filename, options.exclude)) return next();\n                    if (options.filter && !options.filter(filename)) return next();\n                    if (options.shortName) files.push(filename);\n                    else files.push(file);\n                    var stream = fs.createReadStream(file);\n                    if (options.encoding !== null) {\n                        stream.setEncoding(options.encoding);\n                    }\n                    stream.on('error',function(err) {\n                      if (options.doneOnErr === true) return done(err);\n                      next();\n                    });\n                    if (callback.length > 3)\n                        if (options.shortName) callback(null, stream, filename, next);\n                        else callback(null, stream, file, next);\n                        else callback(null, stream, next);\n                }\n                else {\n                  next();\n                }\n            });\n        })();\n\n    });\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 691,
+    "completion_tokens": 1293,
+    "total_tokens": 1984,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 691
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:25:15+00:00",
+  "response": {
+    "id": "01a2142aa34e41ae46627dff98ae93cc",
+    "object": "chat.completion",
+    "created": 1795634668,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `node_dir.readFilesStream` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst { beforeEach, afterEach, describe, it } = require('mocha');\nconst node_dir = require('node-dir');\n\n// Temporary test directory structure\nconst TEST_DIR = path.join(__dirname, 'test_dir');\nconst SUB_DIR = path.join(TEST_DIR, 'subdir');\nconst FILE1 = path.join(TEST_DIR, 'file1.txt');\nconst FILE2 = path.join(TEST_DIR, 'file2.txt');\nconst FILE3 = path.join(SUB_DIR, 'file3.txt');\n\ndescribe('node_dir.readFilesStream', function() {\n  // Setup test directory before tests\n  beforeEach(function(done) {\n    fs.mkdirSync(TEST_DIR, { recursive: true });\n    fs.mkdirSync(SUB_DIR, { recursive: true });\n    fs.writeFileSync(FILE1, 'content1');\n    fs.writeFileSync(FILE2, 'content2');\n    fs.writeFileSync(FILE3, 'content3');\n    done();\n  });\n\n  // Cleanup test directory after tests\n  afterEach(function(done) {\n    fs.rmSync(TEST_DIR, { recursive: true, force: true });\n    done();\n  });\n\n  it('should read files with default options', function(done) {\n    const files = [];\n    const streams = [];\n    \n    node_dir.readFilesStream(\n      TEST_DIR,\n      (err, stream, file, next) => {\n        if (err) return done(err);\n        streams.push(stream);\n        files.push(file);\n        \n        let content = '';\n        stream.on('data', chunk => content += chunk);\n        stream.on('end', () => {\n          assert(content.startsWith('content'));\n          next();\n        });\n      },\n      (err, result) => {\n        if (err) return done(err);\n        \n        assert.strictEqual(files.length, 3);\n        assert(result.includes(FILE1));\n        assert(result.includes(FILE2));\n        assert(result.includes(FILE3));\n        assert.strictEqual(streams.length, 3);\n        done();\n      }\n    );\n  });\n\n  it('should handle non-recursive option', function(done) {\n    node_dir.readFilesStream(\n      TEST_DIR,\n      { recursive: false },\n      (err, stream, file, next) => next(),\n      (err, result) => {\n        if (err) return done(err);\n        assert.strictEqual(result.length, 2);\n        assert(result.includes(FILE1));\n        assert(result.includes(FILE2));\n        assert(!result.includes(FILE3));\n        done();\n      }\n    );\n  });\n\n  it('should filter files with match option', function(done) {\n    node_dir.readFilesStream(\n      TEST_DIR,\n      { match: /file1/ },\n      (err, stream, file, next) => next(),\n      (err, result) => {\n        if (err) return done(err);\n        assert.strictEqual(result.length, 1);\n        assert(result.includes(FILE1));\n        done();\n      }\n    );\n  });\n\n  it('should exclude files with exclude option', function(done) {\n    node_dir.readFilesStream(\n      TEST_DIR,\n      { exclude: /file[12]/ },\n      (err, stream, file, next) => next(),\n      (err, result) => {\n        if (err) return done(err);\n        assert.strictEqual(result.length, 1);\n        assert(result.includes(FILE3));\n        done();\n      }\n    );\n  });\n\n  it('should use shortName option', function(done) {\n    node_dir.readFilesStream(\n      TEST_DIR,\n      { shortName: true },\n      (err, stream, file, next) => next(),\n      (err, result) => {\n        if (err) return done(err);\n        assert.strictEqual(result.length, 3);\n        assert(result.includes('file1.txt'));\n        assert(!result.includes(FILE1));\n        done();\n      }\n    );\n  });\n\n  it('should handle errors with doneOnErr option', function(done) {\n    node_dir.readFilesStream(\n      'non-existent-dir',\n      { doneOnErr: true },\n      () => {},\n      (err) => {\n        assert(err);\n        done();\n      }\n    );\n  });\n\n  it('should continue on error when doneOnErr is false', function(done) {\n    node_dir.readFilesStream(\n      'non-existent-dir',\n      { doneOnErr: false },\n      () => {},\n      (err, result) => {\n        assert(!err);\n        assert.strictEqual(result.length, 0);\n        done();\n      }\n    );\n  });\n\n  it('should handle directory permission errors gracefully', function(done) {\n    // Create a directory we don't have access to\n    const restrictedDir = path.join(TEST_DIR, 'restricted');\n    fs.mkdirSync(restrictedDir, { mode: 0o000 });\n    \n    node_dir.readFilesStream(\n      TEST_DIR,\n      { doneOnErr: true },\n      () => {},\n      (err, result) => {\n        // Restore permissions for cleanup\n        fs.chmodSync(restrictedDir, 0o755);\n        \n        if (err) return done(err);\n        assert.strictEqual(result.length, 3);\n        done();\n      }\n    );\n  });\n});\n```\n\nThis test file includes:\n\n1. Setup and teardown of a temporary test directory structure\n2. Tests for the main functionality with default options\n3. Tests for specific options (recursive, match, exclude, shortName)\n4. Error handling tests (doneOnErr option)\n5. Directory permission test\n6. Proper stream handling in the callback\n\nThe tests cover all the major paths through the function, including:\n- Different option combinations\n- Error scenarios\n- Recursive directory traversal\n- File filtering\n- Stream creation and handling\n\nYou may need to adjust the file paths or add more test cases depending on your specific requirements."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 691,
+      "completion_tokens": 1293,
+      "total_tokens": 1984,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 691
+    },
+    "system_fingerprint": ""
+  }
+}

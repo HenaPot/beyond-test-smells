@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "plural",
+  "target": "addRule",
+  "tp_access_path": "plural.addRule",
+  "package": "plural",
+  "prompt": "Write unit tests for the function `plural.addRule` from the npm package `plural`.\nLoad the package with: const plural = require('plural');\n\nHere is the function's code:\n```js\nfunction addRule(match, result) {\n  rules.unshift([match, result])\n  return plural\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 96,
+    "completion_tokens": 599,
+    "total_tokens": 695,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 96
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:27:59+00:00",
+  "response": {
+    "id": "01a2146478ad5c325c999d900db3af2f",
+    "object": "chat.completion",
+    "created": 1795638458,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `plural.addRule` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst plural = require('plural');\n\ndescribe('plural.addRule', function() {\n  beforeEach(function() {\n    // Reset rules to default before each test\n    plural.reset();\n  });\n\n  it('should add a new rule to the beginning of the rules array', function() {\n    const initialLength = plural.rules.length;\n    const newRule = [/test$/i, 'tests'];\n\n    plural.addRule(newRule[0], newRule[1]);\n\n    assert.strictEqual(plural.rules.length, initialLength + 1);\n    assert.deepStrictEqual(plural.rules[0], newRule);\n  });\n\n  it('should make the new rule take precedence over existing rules', function() {\n    // Add a custom rule that should take precedence\n    plural.addRule(/apple$/i, 'apples');\n\n    const result = plural('apple');\n    assert.strictEqual(result, 'apples');\n  });\n\n  it('should return the plural object for chaining', function() {\n    const returnValue = plural.addRule(/test$/i, 'tests');\n    assert.strictEqual(returnValue, plural);\n  });\n\n  it('should handle string patterns as well as regex', function() {\n    const stringPattern = 'test';\n    plural.addRule(stringPattern, 'tests');\n\n    const firstRule = plural.rules[0];\n    assert.ok(firstRule[0] instanceof RegExp);\n    assert.strictEqual(firstRule[0].toString(), '/test/i');\n    assert.strictEqual(firstRule[1], 'tests');\n  });\n\n  it('should maintain the existing rules after adding new ones', function() {\n    const originalRules = [...plural.rules];\n    plural.addRule(/test$/i, 'tests');\n\n    // Check that all original rules are still present (just shifted down)\n    for (let i = 0; i < originalRules.length; i++) {\n      assert.deepStrictEqual(plural.rules[i + 1], originalRules[i]);\n    }\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality of adding a rule\n2. Rule precedence (new rules should be checked first)\n3. Method chaining capability\n4. Support for both RegExp and string patterns\n5. Preservation of existing rules\n6. Proper rule positioning in the rules array\n\nNote that the test assumes the existence of a `reset()` method on the plural object to restore default rules between tests. If this method doesn't exist in the actual package, you would need to either:\n1. Modify the package to include it, or\n2. Find another way to restore default rules between tests, or\n3. Mock the rules array directly (though this may not be ideal as it tests implementation details)"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 96,
+      "completion_tokens": 599,
+      "total_tokens": 695,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 96
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "commandUsage",
+  "tp_access_path": "commander.Help.prototype.commandUsage",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.commandUsage` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ncommandUsage(cmd) {\n    // Usage\n    let cmdName = cmd._name;\n    if (cmd._aliases[0]) {\n      cmdName = cmdName + '|' + cmd._aliases[0];\n    }\n    let ancestorCmdNames = '';\n    for (\n      let ancestorCmd = cmd.parent;\n      ancestorCmd;\n      ancestorCmd = ancestorCmd.parent\n    ) {\n      ancestorCmdNames = ancestorCmd.name() + ' ' + ancestorCmdNames;\n    }\n    return ancestorCmdNames + cmdName + ' ' + cmd.usage();\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 199,
+    "completion_tokens": 702,
+    "total_tokens": 901,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 199
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:20:39+00:00",
+  "response": {
+    "id": "01a21381fce57d8c6c256ff48ec88d47",
+    "object": "chat.completion",
+    "created": 1795623615,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commandUsage` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.commandUsage', function() {\n  it('should return basic command usage with just name and usage', function() {\n    const cmd = new commander.Command('test');\n    cmd.usage('[options]');\n    const help = new commander.Help();\n    const result = help.commandUsage(cmd);\n    assert.strictEqual(result, 'test [options]');\n  });\n\n  it('should include alias when present', function() {\n    const cmd = new commander.Command('test');\n    cmd.alias('t');\n    cmd.usage('[options]');\n    const help = new commander.Help();\n    const result = help.commandUsage(cmd);\n    assert.strictEqual(result, 'test|t [options]');\n  });\n\n  it('should include ancestor command names', function() {\n    const parentCmd = new commander.Command('parent');\n    const childCmd = new commander.Command('child');\n    parentCmd.addCommand(childCmd);\n    childCmd.usage('[args]');\n    const help = new commander.Help();\n    const result = help.commandUsage(childCmd);\n    assert.strictEqual(result, 'parent child [args]');\n  });\n\n  it('should handle multiple levels of ancestors', function() {\n    const grandparentCmd = new commander.Command('grandparent');\n    const parentCmd = new commander.Command('parent');\n    const childCmd = new commander.Command('child');\n    grandparentCmd.addCommand(parentCmd);\n    parentCmd.addCommand(childCmd);\n    childCmd.usage('[files...]');\n    const help = new commander.Help();\n    const result = help.commandUsage(childCmd);\n    assert.strictEqual(result, 'grandparent parent child [files...]');\n  });\n\n  it('should combine all elements correctly', function() {\n    const grandparentCmd = new commander.Command('grandparent');\n    const parentCmd = new commander.Command('parent');\n    const childCmd = new commander.Command('child');\n    childCmd.alias('c');\n    grandparentCmd.addCommand(parentCmd);\n    parentCmd.addCommand(childCmd);\n    childCmd.usage('<arg1> [arg2]');\n    const help = new commander.Help();\n    const result = help.commandUsage(childCmd);\n    assert.strictEqual(result, 'grandparent parent child|c <arg1> [arg2]');\n  });\n\n  it('should work with empty usage string', function() {\n    const cmd = new commander.Command('test');\n    cmd.usage('');\n    const help = new commander.Help();\n    const result = help.commandUsage(cmd);\n    assert.strictEqual(result, 'test ');\n  });\n});\n```\n\nThis test suite covers:\n1. Basic command usage with just the command name\n2. Including an alias when present\n3. Single level of ancestor command\n4. Multiple levels of ancestor commands\n5. Combination of all elements (ancestors, aliases, usage)\n6. Empty usage string case\n\nEach test creates the necessary command structure, calls the `commandUsage` method, and verifies the output matches expectations. The tests follow the typical Mocha structure with `describe` and `it` blocks, using Node's built-in `assert` module for assertions."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 199,
+      "completion_tokens": 702,
+      "total_tokens": 901,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 199
+    },
+    "system_fingerprint": ""
+  }
+}

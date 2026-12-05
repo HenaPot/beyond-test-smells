@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "crawler-url-parser",
+  "target": "gettype",
+  "tp_access_path": "crawler-url-parser.gettype",
+  "package": "crawler-url-parser",
+  "prompt": "Write unit tests for the function `crawler_url_parser.gettype` from the npm package `crawler-url-parser`.\nLoad the package with: const crawler_url_parser = require('crawler-url-parser');\n\nHere is the function's code:\n```js\nfunction gettype(linkurl, pageurl) {\n\n\tif (typeof linkurl == \"string\") linkurl = parse(linkurl);\n\tif (typeof pageurl == \"string\") pageurl = parse(pageurl);\n\n\tlet linkurl_subdomain_len = linkurl.subdomain ? linkurl.subdomain.length : 0;\n\tlet pageurl_subdomain_len = pageurl.subdomain ? pageurl.subdomain.length : 0;\n\n\tlet linkurl_path = linkurl.path ? linkurl.path : \"\";\n\tlet pageurl_path = pageurl.path ? pageurl.path : \"\";\n\tlinkurl_path = linkurl_path.replace(/\\/index\\.[a-z]+$/, '/').replace(/\\/default\\.[a-z]+$/, '/');\n\tpageurl_path = pageurl_path.replace(/\\/index\\.[a-z]+$/, '/').replace(/\\/default\\.[a-z]+$/, '/');\n\n\tlet linkurl_parts = linkurl_path.split(\"/\").filter(function (elem, index, array) {\n\t\treturn elem.length > 0\n\t});\n\tlet pageurl_parts = pageurl_path.split(\"/\").filter(function (elem, index, array) {\n\t\treturn elem.length > 0\n\t});\n\n\tif (pageurl.host == linkurl.host) {\n\n\t\tlet part_count_diff = linkurl_parts.length - pageurl_parts.length;\n\n\t\tif (part_count_diff == 0) {\n\t\t\tlet linkurl_without_last_part = linkurl_path.replace(/(\\/[^\\/]*)[\\/]?$/, \"\");\n\t\t\tlet pageurl_without_last_part = pageurl_path.replace(/(\\/[^\\/]*)[\\/]?$/, \"\");\n\t\t\tif (linkurl_without_last_part == pageurl_without_last_part) return \"samelevel\"\n\t\t} else if (part_count_diff == 1) {\n\t\t\tif (linkurl_path.includes(pageurl_path)) return \"sublevel\";\n\t\t} else if (part_count_diff == -1) {\n\t\t\tif (pageurl_path.includes(linkurl_path)) return \"uplevel\";\n\t\t}\n\n\t\treturn \"internal\";\n\t} else if (linkurl.domain == pageurl.domain) {\n\t\tif (linkurl_subdomain_len < pageurl_subdomain_len) return \"updomain\";\n\t\treturn \"subdomain\";\n\t}\n\n\treturn \"external\";\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 572,
+    "completion_tokens": 1155,
+    "total_tokens": 1727,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 572
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:50:25+00:00",
+  "response": {
+    "id": "01a213d3eea9be1cecd06f030df8a366",
+    "object": "chat.completion",
+    "created": 1795628986,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `crawler_url_parser.gettype` function:\n\n```js\nconst assert = require('assert');\nconst crawler_url_parser = require('crawler-url-parser');\nconst { gettype } = crawler_url_parser;\n\ndescribe('gettype', function() {\n  describe('same host tests', function() {\n    it('should return \"samelevel\" for URLs at same level', function() {\n      assert.strictEqual(gettype('https://example.com/page1', 'https://example.com/page2'), 'samelevel');\n      assert.strictEqual(gettype('https://example.com/blog/post', 'https://example.com/blog/article'), 'samelevel');\n    });\n\n    it('should return \"sublevel\" for URLs one level deeper', function() {\n      assert.strictEqual(gettype('https://example.com/blog/post/comment', 'https://example.com/blog/post'), 'sublevel');\n      assert.strictEqual(gettype('https://example.com/a/b/c', 'https://example.com/a/b'), 'sublevel');\n    });\n\n    it('should return \"uplevel\" for URLs one level up', function() {\n      assert.strictEqual(gettype('https://example.com/blog', 'https://example.com/blog/post'), 'uplevel');\n      assert.strictEqual(gettype('https://example.com/a', 'https://example.com/a/b'), 'uplevel');\n    });\n\n    it('should return \"internal\" for other same-host URLs', function() {\n      assert.strictEqual(gettype('https://example.com/a/b/c', 'https://example.com/x/y/z'), 'internal');\n      assert.strictEqual(gettype('https://example.com/foo', 'https://example.com/bar/baz'), 'internal');\n    });\n\n    it('should handle index files as directories', function() {\n      assert.strictEqual(gettype('https://example.com/blog/index.html', 'https://example.com/blog/post'), 'uplevel');\n      assert.strictEqual(gettype('https://example.com/blog/post/default.php', 'https://example.com/blog/post/comment'), 'uplevel');\n      assert.strictEqual(gettype('https://example.com/blog/post/comment', 'https://example.com/blog/index.html'), 'sublevel');\n    });\n  });\n\n  describe('same domain tests', function() {\n    it('should return \"updomain\" for fewer subdomains', function() {\n      assert.strictEqual(gettype('https://example.com', 'https://www.example.com'), 'updomain');\n      assert.strictEqual(gettype('https://blog.example.com', 'https://sub.blog.example.com'), 'updomain');\n    });\n\n    it('should return \"subdomain\" for more subdomains', function() {\n      assert.strictEqual(gettype('https://www.example.com', 'https://example.com'), 'subdomain');\n      assert.strictEqual(gettype('https://sub.blog.example.com', 'https://blog.example.com'), 'subdomain');\n    });\n\n    it('should return \"subdomain\" for same number of subdomains', function() {\n      assert.strictEqual(gettype('https://www.example.com', 'https://blog.example.com'), 'subdomain');\n      assert.strictEqual(gettype('https://a.b.example.com', 'https://x.y.example.com'), 'subdomain');\n    });\n  });\n\n  describe('external tests', function() {\n    it('should return \"external\" for different domains', function() {\n      assert.strictEqual(gettype('https://example.com', 'https://different.com'), 'external');\n      assert.strictEqual(gettype('https://example.org/blog', 'https://example.com/blog'), 'external');\n    });\n\n    it('should return \"external\" for different TLDs of same base domain', function() {\n      assert.strictEqual(gettype('https://example.com', 'https://example.net'), 'external');\n      assert.strictEqual(gettype('https://example.co.uk', 'https://example.com'), 'external');\n    });\n  });\n\n  describe('edge cases', function() {\n    it('should handle empty paths', function() {\n      assert.strictEqual(gettype('https://example.com', 'https://example.com/'), 'samelevel');\n      assert.strictEqual(gettype('https://example.com/', 'https://example.com/page'), 'uplevel');\n    });\n\n    it('should handle parsed URL objects', function() {\n      const linkUrl = { host: 'example.com', path: '/page' };\n      const pageUrl = { host: 'example.com', path: '/' };\n      assert.strictEqual(gettype(linkUrl, pageUrl), 'uplevel');\n    });\n\n    it('should handle malformed URLs', function() {\n      assert.strictEqual(gettype('/relative/path', 'https://example.com'), 'external');\n      assert.strictEqual(gettype('invalid-url', 'https://example.com'), 'external');\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. Same host scenarios (samelevel, sublevel, uplevel, internal)\n2. Same domain but different subdomains (updomain, subdomain)\n3. External URLs (different domains)\n4. Edge cases (empty paths, parsed URL objects, malformed URLs)\n5. Handling of index/default files as directories\n\nThe tests use both string URLs and parsed URL objects to verify the function's behavior in different scenarios. The assert module's strictEqual is used for precise comparison of the expected results."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 572,
+      "completion_tokens": 1155,
+      "total_tokens": 1727,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 572
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -10,14 +10,18 @@ qualitative analysis"):
   and the pilot item number(s), so the same case is decided the same way every time.
 - **Example:** one, not taken from the sample (from `detector-fixtures/`, or made up).
 
-## Filling in `labels/passA_sheet.csv`
-- `problems`: short phrases in the rater's own words, separated by `;` (blank = none seen). Each wording is
-  mapped to a category in `labels/category_map.csv`.
+## Filling in the Pass A sheet (`labels/passA_sheet.csv`; full study: `labels/full/passA_sheet.csv`)
+- `categories` (full study only): the codes from the table under "Problem categories" that apply, separated by
+  `;` (blank = none). A code that isn't in the table stops the pipeline; a new category goes into the table first.
+- `problems`: short phrases in the rater's own words, separated by `;` (blank = none seen); in the full study only
+  for problems no code fits. Each wording is mapped to a category in `category_map.csv` next to the sheet.
 - smell columns: always `y` or `n`, never blank.
 - `minutes`: whole minutes per item, including reading.
 - `notes`: anything else, optional. Three pilot items say `unblinded in 3.9 check`: their source was seen during
   a check before labelling (a limit of the blinding).
-- One batch per sitting (`output/pilot/passA/batch_NN.html`). The rater doesn't open `output/pilot/sample.csv`.
+- One page of 20 items per sitting (`output/<study>/passA/page_NN.html`). In the full study a batch is 100 items
+  (5 pages); the codebook is final when two batches in a row add no new category. The rater doesn't open
+  `output/<study>/sample.csv`.
 
 ## Smell rules (Pass A checklist)
 Nine smells are ones the detectors flag and that need judgement (Assertion Roulette, Magic Number, Conditional
@@ -47,7 +51,7 @@ in Pass B.
 - Sources:
   - Peruma et al. (2020), tsDetect, Table 1 (detection rule): "An assertion method that contains a numeric literal as an argument"
 - Rule: Peruma et al. (2020): an assertion has a numeric literal as a direct argument. JS: `assert.equal(x, 37)` is a yes. `assert.equal(f(37), y)` is a no: the number is an argument of `f`, not of the assertion. Explained or not is judged in Pass B.
-- Borderline cases: 2026-11-07, item 30: numbers inside an array in an assertion are a no; only a number that is itself the argument counts.
+- Borderline cases: 2026-11-07, item 30: numbers inside an array in an assertion are a no; only a number that is itself the argument counts. 2026-11-26 (full study, item 48): supertest's `.expect(200, ...)` is an assertion, so the status code is a yes.
 - Example: Made up: `assert.equal(total, 37);`
 
 ### Conditional Test Logic (`conditional_test_logic`)
@@ -80,7 +84,7 @@ in Pass B.
   - Peruma et al. (2020), tsDetect, Table 1 (detection rule): Mystery Guest: "A test method containing object instances of files and databases classes"
   - Peruma et al. (2020), tsDetect, Table 1 (detection rule): Resource Optimism: "A test method utilizes an instance of a File class without calling the method exists(), isFile() or notExists() methods of the object"
 - Rule: van Deursen et al. (2001) via Panichella et al. (2022), Mystery Guest and Resource Optimism as one: the test or its setup really touches something outside the test: the file system, a database, or the network. JS: `fs.*`, http(s) requests, real sockets, a real database. A mocked or stubbed version is a no. Difference from Panichella: they discarded these for EvoSuite tests because its runner mocks such access; LLM tests have no such runner.
-- Borderline cases: 2026-11-08, item 102: building a path (e.g. `path.resolve(...)`) and passing it to a stub (sinon, proxyquire) is a no: no file is really opened or read.
+- Borderline cases: 2026-11-08, item 102: building a path (e.g. `path.resolve(...)`) and passing it to a stub (sinon, proxyquire) is a no: no file is really opened or read. 2026-11-26 (full study, items 48 and 94): supertest (`request(app).get(...)`) starts a real local server and sends a real HTTP request, so it is a yes.
 - Example: Made up: `const text = fs.readFileSync('input.json', 'utf8'); assert.ok(text);`
 
 ### Indirect Testing (`indirect_testing`)
@@ -157,6 +161,8 @@ detector smell covers it); the harm type is defined under "Pass B".
 | `assertion_may_not_run` | an assertion is skipped by a condition, or errors are swallowed | Conditional Test Logic, Exception Handling | misses bugs |
 | `depends_on_other_test` | needs an earlier test in the file to have run | none | false alarms |
 | `random_input` | uses random input | none | false alarms |
+| `undefined_variable` | uses a variable or constant that is never defined (typo, missing import), so the test crashes before it checks anything | none | false alarms |
+| `skipped_test` | the test is switched off (`it.skip`, `xit`, `test.skip`), so it never runs | AromaDr Ignored Test | misses bugs |
 
 ### Borderline cases (categories)
 Decided 2026-11-13 from the pilot's disagreements between the two raters; they apply from the full study (the
@@ -167,14 +173,21 @@ pilot labels stay as they are).
   (`describe('GeoPoint Module')`, items 88, 163) is a no when the `it` name says what is expected.
 - `setup_cleanup_in_test`: a stub or mock installed inside the test instead of a hook (item 134) is a yes; setup
   or cleanup in the `describe` body, outside any hook (item 84), is a yes; closing and reopening what the test
-  checks, e.g. a database reopened to test persistence (item 74), is a no.
+  checks, e.g. a database reopened to test persistence (item 74), is a no. 2026-11-26 (full study, items 165, 179,
+  224, 229, 288, 296): creating objects in the `describe` body (`new Error(...)`, `jest.fn()`, an AST, an instance)
+  is setup outside a hook, a yes; plain constant data there (strings, paths, a table of inputs) is a no.
+- `too_many_comments`, 2026-11-30 (full study, after the second rater's labels): the pilot's reading holds.
+  Comments that narrate the steps the code already shows count, even when there are only 2–4 of them; comments that
+  explain what the code doesn't say (why a step is there, units, where a value comes from) don't.
+- `expected_value_from_output`, 2026-11-30 (full study): a rater may check the project's source code to see that
+  an expected value is wrong (the page cuts long functions short); a label made that way stands.
 
 ## Pass B
 Pass B checks each detector flag on a sampled test: is the smell really there by its definition (`present`)?
 If yes, is it a real problem (`real_problem`: real / not real / undecided, with a `reason`)? If no, why does the
 detector disagree (`why_disagree`: threshold, word matching, framework not understood, indirect code, rule
 differs, other)? In the full study, `real_problem` is judged on a random 50 flags per detector smell when it has
-more, and reported as an estimate with its n.
+more (`real_sample` = 1 in the sheet), and reported as an estimate with its n.
 
 ### Harm types
 Each smell and category has one harm type. A confirmed smell is a real problem when (1) its harm type happens in
@@ -208,6 +221,8 @@ it hard to read or understand", Assertion Roulette gives no "description of why 
 | Verbose Statement (SNUTS) | hard to maintain | too long to read |
 | Empty Test (AromaDr) | misses bugs | nothing runs |
 | Redundant Print (AromaDr) | hard to maintain | output noise |
+| Ignored Test (AromaDr) | misses bugs | the test never runs |
+| Suboptimal Assert (SNUTS) | hard to maintain | a general assertion hides what is checked |
 
 ### Borderline cases (Pass B, 2026-11-12)
 - **Real problem, Assertion Roulette with Node `assert` or tape:** not real when each assertion is on its own
@@ -231,6 +246,12 @@ it hard to read or understand", Assertion Roulette gives no "description of why 
   present but not real (items 72, 129, 147).
 - **Real problem, Redundant Print:** a print guarded by an environment variable (`TEST_VERBOSE`) or one that only
   reports a failed cleanup is present but not real (items 4, 14, 25).
+- **Present, Identical Test Description, 2026-11-27 (full study):** a twin in another `describe` block that has
+  the same name is a no by the one-block rule (rule differs), though Mocha then prints the same full title twice;
+  the repeated describe name is noted as a separate problem (crawler-url-parser, items 80, 252, 504, 607, 843, 1077).
+- **Present, Suboptimal Assert, 2026-11-27 (full study):** only where the test's framework has the more specific
+  matcher. q's tests run on jasmine 1.3, which has `toBeUndefined` and `toBeNull` but no `toHaveLength`, so
+  `expect(x.length).toBe(0)` there is a no (items 276, 767, 860).
 
 ### Detector smells not on the checklist
 Pass B judges these against the definitions in the papers the tools build on (SNUTS.js: Oliveira et al. 2024,
@@ -247,6 +268,8 @@ which takes three smells from Silva 2022; AromaDr: Jorge et al. 2021, which Arom
 - Verbose Statement (SNUTS). Tool: any block with more than 13 statements, anywhere in the file (lines 220-224). Paper: Spadini et al. 2020, Tab. 1, p. 4 (Verbose Test, after Meszaros 2007): "A test that is too long and hard to understand", measured as the number of statements (Tab. 2); severity thresholds 13 (medium), 19 (high), 30 (very high) statements (Tab. 3, p. 6). Silva 2022 (§4.3, p. 8; App. B, Tab. 5) takes the threshold 13 from Spadini et al. The tool checks any block, not only tests.
 - Empty Test (AromaDr). Tool: the test body is empty or fully commented out. Paper: Jorge et al. 2021, §2.1, p. 38: "a test method with no executable statements" (tsDetect, Peruma et al. 2020: "A test method that does not contain a single executable statement").
 - Redundant Print (AromaDr). Tool: `console.log` and similar calls in the test. Paper: Jorge et al. 2021, §2.1, p. 38: "a test method with print statements, but test cases are executed with little or no human intervention".
+- Ignored Test (AromaDr). Tool: a test skipped with `.skip`. Paper: Jorge et al. 2021, §2.1, p. 38: "a test method is suppressed from running" (tsDetect, Peruma et al. 2020: "A test method or class that contains the @Ignore annotation").
+- Suboptimal Assert (SNUTS). Tool: a Jest `expect(x).toBe(...)` or `expect(x).not.toBe(...)` with `null`, `undefined` or `void`, `expect(x.length).toBe(n)`, or `expect(...)` with a comparison as its argument, e.g. `expect(a === b)` (lines 313-326). Paper: Wang et al. 2022 (PyNose), §III and Tab. II, p. 8: "A test case contains at least one of the suboptimal asserts", a less specific assertion where a more specific one exists, e.g. `assertEqual(X, None)` instead of `assertIsNone(X)`; the specific ones are "aimed at making the tests more specific and simplify the understanding of the testing logic". Silva 2022 (§3) takes it into JavaScript from PyNose. Jest's specific matchers: `toBeNull()`, `toBeUndefined()`, `toHaveLength(n)`, `toBe(b)`.
 
 ### What each tool flags (from the tools' code)
 | Smell | Detector | What the tool checks |

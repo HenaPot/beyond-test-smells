@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "saveStateBeforeParse",
+  "tp_access_path": "commander.Command.prototype.saveStateBeforeParse",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.saveStateBeforeParse` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nsaveStateBeforeParse() {\n    this._savedState = {\n      // name is stable if supplied by author, but may be unspecified for root command and deduced during parsing\n      _name: this._name,\n      // option values before parse have default values (including false for negated options)\n      // shallow clones\n      _optionValues: { ...this._optionValues },\n      _optionValueSources: { ...this._optionValueSources },\n    };\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 220,
+    "completion_tokens": 816,
+    "total_tokens": 1036,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 220
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:19:20+00:00",
+  "response": {
+    "id": "01a213b7a04b748e355982f50d16ab25",
+    "object": "chat.completion",
+    "created": 1795627131,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `saveStateBeforeParse` function step by step to design good tests:\n\n1. **Function Purpose**:\n   - Creates a snapshot of the command's state before parsing begins\n   - Saves: command name, current option values, and option value sources\n   - Uses shallow cloning for objects to prevent reference sharing\n\n2. **Key Aspects to Test**:\n   - Basic functionality: correctly saves all specified properties\n   - Name preservation: should save name whether defined or undefined\n   - Option values: should clone current values (including defaults)\n   - Option sources: should clone current sources\n   - Empty case: works when no options are defined\n   - Doesn't affect original: modifications to saved state shouldn't affect command\n\n3. **Edge Cases**:\n   - When _name is undefined (root command case)\n   - When _optionValues is empty\n   - When options include false values (for negated options)\n\nHere's the complete test file:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.saveStateBeforeParse', () => {\n  it('should save current state with name and empty options by default', () => {\n    const cmd = new commander.Command();\n    cmd.saveStateBeforeParse();\n\n    assert.ok(cmd._savedState);\n    assert.strictEqual(cmd._savedState._name, undefined);\n    assert.deepStrictEqual(cmd._savedState._optionValues, {});\n    assert.deepStrictEqual(cmd._savedState._optionValueSources, {});\n  });\n\n  it('should save the command name when specified', () => {\n    const cmd = new commander.Command('test-name');\n    cmd.saveStateBeforeParse();\n\n    assert.strictEqual(cmd._savedState._name, 'test-name');\n  });\n\n  it('should shallow clone option values and sources', () => {\n    const cmd = new commander.Command();\n    cmd.option('--flag');\n    cmd.option('--no-negate');\n    cmd.option('--value <val>');\n\n    // Set some values before saving state\n    cmd._optionValues = { flag: true, negate: false, value: 'initial' };\n    cmd._optionValueSources = { flag: 'default', negate: 'default', value: 'cli' };\n\n    cmd.saveStateBeforeParse();\n\n    // Verify values are cloned\n    assert.deepStrictEqual(cmd._savedState._optionValues, {\n      flag: true,\n      negate: false,\n      value: 'initial'\n    });\n    assert.deepStrictEqual(cmd._savedState._optionValueSources, {\n      flag: 'default',\n      negate: 'default',\n      value: 'cli'\n    });\n\n    // Verify clones are independent\n    cmd._savedState._optionValues.flag = false;\n    cmd._savedState._optionValueSources.value = 'changed';\n    assert.strictEqual(cmd._optionValues.flag, true);\n    assert.strictEqual(cmd._optionValueSources.value, 'cli');\n  });\n\n  it('should handle empty option values and sources', () => {\n    const cmd = new commander.Command();\n    cmd._optionValues = {};\n    cmd._optionValueSources = {};\n    \n    cmd.saveStateBeforeParse();\n\n    assert.deepStrictEqual(cmd._savedState._optionValues, {});\n    assert.deepStrictEqual(cmd._savedState._optionValueSources, {});\n  });\n\n  it('should preserve false values for negated options', () => {\n    const cmd = new commander.Command();\n    cmd._optionValues = { negate: false };\n    cmd._optionValueSources = { negate: 'default' };\n\n    cmd.saveStateBeforeParse();\n\n    assert.strictEqual(cmd._savedState._optionValues.negate, false);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 220,
+      "completion_tokens": 816,
+      "total_tokens": 1036,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 220
+    },
+    "system_fingerprint": ""
+  }
+}

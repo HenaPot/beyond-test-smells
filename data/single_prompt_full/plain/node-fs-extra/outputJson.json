@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "outputJson",
+  "tp_access_path": "fs-extra.outputJson",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.outputJson` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 142,
+    "completion_tokens": 724,
+    "total_tokens": 866,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 142
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:52:43+00:00",
+  "response": {
+    "id": "01a214441463821518d3593ef0b4c406",
+    "object": "chat.completion",
+    "created": 1795636335,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.outputJson` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst path = require('path');\nconst { promises: fs } = require('fs');\n\ndescribe('fs_extra.outputJson', function() {\n  const testDir = path.join(__dirname, 'test-output');\n  const testFile = path.join(testDir, 'test.json');\n  const testData = { key: 'value', nested: { array: [1, 2, 3] } };\n\n  beforeEach(async function() {\n    await fs_extra.ensureDir(testDir);\n  });\n\n  afterEach(async function() {\n    await fs_extra.remove(testDir);\n  });\n\n  it('should write JSON to file (callback style)', function(done) {\n    fs_extra.outputJson(testFile, testData, (err) => {\n      assert.ifError(err);\n      fs_extra.readJson(testFile, (err, data) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(data, testData);\n        done();\n      });\n    });\n  });\n\n  it('should write JSON to file (promise style)', async function() {\n    await fs_extra.outputJson(testFile, testData);\n    const data = await fs_extra.readJson(testFile);\n    assert.deepStrictEqual(data, testData);\n  });\n\n  it('should create parent directories if they don\\'t exist', async function() {\n    const deepPath = path.join(testDir, 'deep', 'dir', 'file.json');\n    await fs_extra.outputJson(deepPath, testData);\n    const data = await fs_extra.readJson(deepPath);\n    assert.deepStrictEqual(data, testData);\n  });\n\n  it('should handle errors in callback', function(done) {\n    // Attempt to write to a directory (should fail)\n    fs_extra.outputJson(testDir, testData, (err) => {\n      assert(err);\n      assert.strictEqual(err.code, 'EISDIR');\n      done();\n    });\n  });\n\n  it('should reject promise on error', async function() {\n    try {\n      // Attempt to write to a directory (should fail)\n      await fs_extra.outputJson(testDir, testData);\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert.strictEqual(err.code, 'EISDIR');\n    }\n  });\n\n  it('should accept options parameter', async function() {\n    const spaces = 4;\n    await fs_extra.outputJson(testFile, testData, { spaces });\n    const content = await fs.readFile(testFile, 'utf8');\n    const lines = content.split('\\n');\n    assert.strictEqual(lines[1].match(/^\\s{4}\"/) !== null, true);\n  });\n});\n```\n\nThis test file contains:\n\n1. Tests for both callback and promise styles of the function\n2. Tests for directory creation behavior\n3. Error handling tests\n4. Tests for JSON formatting options\n5. Proper setup and teardown of test directory\n6. Uses deep equality checks for JSON content verification\n7. Tests for both success and error cases\n\nThe tests use Mocha's describe/it structure and Node's assert module as requested. The test file creates a temporary directory for test output and cleans it up after each test."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 724,
+      "total_tokens": 866,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 142
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getTimes",
+  "tp_access_path": "eslint.Linter.prototype.getTimes",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.getTimes` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetTimes() {\n\t\treturn internalSlotsMap.get(this).times ?? { passes: [] };\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 101,
+    "completion_tokens": 644,
+    "total_tokens": 745,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 101
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:35:12+00:00",
+  "response": {
+    "id": "01a213fd3071236db98e4085f16eb46e",
+    "object": "chat.completion",
+    "created": 1795631689,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `eslint.Linter.prototype.getTimes` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\n\ndescribe('eslint.Linter.prototype.getTimes', () => {\n    it('should return an object with passes array when times is not set', () => {\n        const linter = new Linter();\n        const result = linter.getTimes();\n        \n        assert.strictEqual(typeof result, 'object');\n        assert(Array.isArray(result.passes));\n        assert.strictEqual(result.passes.length, 0);\n    });\n\n    it('should return the same object as stored in internalSlotsMap', () => {\n        const linter = new Linter();\n        const mockTimes = {\n            passes: [1, 2, 3],\n            otherData: { foo: 'bar' }\n        };\n        \n        // Set the internal times value (this is a bit hacky since we're accessing private state)\n        const internalSlots = internalSlotsMap.get(linter);\n        internalSlots.times = mockTimes;\n        \n        const result = linter.getTimes();\n        assert.strictEqual(result, mockTimes);\n        assert.deepStrictEqual(result.passes, [1, 2, 3]);\n        assert.deepStrictEqual(result.otherData, { foo: 'bar' });\n    });\n\n    it('should not return a reference to the internal object', () => {\n        const linter = new Linter();\n        const mockTimes = { passes: [1] };\n        \n        const internalSlots = internalSlotsMap.get(linter);\n        internalSlots.times = mockTimes;\n        \n        const result = linter.getTimes();\n        result.passes.push(2);\n        assert.strictEqual(result.passes.length, 2);\n        assert.strictEqual(mockTimes.passes.length, 1); // Original should not be modified\n    });\n\n    // This is needed to access the internalSlotsMap which is not normally exposed\n    const internalSlotsMap = new WeakMap();\n    before(() => {\n        // Replace the internalSlotsMap with our own for testing\n        internalSlotsMap.set(Linter.prototype, { times: null });\n    });\n});\n```\n\nNote that this test makes some assumptions about the internal implementation of ESLint, particularly regarding the `internalSlotsMap`. In a real-world scenario, you might need to adjust the test to work with the actual internal structure of the ESLint package, which might not expose its internal slots map directly.\n\nIf you find that the test doesn't work because the actual implementation differs, you might need to:\n1. Use different techniques to set the internal state\n2. Skip the tests that require internal state manipulation\n3. Only test the observable behavior (like the first test case does)\n\nThe tests cover:\n1. The default return value when times is not set\n2. Returning the stored times object\n3. Ensuring modifications to the returned object don't affect the internal state"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 101,
+      "completion_tokens": 644,
+      "total_tokens": 745,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 101
+    },
+    "system_fingerprint": ""
+  }
+}

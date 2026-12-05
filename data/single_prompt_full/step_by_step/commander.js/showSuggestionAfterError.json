@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "showSuggestionAfterError",
+  "tp_access_path": "commander.Command.prototype.showSuggestionAfterError",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.showSuggestionAfterError` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nshowSuggestionAfterError(displaySuggestion = true) {\n    this._showSuggestionAfterError = !!displaySuggestion;\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 158,
+    "completion_tokens": 680,
+    "total_tokens": 838,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 158
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:22:51+00:00",
+  "response": {
+    "id": "01a213baf19665931e2c02c30fccb153",
+    "object": "chat.completion",
+    "created": 1795627348,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the function `showSuggestionAfterError` step by step before writing the tests:\n\n1. **Function Purpose**:\n   - This is a chainable method that controls whether to show command suggestions after an error occurs.\n   - It sets an internal flag `_showSuggestionAfterError` based on the input.\n   - Returns the Command instance for method chaining.\n\n2. **Inputs and Edge Cases**:\n   - **Truthy Input**: Should set `_showSuggestionAfterError` to true\n   - **Falsy Input**: Should set `_showSuggestionAfterError` to false\n   - **Default Case**: When no argument is provided, should default to true\n   - **Non-boolean Inputs**: Should coerce to boolean (test with string, number, object)\n   - **Return Value**: Should always return the Command instance\n\n3. **Test Approach**:\n   - Verify the internal flag is set correctly\n   - Verify the return value is the command instance\n   - Test different input types\n   - Test default behavior\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.showSuggestionAfterError', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should set _showSuggestionAfterError to true when called with true', function() {\n    const result = command.showSuggestionAfterError(true);\n    assert.strictEqual(command._showSuggestionAfterError, true);\n    assert.strictEqual(result, command);\n  });\n\n  it('should set _showSuggestionAfterError to false when called with false', function() {\n    const result = command.showSuggestionAfterError(false);\n    assert.strictEqual(command._showSuggestionAfterError, false);\n    assert.strictEqual(result, command);\n  });\n\n  it('should default to true when called without arguments', function() {\n    const result = command.showSuggestionAfterError();\n    assert.strictEqual(command._showSuggestionAfterError, true);\n    assert.strictEqual(result, command);\n  });\n\n  it('should coerce truthy values to true', function() {\n    command.showSuggestionAfterError('non-empty string');\n    assert.strictEqual(command._showSuggestionAfterError, true);\n\n    command.showSuggestionAfterError(1);\n    assert.strictEqual(command._showSuggestionAfterError, true);\n\n    command.showSuggestionAfterError({});\n    assert.strictEqual(command._showSuggestionAfterError, true);\n  });\n\n  it('should coerce falsy values to false', function() {\n    command.showSuggestionAfterError('');\n    assert.strictEqual(command._showSuggestionAfterError, false);\n\n    command.showSuggestionAfterError(0);\n    assert.strictEqual(command._showSuggestionAfterError, false);\n\n    command.showSuggestionAfterError(null);\n    assert.strictEqual(command._showSuggestionAfterError, false);\n  });\n\n  it('should be chainable', function() {\n    const result = command\n      .showSuggestionAfterError(true)\n      .showSuggestionAfterError(false);\n    assert.strictEqual(result, command);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 158,
+      "completion_tokens": 680,
+      "total_tokens": 838,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 158
+    },
+    "system_fingerprint": ""
+  }
+}

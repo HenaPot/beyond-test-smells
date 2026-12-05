@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getLocFromIndex",
+  "tp_access_path": "eslint.SourceCode.prototype.getLocFromIndex",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getLocFromIndex` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetLocFromIndex(index) {\n\t\tif (typeof index !== \"number\") {\n\t\t\tthrow new TypeError(\"Expected `index` to be a number.\");\n\t\t}\n\n\t\tif (index < 0 || index > this.text.length) {\n\t\t\tthrow new RangeError(\n\t\t\t\t`Index out of range (requested index ${index}, but source text has length ${this.text.length}).`,\n\t\t\t);\n\t\t}\n\n\t\t/*\n\t\t * For an argument of this.text.length, return the location one \"spot\" past the last character\n\t\t * of the file. If the last character is a linebreak, the location will be column 0 of the next\n\t\t * line; otherwise, the location will be in the next column on the same line.\n\t\t *\n\t\t * See getIndexFromLoc for the motivation for this special case.\n\t\t */\n\t\tif (index === this.text.length) {\n\t\t\treturn {\n\t\t\t\tline: this.lines.length,\n\t\t\t\tcolumn: this.lines.at(-1).length,\n\t\t\t};\n\t\t}\n\n\t\t/*\n\t\t * To figure out which line index is on, determine the last place at which index could\n\t\t * be inserted into lineStartIndices to keep the list sorted.\n\t\t */\n\t\tconst lineNumber =\n\t\t\tindex >= this.lineStartIndices.at(-1)\n\t\t\t\t? this.lineStartIndices.length\n\t\t\t\t: findLineNumberBinarySearch(this.lineStartIndices, index);\n\n\t\treturn {\n\t\t\tline: lineNumber,\n\t\t\tcolumn: index - this.lineStartIndices[lineNumber - 1],\n\t\t};\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 459,
+    "completion_tokens": 1212,
+    "total_tokens": 1671,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 459
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:25:17+00:00",
+  "response": {
+    "id": "01a213f3cc3b40994a72bce6e4b0167b",
+    "object": "chat.completion",
+    "created": 1795631074,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and identify test cases:\n\n1. **Function Purpose**:\n   - Converts a character index in source code to line/column location\n   - Used for mapping flat positions to human-readable locations\n\n2. **Key Test Cases**:\n   - Invalid inputs:\n     - Non-number input (should throw TypeError)\n     - Negative index (should throw RangeError)\n     - Index beyond text length (should throw RangeError)\n   - Valid inputs:\n     - Start of file (index 0)\n     - Middle of first line\n     - Start of second line\n     - Middle of last line\n     - Exactly at text length (special case)\n   - Edge cases:\n     - Empty file\n     - Single line file\n     - Multi-line file with varying line lengths\n\n3. **Expected Behavior**:\n   - Each test should verify correct line/column position\n   - Special case at text.length should return position after last char\n   - Should handle all line ending types consistently\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('SourceCode.prototype.getLocFromIndex', () => {\n    // Helper to create a SourceCode instance with given text\n    function createSourceCode(text) {\n        return new eslint.SourceCode({\n            text,\n            ast: {},\n            parserServices: {},\n            scopeManager: null,\n            visitorKeys: {}\n        });\n    }\n\n    describe('Input Validation', () => {\n        it('should throw TypeError for non-number input', () => {\n            const sourceCode = createSourceCode('foo');\n            assert.throws(\n                () => sourceCode.getLocFromIndex('not a number'),\n                TypeError,\n                'Expected `index` to be a number.'\n            );\n        });\n\n        it('should throw RangeError for negative index', () => {\n            const sourceCode = createSourceCode('foo');\n            assert.throws(\n                () => sourceCode.getLocFromIndex(-1),\n                RangeError,\n                'Index out of range'\n            );\n        });\n\n        it('should throw RangeError for index beyond text length', () => {\n            const sourceCode = createSourceCode('foo');\n            assert.throws(\n                () => sourceCode.getLocFromIndex(4),\n                RangeError,\n                'Index out of range'\n            );\n        });\n    });\n\n    describe('Valid Inputs', () => {\n        it('should return correct location for empty file', () => {\n            const sourceCode = createSourceCode('');\n            assert.deepStrictEqual(sourceCode.getLocFromIndex(0), {\n                line: 1,\n                column: 0\n            });\n        });\n\n        it('should return correct location for start of file', () => {\n            const sourceCode = createSourceCode('foo\\nbar');\n            assert.deepStrictEqual(sourceCode.getLocFromIndex(0), {\n                line: 1,\n                column: 0\n            });\n        });\n\n        it('should return correct location in middle of line', () => {\n            const sourceCode = createSourceCode('foo\\nbar');\n            assert.deepStrictEqual(sourceCode.getLocFromIndex(2), {\n                line: 1,\n                column: 2\n            });\n        });\n\n        it('should return correct location at start of second line', () => {\n            const sourceCode = createSourceCode('foo\\nbar');\n            assert.deepStrictEqual(sourceCode.getLocFromIndex(4), {\n                line: 2,\n                column: 0\n            });\n        });\n\n        it('should return correct location at end of file (special case)', () => {\n            const sourceCode = createSourceCode('foo\\nbar');\n            assert.deepStrictEqual(sourceCode.getLocFromIndex(7), {\n                line: 2,\n                column: 3\n            });\n        });\n\n        it('should handle position after last character (text.length)', () => {\n            const sourceCode = createSourceCode('foo\\nbar');\n            assert.deepStrictEqual(sourceCode.getLocFromIndex(8), {\n                line: 2,\n                column: 3\n            });\n        });\n\n        it('should handle multiple lines with different lengths', () => {\n            const sourceCode = createSourceCode('short\\nmedium length\\nlonger line');\n            // Test various positions\n            assert.deepStrictEqual(sourceCode.getLocFromIndex(0), { line: 1, column: 0 });\n            assert.deepStrictEqual(sourceCode.getLocFromIndex(6), { line: 2, column: 0 });\n            assert.deepStrictEqual(sourceCode.getLocFromIndex(13), { line: 2, column: 7 });\n            assert.deepStrictEqual(sourceCode.getLocFromIndex(18), { line: 3, column: 0 });\n            assert.deepStrictEqual(sourceCode.getLocFromIndex(27), { line: 3, column: 9 });\n        });\n\n        it('should handle single line file', () => {\n            const sourceCode = createSourceCode('single line');\n            assert.deepStrictEqual(sourceCode.getLocFromIndex(5), {\n                line: 1,\n                column: 5\n            });\n            assert.deepStrictEqual(sourceCode.getLocFromIndex(11), {\n                line: 1,\n                column: 11\n            });\n        });\n    });\n});\n```\n\nThe test file includes:\n1. Input validation tests for non-numbers and out-of-range indices\n2. Tests for various positions in empty, single-line, and multi-line files\n3. Tests for the special case of text.length position\n4. Tests with varying line lengths to ensure correct line boundary handling\n\nEach test verifies both the line and column numbers in the returned location object. The tests use deepStrictEqual to ensure the entire location object matches expectations."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 459,
+      "completion_tokens": 1212,
+      "total_tokens": 1671,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 459
+    },
+    "system_fingerprint": ""
+  }
+}

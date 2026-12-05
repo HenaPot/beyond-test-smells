@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-uneval",
+  "target": "uneval",
+  "tp_access_path": "uneval",
+  "package": "uneval",
+  "prompt": "Write unit tests for the function `uneval` from the npm package `uneval`.\nLoad the package with: const uneval = require('uneval');\n\nHere is the function's code:\n```js\nfunction uneval(obj, known) {\n    var root = (known === undefined), result;\n    known = known || [];\n\n    // some values fail eval() if not wrapped in a ( ) parenthesises\n    var wrapRoot = function(result) {\n      return root ? (\"(\" + result + \")\") : result;\n    }\n\n    // special objects\n    if (obj === null)\n      return \"null\";\n    if (obj === undefined)\n      return \"undefined\";\n    if (obj !== obj) // isNaN does type coercion, so can't use that.\n      return \"NaN\";\n    if (obj === Infinity)\n      return \"Infinity\";\n    if (obj === -Infinity)\n      return \"-Infinity\";\n\n    // atoms\n    switch (typeof obj) {\n      case 'function':\n        return wrapRoot(obj.toString());\n      case 'string':\n      case 'number':\n      case 'boolean':\n        return util.inspect(obj);\n    }\n\n    // circular reference check for non-atoms\n    if (known.indexOf(obj) !== -1)\n      throw new Error(\"Circular references detected while uneval()-ing.\");\n\n    known.push(obj);\n\n    // specialized types\n    if (obj instanceof Array)\n      return \"[\" + obj.map(function(o) { return uneval(o, known); }).join(\",\") + \"]\";\n\n    if (obj instanceof Date)\n      return wrapRoot(\"new Date('\" + obj.toString() + \"')\");\n\n    // hashes\n    var key, pairs = [];\n\n    for (key in obj)\n      pairs.push(uneval(key, known) + \":\" + uneval(obj[key], known));\n\n    return wrapRoot(\"{\" + pairs.join(\",\") + \"}\");\n\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 476,
+    "completion_tokens": 1111,
+    "total_tokens": 1587,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 476
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:27:37+00:00",
+  "response": {
+    "id": "01a21463f26c9094f148619d82f0eaf3",
+    "object": "chat.completion",
+    "created": 1795638424,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `uneval` function and plan the tests:\n\nWhat `uneval` does:\n1. Converts JavaScript values to their string representation that can be `eval()`'d back to the original value\n2. Handles primitive values, objects, arrays, dates, and functions\n3. Detects circular references\n4. Special cases for NaN, Infinity, null, undefined\n\nKey test cases to cover:\n1. Primitives: strings, numbers, booleans\n2. Special values: null, undefined, NaN, Infinity\n3. Arrays and objects (including nested)\n4. Dates and functions\n5. Circular reference detection\n6. Edge cases: empty objects/arrays, objects with prototype properties\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst uneval = require('uneval');\n\ndescribe('uneval', function() {\n  it('should handle null', function() {\n    assert.strictEqual(uneval(null), 'null');\n  });\n\n  it('should handle undefined', function() {\n    assert.strictEqual(uneval(undefined), 'undefined');\n  });\n\n  it('should handle NaN', function() {\n    assert.strictEqual(uneval(NaN), 'NaN');\n  });\n\n  it('should handle Infinity', function() {\n    assert.strictEqual(uneval(Infinity), 'Infinity');\n    assert.strictEqual(uneval(-Infinity), '-Infinity');\n  });\n\n  it('should handle numbers', function() {\n    assert.strictEqual(uneval(42), '42');\n    assert.strictEqual(uneval(3.14), '3.14');\n    assert.strictEqual(uneval(-1), '-1');\n  });\n\n  it('should handle strings', function() {\n    assert.strictEqual(uneval('hello'), \"'hello'\");\n    assert.strictEqual(uneval(''), \"''\");\n    assert.strictEqual(uneval('with \"quotes\"'), '\\'with \"quotes\"\\'');\n  });\n\n  it('should handle booleans', function() {\n    assert.strictEqual(uneval(true), 'true');\n    assert.strictEqual(uneval(false), 'false');\n  });\n\n  it('should handle arrays', function() {\n    assert.strictEqual(uneval([]), '[]');\n    assert.strictEqual(uneval([1, 'a', true]), '[1,\\'a\\',true]');\n    assert.strictEqual(uneval([[1], [2]]), '[[1],[2]]');\n  });\n\n  it('should handle objects', function() {\n    assert.strictEqual(uneval({}), '{}');\n    assert.strictEqual(uneval({a: 1}), '{a:1}');\n    assert.strictEqual(uneval({a: 1, b: 'x'}), '{a:1,b:\\'x\\'}');\n    assert.strictEqual(uneval({nested: {x: 1}}), '{nested:{x:1}}');\n  });\n\n  it('should handle dates', function() {\n    const date = new Date('2023-01-01T00:00:00Z');\n    assert.strictEqual(uneval(date), \"(new Date('\" + date.toString() + \"'))\");\n  });\n\n  it('should handle functions', function() {\n    function testFn() { return 42; }\n    assert.strictEqual(uneval(testFn), '(function testFn() { return 42; })');\n    assert.strictEqual(uneval(() => 42), '(() => 42)');\n  });\n\n  it('should detect circular references', function() {\n    const obj = {};\n    obj.self = obj;\n    assert.throws(() => uneval(obj), /Circular references detected/);\n\n    const arr = [];\n    arr.push(arr);\n    assert.throws(() => uneval(arr), /Circular references detected/);\n\n    const objA = {b: null};\n    const objB = {a: objA};\n    objA.b = objB;\n    assert.throws(() => uneval(objA), /Circular references detected/);\n  });\n\n  it('should handle objects with inherited properties', function() {\n    class Parent {\n      constructor() {\n        this.parentProp = 1;\n      }\n    }\n    class Child extends Parent {\n      constructor() {\n        super();\n        this.childProp = 2;\n      }\n    }\n    const obj = new Child();\n    assert.strictEqual(uneval(obj), '{parentProp:1,childProp:2}');\n  });\n\n  it('should evaluate back to original value', function() {\n    const testCases = [\n      42,\n      'hello',\n      true,\n      null,\n      undefined,\n      [1, 2, 3],\n      {a: 1, b: 'x'},\n      new Date(),\n      function() { return 42; },\n      NaN,\n      Infinity\n    ];\n\n    testCases.forEach(testCase => {\n      if (Number.isNaN(testCase)) {\n        assert(isNaN(eval(uneval(testCase))));\n      } else {\n        assert.deepStrictEqual(eval(uneval(testCase)), testCase);\n      }\n    });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 476,
+      "completion_tokens": 1111,
+      "total_tokens": 1587,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 476
+    },
+    "system_fingerprint": ""
+  }
+}

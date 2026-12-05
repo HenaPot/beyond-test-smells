@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "outputFixes",
+  "tp_access_path": "eslint.ESLint.outputFixes",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.ESLint.outputFixes` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nasync outputFixes(results) {\n\t\tif (!Array.isArray(results)) {\n\t\t\tthrow new Error(\"'results' must be an array\");\n\t\t}\n\n\t\tconst retryCodes = new Set([\"ENFILE\", \"EMFILE\"]);\n\t\tconst retrier = new Retrier(error => retryCodes.has(error.code), {\n\t\t\tconcurrency: 100,\n\t\t});\n\n\t\tawait Promise.all(\n\t\t\tresults\n\t\t\t\t.filter(result => {\n\t\t\t\t\tif (typeof result !== \"object\" || result === null) {\n\t\t\t\t\t\tthrow new Error(\"'results' must include only objects\");\n\t\t\t\t\t}\n\t\t\t\t\treturn (\n\t\t\t\t\t\ttypeof result.output === \"string\" &&\n\t\t\t\t\t\tpath.isAbsolute(result.filePath)\n\t\t\t\t\t);\n\t\t\t\t})\n\t\t\t\t.map(r =>\n\t\t\t\t\tretrier.retry(() => fs.writeFile(r.filePath, r.output)),\n\t\t\t\t),\n\t\t);\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 309,
+    "completion_tokens": 1161,
+    "total_tokens": 1470,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 309
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:50:29+00:00",
+  "response": {
+    "id": "01a2140adb09acb5d4f79fb21ea102fa",
+    "object": "chat.completion",
+    "created": 1795632585,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and plan the tests before writing them:\n\nAnalysis:\n1. Function purpose: Takes ESLint results and writes fixes to files when possible\n2. Input validation:\n   - Throws if input isn't an array\n   - Throws if array contains non-object elements\n3. Filtering logic:\n   - Only processes results with string `output` and absolute `filePath`\n4. File writing:\n   - Uses a retrier for certain error codes (ENFILE, EMFILE)\n   - Handles concurrent writes (100 max)\n\nKey test cases:\n1. Invalid inputs:\n   - Non-array input\n   - Array with non-object elements\n2. Valid inputs:\n   - Empty array\n   - Array with objects missing required fields\n   - Array with valid fix objects\n3. File writing behavior:\n   - Success case\n   - Retryable error case\n   - Non-retryable error case\n\nMocking needed:\n- Need to mock fs.writeFile to test file writing behavior\n- Need to mock Retrier to test retry logic\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst path = require('path');\nconst sinon = require('sinon');\nconst eslint = require('eslint');\n\ndescribe('ESLint.outputFixes', function() {\n  let fsWriteFileStub;\n  let RetrierStub;\n  let retrierInstance;\n\n  beforeEach(function() {\n    // Mock Retrier and its instance\n    retrierInstance = {\n      retry: sinon.stub().resolves()\n    };\n    RetrierStub = sinon.stub(eslint, 'Retrier').returns(retrierInstance);\n\n    // Mock fs.writeFile\n    fsWriteFileStub = sinon.stub(require('fs').promises, 'writeFile').resolves();\n  });\n\n  afterEach(function() {\n    sinon.restore();\n  });\n\n  it('should throw if results is not an array', async function() {\n    const testCases = [null, undefined, 'string', 123, {}];\n    \n    for (const testCase of testCases) {\n      await assert.rejects(\n        async () => eslint.ESLint.prototype.outputFixes(testCase),\n        { message: \"'results' must be an array\" }\n      );\n    }\n  });\n\n  it('should throw if results contains non-object elements', async function() {\n    await assert.rejects(\n      async () => eslint.ESLint.prototype.outputFixes([null, 'string', 123]),\n      { message: \"'results' must include only objects\" }\n    );\n  });\n\n  it('should not write files for results without output or absolute path', async function() {\n    const results = [\n      { filePath: 'relative/path', output: 'fix' },\n      { filePath: path.resolve('absolute/path') }, // no output\n      { filePath: path.resolve('absolute/path'), output: 123 } // non-string output\n    ];\n\n    await eslint.ESLint.prototype.outputFixes(results);\n    assert.strictEqual(fsWriteFileStub.callCount, 0);\n  });\n\n  it('should write files for valid results', async function() {\n    const filePath = path.resolve('test.js');\n    const output = 'fixed content';\n    const results = [{ filePath, output }];\n\n    await eslint.ESLint.prototype.outputFixes(results);\n    \n    assert.strictEqual(fsWriteFileStub.callCount, 1);\n    assert.deepStrictEqual(fsWriteFileStub.firstCall.args, [filePath, output]);\n    assert.strictEqual(retrierInstance.retry.callCount, 1);\n  });\n\n  it('should retry for ENFILE/EMFILE errors', async function() {\n    const filePath = path.resolve('test.js');\n    const output = 'fixed content';\n    const results = [{ filePath, output }];\n\n    // First call fails with retryable error, second succeeds\n    const error = new Error('Too many files');\n    error.code = 'ENFILE';\n    fsWriteFileStub.onFirstCall().rejects(error);\n    fsWriteFileStub.onSecondCall().resolves();\n\n    await eslint.ESLint.prototype.outputFixes(results);\n    \n    assert.strictEqual(retrierInstance.retry.callCount, 1);\n    assert.strictEqual(fsWriteFileStub.callCount, 2);\n  });\n\n  it('should not retry for non-retryable errors', async function() {\n    const filePath = path.resolve('test.js');\n    const output = 'fixed content';\n    const results = [{ filePath, output }];\n\n    fsWriteFileStub.rejects(new Error('Permission denied'));\n    \n    await assert.rejects(\n      async () => eslint.ESLint.prototype.outputFixes(results),\n      { message: 'Permission denied' }\n    );\n    \n    assert.strictEqual(retrierInstance.retry.callCount, 1);\n  });\n\n  it('should handle empty array', async function() {\n    await assert.doesNotReject(\n      async () => eslint.ESLint.prototype.outputFixes([])\n    );\n    assert.strictEqual(fsWriteFileStub.callCount, 0);\n  });\n});\n```\n\nNote: This test file uses sinon for mocking/stubbing. You'll need to install it with `npm install sinon --save-dev`. The tests cover all the key scenarios I identified, including error cases, validation, and the main functionality of writing fixes to files."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 309,
+      "completion_tokens": 1161,
+      "total_tokens": 1470,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 309
+    },
+    "system_fingerprint": ""
+  }
+}

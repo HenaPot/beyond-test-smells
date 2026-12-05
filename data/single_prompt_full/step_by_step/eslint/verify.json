@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "verify",
+  "tp_access_path": "eslint.Linter.prototype.verify",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.verify` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nverify(textOrSourceCode, config, filenameOrOptions) {\n\t\tdebug(\"Verify\");\n\n\t\tconst { configType, cwd } = internalSlotsMap.get(this);\n\n\t\tconst options =\n\t\t\ttypeof filenameOrOptions === \"string\"\n\t\t\t\t? { filename: filenameOrOptions }\n\t\t\t\t: filenameOrOptions || {};\n\n\t\tconst configToUse = config ?? {};\n\n\t\tif (configType !== \"eslintrc\") {\n\t\t\t/*\n\t\t\t * Because of how Webpack packages up the files, we can't\n\t\t\t * compare directly to `FlatConfigArray` using `instanceof`\n\t\t\t * because it's not the same `FlatConfigArray` as in the tests.\n\t\t\t * So, we work around it by assuming an array is, in fact, a\n\t\t\t * `FlatConfigArray` if it has a `getConfig()` method.\n\t\t\t */\n\t\t\tlet configArray = configToUse;\n\n\t\t\tif (\n\t\t\t\t!Array.isArray(configToUse) ||\n\t\t\t\ttypeof configToUse.getConfig !== \"function\"\n\t\t\t) {\n\t\t\t\tconfigArray = new FlatConfigArray(configToUse, {\n\t\t\t\t\tbasePath: cwd,\n\t\t\t\t});\n\t\t\t\tconfigArray.normalizeSync();\n\t\t\t}\n\n\t\t\treturn this._distinguishSuppressedMessages(\n\t\t\t\tthis._verifyWithFlatConfigArray(\n\t\t\t\t\ttextOrSourceCode,\n\t\t\t\t\tconfigArray,\n\t\t\t\t\toptions,\n\t\t\t\t\ttrue,\n\t\t\t\t),\n\t\t\t);\n\t\t}\n\n\t\tif (typeof configToUse.extractConfig === \"function\") {\n\t\t\treturn this._distinguishSuppressedMessages(\n\t\t\t\tthis._verifyWithConfigArray(\n\t\t\t\t\ttextOrSourceCode,\n\t\t\t\t\tconfigToUse,\n\t\t\t\t\toptions,\n\t\t\t\t),\n\t\t\t);\n\t\t}\n\n\t\t/*\n\t\t * If we get to here, it means `config` is just an object rather\n\t\t * than a config array so we can go right into linting.\n\t\t */\n\n\t\t/*\n\t\t * `Linter` doesn't support `overrides` property in configuration.\n\t\t * So we cannot apply multiple processors.\n\t\t */\n\t\tif (options.preprocess || options.postprocess) {\n\t\t\treturn this._distinguishSuppressedMessages(\n\t\t\t\tthis._verifyWithProcessor(\n\t\t\t\t\ttextOrSourceCode,\n\t\t\t\t\tconfigToUse,\n\t\t\t\t\toptions,\n\t\t\t\t),\n\t\t\t);\n\t\t}\n\t\treturn this._distinguishSuppressedMessages(\n\t\t\tthis._verifyWithoutProcessors(\n\t\t\t\ttextOrSourceCode,\n\t\t\t\tconfigToUse,\n\t\t\t\toptions,\n\t\t\t),\n\t\t);\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 655,
+    "completion_tokens": 1408,
+    "total_tokens": 2063,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 655
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:01:23+00:00",
+  "response": {
+    "id": "01a21414b22b48227c8957865c9834b5",
+    "object": "chat.completion",
+    "created": 1795633230,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's my step-by-step reasoning before writing the tests:\n\n1. **Function Behavior Analysis**:\n   - The `verify` function is the core linting function in ESLint that checks code against rules\n   - It handles different types of configurations (eslintrc vs flat config)\n   - It processes different input formats (string vs SourceCode object)\n   - It handles different config formats (object vs ConfigArray)\n   - It supports pre/post processors\n   - It distinguishes suppressed messages (suppressed via comments)\n\n2. **Key Inputs/Edge Cases to Test**:\n   - Basic string input with simple config\n   - SourceCode object input\n   - Different config types (object, ConfigArray, FlatConfigArray)\n   - Different filenameOrOptions formats (string vs object)\n   - With and without pre/post processors\n   - Empty inputs\n   - Invalid config cases\n   - Different configType settings\n\n3. **Expected Outputs**:\n   - Should return an array of message objects\n   - Should handle suppressed messages\n   - Should throw for invalid configurations\n   - Should handle different file extensions\n\n4. **Test Strategy**:\n   - Test each major code path (eslintrc vs flat config modes)\n   - Test different input combinations\n   - Verify correct message structure in outputs\n   - Test error cases\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\n\ndescribe('eslint.Linter.prototype.verify', function() {\n    let Linter;\n    let linter;\n\n    before(function() {\n        Linter = eslint.Linter;\n        linter = new Linter();\n    });\n\n    describe('Basic functionality', function() {\n        it('should lint code with simple config', function() {\n            const code = 'var foo = 1;';\n            const config = { rules: { 'no-var': 'error' } };\n            const results = linter.verify(code, config);\n\n            assert(Array.isArray(results));\n            assert.strictEqual(results.length, 1);\n            assert.strictEqual(results[0].ruleId, 'no-var');\n            assert.strictEqual(results[0].severity, 2);\n        });\n\n        it('should accept SourceCode object', function() {\n            const code = new SourceCode('var foo = 1;', {\n                type: 'Program',\n                body: [],\n                range: [0, 11],\n                loc: {\n                    start: { line: 1, column: 0 },\n                    end: { line: 1, column: 11 }\n                }\n            });\n            const config = { rules: { 'no-var': 'error' } };\n            const results = linter.verify(code, config);\n\n            assert(Array.isArray(results));\n            assert.strictEqual(results.length, 1);\n        });\n\n        it('should handle empty code', function() {\n            const results = linter.verify('', { rules: {} });\n            assert(Array.isArray(results));\n            assert.strictEqual(results.length, 0);\n        });\n    });\n\n    describe('Configuration handling', function() {\n        it('should work with ConfigArray', function() {\n            const ConfigArray = require('eslint/lib/cli-engine/config-array');\n            const configArray = new ConfigArray({\n                rules: { 'no-var': 'error' }\n            });\n            const results = linter.verify('var foo = 1;', configArray);\n            assert.strictEqual(results[0].ruleId, 'no-var');\n        });\n\n        it('should work with filename option as string', function() {\n            const results = linter.verify(\n                'var foo = 1;',\n                { rules: { 'no-var': 'error' } },\n                'test.js'\n            );\n            assert.strictEqual(results[0].ruleId, 'no-var');\n        });\n\n        it('should work with options object', function() {\n            const results = linter.verify(\n                'var foo = 1;',\n                { rules: { 'no-var': 'error' } },\n                { filename: 'test.js' }\n            );\n            assert.strictEqual(results[0].ruleId, 'no-var');\n        });\n    });\n\n    describe('Error handling', function() {\n        it('should throw for invalid config', function() {\n            assert.throws(() => {\n                linter.verify('var foo = 1;', { rules: { 'non-existent-rule': 'error' } });\n            }, /Definition for rule .* was not found/);\n        });\n\n        it('should throw for invalid options', function() {\n            assert.throws(() => {\n                linter.verify('var foo = 1;', { rules: {} }, { invalidOption: true });\n            });\n        });\n    });\n\n    describe('Processor handling', function() {\n        it('should work with processors via options', function() {\n            const results = linter.verify(\n                'var foo = 1;',\n                { rules: { 'no-var': 'error' } },\n                {\n                    preprocess: (text) => [text],\n                    postprocess: (messages) => messages[0]\n                }\n            );\n            assert.strictEqual(results[0].ruleId, 'no-var');\n        });\n    });\n\n    describe('Flat config mode', function() {\n        let flatLinter;\n\n        before(function() {\n            flatLinter = new Linter({ configType: 'flat' });\n        });\n\n        it('should work with flat config array', function() {\n            const results = flatLinter.verify(\n                'var foo = 1;',\n                [{ rules: { 'no-var': 'error' } }]\n            );\n            assert.strictEqual(results[0].ruleId, 'no-var');\n        });\n\n        it('should convert object to FlatConfigArray', function() {\n            const results = flatLinter.verify(\n                'var foo = 1;',\n                { rules: { 'no-var': 'error' } }\n            );\n            assert.strictEqual(results[0].ruleId, 'no-var');\n        });\n    });\n});\n```\n\nThis test file covers:\n1. Basic linting functionality\n2. Different input types (string and SourceCode)\n3. Different config formats (object, ConfigArray)\n4. Different option formats (string filename vs object)\n5. Error cases\n6. Processor functionality\n7. Flat config mode\n8. Edge cases like empty input\n\nEach test verifies both the successful cases and proper error handling. The tests are organized to clearly show what aspect of the function is being tested."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 655,
+      "completion_tokens": 1408,
+      "total_tokens": 2063,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 655
+    },
+    "system_fingerprint": ""
+  }
+}

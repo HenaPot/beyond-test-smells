@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "infinite",
+  "tp_access_path": "pull-stream.infinite",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.infinite` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction infinite (generate) {\n  generate = generate || Math.random\n  return function (end, cb) {\n    if(end) return cb && cb(end)\n    return cb(null, generate())\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 164,
+    "completion_tokens": 682,
+    "total_tokens": 846,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 164
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:44:39+00:00",
+  "response": {
+    "id": "01a21473b1b8bcff760358ed349b7a80",
+    "object": "chat.completion",
+    "created": 1795639456,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me break down the analysis before writing the tests:\n\n1. **Function Purpose**: \n   - Creates an infinite pull-stream source that continuously generates values\n   - Takes an optional generator function (defaults to Math.random)\n   - Returns a pull-stream source function that takes (end, cb) parameters\n\n2. **Key Test Cases**:\n   - Basic functionality: generates values using default Math.random\n   - Custom generator: uses provided generator function\n   - Stream termination: handles end=true case properly\n   - Error handling: verify no errors are thrown in normal operation\n   - Callback validation: ensures callback exists before calling it\n   - Generator output: verify generated values match expected types\n\n3. **Edge Cases**:\n   - No callback provided (though pull-stream would always provide one)\n   - Generator returning undefined/null\n   - End signal being something other than boolean\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.infinite', function() {\n  it('should generate values using Math.random by default', function(done) {\n    const source = pull_stream.infinite();\n    source(null, function(end, value) {\n      assert.strictEqual(end, null);\n      assert.strictEqual(typeof value, 'number');\n      assert.ok(value >= 0 && value < 1); // Math.random range\n      done();\n    });\n  });\n\n  it('should use provided generator function', function(done) {\n    const stubValue = 42;\n    const source = pull_stream.infinite(() => stubValue);\n    source(null, function(end, value) {\n      assert.strictEqual(end, null);\n      assert.strictEqual(value, stubValue);\n      done();\n    });\n  });\n\n  it('should handle stream termination with end=true', function(done) {\n    const source = pull_stream.infinite();\n    source(true, function(end, value) {\n      assert.strictEqual(end, true);\n      assert.strictEqual(value, undefined);\n      done();\n    });\n  });\n\n  it('should handle undefined generator output', function(done) {\n    const source = pull_stream.infinite(() => undefined);\n    source(null, function(end, value) {\n      assert.strictEqual(end, null);\n      assert.strictEqual(value, undefined);\n      done();\n    });\n  });\n\n  it('should not call callback when none provided', function() {\n    const source = pull_stream.infinite();\n    // This should not throw\n    source(true, null);\n    source(null, null);\n  });\n\n  it('should work with non-boolean end signal', function(done) {\n    const source = pull_stream.infinite();\n    // pull-stream convention is truthy values act as end signals\n    source('end', function(end, value) {\n      assert.strictEqual(end, 'end');\n      assert.strictEqual(value, undefined);\n      done();\n    });\n  });\n});\n```\n\nThe tests cover:\n1. Default Math.random behavior\n2. Custom generator function\n3. Proper stream termination\n4. Edge case handling\n5. Callback safety\n6. Non-boolean end signals\n\nEach test follows the standard Mocha pattern with clear assertions about expected behavior. The done() callback is used for asynchronous verification where needed."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 164,
+      "completion_tokens": 682,
+      "total_tokens": 846,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 164
+    },
+    "system_fingerprint": ""
+  }
+}

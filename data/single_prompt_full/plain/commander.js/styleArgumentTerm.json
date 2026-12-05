@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "styleArgumentTerm",
+  "tp_access_path": "commander.Help.prototype.styleArgumentTerm",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleArgumentTerm` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleArgumentTerm(str) {\n    return this.styleArgumentText(str);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 96,
+    "completion_tokens": 518,
+    "total_tokens": 614,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 96
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:25:43+00:00",
+  "response": {
+    "id": "01a213bd44a4cbc7c74122109048e3f6",
+    "object": "chat.completion",
+    "created": 1795627500,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Help.prototype.styleArgumentTerm` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.styleArgumentTerm', function() {\n  let helpInstance;\n\n  beforeEach(function() {\n    // Create a new Help instance for each test\n    helpInstance = new commander.Help();\n  });\n\n  it('should return the same result as styleArgumentText for the same input', function() {\n    const testCases = [\n      '',\n      'arg',\n      '--option',\n      '<required>',\n      '[optional]'\n    ];\n\n    testCases.forEach((testCase) => {\n      const expected = helpInstance.styleArgumentText(testCase);\n      const actual = helpInstance.styleArgumentTerm(testCase);\n      assert.strictEqual(actual, expected);\n    });\n  });\n\n  it('should pass through the input string without modification when styleArgumentText does', function() {\n    // Mock styleArgumentText to return input as-is for this test\n    const originalStyleArgumentText = helpInstance.styleArgumentText;\n    helpInstance.styleArgumentText = (str) => str;\n\n    const input = 'test-argument';\n    const result = helpInstance.styleArgumentTerm(input);\n    assert.strictEqual(result, input);\n\n    // Restore original implementation\n    helpInstance.styleArgumentText = originalStyleArgumentText;\n  });\n\n  it('should apply any transformations that styleArgumentText would apply', function() {\n    // Mock styleArgumentText to add prefix/suffix for this test\n    const originalStyleArgumentText = helpInstance.styleArgumentText;\n    helpInstance.styleArgumentText = (str) => `[${str}]`;\n\n    const input = 'arg';\n    const expected = '[arg]';\n    const result = helpInstance.styleArgumentTerm(input);\n    assert.strictEqual(result, expected);\n\n    // Restore original implementation\n    helpInstance.styleArgumentText = originalStyleArgumentText;\n  });\n});\n```\n\nThis test file covers:\n1. Basic functionality by comparing with `styleArgumentText` results\n2. Behavior when `styleArgumentText` doesn't modify the input\n3. Behavior when `styleArgumentText` does modify the input\n\nThe tests use a beforeEach hook to ensure each test gets a fresh Help instance and properly clean up any mocks after each test. The test cases include empty strings, regular arguments, options, and required/optional argument notations to cover common cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 96,
+      "completion_tokens": 518,
+      "total_tokens": 614,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 96
+    },
+    "system_fingerprint": ""
+  }
+}

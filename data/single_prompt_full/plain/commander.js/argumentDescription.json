@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "argumentDescription",
+  "tp_access_path": "commander.Help.prototype.argumentDescription",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.argumentDescription` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nargumentDescription(argument) {\n    const extraInfo = [];\n    if (argument.argChoices) {\n      extraInfo.push(\n        // use stringify to match the display of the default value\n        `choices: ${argument.argChoices.map((choice) => JSON.stringify(choice)).join(', ')}`,\n      );\n    }\n    if (argument.defaultValue !== undefined) {\n      extraInfo.push(\n        `default: ${argument.defaultValueDescription || JSON.stringify(argument.defaultValue)}`,\n      );\n    }\n    if (extraInfo.length > 0) {\n      const extraDescription = `(${extraInfo.join(', ')})`;\n      if (argument.description) {\n        return `${argument.description} ${extraDescription}`;\n      }\n      return extraDescription;\n    }\n    return argument.description;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 247,
+    "completion_tokens": 767,
+    "total_tokens": 1014,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 247
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:13:40+00:00",
+  "response": {
+    "id": "01a2137b85ad30e259253bc1ea2a4120",
+    "object": "chat.completion",
+    "created": 1795623192,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Help.prototype.argumentDescription` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.prototype.argumentDescription', function() {\n  let help;\n\n  beforeEach(function() {\n    help = new Help();\n  });\n\n  it('should return just description when no extra info', function() {\n    const argument = { description: 'test description' };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, 'test description');\n  });\n\n  it('should return description with choices when choices exist', function() {\n    const argument = {\n      description: 'test description',\n      argChoices: [1, 2, 3]\n    };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, 'test description (choices: 1, 2, 3)');\n  });\n\n  it('should return just choices when no description but choices exist', function() {\n    const argument = {\n      argChoices: ['a', 'b', 'c']\n    };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, '(choices: \"a\", \"b\", \"c\")');\n  });\n\n  it('should return description with default value when default exists', function() {\n    const argument = {\n      description: 'test description',\n      defaultValue: 42\n    };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, 'test description (default: 42)');\n  });\n\n  it('should use defaultValueDescription when provided', function() {\n    const argument = {\n      description: 'test description',\n      defaultValue: 42,\n      defaultValueDescription: 'forty-two'\n    };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, 'test description (default: forty-two)');\n  });\n\n  it('should return both choices and default value when both exist', function() {\n    const argument = {\n      description: 'test description',\n      argChoices: ['x', 'y'],\n      defaultValue: 'x'\n    };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, 'test description (choices: \"x\", \"y\", default: \"x\")');\n  });\n\n  it('should return empty string when no description and no extra info', function() {\n    const argument = {};\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should properly handle non-string choices', function() {\n    const argument = {\n      argChoices: [true, false, null]\n    };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, '(choices: true, false, null)');\n  });\n\n  it('should properly handle object default value', function() {\n    const argument = {\n      defaultValue: { key: 'value' }\n    };\n    const result = help.argumentDescription(argument);\n    assert.strictEqual(result, '(default: {\"key\":\"value\"})');\n  });\n});\n```\n\nThis test file covers:\n1. Basic cases with just description\n2. Cases with choices (including string and non-string values)\n3. Cases with default values (including using defaultValueDescription)\n4. Combinations of description, choices, and default values\n5. Edge cases with no description or extra info\n6. Proper JSON stringification of non-primitive values\n\nThe tests verify the function's behavior for all code paths in the original implementation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 247,
+      "completion_tokens": 767,
+      "total_tokens": 1014,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 247
+    },
+    "system_fingerprint": ""
+  }
+}

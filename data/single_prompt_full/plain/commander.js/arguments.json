@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "arguments",
+  "tp_access_path": "commander.Command.prototype.arguments",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.arguments` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\narguments(names) {\n    names\n      .trim()\n      .split(/ +/)\n      .forEach((detail) => {\n        this.argument(detail);\n      });\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 118,
+    "completion_tokens": 624,
+    "total_tokens": 742,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 118
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:15:16+00:00",
+  "response": {
+    "id": "01a2137d10d0ad312298dfb50ee9d10f",
+    "object": "chat.completion",
+    "created": 1795623293,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.arguments` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.arguments', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should add single argument', function() {\n    command.arguments('<name>');\n    assert.strictEqual(command._args.length, 1);\n    assert.strictEqual(command._args[0].name(), 'name');\n    assert.strictEqual(command._args[0].required, true);\n  });\n\n  it('should add multiple space-separated arguments', function() {\n    command.arguments('<first> <second>');\n    assert.strictEqual(command._args.length, 2);\n    assert.strictEqual(command._args[0].name(), 'first');\n    assert.strictEqual(command._args[1].name(), 'second');\n  });\n\n  it('should trim whitespace around arguments', function() {\n    command.arguments('  <first>   <second>  ');\n    assert.strictEqual(command._args.length, 2);\n    assert.strictEqual(command._args[0].name(), 'first');\n    assert.strictEqual(command._args[1].name(), 'second');\n  });\n\n  it('should handle multiple spaces between arguments', function() {\n    command.arguments('<first>    <second>');\n    assert.strictEqual(command._args.length, 2);\n    assert.strictEqual(command._args[0].name(), 'first');\n    assert.strictEqual(command._args[1].name(), 'second');\n  });\n\n  it('should handle optional arguments', function() {\n    command.arguments('[optional]');\n    assert.strictEqual(command._args.length, 1);\n    assert.strictEqual(command._args[0].name(), 'optional');\n    assert.strictEqual(command._args[0].required, false);\n  });\n\n  it('should return the command instance for chaining', function() {\n    const result = command.arguments('<test>');\n    assert.strictEqual(result, command);\n  });\n\n  it('should handle empty string (no arguments)', function() {\n    command.arguments('');\n    assert.strictEqual(command._args.length, 0);\n  });\n\n  it('should handle string with only spaces (no arguments)', function() {\n    command.arguments('   ');\n    assert.strictEqual(command._args.length, 0);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic single argument case\n2. Multiple arguments\n3. Whitespace trimming\n4. Handling of multiple spaces between arguments\n5. Optional arguments\n6. Chaining capability\n7. Edge cases with empty strings or strings containing only spaces\n\nThe tests verify both the direct effects (adding arguments to `_args` array) and indirect effects (correct argument properties) of calling the `arguments` method."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 118,
+      "completion_tokens": 624,
+      "total_tokens": 742,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 118
+    },
+    "system_fingerprint": ""
+  }
+}

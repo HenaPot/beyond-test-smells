@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "jszip",
+  "target": "JSZip",
+  "tp_access_path": "jszip",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction JSZip() {\n    // if this constructor is used without `new`, it adds `new` before itself:\n    if(!(this instanceof JSZip)) {\n        return new JSZip();\n    }\n\n    if(arguments.length) {\n        throw new Error(\"The constructor with parameters has been removed in JSZip 3.0, please check the upgrade guide.\");\n    }\n\n    // object containing the files :\n    // {\n    //   \"folder/\" : {...},\n    //   \"folder/data.txt\" : {...}\n    // }\n    // NOTE: we use a null prototype because we do not\n    // want filenames like \"toString\" coming from a zip file\n    // to overwrite methods and attributes in a normal Object.\n    this.files = Object.create(null);\n\n    this.comment = null;\n\n    // Where we are in the hierarchy\n    this.root = \"\";\n    this.clone = function() {\n        var newObj = new JSZip();\n        for (var i in this) {\n            if (typeof this[i] !== \"function\") {\n                newObj[i] = this[i];\n            }\n        }\n        return newObj;\n    };\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 361,
+    "completion_tokens": 949,
+    "total_tokens": 1310,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 361
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:06:42+00:00",
+  "response": {
+    "id": "01a21419c6babad765cef0677940248f",
+    "object": "chat.completion",
+    "created": 1795633563,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `JSZip` constructor function first:\n\n1. **Behavior Analysis**:\n   - It's a constructor function that can be called with or without `new`\n   - Throws an error if arguments are provided (removed in v3.0)\n   - Initializes several properties: `files`, `comment`, `root`\n   - Provides a `clone` method that creates a shallow copy\n   - Uses null prototype for `files` to prevent prototype pollution\n\n2. **Test Cases Needed**:\n   - Should work when called with `new` and without `new`\n   - Should throw error when called with arguments\n   - Should initialize with correct default values\n   - `files` should be an object with null prototype\n   - `clone` should create a proper shallow copy\n   - Properties should not be enumerable when using `for...in`\n\n3. **Edge Cases**:\n   - Calling with different argument types\n   - Checking prototype chain of `files`\n   - Verifying clone doesn't copy methods\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\n\ndescribe('JSZip Constructor', function() {\n    it('should work with new operator', function() {\n        const zip = new JSZip();\n        assert.ok(zip instanceof JSZip);\n    });\n\n    it('should work without new operator', function() {\n        const zip = JSZip();\n        assert.ok(zip instanceof JSZip);\n    });\n\n    it('should throw error when called with arguments', function() {\n        assert.throws(() => new JSZip('arg'), Error);\n        assert.throws(() => new JSZip(123), Error);\n        assert.throws(() => new JSZip({}), Error);\n        assert.throws(() => JSZip('arg'), Error);\n    });\n\n    it('should initialize with correct defaults', function() {\n        const zip = new JSZip();\n        assert.deepStrictEqual(zip.files, Object.create(null));\n        assert.strictEqual(zip.comment, null);\n        assert.strictEqual(zip.root, \"\");\n    });\n\n    it('should have files object with null prototype', function() {\n        const zip = new JSZip();\n        assert.strictEqual(Object.getPrototypeOf(zip.files), null);\n        zip.files['toString'] = 'test';\n        assert.strictEqual(zip.files.toString, 'test');\n        assert.strictEqual(Object.prototype.toString.call(zip.files), '[object Object]');\n    });\n\n    describe('clone()', function() {\n        it('should create a shallow copy', function() {\n            const zip = new JSZip();\n            zip.comment = 'test';\n            zip.root = 'root';\n            zip.files['test.txt'] = { data: 'content' };\n            \n            const clone = zip.clone();\n            \n            assert.notStrictEqual(clone, zip);\n            assert.strictEqual(clone.comment, zip.comment);\n            assert.strictEqual(clone.root, zip.root);\n            assert.deepStrictEqual(clone.files, zip.files);\n            assert.strictEqual(Object.getPrototypeOf(clone.files), null);\n            \n            // Should not copy methods\n            assert.strictEqual(typeof clone.clone, 'undefined');\n        });\n\n        it('should not share references with original', function() {\n            const zip = new JSZip();\n            const clone = zip.clone();\n            \n            clone.comment = 'new comment';\n            clone.root = 'new root';\n            clone.files['new.txt'] = {};\n            \n            assert.notStrictEqual(zip.comment, clone.comment);\n            assert.notStrictEqual(zip.root, clone.root);\n            assert.notDeepStrictEqual(zip.files, clone.files);\n        });\n    });\n\n    it('should not enumerate properties in for...in', function() {\n        const zip = new JSZip();\n        const props = [];\n        \n        for (const prop in zip) {\n            props.push(prop);\n        }\n        \n        // Only expect to see the root property (files is non-enumerable)\n        assert.deepStrictEqual(props, ['root']);\n    });\n});\n```\n\nThis test suite covers:\n1. Constructor invocation patterns\n2. Argument validation\n3. Proper initialization\n4. Null prototype safety\n5. Cloning functionality\n6. Property enumeration behavior\n\nThe tests verify both the happy path and edge cases while maintaining good coverage of the constructor's functionality. They use a combination of strict equality checks, deep equality checks, and prototype inspection to ensure correct behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 361,
+      "completion_tokens": 949,
+      "total_tokens": 1310,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 361
+    },
+    "system_fingerprint": ""
+  }
+}

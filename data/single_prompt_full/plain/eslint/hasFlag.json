@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "hasFlag",
+  "tp_access_path": "eslint.Linter.prototype.hasFlag",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.hasFlag` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nhasFlag(flag) {\n\t\treturn internalSlotsMap.get(this).flags.includes(flag);\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 101,
+    "completion_tokens": 556,
+    "total_tokens": 657,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 101
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:36:27+00:00",
+  "response": {
+    "id": "01a213fe3ba74b090db9a2ee02de368b",
+    "object": "chat.completion",
+    "created": 1795631758,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `eslint.Linter.prototype.hasFlag` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\n\ndescribe('Linter.prototype.hasFlag', () => {\n  let linter;\n\n  beforeEach(() => {\n    linter = new Linter();\n  });\n\n  it('should return true when the flag exists', () => {\n    // Setup test flag\n    const internalSlots = internalSlotsMap.get(linter);\n    internalSlots.flags = ['test-flag', 'another-flag'];\n    \n    assert.strictEqual(linter.hasFlag('test-flag'), true);\n  });\n\n  it('should return false when the flag does not exist', () => {\n    // Setup test flags\n    const internalSlots = internalSlotsMap.get(linter);\n    internalSlots.flags = ['some-flag', 'another-flag'];\n    \n    assert.strictEqual(linter.hasFlag('non-existent-flag'), false);\n  });\n\n  it('should return false when flags array is empty', () => {\n    // Setup empty flags array\n    const internalSlots = internalSlotsMap.get(linter);\n    internalSlots.flags = [];\n    \n    assert.strictEqual(linter.hasFlag('any-flag'), false);\n  });\n\n  it('should be case-sensitive when checking flags', () => {\n    // Setup test flag\n    const internalSlots = internalSlotsMap.get(linter);\n    internalSlots.flags = ['Test-Flag'];\n    \n    assert.strictEqual(linter.hasFlag('test-flag'), false);\n    assert.strictEqual(linter.hasFlag('Test-Flag'), true);\n  });\n});\n\n// Helper to access internal slots map (this is implementation-specific)\n// Note: This might need adjustment based on actual ESLint version's internal implementation\nconst internalSlotsMap = new WeakMap();\nfor (const linter of [new Linter()]) {\n  internalSlotsMap.set(linter, { flags: [] });\n}\n```\n\nImportant notes:\n1. The test file assumes access to the internal slots map which is normally private. In a real-world scenario, you might need to adjust how you access or mock the internal state.\n2. Some ESLint versions might have different internal implementations, so the `internalSlotsMap` setup might need modification.\n3. The tests cover the basic functionality including positive/negative cases, empty flags array, and case sensitivity.\n4. You might need to install mocha (`npm install mocha`) and run the tests with `mocha testfile.js`."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 101,
+      "completion_tokens": 556,
+      "total_tokens": 657,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 101
+    },
+    "system_fingerprint": ""
+  }
+}

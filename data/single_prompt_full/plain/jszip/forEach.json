@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "jszip",
+  "target": "forEach",
+  "tp_access_path": "jszip.prototype.forEach",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.forEach` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction(cb) {\n        var filename, relativePath, file;\n        // ignore warning about unwanted properties because this.files is a null prototype object\n        /* eslint-disable-next-line guard-for-in */\n        for (filename in this.files) {\n            file = this.files[filename];\n            relativePath = filename.slice(this.root.length, filename.length);\n            if (relativePath && filename.slice(0, this.root.length) === this.root) { // the file is in the current root\n                cb(relativePath, file); // TODO reverse the parameters ? need to be clean AND consistent with the filter search fn...\n            }\n        }\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 212,
+    "completion_tokens": 747,
+    "total_tokens": 959,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 212
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:09:41+00:00",
+  "response": {
+    "id": "01a2141ca2402646ebfa51bcdb682cd4",
+    "object": "chat.completion",
+    "created": 1795633750,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `jszip.prototype.forEach` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\n\ndescribe('JSZip.prototype.forEach', function() {\n    let zip;\n\n    beforeEach(function() {\n        zip = new JSZip();\n        // Add some files to the zip\n        zip.file('file1.txt', 'content1');\n        zip.file('folder/file2.txt', 'content2');\n        zip.file('folder/subfolder/file3.txt', 'content3');\n        zip.folder('emptyfolder');\n    });\n\n    it('should iterate over all files in the root', function() {\n        const results = [];\n        zip.forEach((relativePath, file) => {\n            results.push({ path: relativePath, file });\n        });\n\n        assert.strictEqual(results.length, 1);\n        assert.strictEqual(results[0].path, 'file1.txt');\n        assert.strictEqual(results[0].file.name, 'file1.txt');\n    });\n\n    it('should iterate over all files when root is changed', function() {\n        zip.root = 'folder/';\n        const results = [];\n        zip.forEach((relativePath, file) => {\n            results.push({ path: relativePath, file });\n        });\n\n        assert.strictEqual(results.length, 2);\n        assert.strictEqual(results[0].path, 'file2.txt');\n        assert.strictEqual(results[0].file.name, 'folder/file2.txt');\n        assert.strictEqual(results[1].path, 'subfolder/file3.txt');\n        assert.strictEqual(results[1].file.name, 'folder/subfolder/file3.txt');\n    });\n\n    it('should not include directories in iteration', function() {\n        const results = [];\n        zip.forEach((relativePath, file) => {\n            results.push(relativePath);\n        });\n\n        assert.strictEqual(results.length, 1);\n        assert.strictEqual(results.includes('emptyfolder'), false);\n    });\n\n    it('should call the callback with correct arguments for each file', function() {\n        const calledWith = [];\n        zip.forEach((relativePath, file) => {\n            calledWith.push({\n                relativePath,\n                fileName: file.name\n            });\n        });\n\n        assert.deepStrictEqual(calledWith, [\n            {\n                relativePath: 'file1.txt',\n                fileName: 'file1.txt'\n            }\n        ]);\n    });\n\n    it('should handle empty zip files', function() {\n        const emptyZip = new JSZip();\n        let called = false;\n        emptyZip.forEach(() => {\n            called = true;\n        });\n\n        assert.strictEqual(called, false);\n    });\n\n    it('should properly handle different root lengths', function() {\n        zip.root = 'folder/subfolder/';\n        const results = [];\n        zip.forEach((relativePath, file) => {\n            results.push(relativePath);\n        });\n\n        assert.strictEqual(results.length, 1);\n        assert.strictEqual(results[0], 'file3.txt');\n    });\n});\n```\n\nThis test suite covers:\n1. Basic iteration over files in the root directory\n2. Behavior when the root is changed\n3. Exclusion of directories from iteration\n4. Correct callback arguments\n5. Handling of empty zip files\n6. Proper handling of different root path lengths\n\nThe tests use the standard Mocha structure with `describe` and `it` blocks, and Node's `assert` module for assertions. The `beforeEach` hook sets up a fresh JSZip instance with some test files before each test case."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 212,
+      "completion_tokens": 747,
+      "total_tokens": 959,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 212
+    },
+    "system_fingerprint": ""
+  }
+}

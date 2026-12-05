@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "jszip",
+  "target": "forEach",
+  "tp_access_path": "jszip.prototype.forEach",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.forEach` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction(cb) {\n        var filename, relativePath, file;\n        // ignore warning about unwanted properties because this.files is a null prototype object\n        /* eslint-disable-next-line guard-for-in */\n        for (filename in this.files) {\n            file = this.files[filename];\n            relativePath = filename.slice(this.root.length, filename.length);\n            if (relativePath && filename.slice(0, this.root.length) === this.root) { // the file is in the current root\n                cb(relativePath, file); // TODO reverse the parameters ? need to be clean AND consistent with the filter search fn...\n            }\n        }\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 256,
+    "completion_tokens": 1053,
+    "total_tokens": 1309,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 256
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:10:36+00:00",
+  "response": {
+    "id": "01a2141d1c4d572b234d4cf3f9fa6df9",
+    "object": "chat.completion",
+    "created": 1795633781,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `jszip.prototype.forEach` function first:\n\n1. **Function Purpose**: \n   - Iterates over all files in a JSZip instance\n   - For each file matching the current root path, calls the callback with:\n     - The relative path (filename without root prefix)\n     - The file object\n\n2. **Key Behaviors to Test**:\n   - Basic functionality with files in root directory\n   - Files in subdirectories\n   - Files not matching root path (should be skipped)\n   - Empty zip file case\n   - Callback behavior (should be called with correct args)\n   - Root path handling (edge cases with empty or partial matches)\n\n3. **Edge Cases**:\n   - Root path is empty string\n   - Root path ends with slash\n   - File exactly matches root path (should be skipped)\n   - Multiple files with similar prefixes\n\n4. **Error Cases**:\n   - Missing callback (should throw)\n   - Invalid callback (not a function)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\n\ndescribe('jszip.prototype.forEach', function() {\n    let zip;\n\n    beforeEach(function() {\n        zip = new JSZip();\n    });\n\n    it('should call callback for each file in root directory', function() {\n        zip.file('test.txt', 'content');\n        zip.file('other.txt', 'content2');\n\n        const calledWith = [];\n        zip.forEach((relativePath, file) => {\n            calledWith.push({ relativePath, file });\n        });\n\n        assert.strictEqual(calledWith.length, 2);\n        assert.strictEqual(calledWith[0].relativePath, 'test.txt');\n        assert.strictEqual(calledWith[1].relativePath, 'other.txt');\n        assert.strictEqual(calledWith[0].file.name, 'test.txt');\n        assert.strictEqual(calledWith[1].file.name, 'other.txt');\n    });\n\n    it('should handle files in subdirectories', function() {\n        zip.file('dir/test.txt', 'content');\n        zip.file('dir/sub/other.txt', 'content2');\n\n        const calledWith = [];\n        zip.forEach((relativePath, file) => {\n            calledWith.push(relativePath);\n        });\n\n        assert.deepStrictEqual(calledWith, ['dir/test.txt', 'dir/sub/other.txt']);\n    });\n\n    it('should respect root path when set', function() {\n        zip.file('dir/test.txt', 'content');\n        zip.file('dir/sub/other.txt', 'content2');\n        zip.root = 'dir/';\n\n        const calledWith = [];\n        zip.forEach((relativePath, file) => {\n            calledWith.push(relativePath);\n        });\n\n        assert.deepStrictEqual(calledWith, ['test.txt', 'sub/other.txt']);\n    });\n\n    it('should skip files not matching root path', function() {\n        zip.file('dir/test.txt', 'content');\n        zip.file('other/file.txt', 'content2');\n        zip.root = 'dir/';\n\n        const calledWith = [];\n        zip.forEach((relativePath, file) => {\n            calledWith.push(relativePath);\n        });\n\n        assert.deepStrictEqual(calledWith, ['test.txt']);\n    });\n\n    it('should handle empty zip file', function() {\n        let called = false;\n        zip.forEach(() => {\n            called = true;\n        });\n\n        assert.strictEqual(called, false);\n    });\n\n    it('should handle root path being empty string', function() {\n        zip.file('test.txt', 'content');\n        zip.root = '';\n\n        const calledWith = [];\n        zip.forEach((relativePath, file) => {\n            calledWith.push(relativePath);\n        });\n\n        assert.deepStrictEqual(calledWith, ['test.txt']);\n    });\n\n    it('should skip file that exactly matches root path', function() {\n        zip.file('dir/', ''); // directory entry\n        zip.file('dir/file.txt', 'content');\n        zip.root = 'dir/';\n\n        const calledWith = [];\n        zip.forEach((relativePath, file) => {\n            calledWith.push(relativePath);\n        });\n\n        assert.deepStrictEqual(calledWith, ['file.txt']);\n    });\n\n    it('should throw when callback is missing', function() {\n        assert.throws(() => {\n            zip.forEach();\n        }, /callback is a mandatory argument/);\n    });\n\n    it('should throw when callback is not a function', function() {\n        assert.throws(() => {\n            zip.forEach('not a function');\n        }, /callback is a mandatory argument/);\n    });\n});\n```\n\nThe tests cover:\n- Basic iteration through files\n- Directory structure handling\n- Root path functionality\n- Edge cases (empty zip, exact root matches)\n- Error cases (invalid callbacks)\n- Verification of callback arguments\n\nEach test is focused on a specific behavior, making it clear what's being tested and making failures easy to diagnose. The beforeEach ensures tests start with a fresh JSZip instance."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 256,
+      "completion_tokens": 1053,
+      "total_tokens": 1309,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 256
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getLoc",
+  "tp_access_path": "eslint.SourceCode.prototype.getLoc",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getLoc` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetLoc(nodeOrToken) {\n\t\treturn nodeOrToken.loc;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 140,
+    "completion_tokens": 519,
+    "total_tokens": 659,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 140
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:23:59+00:00",
+  "response": {
+    "id": "01a213f2f9ac83914beea9f3be6090b9",
+    "object": "chat.completion",
+    "created": 1795631020,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a step-by-step reasoning for testing `getLoc`:\n\n1. **Function Analysis**:\n   - `getLoc` is a simple accessor that returns the `loc` property of a node or token object.\n   - The `loc` property typically contains source location information (start/end line/column).\n\n2. **Inputs and Edge Cases**:\n   - **Valid Input**: Object with `loc` property should return the `loc` value\n   - **Missing `loc`**: Should return `undefined` (no error throwing)\n   - **Non-object Input**: Should return `undefined` (JS property access behavior)\n   - **Null/Undefined Input**: Should return `undefined` (JS property access behavior)\n\n3. **Expected Outputs**:\n   - Should return exactly what's in the `loc` property\n   - Should handle all edge cases gracefully (no errors)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst SourceCode = eslint.SourceCode.prototype;\n\ndescribe('SourceCode.prototype.getLoc', function() {\n    it('should return loc when node has loc property', function() {\n        const loc = { start: { line: 1, column: 0 }, end: { line: 1, column: 5 } };\n        const node = { loc };\n        assert.strictEqual(SourceCode.getLoc(node), loc);\n    });\n\n    it('should return undefined when node has no loc property', function() {\n        const node = {};\n        assert.strictEqual(SourceCode.getLoc(node), undefined);\n    });\n\n    it('should return undefined for null input', function() {\n        assert.strictEqual(SourceCode.getLoc(null), undefined);\n    });\n\n    it('should return undefined for undefined input', function() {\n        assert.strictEqual(SourceCode.getLoc(undefined), undefined);\n    });\n\n    it('should return undefined for primitive input', function() {\n        assert.strictEqual(SourceCode.getLoc('string'), undefined);\n        assert.strictEqual(SourceCode.getLoc(42), undefined);\n        assert.strictEqual(SourceCode.getLoc(true), undefined);\n    });\n\n    it('should return exactly what is in the loc property', function() {\n        const weirdLoc = { foo: 'bar', baz: 42 };\n        const node = { loc: weirdLoc };\n        assert.strictEqual(SourceCode.getLoc(node), weirdLoc);\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 140,
+      "completion_tokens": 519,
+      "total_tokens": 659,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 140
+    },
+    "system_fingerprint": ""
+  }
+}

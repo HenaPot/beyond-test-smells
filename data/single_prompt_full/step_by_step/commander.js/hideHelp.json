@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "hideHelp",
+  "tp_access_path": "commander.Option.prototype.hideHelp",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Option.prototype.hideHelp` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nhideHelp(hide = true) {\n    this.hidden = !!hide;\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 146,
+    "completion_tokens": 658,
+    "total_tokens": 804,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 146
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:48:56+00:00",
+  "response": {
+    "id": "01a2139bb5e22405a35e9f7a66608395",
+    "object": "chat.completion",
+    "created": 1795625301,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `hideHelp` function step by step before writing the tests:\n\n1. **Function Purpose**: \n   - Toggles whether an option should be hidden from help output\n   - Sets the `hidden` property of the option based on the input\n   - Returns the instance for method chaining\n\n2. **Inputs to Test**:\n   - No argument (default case)\n   - Explicit `true` to hide\n   - Explicit `false` to show\n   - Truthy values (non-boolean)\n   - Falsy values (non-boolean)\n\n3. **Edge Cases**:\n   - `null`/`undefined` input\n   - Non-boolean values to test coercion\n   - Chaining behavior\n\n4. **Expected Behavior**:\n   - Should set `hidden` to coerced boolean\n   - Should return the option instance\n   - Should handle all input types correctly\n\nHere's the complete test file:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\n\ndescribe('Option.prototype.hideHelp', function() {\n  it('should hide help when called with no arguments', function() {\n    const option = new commander.Option('-t, --test');\n    const result = option.hideHelp();\n    \n    assert.strictEqual(option.hidden, true);\n    assert.strictEqual(result, option);\n  });\n\n  it('should hide help when called with true', function() {\n    const option = new commander.Option('-t, --test');\n    const result = option.hideHelp(true);\n    \n    assert.strictEqual(option.hidden, true);\n    assert.strictEqual(result, option);\n  });\n\n  it('should show help when called with false', function() {\n    const option = new commander.Option('-t, --test');\n    const result = option.hideHelp(false);\n    \n    assert.strictEqual(option.hidden, false);\n    assert.strictEqual(result, option);\n  });\n\n  it('should coerce truthy values to true', function() {\n    const option = new commander.Option('-t, --test');\n    option.hideHelp('truthy');\n    \n    assert.strictEqual(option.hidden, true);\n  });\n\n  it('should coerce falsy values to false', function() {\n    const option = new commander.Option('-t, --test');\n    option.hideHelp('');\n    \n    assert.strictEqual(option.hidden, false);\n  });\n\n  it('should handle null/undefined inputs', function() {\n    const option1 = new commander.Option('-t, --test');\n    option1.hideHelp(null);\n    assert.strictEqual(option1.hidden, false);\n    \n    const option2 = new commander.Option('-t, --test');\n    option2.hideHelp(undefined);\n    assert.strictEqual(option2.hidden, false);\n  });\n\n  it('should maintain method chaining', function() {\n    const option = new commander.Option('-t, --test');\n    const result = option.hideHelp(true);\n    \n    assert.strictEqual(result, option);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 146,
+      "completion_tokens": 658,
+      "total_tokens": 804,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 146
+    },
+    "system_fingerprint": ""
+  }
+}

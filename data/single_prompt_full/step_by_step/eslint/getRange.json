@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getRange",
+  "tp_access_path": "eslint.SourceCode.prototype.getRange",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getRange` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetRange(nodeOrToken) {\n\t\treturn nodeOrToken.range;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 141,
+    "completion_tokens": 647,
+    "total_tokens": 788,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 141
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:28:14+00:00",
+  "response": {
+    "id": "01a213f680145c98729be6094e56991c",
+    "object": "chat.completion",
+    "created": 1795631251,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `getRange` function step by step before writing the tests:\n\n1. **Function Purpose**: \n   - The function takes a node or token object from ESLint's AST and returns its `range` property\n   - `range` typically contains a 2-element array representing the start and end positions in the source code\n\n2. **Inputs to Test**:\n   - Happy path: Node/token object with a valid range property\n   - Edge cases:\n     - Node/token object without range property\n     - Non-object inputs (null, undefined, primitive values)\n     - Malformed range arrays (wrong length, non-numbers)\n\n3. **Expected Behavior**:\n   - Should return the range array for valid inputs\n   - Should throw or return undefined for invalid inputs (implementation-specific)\n\n4. **Error Cases**:\n   - The current implementation doesn't do any validation, so it would throw:\n     - TypeError if input is null/undefined\n     - undefined if input lacks range property\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\n\ndescribe('SourceCode.prototype.getRange', function() {\n    let sourceCode;\n\n    before(function() {\n        // Create a minimal SourceCode instance for testing\n        sourceCode = new SourceCode('var x = 1;', {});\n    });\n\n    it('should return range for node with range property', function() {\n        const node = { range: [0, 10] };\n        const result = sourceCode.getRange(node);\n        assert.deepStrictEqual(result, [0, 10]);\n    });\n\n    it('should return range for token with range property', function() {\n        const token = { range: [5, 6], type: 'Punctuator', value: '=' };\n        const result = sourceCode.getRange(token);\n        assert.deepStrictEqual(result, [5, 6]);\n    });\n\n    it('should return undefined for object without range property', function() {\n        const node = { type: 'Identifier', name: 'x' };\n        const result = sourceCode.getRange(node);\n        assert.strictEqual(result, undefined);\n    });\n\n    it('should throw TypeError when called with null', function() {\n        assert.throws(\n            () => sourceCode.getRange(null),\n            TypeError\n        );\n    });\n\n    it('should throw TypeError when called with undefined', function() {\n        assert.throws(\n            () => sourceCode.getRange(undefined),\n            TypeError\n        );\n    });\n\n    it('should return undefined for primitive input', function() {\n        // This actually throws in current implementation, but testing the behavior\n        assert.throws(\n            () => sourceCode.getRange('string'),\n            TypeError\n        );\n    });\n\n    it('should return whatever range contains regardless of validity', function() {\n        const malformed = { range: 'not-an-array' };\n        const result = sourceCode.getRange(malformed);\n        assert.strictEqual(result, 'not-an-array');\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 141,
+      "completion_tokens": 647,
+      "total_tokens": 788,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 141
+    },
+    "system_fingerprint": ""
+  }
+}

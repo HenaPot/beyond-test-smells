@@ -1,0 +1,202 @@
+style,file,detector,check,expected,found,verdict
+chai,chai/assertion-roulette.test.js,snuts,tests found,1,1,works
+chai,chai/assertion-roulette.test.js,aromadr,tests found,1,1,works
+chai,chai/assertion-roulette.test.js,aromadr,AssertionRoulette,y,3,works
+chai,chai/clean.test.js,snuts,tests found,1,1,works
+chai,chai/clean.test.js,aromadr,tests found,1,1,works
+chai,chai/conditional-test-logic.test.js,snuts,tests found,1,1,works
+chai,chai/conditional-test-logic.test.js,snuts,ConditionalTestLogic,y,1,works
+chai,chai/conditional-test-logic.test.js,aromadr,tests found,1,1,works
+chai,chai/conditional-test-logic.test.js,aromadr,ConditionalTest,y,1,works
+chai,chai/duplicate-assert.test.js,snuts,tests found,1,1,works
+chai,chai/duplicate-assert.test.js,aromadr,tests found,1,1,works
+chai,chai/duplicate-assert.test.js,aromadr,DuplicateAssert,y,1,works
+chai,chai/empty-test.test.js,snuts,tests found,1,1,works
+chai,chai/empty-test.test.js,snuts,CommentsOnlyTest,y,1,works
+chai,chai/empty-test.test.js,snuts,NonFunctionalStatement,n,1,false alarm
+chai,chai/empty-test.test.js,aromadr,tests found,1,1,works
+chai,chai/empty-test.test.js,aromadr,EmptyTest,y,1,works
+chai,chai/empty-test.test.js,aromadr,UnknownTest,n,1,false alarm
+chai,chai/exception-handling.test.js,snuts,tests found,1,1,works
+chai,chai/exception-handling.test.js,aromadr,tests found,1,1,works
+chai,chai/exception-handling.test.js,aromadr,ExceptionHandling,y,1,works
+chai,chai/magic-number.test.js,snuts,tests found,1,1,works
+chai,chai/magic-number.test.js,aromadr,tests found,1,1,works
+chai,chai/magic-number.test.js,aromadr,MagicNumberTest,y,1,works
+chai,chai/no-assertion.test.js,snuts,tests found,1,1,works
+chai,chai/no-assertion.test.js,aromadr,tests found,1,1,works
+chai,chai/no-assertion.test.js,aromadr,UnknownTest,y,1,works
+chai,chai/sensitive-equality.test.js,snuts,tests found,1,1,works
+chai,chai/sensitive-equality.test.js,snuts,SensitiveEquality,y,0,misses
+chai,chai/sensitive-equality.test.js,aromadr,tests found,1,1,works
+chai,chai/should-assertion-roulette.test.js,snuts,tests found,1,1,works
+chai,chai/should-assertion-roulette.test.js,aromadr,tests found,1,1,works
+chai,chai/should-assertion-roulette.test.js,aromadr,AssertionRoulette,y,3,works
+chai,chai/should-clean.test.js,snuts,tests found,1,1,works
+chai,chai/should-clean.test.js,aromadr,tests found,1,1,works
+chai,chai/verify-in-setup.test.js,snuts,tests found,1,1,works
+chai,chai/verify-in-setup.test.js,snuts,VerifyInSetup,y,1,works
+chai,chai/verify-in-setup.test.js,aromadr,tests found,1,1,works
+jest,jest/assertion-roulette.test.js,snuts,tests found,1,1,works
+jest,jest/assertion-roulette.test.js,aromadr,tests found,1,1,works
+jest,jest/assertion-roulette.test.js,aromadr,AssertionRoulette,y,3,works
+jest,jest/clean.test.js,snuts,tests found,1,1,works
+jest,jest/clean.test.js,aromadr,tests found,1,1,works
+jest,jest/conditional-test-logic.test.js,snuts,tests found,1,1,works
+jest,jest/conditional-test-logic.test.js,snuts,ConditionalTestLogic,y,1,works
+jest,jest/conditional-test-logic.test.js,aromadr,tests found,1,1,works
+jest,jest/conditional-test-logic.test.js,aromadr,ConditionalTest,y,1,works
+jest,jest/duplicate-assert.test.js,snuts,tests found,1,1,works
+jest,jest/duplicate-assert.test.js,aromadr,tests found,1,1,works
+jest,jest/duplicate-assert.test.js,aromadr,AssertionRoulette,n,2,false alarm
+jest,jest/duplicate-assert.test.js,aromadr,DuplicateAssert,y,1,works
+jest,jest/empty-test.test.js,snuts,tests found,1,1,works
+jest,jest/empty-test.test.js,snuts,CommentsOnlyTest,y,1,works
+jest,jest/empty-test.test.js,snuts,NonFunctionalStatement,n,1,false alarm
+jest,jest/empty-test.test.js,aromadr,tests found,1,1,works
+jest,jest/empty-test.test.js,aromadr,EmptyTest,y,1,works
+jest,jest/empty-test.test.js,aromadr,UnknownTest,n,1,false alarm
+jest,jest/exception-handling.test.js,snuts,tests found,1,1,works
+jest,jest/exception-handling.test.js,aromadr,tests found,1,1,works
+jest,jest/exception-handling.test.js,aromadr,ExceptionHandling,y,1,works
+jest,jest/magic-number.test.js,snuts,tests found,1,1,works
+jest,jest/magic-number.test.js,aromadr,tests found,1,1,works
+jest,jest/magic-number.test.js,aromadr,MagicNumberTest,y,1,works
+jest,jest/no-assertion.test.js,snuts,tests found,1,1,works
+jest,jest/no-assertion.test.js,aromadr,tests found,1,1,works
+jest,jest/no-assertion.test.js,aromadr,UnknownTest,y,1,works
+jest,jest/sensitive-equality.test.js,snuts,tests found,1,1,works
+jest,jest/sensitive-equality.test.js,snuts,SensitiveEquality,y,0,misses
+jest,jest/sensitive-equality.test.js,aromadr,tests found,1,1,works
+jest,jest/verify-in-setup.test.js,snuts,tests found,1,1,works
+jest,jest/verify-in-setup.test.js,snuts,VerifyInSetup,y,1,works
+jest,jest/verify-in-setup.test.js,aromadr,tests found,1,1,works
+mocha-assert,mocha-assert/assertion-roulette.test.js,snuts,tests found,1,1,works
+mocha-assert,mocha-assert/assertion-roulette.test.js,aromadr,tests found,1,1,works
+mocha-assert,mocha-assert/assertion-roulette.test.js,aromadr,AssertionRoulette,y,3,works
+mocha-assert,mocha-assert/clean.test.js,snuts,tests found,1,1,works
+mocha-assert,mocha-assert/clean.test.js,aromadr,tests found,1,1,works
+mocha-assert,mocha-assert/conditional-test-logic.test.js,snuts,tests found,1,1,works
+mocha-assert,mocha-assert/conditional-test-logic.test.js,snuts,ConditionalTestLogic,y,1,works
+mocha-assert,mocha-assert/conditional-test-logic.test.js,aromadr,tests found,1,1,works
+mocha-assert,mocha-assert/conditional-test-logic.test.js,aromadr,ConditionalTest,y,1,works
+mocha-assert,mocha-assert/duplicate-assert.test.js,snuts,tests found,1,1,works
+mocha-assert,mocha-assert/duplicate-assert.test.js,aromadr,tests found,1,1,works
+mocha-assert,mocha-assert/duplicate-assert.test.js,aromadr,DuplicateAssert,y,1,works
+mocha-assert,mocha-assert/empty-test.test.js,snuts,tests found,1,1,works
+mocha-assert,mocha-assert/empty-test.test.js,snuts,CommentsOnlyTest,y,1,works
+mocha-assert,mocha-assert/empty-test.test.js,snuts,NonFunctionalStatement,n,1,false alarm
+mocha-assert,mocha-assert/empty-test.test.js,aromadr,tests found,1,1,works
+mocha-assert,mocha-assert/empty-test.test.js,aromadr,EmptyTest,y,1,works
+mocha-assert,mocha-assert/empty-test.test.js,aromadr,UnknownTest,n,1,false alarm
+mocha-assert,mocha-assert/exception-handling.test.js,snuts,tests found,1,1,works
+mocha-assert,mocha-assert/exception-handling.test.js,aromadr,tests found,1,1,works
+mocha-assert,mocha-assert/exception-handling.test.js,aromadr,ExceptionHandling,y,1,works
+mocha-assert,mocha-assert/magic-number.test.js,snuts,tests found,1,1,works
+mocha-assert,mocha-assert/magic-number.test.js,aromadr,tests found,1,1,works
+mocha-assert,mocha-assert/magic-number.test.js,aromadr,MagicNumberTest,y,1,works
+mocha-assert,mocha-assert/no-assertion.test.js,snuts,tests found,1,1,works
+mocha-assert,mocha-assert/no-assertion.test.js,aromadr,tests found,1,1,works
+mocha-assert,mocha-assert/no-assertion.test.js,aromadr,UnknownTest,y,1,works
+mocha-assert,mocha-assert/sensitive-equality.test.js,snuts,tests found,1,1,works
+mocha-assert,mocha-assert/sensitive-equality.test.js,snuts,SensitiveEquality,y,0,misses
+mocha-assert,mocha-assert/sensitive-equality.test.js,aromadr,tests found,1,1,works
+mocha-assert,mocha-assert/verify-in-setup.test.js,snuts,tests found,1,1,works
+mocha-assert,mocha-assert/verify-in-setup.test.js,snuts,VerifyInSetup,y,1,works
+mocha-assert,mocha-assert/verify-in-setup.test.js,aromadr,tests found,1,1,works
+tape,tape/assertion-roulette.test.js,snuts,tests found,1,1,works
+tape,tape/assertion-roulette.test.js,aromadr,tests found,1,1,works
+tape,tape/assertion-roulette.test.js,aromadr,AssertionRoulette,y,3,works
+tape,tape/clean.test.js,snuts,tests found,1,1,works
+tape,tape/clean.test.js,aromadr,tests found,1,1,works
+tape,tape/conditional-test-logic.test.js,snuts,tests found,1,1,works
+tape,tape/conditional-test-logic.test.js,snuts,ConditionalTestLogic,y,1,works
+tape,tape/conditional-test-logic.test.js,aromadr,tests found,1,1,works
+tape,tape/conditional-test-logic.test.js,aromadr,ConditionalTest,y,1,works
+tape,tape/duplicate-assert.test.js,snuts,tests found,1,1,works
+tape,tape/duplicate-assert.test.js,aromadr,tests found,1,1,works
+tape,tape/duplicate-assert.test.js,aromadr,DuplicateAssert,y,1,works
+tape,tape/empty-test.test.js,snuts,tests found,1,1,works
+tape,tape/empty-test.test.js,snuts,CommentsOnlyTest,y,1,works
+tape,tape/empty-test.test.js,snuts,NonFunctionalStatement,n,1,false alarm
+tape,tape/empty-test.test.js,aromadr,tests found,1,1,works
+tape,tape/empty-test.test.js,aromadr,EmptyTest,y,1,works
+tape,tape/empty-test.test.js,aromadr,UnknownTest,n,1,false alarm
+tape,tape/exception-handling.test.js,snuts,tests found,1,1,works
+tape,tape/exception-handling.test.js,aromadr,tests found,1,1,works
+tape,tape/exception-handling.test.js,aromadr,ExceptionHandling,y,1,works
+tape,tape/magic-number.test.js,snuts,tests found,1,1,works
+tape,tape/magic-number.test.js,aromadr,tests found,1,1,works
+tape,tape/magic-number.test.js,aromadr,MagicNumberTest,y,1,works
+tape,tape/no-assertion.test.js,snuts,tests found,1,1,works
+tape,tape/no-assertion.test.js,aromadr,tests found,1,1,works
+tape,tape/no-assertion.test.js,aromadr,UnknownTest,y,1,works
+tape,tape/sensitive-equality.test.js,snuts,tests found,1,1,works
+tape,tape/sensitive-equality.test.js,snuts,SensitiveEquality,y,0,misses
+tape,tape/sensitive-equality.test.js,aromadr,tests found,1,1,works
+tape,tape/tape-named-clean.test.js,snuts,tests found,1,1,works
+tape,tape/tape-named-clean.test.js,aromadr,tests found,1,1,works
+chai,chai/anonymous-test.test.js,snuts,tests found,1,1,works
+chai,chai/anonymous-test.test.js,snuts,AnonymousTest,y,1,works
+chai,chai/anonymous-test.test.js,aromadr,tests found,1,1,works
+chai,chai/identical-test-description.test.js,snuts,tests found,2,2,works
+chai,chai/identical-test-description.test.js,snuts,IdenticalTestDescription,y,1,works
+chai,chai/identical-test-description.test.js,aromadr,tests found,2,1,wrong count
+chai,chai/overcommented-test.test.js,snuts,tests found,1,1,works
+chai,chai/overcommented-test.test.js,snuts,OvercommentedTest,y,1,works
+chai,chai/overcommented-test.test.js,aromadr,tests found,1,1,works
+chai,chai/redundant-print.test.js,snuts,tests found,1,1,works
+chai,chai/redundant-print.test.js,snuts,TranscriptingTest,y,1,works
+chai,chai/redundant-print.test.js,aromadr,tests found,1,1,works
+chai,chai/redundant-print.test.js,aromadr,RedundantPrint,y,1,works
+chai,chai/verbose-statement.test.js,snuts,tests found,1,1,works
+chai,chai/verbose-statement.test.js,snuts,VerboseStatement,y,1,works
+chai,chai/verbose-statement.test.js,aromadr,tests found,1,1,works
+jest,jest/anonymous-test.test.js,snuts,tests found,1,1,works
+jest,jest/anonymous-test.test.js,snuts,AnonymousTest,y,1,works
+jest,jest/anonymous-test.test.js,aromadr,tests found,1,1,works
+jest,jest/identical-test-description.test.js,snuts,tests found,2,2,works
+jest,jest/identical-test-description.test.js,snuts,IdenticalTestDescription,y,1,works
+jest,jest/identical-test-description.test.js,aromadr,tests found,2,1,wrong count
+jest,jest/overcommented-test.test.js,snuts,tests found,1,1,works
+jest,jest/overcommented-test.test.js,snuts,OvercommentedTest,y,1,works
+jest,jest/overcommented-test.test.js,aromadr,tests found,1,1,works
+jest,jest/redundant-print.test.js,snuts,tests found,1,1,works
+jest,jest/redundant-print.test.js,snuts,TranscriptingTest,y,1,works
+jest,jest/redundant-print.test.js,aromadr,tests found,1,1,works
+jest,jest/redundant-print.test.js,aromadr,RedundantPrint,y,1,works
+jest,jest/verbose-statement.test.js,snuts,tests found,1,1,works
+jest,jest/verbose-statement.test.js,snuts,VerboseStatement,y,1,works
+jest,jest/verbose-statement.test.js,aromadr,tests found,1,1,works
+mocha-assert,mocha-assert/anonymous-test.test.js,snuts,tests found,1,1,works
+mocha-assert,mocha-assert/anonymous-test.test.js,snuts,AnonymousTest,y,1,works
+mocha-assert,mocha-assert/anonymous-test.test.js,aromadr,tests found,1,1,works
+mocha-assert,mocha-assert/identical-test-description.test.js,snuts,tests found,2,2,works
+mocha-assert,mocha-assert/identical-test-description.test.js,snuts,IdenticalTestDescription,y,1,works
+mocha-assert,mocha-assert/identical-test-description.test.js,aromadr,tests found,2,1,wrong count
+mocha-assert,mocha-assert/overcommented-test.test.js,snuts,tests found,1,1,works
+mocha-assert,mocha-assert/overcommented-test.test.js,snuts,OvercommentedTest,y,1,works
+mocha-assert,mocha-assert/overcommented-test.test.js,aromadr,tests found,1,1,works
+mocha-assert,mocha-assert/redundant-print.test.js,snuts,tests found,1,1,works
+mocha-assert,mocha-assert/redundant-print.test.js,snuts,TranscriptingTest,y,1,works
+mocha-assert,mocha-assert/redundant-print.test.js,aromadr,tests found,1,1,works
+mocha-assert,mocha-assert/redundant-print.test.js,aromadr,RedundantPrint,y,1,works
+mocha-assert,mocha-assert/verbose-statement.test.js,snuts,tests found,1,1,works
+mocha-assert,mocha-assert/verbose-statement.test.js,snuts,VerboseStatement,y,1,works
+mocha-assert,mocha-assert/verbose-statement.test.js,aromadr,tests found,1,1,works
+tape,tape/anonymous-test.test.js,snuts,tests found,1,1,works
+tape,tape/anonymous-test.test.js,snuts,AnonymousTest,y,1,works
+tape,tape/anonymous-test.test.js,aromadr,tests found,1,1,works
+tape,tape/identical-test-description.test.js,snuts,tests found,2,2,works
+tape,tape/identical-test-description.test.js,snuts,IdenticalTestDescription,y,1,works
+tape,tape/identical-test-description.test.js,aromadr,tests found,2,1,wrong count
+tape,tape/overcommented-test.test.js,snuts,tests found,1,1,works
+tape,tape/overcommented-test.test.js,snuts,OvercommentedTest,y,1,works
+tape,tape/overcommented-test.test.js,aromadr,tests found,1,1,works
+tape,tape/redundant-print.test.js,snuts,tests found,1,1,works
+tape,tape/redundant-print.test.js,snuts,TranscriptingTest,y,1,works
+tape,tape/redundant-print.test.js,aromadr,tests found,1,1,works
+tape,tape/redundant-print.test.js,aromadr,RedundantPrint,y,1,works
+tape,tape/verbose-statement.test.js,snuts,tests found,1,1,works
+tape,tape/verbose-statement.test.js,snuts,VerboseStatement,y,1,works
+tape,tape/verbose-statement.test.js,aromadr,tests found,1,1,works

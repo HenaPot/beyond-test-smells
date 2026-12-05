@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "exists",
+  "tp_access_path": "fs-extra.exists",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.exists` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (filename, callback) {\n  if (typeof callback === 'function') {\n    return fs.exists(filename, callback)\n  }\n  return new Promise(resolve => {\n    return fs.exists(filename, resolve)\n  })\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 170,
+    "completion_tokens": 880,
+    "total_tokens": 1050,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 170
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:47:42+00:00",
+  "response": {
+    "id": "01a2143f72ff58646bdf6fc87a6cb1fa",
+    "object": "chat.completion",
+    "created": 1795636032,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `fs_extra.exists` function before writing the tests:\n\n1. **Function Behavior**:\n   - Checks if a file/directory exists at given path (synchronous underneath but wrapped in async interface)\n   - Has dual interface: callback-style and Promise-based\n   - Returns Promise if no callback provided, otherwise uses callback\n\n2. **Inputs to Test**:\n   - Happy path: existing file/directory (should return true)\n   - Non-existent path (should return false)\n   - Edge cases:\n     - Empty string path\n     - Non-string path (should throw/reject)\n     - Null/undefined path (should throw/reject)\n     - Invalid path format\n\n3. **Callback vs Promise**:\n   - Need to test both interfaces\n   - Verify callback receives correct boolean\n   - Verify Promise resolves with correct boolean\n\n4. **Error Cases**:\n   - Non-function callback should probably throw (though implementation doesn't show this)\n   - Invalid paths should be handled properly\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst fs_extra = require('fs-extra');\nconst path = require('path');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('fs_extra.exists', () => {\n  const testDir = path.join(__dirname, 'test-temp');\n  const existingFile = path.join(testDir, 'file.txt');\n  const nonExistingFile = path.join(testDir, 'nonexistent.txt');\n\n  beforeEach(async () => {\n    await fs_extra.ensureDir(testDir);\n    await fs_extra.writeFile(existingFile, 'test content');\n  });\n\n  afterEach(async () => {\n    await fs_extra.remove(testDir);\n  });\n\n  describe('callback interface', () => {\n    it('should return true for existing file', (done) => {\n      fs_extra.exists(existingFile, (exists) => {\n        assert.strictEqual(exists, true);\n        done();\n      });\n    });\n\n    it('should return false for non-existent file', (done) => {\n      fs_extra.exists(nonExistingFile, (exists) => {\n        assert.strictEqual(exists, false);\n        done();\n      });\n    });\n\n    it('should handle empty string path', (done) => {\n      fs_extra.exists('', (exists) => {\n        assert.strictEqual(exists, false);\n        done();\n      });\n    });\n  });\n\n  describe('promise interface', () => {\n    it('should resolve with true for existing file', async () => {\n      const exists = await fs_extra.exists(existingFile);\n      assert.strictEqual(exists, true);\n    });\n\n    it('should resolve with false for non-existent file', async () => {\n      const exists = await fs_extra.exists(nonExistingFile);\n      assert.strictEqual(exists, false);\n    });\n\n    it('should resolve with false for empty string path', async () => {\n      const exists = await fs_extra.exists('');\n      assert.strictEqual(exists, false);\n    });\n  });\n\n  describe('error cases', () => {\n    it('should throw for non-string path (number)', async () => {\n      try {\n        await fs_extra.exists(123);\n        assert.fail('Should have thrown');\n      } catch (err) {\n        assert(err instanceof TypeError);\n      }\n    });\n\n    it('should throw for null path', async () => {\n      try {\n        await fs_extra.exists(null);\n        assert.fail('Should have thrown');\n      } catch (err) {\n        assert(err instanceof TypeError);\n      }\n    });\n\n    it('should throw if callback is not a function', () => {\n      assert.throws(() => {\n        fs_extra.exists(existingFile, 'not a function');\n      }, TypeError);\n    });\n  });\n});\n```\n\nNote: The actual behavior for invalid paths might differ based on Node.js version and underlying `fs.exists` implementation. The tests assume the function will throw TypeErrors for invalid path types, but you may need to adjust based on actual observed behavior. The tests also clean up after themselves by creating and removing a temporary test directory."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 170,
+      "completion_tokens": 880,
+      "total_tokens": 1050,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 170
+    },
+    "system_fingerprint": ""
+  }
+}

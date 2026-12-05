@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "missingArgument",
+  "tp_access_path": "commander.Command.prototype.missingArgument",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.missingArgument` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nmissingArgument(name) {\n    const message = `error: missing required argument '${name}'`;\n    this.error(message, { code: 'commander.missingArgument' });\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 161,
+    "completion_tokens": 818,
+    "total_tokens": 979,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 161
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:58:49+00:00",
+  "response": {
+    "id": "01a213a4d53e57d384b41c804bd4115e",
+    "object": "chat.completion",
+    "created": 1795625899,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `missingArgument` function and plan the tests:\n\n1. **Function Purpose**: The function generates an error when a required argument is missing in a commander CLI application. It creates a formatted error message and passes it to the `error` method.\n\n2. **Key Aspects to Test**:\n   - Basic functionality: Should throw an error with the correct message format\n   - Error properties: Should include the correct error code\n   - Input handling: Should properly handle different argument name formats\n   - Integration: Should properly use the parent Command's error handling\n\n3. **Test Cases**:\n   - Standard case: Normal argument name\n   - Empty string as argument name\n   - Numeric argument name\n   - Special characters in argument name\n   - Verify error code is set correctly\n\n4. **Edge Cases**:\n   - Empty input (though name is required parameter)\n   - Very long argument name\n   - Non-string inputs (should fail due to JS string interpolation)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.missingArgument', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n    // Mock the error function to capture the output\n    command.error = (message, options) => {\n      throw { message, options };\n    };\n  });\n\n  it('should throw error with correct message for normal argument name', function() {\n    const argName = 'filename';\n    try {\n      command.missingArgument(argName);\n      assert.fail('Expected error to be thrown');\n    } catch (err) {\n      assert.strictEqual(err.message, `error: missing required argument '${argName}'`);\n      assert.strictEqual(err.options.code, 'commander.missingArgument');\n    }\n  });\n\n  it('should handle empty string as argument name', function() {\n    const argName = '';\n    try {\n      command.missingArgument(argName);\n      assert.fail('Expected error to be thrown');\n    } catch (err) {\n      assert.strictEqual(err.message, `error: missing required argument '${argName}'`);\n      assert.strictEqual(err.options.code, 'commander.missingArgument');\n    }\n  });\n\n  it('should handle numeric argument name', function() {\n    const argName = '123';\n    try {\n      command.missingArgument(argName);\n      assert.fail('Expected error to be thrown');\n    } catch (err) {\n      assert.strictEqual(err.message, `error: missing required argument '${argName}'`);\n      assert.strictEqual(err.options.code, 'commander.missingArgument');\n    }\n  });\n\n  it('should handle special characters in argument name', function() {\n    const argName = 'file-name';\n    try {\n      command.missingArgument(argName);\n      assert.fail('Expected error to be thrown');\n    } catch (err) {\n      assert.strictEqual(err.message, `error: missing required argument '${argName}'`);\n      assert.strictEqual(err.options.code, 'commander.missingArgument');\n    }\n  });\n\n  it('should maintain consistent error code', function() {\n    const argName = 'test';\n    try {\n      command.missingArgument(argName);\n      assert.fail('Expected error to be thrown');\n    } catch (err) {\n      assert.strictEqual(err.options.code, 'commander.missingArgument');\n    }\n  });\n\n  it('should handle long argument names', function() {\n    const argName = 'a'.repeat(1000);\n    try {\n      command.missingArgument(argName);\n      assert.fail('Expected error to be thrown');\n    } catch (err) {\n      assert.strictEqual(err.message, `error: missing required argument '${argName}'`);\n      assert.strictEqual(err.options.code, 'commander.missingArgument');\n    }\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 161,
+      "completion_tokens": 818,
+      "total_tokens": 979,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 161
+    },
+    "system_fingerprint": ""
+  }
+}

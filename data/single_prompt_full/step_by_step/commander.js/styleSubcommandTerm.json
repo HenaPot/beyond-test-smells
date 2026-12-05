@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "styleSubcommandTerm",
+  "tp_access_path": "commander.Help.prototype.styleSubcommandTerm",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleSubcommandTerm` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleSubcommandTerm(str) {\n    // This is very like usage with lots of parts! Assume default string which is formed like:\n    //    subcommand [options] <foo> [bar]\n    return str\n      .split(' ')\n      .map((word) => {\n        if (word === '[options]') return this.styleOptionText(word);\n        if (word[0] === '[' || word[0] === '<')\n          return this.styleArgumentText(word);\n        return this.styleSubcommandText(word); // Restrict to initial words?\n      })\n      .join(' ');\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 250,
+    "completion_tokens": 1382,
+    "total_tokens": 1632,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 250
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:34:58+00:00",
+  "response": {
+    "id": "01a213c59daff55614c10bb2393ffd2b",
+    "object": "chat.completion",
+    "created": 1795628047,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the function step by step before writing the tests:\n\n1. **Function Purpose**: The `styleSubcommandTerm` function takes a string representing a subcommand usage pattern and applies different styling to different parts:\n   - \"[options]\" gets styled as option text\n   - Words starting with \"[\" or \"<\" (arguments/parameters) get styled as argument text\n   - Other words (subcommands) get styled as subcommand text\n\n2. **Input Cases to Test**:\n   - Basic case with all components: subcommand + options + arguments\n   - Cases with only some components (just subcommand, just options, just arguments)\n   - Empty string input\n   - Multiple spaces between words\n   - Edge cases like words that partially match patterns (e.g., \"[option\")\n   - Words with different brackets (\"<required>\" vs \"[optional]\")\n\n3. **Expected Behavior**:\n   - Each word type should get the correct styling function applied\n   - Original spacing should be preserved (single spaces between words)\n   - Empty string should return empty string\n   - Should handle extra whitespace gracefully\n\n4. **Mocking Considerations**:\n   - We'll need to mock the styling functions (styleOptionText, styleArgumentText, styleSubcommandText)\n   - Each mock should return distinguishable values so we can verify the correct function was called\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { describe, it, beforeEach } = require('mocha');\n\ndescribe('commander.Help.prototype.styleSubcommandTerm', () => {\n  let helpInstance;\n  let styleOptionTextCalls;\n  let styleArgumentTextCalls;\n  let styleSubcommandTextCalls;\n\n  beforeEach(() => {\n    // Create a fresh instance before each test\n    helpInstance = new commander.Help();\n    \n    // Reset call counters and mocks\n    styleOptionTextCalls = 0;\n    styleArgumentTextCalls = 0;\n    styleSubcommandTextCalls = 0;\n\n    // Mock the styling functions\n    helpInstance.styleOptionText = (word) => {\n      styleOptionTextCalls++;\n      return `OPTION:${word}`;\n    };\n    helpInstance.styleArgumentText = (word) => {\n      styleArgumentTextCalls++;\n      return `ARG:${word}`;\n    };\n    helpInstance.styleSubcommandText = (word) => {\n      styleSubcommandTextCalls++;\n      return `CMD:${word}`;\n    };\n  });\n\n  it('should style a complete subcommand term with all parts', () => {\n    const input = 'subcommand [options] <required> [optional]';\n    const result = helpInstance.styleSubcommandTerm(input);\n    \n    assert.strictEqual(result, 'CMD:subcommand OPTION:[options] ARG:<required> ARG:[optional]');\n    assert.strictEqual(styleOptionTextCalls, 1);\n    assert.strictEqual(styleArgumentTextCalls, 2);\n    assert.strictEqual(styleSubcommandTextCalls, 1);\n  });\n\n  it('should handle just a subcommand', () => {\n    const input = 'subcommand';\n    const result = helpInstance.styleSubcommandTerm(input);\n    \n    assert.strictEqual(result, 'CMD:subcommand');\n    assert.strictEqual(styleOptionTextCalls, 0);\n    assert.strictEqual(styleArgumentTextCalls, 0);\n    assert.strictEqual(styleSubcommandTextCalls, 1);\n  });\n\n  it('should handle just options', () => {\n    const input = '[options]';\n    const result = helpInstance.styleSubcommandTerm(input);\n    \n    assert.strictEqual(result, 'OPTION:[options]');\n    assert.strictEqual(styleOptionTextCalls, 1);\n    assert.strictEqual(styleArgumentTextCalls, 0);\n    assert.strictEqual(styleSubcommandTextCalls, 0);\n  });\n\n  it('should handle just arguments', () => {\n    const input = '<required> [optional]';\n    const result = helpInstance.styleSubcommandTerm(input);\n    \n    assert.strictEqual(result, 'ARG:<required> ARG:[optional]');\n    assert.strictEqual(styleOptionTextCalls, 0);\n    assert.strictEqual(styleArgumentTextCalls, 2);\n    assert.strictEqual(styleSubcommandTextCalls, 0);\n  });\n\n  it('should handle empty string', () => {\n    const input = '';\n    const result = helpInstance.styleSubcommandTerm(input);\n    \n    assert.strictEqual(result, '');\n    assert.strictEqual(styleOptionTextCalls, 0);\n    assert.strictEqual(styleArgumentTextCalls, 0);\n    assert.strictEqual(styleSubcommandTextCalls, 0);\n  });\n\n  it('should normalize multiple spaces between words', () => {\n    const input = 'subcommand  [options]   <required>';\n    const result = helpInstance.styleSubcommandTerm(input);\n    \n    assert.strictEqual(result, 'CMD:subcommand OPTION:[options] ARG:<required>');\n    assert.strictEqual(styleOptionTextCalls, 1);\n    assert.strictEqual(styleArgumentTextCalls, 1);\n    assert.strictEqual(styleSubcommandTextCalls, 1);\n  });\n\n  it('should handle words that look like but aren\\'t exactly patterns', () => {\n    const input = 'subcommand [option <notarg [maybe]';\n    const result = helpInstance.styleSubcommandTerm(input);\n    \n    assert.strictEqual(result, 'CMD:subcommand CMD:[option CMD:<notarg ARG:[maybe]');\n    assert.strictEqual(styleOptionTextCalls, 0);\n    assert.strictEqual(styleArgumentTextCalls, 1);\n    assert.strictEqual(styleSubcommandTextCalls, 3);\n  });\n\n  it('should handle mixed bracket types', () => {\n    const input = '<required> different [options] [optional]';\n    const result = helpInstance.styleSubcommandTerm(input);\n    \n    assert.strictEqual(result, 'ARG:<required> CMD:different OPTION:[options] ARG:[optional]');\n    assert.strictEqual(styleOptionTextCalls, 1);\n    assert.strictEqual(styleArgumentTextCalls, 2);\n    assert.strictEqual(styleSubcommandTextCalls, 1);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 250,
+      "completion_tokens": 1382,
+      "total_tokens": 1632,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 250
+    },
+    "system_fingerprint": ""
+  }
+}

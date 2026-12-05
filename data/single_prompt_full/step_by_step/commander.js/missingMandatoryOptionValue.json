@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "missingMandatoryOptionValue",
+  "tp_access_path": "commander.Command.prototype.missingMandatoryOptionValue",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.missingMandatoryOptionValue` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nmissingMandatoryOptionValue(option) {\n    const message = `error: required option '${option.flags}' not specified`;\n    this.error(message, { code: 'commander.missingMandatoryOptionValue' });\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 174,
+    "completion_tokens": 709,
+    "total_tokens": 883,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 174
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:59:50+00:00",
+  "response": {
+    "id": "01a213a5b19d52d0f6e3d99d19a0ca22",
+    "object": "chat.completion",
+    "created": 1795625955,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and plan the tests before writing them:\n\nAnalysis:\n1. Function purpose:\n   - This is a method that throws an error when a required option value is missing\n   - It's part of the Command class in commander.js\n   - It constructs an error message and calls the parent's error() method\n\n2. Inputs:\n   - Takes an `option` object that must have a `flags` property\n   - The `flags` property is used in the error message\n\n3. Behavior:\n   - Constructs a specific error message format\n   - Throws an error with a specific error code\n   - Delegates actual error throwing to parent's error() method\n\n4. Edge cases to test:\n   - Normal case with valid option object\n   - Option object with different flag formats\n   - Missing flags property (should fail)\n   - Undefined option (should fail)\n\n5. Assertions needed:\n   - Verify error message content\n   - Verify error code\n   - Verify error is thrown\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.missingMandatoryOptionValue', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should throw error with correct message and code for valid option', function() {\n    const option = { flags: '--required <value>' };\n    \n    try {\n      command.missingMandatoryOptionValue(option);\n      assert.fail('Expected error to be thrown');\n    } catch (err) {\n      assert.strictEqual(err.message, `error: required option '${option.flags}' not specified`);\n      assert.strictEqual(err.code, 'commander.missingMandatoryOptionValue');\n    }\n  });\n\n  it('should handle different flag formats', function() {\n    const flagVariations = [\n      '-r, --required <value>',\n      '--required',\n      '-r <value>'\n    ];\n\n    flagVariations.forEach(flags => {\n      const option = { flags };\n      try {\n        command.missingMandatoryOptionValue(option);\n        assert.fail('Expected error to be thrown');\n      } catch (err) {\n        assert.strictEqual(err.message, `error: required option '${flags}' not specified`);\n        assert.strictEqual(err.code, 'commander.missingMandatoryOptionValue');\n      }\n    });\n  });\n\n  it('should throw TypeError when option has no flags property', function() {\n    const option = {};\n    assert.throws(\n      () => command.missingMandatoryOptionValue(option),\n      {\n        name: 'TypeError',\n        message: /Cannot read propert(y|ies) 'flags'/\n      }\n    );\n  });\n\n  it('should throw TypeError when option is undefined', function() {\n    assert.throws(\n      () => command.missingMandatoryOptionValue(),\n      {\n        name: 'TypeError',\n        message: /Cannot read propert(y|ies) 'flags'/\n      }\n    );\n  });\n\n  it('should throw TypeError when option is null', function() {\n    assert.throws(\n      () => command.missingMandatoryOptionValue(null),\n      {\n        name: 'TypeError',\n        message: /Cannot read propert(y|ies) 'flags'/\n      }\n    );\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 174,
+      "completion_tokens": 709,
+      "total_tokens": 883,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 174
+    },
+    "system_fingerprint": ""
+  }
+}

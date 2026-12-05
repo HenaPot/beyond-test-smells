@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "jszip",
+  "target": "loadAsync",
+  "tp_access_path": "jszip.loadAsync",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.loadAsync` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction (content, options) {\n    return new JSZip().loadAsync(content, options);\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 142,
+    "completion_tokens": 1104,
+    "total_tokens": 1246,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 142
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:16:03+00:00",
+  "response": {
+    "id": "01a214225aa7bf16589da1bc77d7948f",
+    "object": "chat.completion",
+    "created": 1795634125,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the function and testing approach step by step:\n\n1. **Function Purpose**: `jszip.loadAsync` creates a new JSZip instance and loads zip file content asynchronously. It takes:\n   - `content`: Can be a Buffer, Uint8Array, ArrayBuffer, Blob, etc.\n   - `options`: Configuration like decoding (base64), checking CRC32, etc.\n\n2. **Key Test Cases**:\n   - Valid zip file input (Buffer/Uint8Array)\n   - Invalid/malformed zip files\n   - Different content types (ArrayBuffer, string with base64 encoding)\n   - Edge cases: empty files, large files\n   - Options validation (checkCRC, decodeFileName)\n\n3. **Expected Behavior**:\n   - Resolves with JSZip instance for valid inputs\n   - Rejects with error for invalid inputs\n   - Handles different encoding options properly\n\n4. **Mock Data Needed**:\n   - Sample valid zip file buffer\n   - Sample invalid/corrupt zip buffer\n   - Base64 encoded zip string\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\nconst jszip = new JSZip();\n\n// Sample zip file data - a minimal valid zip file (empty folder)\nconst VALID_ZIP_BUFFER = Buffer.from([\n  0x50, 0x4B, 0x05, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,\n  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,\n  0x00, 0x00\n]);\nconst INVALID_ZIP_BUFFER = Buffer.from([0x00, 0x01, 0x02, 0x03]);\nconst BASE64_ZIP_STRING = 'UEsDBBQAAAAIAAAAAAAAAAAAAAAAAAAAAAANAAAAW10vUEsBAj8AFAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAADQAAAFtdL1BLBQYAAAAAAQABADYAAAA0AAAAAAA=';\n\ndescribe('jszip.loadAsync', function() {\n  it('should resolve with JSZip instance for valid Buffer input', async function() {\n    const result = await jszip.loadAsync(VALID_ZIP_BUFFER);\n    assert(result instanceof JSZip, 'Should return JSZip instance');\n  });\n\n  it('should reject for invalid zip Buffer', async function() {\n    try {\n      await jszip.loadAsync(INVALID_ZIP_BUFFER);\n      assert.fail('Should have thrown error');\n    } catch (err) {\n      assert(err instanceof Error, 'Should throw Error');\n    }\n  });\n\n  it('should handle base64 encoded string with option', async function() {\n    const result = await jszip.loadAsync(BASE64_ZIP_STRING, { base64: true });\n    assert(result instanceof JSZip, 'Should return JSZip instance');\n  });\n\n  it('should handle ArrayBuffer input', async function() {\n    const arrayBuffer = VALID_ZIP_BUFFER.buffer.slice(\n      VALID_ZIP_BUFFER.byteOffset,\n      VALID_ZIP_BUFFER.byteOffset + VALID_ZIP_BUFFER.byteLength\n    );\n    const result = await jszip.loadAsync(arrayBuffer);\n    assert(result instanceof JSZip, 'Should return JSZip instance');\n  });\n\n  it('should reject for empty Buffer', async function() {\n    try {\n      await jszip.loadAsync(Buffer.alloc(0));\n      assert.fail('Should have thrown error');\n    } catch (err) {\n      assert(err instanceof Error, 'Should throw Error');\n    }\n  });\n\n  it('should validate CRC when checkCRC option is true', async function() {\n    // Create a zip with known CRC issues for this test\n    const corruptBuffer = Buffer.concat([VALID_ZIP_BUFFER, Buffer.from([0x00])]);\n    try {\n      await jszip.loadAsync(corruptBuffer, { checkCRC: true });\n      assert.fail('Should have thrown CRC error');\n    } catch (err) {\n      assert(err.message.includes('CRC'), 'Should throw CRC error');\n    }\n  });\n\n  it('should reject when options is not an object', async function() {\n    try {\n      await jszip.loadAsync(VALID_ZIP_BUFFER, 'invalid options');\n      assert.fail('Should have thrown error');\n    } catch (err) {\n      assert(err instanceof Error, 'Should throw Error');\n    }\n  });\n});\n```\n\nThis test suite covers:\n1. Basic happy path with valid Buffer input\n2. Error handling for invalid inputs\n3. Different input types (Buffer, ArrayBuffer, base64 string)\n4. Option validation\n5. Edge cases (empty buffer, CRC checking)\n6. Invalid option formats\n\nThe tests use Node's built-in assert and follow Mocha's structure. The mock zip data represents a minimal valid zip file (just an empty folder structure) to keep tests focused on the loading functionality rather than zip content processing."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 1104,
+      "total_tokens": 1246,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 142
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "express",
+  "target": "createApplication",
+  "tp_access_path": "express",
+  "package": "express",
+  "prompt": "Write unit tests for the function `express` from the npm package `express`.\nLoad the package with: const express = require('express');\n\nHere is the function's code:\n```js\nfunction createApplication() {\n  var app = function(req, res, next) {\n    app.handle(req, res, next);\n  };\n\n  mixin(app, EventEmitter.prototype, false);\n  mixin(app, proto, false);\n\n  // expose the prototype that will get set on requests\n  app.request = Object.create(req, {\n    app: { configurable: true, enumerable: true, writable: true, value: app }\n  })\n\n  // expose the prototype that will get set on responses\n  app.response = Object.create(res, {\n    app: { configurable: true, enumerable: true, writable: true, value: app }\n  })\n\n  app.init();\n  return app;\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 220,
+    "completion_tokens": 505,
+    "total_tokens": 725,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 220
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:03:05+00:00",
+  "response": {
+    "id": "01a21416cb173ecd8800dcb99bc05e4a",
+    "object": "chat.completion",
+    "created": 1795633368,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `express` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst express = require('express');\nconst EventEmitter = require('events');\n\ndescribe('express()', function() {\n  it('should return a function (the app)', function() {\n    const app = express();\n    assert.strictEqual(typeof app, 'function');\n  });\n\n  it('should have handle method', function() {\n    const app = express();\n    assert.strictEqual(typeof app.handle, 'function');\n  });\n\n  it('should mixin EventEmitter methods', function() {\n    const app = express();\n    assert.strictEqual(typeof app.on, 'function');\n    assert.strictEqual(typeof app.emit, 'function');\n  });\n\n  it('should have request and response prototypes', function() {\n    const app = express();\n    assert.ok(app.request);\n    assert.ok(app.response);\n    assert.strictEqual(app.request.app, app);\n    assert.strictEqual(app.response.app, app);\n  });\n\n  it('should have init method', function() {\n    const app = express();\n    assert.strictEqual(typeof app.init, 'function');\n  });\n\n  it('should maintain prototype chain for request/response', function() {\n    const app = express();\n    assert.ok(app.request instanceof Object);\n    assert.ok(app.response instanceof Object);\n  });\n\n  it('should be callable as a request handler', function() {\n    const app = express();\n    let called = false;\n    \n    // Mock request handler\n    app.handle = function(req, res, next) {\n      called = true;\n    };\n    \n    // Call as middleware would\n    app({}, {}, () => {});\n    assert.strictEqual(called, true);\n  });\n\n  it('should inherit from EventEmitter', function() {\n    const app = express();\n    assert.ok(app instanceof EventEmitter);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality - returns a function\n2. Core methods existence (handle, init)\n3. EventEmitter mixin verification\n4. Request/response prototype setup\n5. Prototype chain validation\n6. Function call behavior as middleware\n7. Inheritance from EventEmitter\n\nThe tests use Node's built-in assert module for assertions and are structured in Mocha's describe/it format. They verify both the structure and behavior of the express application object returned by the createApplication function."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 220,
+      "completion_tokens": 505,
+      "total_tokens": 725,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 220
+    },
+    "system_fingerprint": ""
+  }
+}

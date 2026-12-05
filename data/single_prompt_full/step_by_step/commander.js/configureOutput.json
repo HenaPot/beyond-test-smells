@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "configureOutput",
+  "tp_access_path": "commander.Command.prototype.configureOutput",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.configureOutput` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nconfigureOutput(configuration) {\n    if (configuration === undefined) return this._outputConfiguration;\n\n    this._outputConfiguration = Object.assign(\n      {},\n      this._outputConfiguration,\n      configuration,\n    );\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 169,
+    "completion_tokens": 864,
+    "total_tokens": 1033,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 169
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:26:14+00:00",
+  "response": {
+    "id": "01a21386f889cf1ac38bfe4c0f9a6251",
+    "object": "chat.completion",
+    "created": 1795623942,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `configureOutput` function first:\n\n1. **Function Purpose**:\n   - It's a dual-purpose function that can either:\n     a) Return the current output configuration when called without arguments\n     b) Update the configuration when passed an object\n   - It uses Object.assign to merge new configuration with existing one\n   - Returns `this` for chaining when setting, or the config when getting\n\n2. **Input Cases to Test**:\n   - Getter case: no arguments → should return current config\n   - Setter case: with config object → should merge and return command instance\n   - Edge cases:\n     - Empty config object → should merge (no change)\n     - Undefined input (same as getter case)\n     - Non-object inputs → should probably throw (but current impl doesn't validate)\n     - Multiple calls → should properly merge configurations\n\n3. **Expected Outputs**:\n   - Getter: returns current config object\n   - Setter: returns command instance (this)\n   - Should maintain previous config when merging new one\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.configureOutput', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n    // Initialize with some default config for testing merge behavior\n    command._outputConfiguration = {\n      writeOut: (str) => process.stdout.write(str),\n      writeErr: (str) => process.stderr.write(str),\n      getOutHelpWidth: () => 80,\n      getErrHelpWidth: () => 80\n    };\n  });\n\n  it('should return current configuration when called without arguments', function() {\n    const result = command.configureOutput();\n    assert.deepStrictEqual(result, command._outputConfiguration);\n    assert.strictEqual(result.getOutHelpWidth(), 80);\n  });\n\n  it('should return current configuration when called with undefined', function() {\n    const result = command.configureOutput(undefined);\n    assert.deepStrictEqual(result, command._outputConfiguration);\n  });\n\n  it('should merge new configuration and return command instance', function() {\n    const newConfig = { getOutHelpWidth: () => 100 };\n    const result = command.configureOutput(newConfig);\n    assert.strictEqual(result, command); // returns command for chaining\n    assert.strictEqual(command._outputConfiguration.getOutHelpWidth(), 100); // new value\n    assert.ok(command._outputConfiguration.writeOut); // previous value maintained\n  });\n\n  it('should handle empty configuration object', function() {\n    const originalConfig = { ...command._outputConfiguration };\n    const result = command.configureOutput({});\n    assert.strictEqual(result, command);\n    assert.deepStrictEqual(command._outputConfiguration, originalConfig);\n  });\n\n  it('should properly merge multiple configurations', function() {\n    const config1 = { getOutHelpWidth: () => 100 };\n    const config2 = { writeOut: (str) => console.log(str) };\n    \n    command.configureOutput(config1);\n    command.configureOutput(config2);\n    \n    assert.strictEqual(command._outputConfiguration.getOutHelpWidth(), 100);\n    assert.strictEqual(command._outputConfiguration.writeOut, config2.writeOut);\n  });\n\n  // Note: Current implementation doesn't validate input type\n  it.skip('should throw when passed non-object configuration', function() {\n    assert.throws(() => command.configureOutput('invalid'));\n    assert.throws(() => command.configureOutput(42));\n    assert.throws(() => command.configureOutput(null));\n  });\n});\n```\n\nNote that I added a skipped test for input validation since the current implementation doesn't actually validate the input type. You might want to unskip and modify this if the function's behavior changes to include validation.\n\nThe tests cover:\n1. The getter behavior\n2. The setter behavior and chaining\n3. Configuration merging\n4. Multiple updates\n5. Empty configuration case\n6. Edge case with undefined (same as getter)\n\nEach test verifies both the return value and the side effects on the command instance."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 169,
+      "completion_tokens": 864,
+      "total_tokens": 1033,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 169
+    },
+    "system_fingerprint": ""
+  }
+}

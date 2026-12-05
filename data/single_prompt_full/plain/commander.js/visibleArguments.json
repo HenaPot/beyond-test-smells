@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "visibleArguments",
+  "tp_access_path": "commander.Help.prototype.visibleArguments",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.visibleArguments` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nvisibleArguments(cmd) {\n    // Side effect! Apply the legacy descriptions before the arguments are displayed.\n    if (cmd._argsDescription) {\n      cmd.registeredArguments.forEach((argument) => {\n        argument.description =\n          argument.description || cmd._argsDescription[argument.name()] || '';\n      });\n    }\n\n    // If there are any arguments with a description then return all the arguments.\n    if (cmd.registeredArguments.find((argument) => argument.description)) {\n      return cmd.registeredArguments;\n    }\n    return [];\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 190,
+    "completion_tokens": 740,
+    "total_tokens": 930,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 190
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:46:02+00:00",
+  "response": {
+    "id": "01a213d017d88765673daf83ce90e75b",
+    "object": "chat.completion",
+    "created": 1795628734,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `visibleArguments` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.visibleArguments', function() {\n  let Help;\n  let help;\n\n  before(function() {\n    Help = commander.Help.prototype.constructor;\n    help = new Help();\n  });\n\n  it('should return empty array when no arguments have descriptions', function() {\n    const cmd = new commander.Command();\n    cmd.argument('<input>');\n    cmd.argument('[output]');\n\n    const result = help.visibleArguments(cmd);\n    assert.deepStrictEqual(result, []);\n  });\n\n  it('should return all arguments when at least one has a description', function() {\n    const cmd = new commander.Command();\n    cmd.argument('<input>', 'input file');\n    cmd.argument('[output]');\n\n    const result = help.visibleArguments(cmd);\n    assert.strictEqual(result.length, 2);\n    assert.strictEqual(result[0].description, 'input file');\n    assert.strictEqual(result[1].description, '');\n  });\n\n  it('should apply _argsDescription for arguments without descriptions', function() {\n    const cmd = new commander.Command();\n    cmd.argument('<input>');\n    cmd.argument('[output]');\n    cmd._argsDescription = {\n      input: 'input file',\n      output: 'output file'\n    };\n\n    const result = help.visibleArguments(cmd);\n    assert.strictEqual(result.length, 2);\n    assert.strictEqual(result[0].description, 'input file');\n    assert.strictEqual(result[1].description, 'output file');\n  });\n\n  it('should not overwrite existing descriptions with _argsDescription', function() {\n    const cmd = new commander.Command();\n    cmd.argument('<input>', 'original description');\n    cmd._argsDescription = {\n      input: 'new description'\n    };\n\n    const result = help.visibleArguments(cmd);\n    assert.strictEqual(result.length, 1);\n    assert.strictEqual(result[0].description, 'original description');\n  });\n\n  it('should return empty array when no arguments exist', function() {\n    const cmd = new commander.Command();\n    const result = help.visibleArguments(cmd);\n    assert.deepStrictEqual(result, []);\n  });\n\n  it('should return all arguments when _argsDescription provides some descriptions', function() {\n    const cmd = new commander.Command();\n    cmd.argument('<input>');\n    cmd.argument('[output]');\n    cmd._argsDescription = {\n      input: 'input file'\n    };\n\n    const result = help.visibleArguments(cmd);\n    assert.strictEqual(result.length, 2);\n    assert.strictEqual(result[0].description, 'input file');\n    assert.strictEqual(result[1].description, '');\n  });\n});\n```\n\nThis test suite covers:\n1. The basic case of no arguments having descriptions\n2. The case where at least one argument has a description\n3. The legacy `_argsDescription` functionality\n4. That existing descriptions aren't overwritten by `_argsDescription`\n5. The edge case of no arguments existing\n6. The case where `_argsDescription` provides some descriptions but not all\n\nEach test verifies both the return value and the side effect of potentially modifying the argument descriptions. The tests use both direct argument descriptions and the legacy `_argsDescription` approach to ensure full coverage of the function's behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 190,
+      "completion_tokens": 740,
+      "total_tokens": 930,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 190
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getIndexFromLoc",
+  "tp_access_path": "eslint.SourceCode.prototype.getIndexFromLoc",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getIndexFromLoc` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetIndexFromLoc(loc) {\n\t\tif (\n\t\t\tloc === null ||\n\t\t\ttypeof loc !== \"object\" ||\n\t\t\ttypeof loc.line !== \"number\" ||\n\t\t\ttypeof loc.column !== \"number\"\n\t\t) {\n\t\t\tthrow new TypeError(\n\t\t\t\t\"Expected `loc` to be an object with numeric `line` and `column` properties.\",\n\t\t\t);\n\t\t}\n\n\t\tif (loc.line <= 0) {\n\t\t\tthrow new RangeError(\n\t\t\t\t`Line number out of range (line ${loc.line} requested). Line numbers should be 1-based.`,\n\t\t\t);\n\t\t}\n\n\t\tif (loc.line > this.lineStartIndices.length) {\n\t\t\tthrow new RangeError(\n\t\t\t\t`Line number out of range (line ${loc.line} requested, but only ${this.lineStartIndices.length} lines present).`,\n\t\t\t);\n\t\t}\n\n\t\tif (loc.column < 0) {\n\t\t\tthrow new RangeError(\n\t\t\t\t`Invalid column number (column ${loc.column} requested).`,\n\t\t\t);\n\t\t}\n\n\t\tconst lineStartIndex = this.lineStartIndices[loc.line - 1];\n\t\tconst lineEndIndex =\n\t\t\tloc.line === this.lineStartIndices.length\n\t\t\t\t? this.text.length\n\t\t\t\t: this.lineStartIndices[loc.line];\n\t\tconst positionIndex = lineStartIndex + loc.column;\n\n\t\t/*\n\t\t * By design, getIndexFromLoc({ line: lineNum, column: 0 }) should return the start index of\n\t\t * the given line, provided that the line number is valid element of this.lines. Since the\n\t\t * last element of this.lines is an empty string for files with trailing newlines, add a\n\t\t * special case where getting the index for the first location after the end of the file\n\t\t * will return the length of the file, rather than throwing an error. This allows rules to\n\t\t * use getIndexFromLoc consistently without worrying about edge cases at the end of a file.\n\t\t */\n\t\tif (\n\t\t\t(loc.line === this.lineStartIndices.length &&\n\t\t\t\tpositionIndex > lineEndIndex) ||\n\t\t\t(loc.line < this.lineStartIndices.length &&\n\t\t\t\tpositionIndex >= lineEndIndex)\n\t\t) {\n\t\t\tthrow new RangeError(\n\t\t\t\t`Column number out of range (column ${loc.column} requested, but the length of line ${loc.line} is ${lineEndIndex - lineStartIndex}).`,\n\t\t\t);\n\t\t}\n\n\t\treturn positionIndex;\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 619,
+    "completion_tokens": 1236,
+    "total_tokens": 1855,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 619
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:17:35+00:00",
+  "response": {
+    "id": "01a213ecb635eeb5d88b198a3f3dd14a",
+    "object": "chat.completion",
+    "created": 1795630610,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `getIndexFromLoc` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('getIndexFromLoc', function() {\n    let sourceCode;\n\n    beforeEach(function() {\n        // Create a simple SourceCode instance with 3 lines\n        const text = 'foo\\nbar\\nbaz';\n        sourceCode = new eslint.SourceCode(text, {\n            text,\n            ast: {},\n            parserServices: {},\n            scopeManager: null,\n            visitorKeys: {}\n        });\n    });\n\n    it('should throw TypeError for invalid loc argument', function() {\n        assert.throws(\n            () => sourceCode.getIndexFromLoc(null),\n            TypeError,\n            'Expected `loc` to be an object with numeric `line` and `column` properties.'\n        );\n\n        assert.throws(\n            () => sourceCode.getIndexFromLoc({}),\n            TypeError,\n            'Expected `loc` to be an object with numeric `line` and `column` properties.'\n        );\n\n        assert.throws(\n            () => sourceCode.getIndexFromLoc({ line: '1', column: '0' }),\n            TypeError,\n            'Expected `loc` to be an object with numeric `line` and `column` properties.'\n        );\n    });\n\n    it('should throw RangeError for line number <= 0', function() {\n        assert.throws(\n            () => sourceCode.getIndexFromLoc({ line: 0, column: 0 }),\n            RangeError,\n            'Line number out of range (line 0 requested). Line numbers should be 1-based.'\n        );\n\n        assert.throws(\n            () => sourceCode.getIndexFromLoc({ line: -1, column: 0 }),\n            RangeError,\n            'Line number out of range (line -1 requested). Line numbers should be 1-based.'\n        );\n    });\n\n    it('should throw RangeError for line number > total lines', function() {\n        assert.throws(\n            () => sourceCode.getIndexFromLoc({ line: 4, column: 0 }),\n            RangeError,\n            'Line number out of range (line 4 requested, but only 3 lines present).'\n        );\n    });\n\n    it('should throw RangeError for negative column number', function() {\n        assert.throws(\n            () => sourceCode.getIndexFromLoc({ line: 1, column: -1 }),\n            RangeError,\n            'Invalid column number (column -1 requested).'\n        );\n    });\n\n    it('should throw RangeError for column number beyond line length', function() {\n        assert.throws(\n            () => sourceCode.getIndexFromLoc({ line: 1, column: 4 }),\n            RangeError,\n            'Column number out of range (column 4 requested, but the length of line 1 is 3).'\n        );\n\n        assert.throws(\n            () => sourceCode.getIndexFromLoc({ line: 2, column: 4 }),\n            RangeError,\n            'Column number out of range (column 4 requested, but the length of line 2 is 3).'\n        );\n    });\n\n    it('should return correct index for valid locations', function() {\n        // First line\n        assert.strictEqual(sourceCode.getIndexFromLoc({ line: 1, column: 0 }), 0);\n        assert.strictEqual(sourceCode.getIndexFromLoc({ line: 1, column: 1 }), 1);\n        assert.strictEqual(sourceCode.getIndexFromLoc({ line: 1, column: 2 }), 2);\n        assert.strictEqual(sourceCode.getIndexFromLoc({ line: 1, column: 3 }), 3);\n\n        // Second line (starts at index 4 because of '\\n')\n        assert.strictEqual(sourceCode.getIndexFromLoc({ line: 2, column: 0 }), 4);\n        assert.strictEqual(sourceCode.getIndexFromLoc({ line: 2, column: 1 }), 5);\n        assert.strictEqual(sourceCode.getIndexFromLoc({ line: 2, column: 2 }), 6);\n        assert.strictEqual(sourceCode.getIndexFromLoc({ line: 2, column: 3 }), 7);\n\n        // Third line (starts at index 8 because of '\\n')\n        assert.strictEqual(sourceCode.getIndexFromLoc({ line: 3, column: 0 }), 8);\n        assert.strictEqual(sourceCode.getIndexFromLoc({ line: 3, column: 1 }), 9);\n        assert.strictEqual(sourceCode.getIndexFromLoc({ line: 3, column: 2 }), 10);\n        assert.strictEqual(sourceCode.getIndexFromLoc({ line: 3, column: 3 }), 11);\n    });\n\n    it('should handle end of file position correctly', function() {\n        const text = 'foo\\nbar\\nbaz\\n';\n        const sourceCodeWithTrailingNewline = new eslint.SourceCode(text, {\n            text,\n            ast: {},\n            parserServices: {},\n            scopeManager: null,\n            visitorKeys: {}\n        });\n\n        assert.strictEqual(\n            sourceCodeWithTrailingNewline.getIndexFromLoc({ line: 4, column: 0 }),\n            text.length\n        );\n    });\n});\n```\n\nThis test file covers:\n1. Invalid input validation (TypeError cases)\n2. RangeError cases for line numbers\n3. RangeError cases for column numbers\n4. Happy path tests for valid positions\n5. Special case for end-of-file position with trailing newline\n\nNote that we create a simple SourceCode instance in the beforeEach hook with 3 lines of text to test against. The tests verify both error cases and correct position calculations for various locations in the source text."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 619,
+      "completion_tokens": 1236,
+      "total_tokens": 1855,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 619
+    },
+    "system_fingerprint": ""
+  }
+}

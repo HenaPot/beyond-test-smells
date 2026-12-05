@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "using",
+  "tp_access_path": "bluebird.using",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.using` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction () {\n        var len = arguments.length;\n        if (len < 2) return apiRejection(\n                        \"you must pass at least 2 arguments to Promise.using\");\n        var fn = arguments[len - 1];\n        if (typeof fn !== \"function\") {\n            return apiRejection(\"expecting a function but got \" + util.classString(fn));\n        }\n        var input;\n        var spreadArgs = true;\n        if (len === 2 && Array.isArray(arguments[0])) {\n            input = arguments[0];\n            len = input.length;\n            spreadArgs = false;\n        } else {\n            input = arguments;\n            len--;\n        }\n        var resources = new ResourceList(len);\n        for (var i = 0; i < len; ++i) {\n            var resource = input[i];\n            if (Disposer.isDisposer(resource)) {\n                var disposer = resource;\n                resource = resource.promise();\n                resource._setDisposable(disposer);\n            } else {\n                var maybePromise = tryConvertToPromise(resource);\n                if (maybePromise instanceof Promise) {\n                    resource =\n                        maybePromise._then(maybeUnwrapDisposer, null, null, {\n                            resources: resources,\n                            index: i\n                    }, undefined);\n                }\n            }\n            resources[i] = resource;\n        }\n\n        var reflectedResources = new Array(resources.length);\n        for (var i = 0; i < reflectedResources.length; ++i) {\n            reflectedResources[i] = Promise.resolve(resources[i]).reflect();\n        }\n\n        var resultPromise = Promise.all(reflectedResources)\n            .then(function(inspections) {\n                for (var i = 0; i < inspections.length; ++i) {\n                    var inspection = inspections[i];\n                    if (inspection.isRejected()) {\n                        errorObj.e = inspection.error();\n                        return errorObj;\n                    } else if (!inspection.isFulfilled()) {\n                        resultPromise.cancel();\n                        return;\n                    }\n                    inspections[i] = inspection.value();\n                }\n                promise._pushContext();\n\n                fn = tryCatch(fn);\n                var ret = spreadArgs\n                    ? fn.apply(undefined, inspections) : fn(inspections);\n                var promiseCreated = promise._popContext();\n                debug.checkForgottenReturns(\n                    ret, promiseCreated, \"Promise.using\", promise);\n                return ret;\n            });\n\n        var promise = resultPromise.lastly(function() {\n            var inspection = new Promise.PromiseInspection(resultPromise);\n            return dispose(resources, inspection);\n        });\n        resources.promise = promise;\n        promise._setOnCancel(resources);\n        return promise;\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 681,
+    "completion_tokens": 1125,
+    "total_tokens": 1806,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 681
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:45:22+00:00",
+  "response": {
+    "id": "01a2136150cd5e99a0a45470f2a9f0ba",
+    "object": "chat.completion",
+    "created": 1795621474,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `bluebird.using` function and plan the tests:\n\n1. **Function Purpose**: \n- `bluebird.using` manages disposable resources in a promise chain\n- It ensures resources are properly disposed when the promise chain completes\n- Accepts resources as arguments and a handler function as the last argument\n- Supports both direct arguments and array input\n\n2. **Key Test Cases**:\n- Basic usage with 2+ resources\n- Array input case\n- Error cases:\n  - Too few arguments\n  - Last argument not a function\n  - Resource promise rejection\n  - Disposer behavior\n- Resource disposal verification\n- Spread vs non-spread arguments\n\n3. **Edge Cases**:\n- Empty array input\n- Mixed disposer and non-disposer resources\n- Synchronous vs asynchronous resources\n- Cancellation behavior\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\nconst Promise = bluebird;\n\ndescribe('bluebird.using', function() {\n    // Helper disposer for testing\n    class TestDisposer {\n        constructor(value) {\n            this.value = value;\n            this.disposed = false;\n        }\n        \n        dispose() {\n            this.disposed = true;\n            return Promise.resolve();\n        }\n        \n        promise() {\n            return Promise.resolve(this.value);\n        }\n    }\n\n    it('should work with multiple resources', function() {\n        const res1 = Promise.resolve(1);\n        const res2 = Promise.resolve(2);\n        \n        return Promise.using(res1, res2, function(a, b) {\n            assert.strictEqual(a, 1);\n            assert.strictEqual(b, 2);\n            return 'done';\n        }).then(function(result) {\n            assert.strictEqual(result, 'done');\n        });\n    });\n\n    it('should work with array input', function() {\n        const res1 = Promise.resolve(1);\n        const res2 = Promise.resolve(2);\n        \n        return Promise.using([res1, res2], function(arr) {\n            assert.deepStrictEqual(arr, [1, 2]);\n            return 'done';\n        }).then(function(result) {\n            assert.strictEqual(result, 'done');\n        });\n    });\n\n    it('should reject when last argument is not a function', function() {\n        return Promise.using(Promise.resolve(), 'not a function')\n            .then(() => assert.fail('should not resolve'),\n                  err => assert.match(err.message, /expecting a function/));\n    });\n\n    it('should reject with too few arguments', function() {\n        return Promise.using(Promise.resolve())\n            .then(() => assert.fail('should not resolve'),\n                  err => assert.match(err.message, /must pass at least 2 arguments/));\n    });\n\n    it('should properly dispose resources', function() {\n        const disposer1 = new TestDisposer(1);\n        const disposer2 = new TestDisposer(2);\n        \n        return Promise.using(disposer1, disposer2, function(a, b) {\n            assert.strictEqual(a, 1);\n            assert.strictEqual(b, 2);\n            return 'done';\n        }).then(function(result) {\n            assert.strictEqual(result, 'done');\n            assert.strictEqual(disposer1.disposed, true);\n            assert.strictEqual(disposer2.disposed, true);\n        });\n    });\n\n    it('should dispose resources even when handler fails', function() {\n        const disposer = new TestDisposer(1);\n        const error = new Error('handler failed');\n        \n        return Promise.using(disposer, function() {\n            throw error;\n        }).then(() => assert.fail('should not resolve'),\n               (err) => {\n                  assert.strictEqual(err, error);\n                  assert.strictEqual(disposer.disposed, true);\n               });\n    });\n\n    it('should handle mixed disposer and non-disposer resources', function() {\n        const disposer = new TestDisposer(1);\n        const plainRes = Promise.resolve(2);\n        \n        return Promise.using(disposer, plainRes, function(a, b) {\n            assert.strictEqual(a, 1);\n            assert.strictEqual(b, 2);\n            return 'done';\n        }).then(function(result) {\n            assert.strictEqual(result, 'done');\n            assert.strictEqual(disposer.disposed, true);\n        });\n    });\n\n    it('should reject if any resource rejects', function() {\n        const goodRes = Promise.resolve(1);\n        const badRes = Promise.reject(new Error('resource failed'));\n        \n        return Promise.using(goodRes, badRes, function() {\n            assert.fail('should not be called');\n        }).then(() => assert.fail('should not resolve'),\n               err => assert.strictEqual(err.message, 'resource failed'));\n    });\n});\n```\n\nThis test suite covers:\n- Happy path scenarios with different resource types\n- Error conditions and edge cases\n- Resource disposal verification\n- Both array and spread argument styles\n- Mixed disposer/non-disposer cases\n- Promise rejection handling\n\nThe tests use Mocha's BDD style with `describe`/`it` and Node's built-in `assert` module as requested. Each test verifies specific aspects of the `bluebird.using` functionality while maintaining isolation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 681,
+      "completion_tokens": 1125,
+      "total_tokens": 1806,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 681
+    },
+    "system_fingerprint": ""
+  }
+}

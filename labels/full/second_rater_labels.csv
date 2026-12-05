@@ -1,0 +1,101 @@
+item,assertion_roulette,eager_test,magic_number,conditional_test_logic,exception_handling,sensitive_equality,real_files_or_network,indirect_testing,sleepy_test,duplicate_assert,general_fixture,no_assertion,categories,other
+13,n,n,n,n,n,n,n,n,y,n,n,y,,helpers are empty or never called; specify only registered inside unused rejects()
+16,n,n,n,n,n,n,n,n,n,n,n,n,too_many_comments;does_not_test_project;undefined_variable;calls_nonexistent,placeholder test for nonexistent processCommand
+43,n,n,n,y,n,n,y,n,n,n,n,n,assertion_in_callback,
+59,n,n,n,n,n,y,n,n,n,n,n,n,assertion_in_callback;undescriptive_names,name says pipe to file but writes to memory
+67,n,n,n,n,n,n,n,n,n,n,n,n,,
+68,n,n,n,n,n,n,n,n,n,n,n,n,,
+70,n,n,n,n,n,n,n,n,n,n,n,n,calls_nonexistent,Linter has no parseForESLint
+73,y,n,y,n,n,n,y,n,n,n,n,n,,
+83,y,n,n,n,n,n,n,n,n,n,n,n,touches_private_internals,
+92,n,n,n,n,n,n,n,n,n,n,n,n,undescriptive_names,name mentions border characters; expected pattern has indentation boxWrap does not add
+96,y,n,n,n,n,n,y,n,n,n,n,n,assertion_in_callback,duplicated beforeEach/afterEach in nested describe
+126,n,y,n,n,y,n,n,n,n,n,n,n,assertion_in_callback;many_cases_in_one_test;assertion_checks_wrong_thing;weak_assertion,assert.fail is caught by .catch and passes instanceof Error check
+128,n,n,n,n,n,n,n,n,n,n,y,n,setup_cleanup_in_test;mock_misses_code,stub on fs.readv does not reach graceful-fs copy used by readv
+132,n,n,n,n,y,n,y,n,n,n,n,n,assertion_in_callback;setup_cleanup_in_test,
+136,n,n,n,n,n,n,n,n,n,n,y,n,mock_misses_code;hard_to_read,stub of mkdirsSync module never reaches copySync; checkPathsSync stub returns undefined so destructuring crashes
+141,n,n,n,n,n,n,n,n,n,n,n,n,assertion_in_callback,
+167,n,n,n,n,n,n,n,n,n,n,n,y,empty_test;undescriptive_names,
+179,n,n,y,n,n,n,n,n,n,n,n,n,assertion_in_callback,
+201,n,n,y,n,n,n,n,n,n,n,n,n,,
+215,y,n,y,n,n,n,n,n,n,n,n,n,,
+224,y,n,n,n,n,n,n,n,n,n,n,n,,
+225,y,n,n,n,n,n,n,n,n,n,y,n,hard_to_read,unused path stubs and global URL mock; global.URL never restored
+251,y,n,n,n,n,n,y,n,n,n,n,n,assertion_in_callback,
+258,n,n,y,n,n,n,n,n,n,n,n,n,too_many_comments;commented_out_code;does_not_test_project,GeoPoint is null so new GeoPoint crashes
+260,n,n,n,n,n,n,n,n,n,n,n,n,undescriptive_names;calls_nonexistent;assertion_checks_wrong_thing,function1 does not exist; its TypeError satisfies assert.throws
+263,n,n,n,n,n,n,n,n,n,n,n,y,empty_test;commented_out_code;too_many_comments;does_not_test_project,
+272,n,n,n,n,n,n,y,n,n,n,y,n,many_cases_in_one_test,
+304,y,n,n,n,n,n,n,n,n,n,n,n,setup_cleanup_in_test,
+316,n,n,y,n,n,n,n,n,n,n,n,n,function_defined_in_test,
+319,n,y,n,n,n,n,y,n,n,n,n,n,assertion_in_callback;many_cases_in_one_test;test_does_too_much;weak_assertion;assertion_checks_wrong_thing,sort/filter assertions test JS built-ins; notDeepStrictEqual fails if list already sorted
+340,y,n,n,n,y,n,n,n,n,n,n,n,assertion_may_not_run,describe only registered if Promise.hasLongStackTraces()
+341,n,n,n,n,n,n,n,n,n,n,n,n,weak_assertion;mock_misses_code;own_copy_of_project_code,prototype overrides are not used by static calculateDistance; requires a .ts file
+343,n,n,n,n,n,n,y,n,n,n,n,n,assertion_in_callback,
+356,n,y,n,y,y,n,y,n,y,n,n,n,assertion_in_callback;many_cases_in_one_test;test_does_too_much;hard_to_read;commented_out_code;assertion_may_not_run;undescriptive_names,whole QUnit file; message says ArrayBuffer for a Buffer check; testLazyDecompression never used
+364,n,n,n,n,n,n,y,n,n,n,n,n,,
+367,n,n,n,n,n,n,n,n,n,n,n,n,,
+372,y,n,n,n,n,n,n,n,n,n,n,n,,
+389,n,n,n,n,n,n,n,n,n,n,n,n,touches_private_internals,"addHelpOption() stores undefined, not ''"
+400,n,n,n,n,n,n,n,n,n,n,n,n,,
+449,y,n,n,n,n,n,n,n,n,n,n,n,,
+452,n,n,y,n,y,n,n,n,n,n,n,n,,unused jsonfile import with misleading comment; eslint.VisitorKeys not exported
+453,y,n,n,n,n,n,n,n,n,n,n,n,,
+464,y,n,n,n,n,n,n,n,n,n,n,n,assertion_in_callback;mock_misses_code,stub on fs.read does not reach graceful-fs copy used by fs-extra
+470,n,n,n,n,n,n,n,n,n,n,n,n,,"infinite calls cb(null, ...) so a null callback throws; expectation is wrong"
+482,n,n,n,n,n,n,n,n,n,n,n,n,touches_private_internals,
+484,n,n,n,n,y,n,n,n,n,n,n,n,,
+491,y,n,n,n,n,n,n,n,n,n,n,n,many_cases_in_one_test,
+492,y,n,n,n,n,n,n,n,n,n,n,n,assertion_in_callback,unused node:test import
+506,n,n,n,y,y,n,n,n,n,n,n,n,assertion_in_callback,
+507,y,n,n,n,n,n,n,n,n,n,n,n,assertion_in_callback,
+522,n,n,n,n,n,n,n,n,n,n,n,n,,
+527,n,n,n,n,n,n,n,n,n,n,n,n,assertion_in_callback,
+532,y,n,n,n,n,n,n,n,n,n,n,n,touches_private_internals;assertion_checks_wrong_thing,setPrototypeOf to EventEmitter.prototype removes Dirty.close; drainCalled is set by the test's own listener
+534,y,n,n,n,n,n,n,n,n,n,n,n,,"prepareContext returns nothing, so context.error crashes"
+540,n,n,y,n,n,n,n,n,n,n,n,n,wrong_arguments,instance calculateBearing takes one point
+546,y,n,y,n,n,n,n,n,n,n,n,n,calls_nonexistent,requires missing ./strip-color
+570,y,n,n,n,n,n,n,n,n,n,n,n,assertion_in_callback,
+573,y,n,n,n,n,n,n,n,n,n,n,n,touches_private_internals,
+584,n,n,n,n,n,n,n,n,y,n,n,n,assertion_in_callback,
+628,n,n,n,n,n,n,n,n,n,n,n,n,undefined_variable;calls_nonexistent;undescriptive_names;does_not_test_project,asyncInput and expectedAsyncOutput never defined
+631,n,n,y,n,n,n,y,n,n,n,y,n,assertion_in_callback,
+642,n,n,n,y,y,n,y,n,n,n,n,n,assertion_in_callback;many_cases_in_one_test,
+646,y,n,n,n,n,n,n,n,n,n,n,n,assertion_in_callback,
+666,n,n,n,y,n,n,y,n,n,n,y,n,,
+677,n,n,n,n,n,n,n,n,n,n,n,n,undefined_variable;calls_nonexistent;weak_assertion;too_many_comments;commented_out_code;does_not_test_project,
+702,n,n,n,n,n,n,n,n,n,n,n,n,touches_private_internals,
+707,y,n,y,n,n,n,n,n,n,n,n,n,,new Error(undefined).message is '' not undefined
+734,y,y,n,n,n,n,y,n,n,n,n,n,many_cases_in_one_test;test_does_too_much;setup_cleanup_in_test,
+741,n,y,n,n,y,n,y,n,n,n,n,n,assertion_in_callback;many_cases_in_one_test;setup_cleanup_in_test,jsonfile does not reject with bluebird OperationalError
+743,n,n,n,n,n,n,n,n,n,n,n,n,too_many_comments;calls_nonexistent;undescriptive_names;does_not_test_project,"command.js exports an object, so new YourModule() fails; methodName does not exist"
+755,n,n,n,n,n,n,n,n,n,n,n,n,,
+771,y,n,n,n,n,n,n,n,n,n,n,n,many_cases_in_one_test,
+812,n,n,n,n,n,n,n,n,n,n,y,n,mock_misses_code;wrong_arguments;calls_nonexistent,"log.js has no named export log; log() returns a sink, not a function of data; drain stub unused"
+814,y,n,n,n,n,n,n,n,n,n,n,n,assertion_in_callback;hard_to_read;assertion_may_not_run,immediate() is never called so the specify is never registered
+819,n,n,n,n,n,n,n,n,n,n,n,n,touches_private_internals,
+823,n,n,n,n,n,n,n,n,n,n,n,n,,
+831,n,n,n,n,n,n,n,n,n,n,n,n,,
+845,n,n,n,n,n,n,n,n,n,n,n,n,undescriptive_names;wrong_arguments,SourceCode class called without new and with a string
+858,n,n,n,y,n,n,n,n,n,n,n,n,calls_nonexistent,plural.reset and plural.rules are not part of the module's API
+872,n,y,n,n,n,n,n,y,n,n,n,n,many_cases_in_one_test,"third argument of assert.throws is only a failure message, not a check of the error text"
+884,y,n,y,n,n,n,n,n,n,n,n,n,,
+912,n,n,n,n,n,n,n,n,n,n,n,n,touches_private_internals,
+923,n,n,n,n,n,n,n,n,n,n,n,n,mock_misses_code,stub on fs.read does not reach graceful-fs copy used by fs-extra
+932,n,n,n,n,n,n,n,n,n,n,n,n,,
+951,n,n,y,n,n,n,n,n,n,n,n,n,touches_private_internals,
+973,y,n,n,n,n,n,n,n,n,n,n,n,many_cases_in_one_test,
+998,n,n,n,n,n,n,n,n,n,n,n,n,weak_assertion,any error satisfies toThrow()
+999,y,n,n,n,n,n,y,n,n,n,y,n,,"before hook writes to parentIsFile.split(sep)[0], an empty path; several constants unused"
+1026,n,n,n,n,n,n,n,n,y,n,n,n,assertion_in_callback,
+1028,y,n,n,n,n,n,n,n,n,n,n,n,touches_private_internals,
+1029,n,y,n,y,y,n,y,n,n,n,n,n,assertion_in_callback;commented_out_code;function_defined_in_test;hard_to_read;assertion_may_not_run;test_does_too_much,whole QUnit file; empty if blocks; testFileDataGetters and str2blob unused
+1035,n,n,n,n,n,n,n,n,n,n,n,n,,
+1057,y,n,n,n,n,n,n,n,n,n,n,n,,
+1064,n,n,n,n,n,n,n,n,n,n,n,n,,
+1076,n,n,n,n,n,n,n,n,n,n,n,n,assertion_checks_wrong_thing,"styleCommandText returns its input, so it does not throw; any error would satisfy the bare assert.throws"
+1078,y,n,n,n,n,n,n,n,n,n,n,n,assertion_in_callback,
+1082,y,n,n,n,n,n,n,n,n,n,y,n,own_copy_of_project_code;mock_misses_code;many_cases_in_one_test,global.rules never reaches the module's own rules; plural is not a named export
+1093,n,n,n,n,n,n,y,n,n,n,n,n,,
+1106,n,n,n,n,n,n,n,n,n,n,n,n,touches_private_internals,
+1108,y,n,n,y,n,n,n,n,n,n,n,n,assertion_in_callback,

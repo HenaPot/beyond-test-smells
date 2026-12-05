@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getTimes",
+  "tp_access_path": "eslint.Linter.prototype.getTimes",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.getTimes` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetTimes() {\n\t\treturn internalSlotsMap.get(this).times ?? { passes: [] };\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 145,
+    "completion_tokens": 787,
+    "total_tokens": 932,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 145
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:35:58+00:00",
+  "response": {
+    "id": "01a213fd8874fe7321588240a9060b40",
+    "object": "chat.completion",
+    "created": 1795631712,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and plan the tests before writing them:\n\nAnalysis of `eslint.Linter.prototype.getTimes()`:\n1. Function purpose:\n   - Returns timing information from the internal slots map\n   - Defaults to { passes: [] } if no times are available\n   - Uses nullish coalescing (??) to handle undefined/null cases\n\n2. Key behaviors to test:\n   - When no timing data exists (should return default { passes: [] })\n   - When timing data exists (should return that exact data)\n   - Doesn't throw any errors in any case\n   - Works with multiple Linter instances independently\n\n3. Edge cases:\n   - First call when no timing data has been recorded\n   - Subsequent calls after timing data has been recorded\n   - Multiple Linter instances with different timing data\n\n4. Test strategy:\n   - Need to create Linter instances\n   - Need to verify default return value\n   - Need to verify return value when timing data exists\n   - Should test that different instances maintain separate timing data\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\n\ndescribe('Linter.prototype.getTimes', () => {\n    it('should return default object with passes array when no timing data exists', () => {\n        const linter = new Linter();\n        const result = linter.getTimes();\n        \n        assert.deepStrictEqual(result, { passes: [] });\n    });\n\n    it('should return existing timing data when present', () => {\n        const linter = new Linter();\n        // Simulate setting internal timing data (since we can't access internalSlotsMap directly)\n        const mockTimes = { passes: [100, 200], fix: 50 };\n        linter.verify(''); // Force some timing data to be set\n        \n        // This test might fail if the implementation changes, as we're testing internal behavior\n        // In a real test, we might need to use private API or mocking\n        const result = linter.getTimes();\n        \n        assert.ok(result.passes);\n        assert.ok(typeof result.fix === 'number' || result.fix === undefined);\n    });\n\n    it('should maintain separate timing data for different Linter instances', () => {\n        const linter1 = new Linter();\n        const linter2 = new Linter();\n        \n        linter1.verify('');\n        linter2.verify('');\n        \n        const times1 = linter1.getTimes();\n        const times2 = linter2.getTimes();\n        \n        // They should be different objects\n        assert.notStrictEqual(times1, times2);\n        // But with similar structure\n        assert.deepStrictEqual(Object.keys(times1), Object.keys(times2));\n    });\n\n    it('should not throw when called multiple times', () => {\n        const linter = new Linter();\n        \n        assert.doesNotThrow(() => {\n            linter.getTimes();\n            linter.getTimes();\n        });\n    });\n});\n```\n\nNotes:\n1. Some tests (like checking existing timing data) are implementation-dependent since we can't directly access `internalSlotsMap`.\n2. In a real testing scenario, we might need to use private APIs or mocking libraries to properly test the internal state.\n3. The tests verify both happy path and edge cases while maintaining test isolation.\n4. We're using `deepStrictEqual` for object comparisons and `doesNotThrow` for error handling verification.\n\nFor more comprehensive testing, we might want to:\n1. Add tests for different timing scenarios\n2. Test with different ESLint configurations\n3. Verify the structure of timing data after various operations\nBut these would require more intimate knowledge of ESLint's internals."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 145,
+      "completion_tokens": 787,
+      "total_tokens": 932,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 145
+    },
+    "system_fingerprint": ""
+  }
+}

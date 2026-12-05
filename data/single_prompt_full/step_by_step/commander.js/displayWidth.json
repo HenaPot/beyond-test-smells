@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "displayWidth",
+  "tp_access_path": "commander.Help.prototype.displayWidth",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.displayWidth` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ndisplayWidth(str) {\n    return stripColor(str).length;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 138,
+    "completion_tokens": 830,
+    "total_tokens": 968,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 138
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:34:28+00:00",
+  "response": {
+    "id": "01a2138e97708cb6544d837c5bbacbda",
+    "object": "chat.completion",
+    "created": 1795624441,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me break down the thought process before writing the tests:\n\n1. **Function Analysis**:\n   - The function `displayWidth` calculates the display width of a string by:\n     1. Removing any ANSI color codes (via `stripColor`)\n     2. Returning the length of the resulting string\n   - It essentially gives the visual length of the string without color formatting\n\n2. **Key Test Cases**:\n   - Normal string without colors\n   - String with ANSI color codes\n   - Empty string\n   - String with Unicode characters (should count as 1 char per Unicode)\n   - String with combined Unicode graphemes (should count visual width)\n   - Non-string inputs (should throw or handle gracefully)\n\n3. **Edge Cases**:\n   - Null/undefined input\n   - Non-string types (numbers, objects)\n   - Strings with only color codes\n   - Multi-line strings\n\n4. **Expected Behavior**:\n   - Should return correct length after stripping colors\n   - Should handle empty string as 0\n   - Should count Unicode characters properly\n   - Should throw or return 0 for non-string inputs?\n\nNow the test file (assuming `stripColor` works similarly to common implementations):\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Help } = commander;\n\ndescribe('commander.Help.prototype.displayWidth', function() {\n  let help;\n\n  beforeEach(function() {\n    help = new Help();\n  });\n\n  it('should return correct length for plain string', function() {\n    assert.strictEqual(help.displayWidth('hello'), 5);\n    assert.strictEqual(help.displayWidth('commander'), 9);\n  });\n\n  it('should strip ANSI color codes before calculating length', function() {\n    const colored = '\\x1b[31mred\\x1b[0m';\n    assert.strictEqual(help.displayWidth(colored), 3);\n  });\n\n  it('should handle empty string', function() {\n    assert.strictEqual(help.displayWidth(''), 0);\n  });\n\n  it('should handle strings with only color codes', function() {\n    const onlyColor = '\\x1b[31m\\x1b[0m';\n    assert.strictEqual(help.displayWidth(onlyColor), 0);\n  });\n\n  it('should count Unicode characters correctly', function() {\n    assert.strictEqual(help.displayWidth(' café'), 5); // space + 4 letters\n    assert.strictEqual(help.displayWidth('👍'), 1); // thumbs-up emoji\n  });\n\n  it('should handle combined Unicode graphemes', function() {\n    const family = '👨‍👩‍👧‍👦'; // family emoji (7 code points combined as 1 grapheme)\n    assert.strictEqual(help.displayWidth(family), 1);\n  });\n\n  it('should return 0 for null or undefined', function() {\n    assert.strictEqual(help.displayWidth(null), 0);\n    assert.strictEqual(help.displayWidth(undefined), 0);\n  });\n\n  it('should convert non-string inputs to strings', function() {\n    assert.strictEqual(help.displayWidth(123), 3);\n    assert.strictEqual(help.displayWidth(true), 4);\n  });\n});\n```\n\nNotes:\n1. The actual behavior for non-string inputs depends on `stripColor`'s implementation - I assumed it converts to strings like many color-stripping libraries do.\n2. Unicode handling depends on JavaScript's string length behavior (code units vs code points vs graphemes).\n3. If `stripColor` throws for non-strings, you'd need to adjust the last test to expect throws.\n4. For multi-line strings, the tests would need to verify whether newlines are counted as 1 character each.\n\nThe tests cover the main functionality while being implementation-agnostic about `stripColor`'s exact behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 138,
+      "completion_tokens": 830,
+      "total_tokens": 968,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 138
+    },
+    "system_fingerprint": ""
+  }
+}

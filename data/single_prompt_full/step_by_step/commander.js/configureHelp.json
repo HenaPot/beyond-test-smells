@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "configureHelp",
+  "tp_access_path": "commander.Command.prototype.configureHelp",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.configureHelp` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nconfigureHelp(configuration) {\n    if (configuration === undefined) return this._helpConfiguration;\n\n    this._helpConfiguration = configuration;\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 155,
+    "completion_tokens": 826,
+    "total_tokens": 981,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 155
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:25:04+00:00",
+  "response": {
+    "id": "01a21385eb4d83a0b83a860a7fa5e991",
+    "object": "chat.completion",
+    "created": 1795623873,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `configureHelp` function step by step:\n\n1. **Function Purpose**: \n   - This is a setter/getter method for the `_helpConfiguration` property of a Command instance.\n   - When called with no arguments, it returns the current configuration (getter mode).\n   - When called with a configuration object, it sets the configuration and returns the Command instance for chaining (setter mode).\n\n2. **Inputs to Test**:\n   - No arguments (getter mode)\n   - Valid configuration object (setter mode)\n   - `undefined` as explicit argument (should behave same as no args)\n   - `null` and other falsy values (should be treated as valid config)\n   - Non-object values (should be treated as valid config)\n\n3. **Edge Cases**:\n   - Initial state before any configuration is set\n   - Multiple sequential configurations\n   - Chaining behavior\n\n4. **Expected Behavior**:\n   - Getter mode should return current config (undefined initially)\n   - Setter mode should store the exact value passed and return `this`\n   - Should not throw for any input type\n   - Should maintain proper chaining behavior\n\nHere's the complete test file:\n\n```js\nconst commander = require('commander');\nconst assert = require('assert');\nconst { describe, it } = require('mocha');\n\ndescribe('commander.Command.prototype.configureHelp', () => {\n  it('should return undefined help configuration by default', () => {\n    const cmd = new commander.Command();\n    assert.strictEqual(cmd.configureHelp(), undefined);\n  });\n\n  it('should return current help configuration when no args provided', () => {\n    const cmd = new commander.Command();\n    const config = { sortOptions: true };\n    cmd.configureHelp(config);\n    assert.deepStrictEqual(cmd.configureHelp(), config);\n  });\n\n  it('should return current help configuration when undefined is provided', () => {\n    const cmd = new commander.Command();\n    const config = { showGlobalOptions: true };\n    cmd.configureHelp(config);\n    assert.deepStrictEqual(cmd.configureHelp(undefined), config);\n  });\n\n  it('should set help configuration and return command instance', () => {\n    const cmd = new commander.Command();\n    const config = { sortSubcommands: false };\n    const result = cmd.configureHelp(config);\n    assert.strictEqual(result, cmd);\n    assert.deepStrictEqual(cmd._helpConfiguration, config);\n  });\n\n  it('should accept null as configuration', () => {\n    const cmd = new commander.Command();\n    cmd.configureHelp(null);\n    assert.strictEqual(cmd._helpConfiguration, null);\n  });\n\n  it('should accept non-object configuration', () => {\n    const cmd = new commander.Command();\n    cmd.configureHelp('test');\n    assert.strictEqual(cmd._helpConfiguration, 'test');\n  });\n\n  it('should allow chaining configuration calls', () => {\n    const cmd = new commander.Command();\n    const result = cmd\n      .configureHelp({ width: 80 })\n      .configureHelp({ showGlobalOptions: true });\n    assert.strictEqual(result, cmd);\n    assert.deepStrictEqual(cmd._helpConfiguration, { showGlobalOptions: true });\n  });\n\n  it('should replace previous configuration completely', () => {\n    const cmd = new commander.Command();\n    cmd.configureHelp({ a: 1, b: 2 });\n    cmd.configureHelp({ c: 3 });\n    assert.deepStrictEqual(cmd._helpConfiguration, { c: 3 });\n  });\n});\n```\n\nThe tests cover:\n1. Default state behavior\n2. Getter mode (both implicit and explicit with undefined)\n3. Setter mode with various input types\n4. Chaining behavior\n5. Configuration replacement\n6. Edge cases with non-standard inputs\n\nAll tests use Node's built-in assert module and follow Mocha's describe/it structure. The tests verify both the return values and the internal state changes."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 155,
+      "completion_tokens": 826,
+      "total_tokens": 981,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 155
+    },
+    "system_fingerprint": ""
+  }
+}

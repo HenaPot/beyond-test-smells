@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "verify",
+  "tp_access_path": "eslint.Linter.prototype.verify",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.verify` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nverify(textOrSourceCode, config, filenameOrOptions) {\n\t\tdebug(\"Verify\");\n\n\t\tconst { configType, cwd } = internalSlotsMap.get(this);\n\n\t\tconst options =\n\t\t\ttypeof filenameOrOptions === \"string\"\n\t\t\t\t? { filename: filenameOrOptions }\n\t\t\t\t: filenameOrOptions || {};\n\n\t\tconst configToUse = config ?? {};\n\n\t\tif (configType !== \"eslintrc\") {\n\t\t\t/*\n\t\t\t * Because of how Webpack packages up the files, we can't\n\t\t\t * compare directly to `FlatConfigArray` using `instanceof`\n\t\t\t * because it's not the same `FlatConfigArray` as in the tests.\n\t\t\t * So, we work around it by assuming an array is, in fact, a\n\t\t\t * `FlatConfigArray` if it has a `getConfig()` method.\n\t\t\t */\n\t\t\tlet configArray = configToUse;\n\n\t\t\tif (\n\t\t\t\t!Array.isArray(configToUse) ||\n\t\t\t\ttypeof configToUse.getConfig !== \"function\"\n\t\t\t) {\n\t\t\t\tconfigArray = new FlatConfigArray(configToUse, {\n\t\t\t\t\tbasePath: cwd,\n\t\t\t\t});\n\t\t\t\tconfigArray.normalizeSync();\n\t\t\t}\n\n\t\t\treturn this._distinguishSuppressedMessages(\n\t\t\t\tthis._verifyWithFlatConfigArray(\n\t\t\t\t\ttextOrSourceCode,\n\t\t\t\t\tconfigArray,\n\t\t\t\t\toptions,\n\t\t\t\t\ttrue,\n\t\t\t\t),\n\t\t\t);\n\t\t}\n\n\t\tif (typeof configToUse.extractConfig === \"function\") {\n\t\t\treturn this._distinguishSuppressedMessages(\n\t\t\t\tthis._verifyWithConfigArray(\n\t\t\t\t\ttextOrSourceCode,\n\t\t\t\t\tconfigToUse,\n\t\t\t\t\toptions,\n\t\t\t\t),\n\t\t\t);\n\t\t}\n\n\t\t/*\n\t\t * If we get to here, it means `config` is just an object rather\n\t\t * than a config array so we can go right into linting.\n\t\t */\n\n\t\t/*\n\t\t * `Linter` doesn't support `overrides` property in configuration.\n\t\t * So we cannot apply multiple processors.\n\t\t */\n\t\tif (options.preprocess || options.postprocess) {\n\t\t\treturn this._distinguishSuppressedMessages(\n\t\t\t\tthis._verifyWithProcessor(\n\t\t\t\t\ttextOrSourceCode,\n\t\t\t\t\tconfigToUse,\n\t\t\t\t\toptions,\n\t\t\t\t),\n\t\t\t);\n\t\t}\n\t\treturn this._distinguishSuppressedMessages(\n\t\t\tthis._verifyWithoutProcessors(\n\t\t\t\ttextOrSourceCode,\n\t\t\t\tconfigToUse,\n\t\t\t\toptions,\n\t\t\t),\n\t\t);\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 611,
+    "completion_tokens": 868,
+    "total_tokens": 1479,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 611
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:00:29+00:00",
+  "response": {
+    "id": "01a2141424c015d9cf9c26aa325b813e",
+    "object": "chat.completion",
+    "created": 1795633194,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `eslint.Linter.prototype.verify` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { FlatConfigArray } = require('eslint/lib/flat-config-array');\n\ndescribe('eslint.Linter.prototype.verify', () => {\n    let linter;\n\n    beforeEach(() => {\n        linter = new eslint.Linter();\n    });\n\n    it('should verify code with flat config array', () => {\n        const code = 'const x = 1;';\n        const config = new FlatConfigArray({}, { basePath: process.cwd() });\n        config.normalizeSync();\n\n        const result = linter.verify(code, config);\n        assert(Array.isArray(result), 'Should return an array of problems');\n    });\n\n    it('should verify code with eslintrc config object', () => {\n        const code = 'const x = 1;';\n        const config = {\n            rules: {\n                'no-unused-vars': 'error'\n            },\n            parserOptions: {\n                ecmaVersion: 2020\n            }\n        };\n\n        const result = linter.verify(code, config);\n        assert(Array.isArray(result), 'Should return an array of problems');\n        assert(result.some(problem => problem.ruleId === 'no-unused-vars'), 'Should find unused var error');\n    });\n\n    it('should accept filename as string parameter', () => {\n        const code = 'const x = 1;';\n        const config = {\n            rules: {\n                'no-unused-vars': 'error'\n            }\n        };\n        const filename = 'test.js';\n\n        const result = linter.verify(code, config, filename);\n        assert(Array.isArray(result), 'Should return an array of problems');\n    });\n\n    it('should accept options object parameter', () => {\n        const code = 'const x = 1;';\n        const config = {\n            rules: {\n                'no-unused-vars': 'error'\n            }\n        };\n        const options = {\n            filename: 'test.js',\n            allowInlineConfig: false\n        };\n\n        const result = linter.verify(code, config, options);\n        assert(Array.isArray(result), 'Should return an array of problems');\n    });\n\n    it('should handle processor options', () => {\n        const code = 'const x = 1;';\n        const config = {\n            rules: {\n                'no-unused-vars': 'error'\n            }\n        };\n        const options = {\n            preprocess: text => [text],\n            postprocess: messages => messages.flat()\n        };\n\n        const result = linter.verify(code, config, options);\n        assert(Array.isArray(result), 'Should return an array of problems');\n    });\n\n    it('should work with null config', () => {\n        const code = 'const x = 1;';\n        const result = linter.verify(code, null);\n        assert(Array.isArray(result), 'Should return an array of problems');\n    });\n\n    it('should work with undefined config', () => {\n        const code = 'const x = 1;';\n        const result = linter.verify(code, undefined);\n        assert(Array.isArray(result), 'Should return an array of problems');\n    });\n\n    it('should work with undefined options', () => {\n        const code = 'const x = 1;';\n        const config = { rules: {} };\n        const result = linter.verify(code, config, undefined);\n        assert(Array.isArray(result), 'Should return an array of problems');\n    });\n});\n```\n\nThis test suite covers:\n1. Basic verification with flat config array\n2. Traditional eslintrc config object\n3. Different parameter types (filename string vs options object)\n4. Processor options handling\n5. Edge cases with null/undefined config and options\n6. Verification of the returned result format\n\nThe tests use Node's built-in assert module for assertions and follow Mocha's describe/it pattern. Each test creates a new Linter instance to ensure test isolation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 611,
+      "completion_tokens": 868,
+      "total_tokens": 1479,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 611
+    },
+    "system_fingerprint": ""
+  }
+}

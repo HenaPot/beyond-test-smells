@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dir",
+  "target": "paths",
+  "tp_access_path": "node-dir.paths",
+  "package": "node-dir",
+  "prompt": "Write unit tests for the function `node_dir.paths` from the npm package `node-dir`.\nLoad the package with: const node_dir = require('node-dir');\n\nHere is the function's code:\n```js\nfunction paths(dir, combine, callback) {\n\n    var type;\n\n    if (typeof combine === 'function') {\n        callback = combine;\n        combine = false;\n    }\n\n    exports.files(dir, 'all', function(err, results) {\n        if (err) return callback(err);\n        if (combine) {\n\n            callback(null, results.files.concat(results.dirs));\n        } else {\n            callback(null, results);\n        }\n    });\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 172,
+    "completion_tokens": 710,
+    "total_tokens": 882,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 172
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:20:33+00:00",
+  "response": {
+    "id": "01a214268d75705eb125976bcb3ce6e9",
+    "object": "chat.completion",
+    "created": 1795634400,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `node_dir.paths` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst node_dir = require('node-dir');\nconst fs = require('fs');\nconst path = require('path');\n\ndescribe('node_dir.paths', function() {\n  // Create a temporary directory structure for testing\n  before(function(done) {\n    this.tempDir = path.join(__dirname, 'temp_test_dir');\n    \n    // Create test directory structure\n    fs.mkdir(this.tempDir, { recursive: true }, (err) => {\n      if (err) return done(err);\n      \n      fs.writeFile(path.join(this.tempDir, 'file1.txt'), 'test', done);\n    });\n  });\n\n  after(function(done) {\n    // Clean up - remove test directory\n    fs.rm(this.tempDir, { recursive: true }, done);\n  });\n\n  it('should return error for non-existent directory', function(done) {\n    node_dir.paths('/nonexistent/directory', function(err) {\n      assert(err instanceof Error);\n      done();\n    });\n  });\n\n  it('should return files and dirs separately when combine=false (default)', function(done) {\n    node_dir.paths(this.tempDir, function(err, results) {\n      if (err) return done(err);\n      \n      assert.strictEqual(typeof results, 'object');\n      assert(Array.isArray(results.files));\n      assert(Array.isArray(results.dirs));\n      assert.strictEqual(results.files.length, 1);\n      assert.strictEqual(results.files[0], path.join(this.tempDir, 'file1.txt'));\n      assert.strictEqual(results.dirs.length, 0);\n      done();\n    }.bind(this));\n  });\n\n  it('should combine files and dirs when combine=true', function(done) {\n    node_dir.paths(this.tempDir, true, function(err, combined) {\n      if (err) return done(err);\n      \n      assert(Array.isArray(combined));\n      assert.strictEqual(combined.length, 1);\n      assert.strictEqual(combined[0], path.join(this.tempDir, 'file1.txt'));\n      done();\n    }.bind(this));\n  });\n\n  it('should handle callback as second parameter when combine is omitted', function(done) {\n    // This tests the function's ability to handle the case where combine is skipped\n    node_dir.paths(this.tempDir, function(err, results) {\n      if (err) return done(err);\n      \n      assert.strictEqual(typeof results, 'object');\n      assert(Array.isArray(results.files));\n      assert(Array.isArray(results.dirs));\n      done();\n    });\n  });\n});\n```\n\nThis test file includes:\n\n1. Setup and teardown with a temporary directory\n2. Four test cases:\n   - Error handling for non-existent directories\n   - Default behavior (combine=false) returns separate files/dirs\n   - combine=true returns a combined array\n   - Proper handling when the combine parameter is omitted\n3. Uses Node's built-in assert module for assertions\n4. Proper binding of `this` context for the temp directory path\n5. Asynchronous test handling with done() callbacks\n\nThe tests cover the main functionality and edge cases of the paths() function, including parameter handling and different return formats."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 172,
+      "completion_tokens": 710,
+      "total_tokens": 882,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 172
+    },
+    "system_fingerprint": ""
+  }
+}

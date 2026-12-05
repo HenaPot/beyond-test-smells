@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "toGeoJSON",
+  "tp_access_path": "geo-point.GeoPoint.prototype.toGeoJSON",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.prototype.toGeoJSON` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ntoGeoJSON() {\n        return {\n            type: 'Point',\n            coordinates: [\n                this.longitude,\n                this.latitude,\n            ],\n        };\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 161,
+    "completion_tokens": 795,
+    "total_tokens": 956,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 161
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:16:14+00:00",
+  "response": {
+    "id": "01a214599528187ed896aa8b101dc93f",
+    "object": "chat.completion",
+    "created": 1795637745,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's my reasoning before writing the tests:\n\n1. **Function Purpose**: The `toGeoJSON()` method converts a GeoPoint instance into a GeoJSON Point feature object with type \"Point\" and coordinates as [longitude, latitude].\n\n2. **Inputs to Consider**:\n   - Valid GeoPoint instance with standard latitude/longitude\n   - Edge cases: \n     - Negative coordinates\n     - Coordinates at extremes (90/-90 latitude, 180/-180 longitude)\n     - Exactly 0,0 coordinates\n   - Should work regardless of how the GeoPoint was constructed\n\n3. **Output Expectations**:\n   - Always returns an object with type \"Point\"\n   - Coordinates array always has longitude first, latitude second\n   - Values should match the GeoPoint instance's properties exactly\n\n4. **Error Cases**:\n   - The function doesn't throw errors - it's a simple transformation\n   - Invalid coordinates would be caught during GeoPoint construction, not here\n\n5. **Test Strategy**:\n   - Test basic conversion with normal values\n   - Test edge coordinate values\n   - Verify property order in coordinates array\n   - Verify type is always \"Point\"\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toGeoJSON', function() {\n    it('should return correct GeoJSON for normal coordinates', function() {\n        const point = new geo_point.GeoPoint(40.7128, -74.0060); // New York\n        const geoJSON = point.toGeoJSON();\n        \n        assert.strictEqual(geoJSON.type, 'Point');\n        assert.deepStrictEqual(geoJSON.coordinates, [-74.0060, 40.7128]);\n    });\n\n    it('should return correct GeoJSON for negative coordinates', function() {\n        const point = new geo_point.GeoPoint(-33.8688, 151.2093); // Sydney\n        const geoJSON = point.toGeoJSON();\n        \n        assert.strictEqual(geoJSON.type, 'Point');\n        assert.deepStrictEqual(geoJSON.coordinates, [151.2093, -33.8688]);\n    });\n\n    it('should return correct GeoJSON for extreme coordinates', function() {\n        const point = new geo_point.GeoPoint(90, -180); // North pole edge\n        const geoJSON = point.toGeoJSON();\n        \n        assert.strictEqual(geoJSON.type, 'Point');\n        assert.deepStrictEqual(geoJSON.coordinates, [-180, 90]);\n    });\n\n    it('should return correct GeoJSON for 0,0 coordinates', function() {\n        const point = new geo_point.GeoPoint(0, 0); // Null Island\n        const geoJSON = point.toGeoJSON();\n        \n        assert.strictEqual(geoJSON.type, 'Point');\n        assert.deepStrictEqual(geoJSON.coordinates, [0, 0]);\n    });\n\n    it('should always have longitude first in coordinates array', function() {\n        const point1 = new geo_point.GeoPoint(34.0522, -118.2437); // Los Angeles\n        const point2 = new geo_point.GeoPoint(-22.9068, -43.1729); // Rio de Janeiro\n        \n        assert.strictEqual(point1.toGeoJSON().coordinates[0], -118.2437);\n        assert.strictEqual(point2.toGeoJSON().coordinates[0], -43.1729);\n    });\n\n    it('should always have type \"Point\"', function() {\n        const point = new geo_point.GeoPoint(51.5074, -0.1278); // London\n        assert.strictEqual(point.toGeoJSON().type, 'Point');\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 161,
+      "completion_tokens": 795,
+      "total_tokens": 956,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 161
+    },
+    "system_fingerprint": ""
+  }
+}

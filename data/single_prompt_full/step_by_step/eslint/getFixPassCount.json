@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getFixPassCount",
+  "tp_access_path": "eslint.Linter.prototype.getFixPassCount",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.getFixPassCount` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetFixPassCount() {\n\t\treturn internalSlotsMap.get(this).fixPasses ?? 0;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 149,
+    "completion_tokens": 753,
+    "total_tokens": 902,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 149
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:16:49+00:00",
+  "response": {
+    "id": "01a213ec4e24c9780141da8f09cac3fe",
+    "object": "chat.completion",
+    "created": 1795630583,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function step by step before writing the tests:\n\n1. **Function Purpose**: `getFixPassCount()` returns the number of fix passes that have been performed by the ESLint linter instance. It accesses an internal slot map to get this value.\n\n2. **Behavior Analysis**:\n   - Returns the value of `fixPasses` from the internal slots map if it exists\n   - Returns `0` if `fixPasses` is undefined/null (using nullish coalescing `??`)\n   - Doesn't take any parameters\n   - Doesn't throw any errors\n\n3. **Test Cases Needed**:\n   - When no fixes have been performed (should return 0)\n   - When some fixes have been performed (should return the count)\n   - When the internal slot exists but fixPasses is undefined (should return 0)\n   - Multiple calls should return consistent results\n\n4. **Edge Cases**:\n   - The internal slots map is an implementation detail we can't directly control\n   - Need to indirectly test through ESLint's API usage\n   - Should verify the function doesn't throw when called on a fresh instance\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\n\ndescribe('Linter.prototype.getFixPassCount', () => {\n    it('should return 0 for a new linter instance', () => {\n        const linter = new Linter();\n        assert.strictEqual(linter.getFixPassCount(), 0);\n    });\n\n    it('should return the correct count after fixes are performed', function() {\n        // This test requires actually running some fixes to verify\n        const linter = new Linter();\n        const code = 'var foo = 1;';\n        const config = {\n            rules: {\n                'semi': ['error', 'always'],\n                'no-var': ['error']\n            },\n            parserOptions: { ecmaVersion: 2015 }\n        };\n\n        // First run to get fixable problems\n        const messages = linter.verifyAndFix(code, config);\n        const passCount = linter.getFixPassCount();\n\n        // We expect at least one fix pass for these rules\n        assert.strictEqual(typeof passCount, 'number');\n        assert(passCount > 0);\n    });\n\n    it('should return consistent results when called multiple times', () => {\n        const linter = new Linter();\n        const firstCall = linter.getFixPassCount();\n        const secondCall = linter.getFixPassCount();\n        assert.strictEqual(firstCall, secondCall);\n    });\n\n    it('should return 0 when internal fixPasses is undefined', () => {\n        // This is hard to test directly since fixPasses is internal,\n        // but we can verify the nullish coalescing works by checking a new instance\n        const linter = new Linter();\n        assert.strictEqual(linter.getFixPassCount(), 0);\n    });\n});\n```\n\nNotes about the test implementation:\n1. The first test verifies the baseline behavior with a new instance\n2. The second test actually triggers some fixes to verify the count increases\n3. The third test ensures the function is idempotent\n4. The fourth test implicitly verifies the nullish coalescing behavior\n5. We can't directly test the internal slots map behavior since it's an implementation detail\n6. The tests use both strict equality checks and value existence checks\n\nThe tests cover the main functionality while respecting the boundaries of what we can reasonably test about this internal-facing method."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 149,
+      "completion_tokens": 753,
+      "total_tokens": 902,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 149
+    },
+    "system_fingerprint": ""
+  }
+}

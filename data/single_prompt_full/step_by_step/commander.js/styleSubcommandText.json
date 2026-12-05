@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "styleSubcommandText",
+  "tp_access_path": "commander.Help.prototype.styleSubcommandText",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleSubcommandText` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleSubcommandText(str) {\n    return str;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 138,
+    "completion_tokens": 614,
+    "total_tokens": 752,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 138
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:35:59+00:00",
+  "response": {
+    "id": "01a213c6e0d2953bba0a715573d0a6b5",
+    "object": "chat.completion",
+    "created": 1795628130,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function `styleSubcommandText` and plan the tests:\n\n1. **Function Analysis**:\n   - The function currently just returns the input string unchanged (identity function)\n   - It's meant to style subcommand text in Commander.js\n   - Despite being simple now, it might be extended later for actual styling\n\n2. **Test Cases**:\n   - Basic case: should return regular string unchanged\n   - Empty string: should handle and return empty string\n   - Special characters: should handle strings with special chars\n   - Non-string inputs: should handle or throw (though current impl would coerce)\n   - Long strings: verify it handles long input\n   - Unicode: verify Unicode character handling\n\n3. **Edge Cases**:\n   - Null/undefined inputs (though current impl would throw when accessing properties)\n   - Very long strings\n   - Strings with formatting codes (if styling is added later)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.prototype.styleSubcommandText', function() {\n  let help;\n\n  beforeEach(function() {\n    help = new Help();\n  });\n\n  it('should return regular string unchanged', function() {\n    const input = 'test command';\n    const result = help.styleSubcommandText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should return empty string unchanged', function() {\n    const input = '';\n    const result = help.styleSubcommandText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle strings with special characters', function() {\n    const input = 'command --flag=\"value\"';\n    const result = help.styleSubcommandText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle Unicode characters', function() {\n    const input = 'カスタムコマンド';\n    const result = help.styleSubcommandText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle long strings', function() {\n    const input = 'a'.repeat(1000);\n    const result = help.styleSubcommandText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should return non-string inputs coerced to string', function() {\n    const input = 123;\n    const result = help.styleSubcommandText(input);\n    assert.strictEqual(result, String(input));\n  });\n\n  it('should handle null/undefined as empty string', function() {\n    assert.strictEqual(help.styleSubcommandText(null), 'null');\n    assert.strictEqual(help.styleSubcommandText(undefined), 'undefined');\n  });\n});\n```\n\nNote: The last test shows the current behavior with null/undefined, but in a real application you might want to explicitly handle these cases differently (like returning empty string). The current implementation relies on JavaScript's default string coercion behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 138,
+      "completion_tokens": 614,
+      "total_tokens": 752,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 138
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "preformatted",
+  "tp_access_path": "commander.Help.prototype.preformatted",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.preformatted` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\npreformatted(str) {\n    return /\\n[^\\S\\r\\n]/.test(str);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 102,
+    "completion_tokens": 492,
+    "total_tokens": 594,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 102
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:14:52+00:00",
+  "response": {
+    "id": "01a213b3aa3df3afb41dbec1b721f232",
+    "object": "chat.completion",
+    "created": 1795626871,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Help.prototype.preformatted` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.preformatted', function() {\n  let help;\n\n  beforeEach(function() {\n    help = new commander.Help();\n  });\n\n  it('should return true for string with newline followed by space', function() {\n    const str = 'line1\\n line2';\n    assert.strictEqual(help.preformatted(str), true);\n  });\n\n  it('should return true for string with newline followed by tab', function() {\n    const str = 'line1\\n\\tline2';\n    assert.strictEqual(help.preformatted(str), true);\n  });\n\n  it('should return false for string with newline but no following whitespace', function() {\n    const str = 'line1\\nline2';\n    assert.strictEqual(help.preformatted(str), false);\n  });\n\n  it('should return false for string with only newlines', function() {\n    const str = 'line1\\n\\nline2';\n    assert.strictEqual(help.preformatted(str), false);\n  });\n\n  it('should return false for string with newline followed by carriage return', function() {\n    const str = 'line1\\n\\rline2';\n    assert.strictEqual(help.preformatted(str), false);\n  });\n\n  it('should return false for string without newlines', function() {\n    const str = 'single line text';\n    assert.strictEqual(help.preformatted(str), false);\n  });\n\n  it('should return false for empty string', function() {\n    const str = '';\n    assert.strictEqual(help.preformatted(str), false);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic case where the function should return true (newline followed by space or tab)\n2. Cases where the function should return false (newline followed by non-whitespace, multiple newlines, newline followed by carriage return)\n3. Edge cases (empty string, string without newlines)\n\nThe tests verify that the regular expression `/\\n[^\\S\\r\\n]/` works as expected by checking for newlines followed by whitespace characters (excluding carriage return and newline)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 102,
+      "completion_tokens": 492,
+      "total_tokens": 594,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 102
+    },
+    "system_fingerprint": ""
+  }
+}

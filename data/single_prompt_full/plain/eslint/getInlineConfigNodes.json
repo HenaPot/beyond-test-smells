@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getInlineConfigNodes",
+  "tp_access_path": "eslint.SourceCode.prototype.getInlineConfigNodes",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getInlineConfigNodes` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetInlineConfigNodes() {\n\t\t// check the cache first\n\t\tlet configNodes = this[caches].get(\"configNodes\");\n\n\t\tif (configNodes) {\n\t\t\treturn configNodes;\n\t\t}\n\n\t\t// calculate fresh config nodes\n\t\tconfigNodes = this.ast.comments.filter(comment => {\n\t\t\t// shebang comments are never directives\n\t\t\tif (comment.type === \"Shebang\") {\n\t\t\t\treturn false;\n\t\t\t}\n\n\t\t\tconst directive = commentParser.parseDirective(comment.value);\n\n\t\t\tif (!directive) {\n\t\t\t\treturn false;\n\t\t\t}\n\n\t\t\tif (!directivesPattern.test(directive.label)) {\n\t\t\t\treturn false;\n\t\t\t}\n\n\t\t\t// only certain comment types are supported as line comments\n\t\t\treturn (\n\t\t\t\tcomment.type !== \"Line\" ||\n\t\t\t\t!!/^eslint-disable-(next-)?line$/u.test(directive.label)\n\t\t\t);\n\t\t});\n\n\t\tthis[caches].set(\"configNodes\", configNodes);\n\n\t\treturn configNodes;\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 295,
+    "completion_tokens": 1209,
+    "total_tokens": 1504,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 295
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:19:12+00:00",
+  "response": {
+    "id": "01a213ee34cb94ed8827abf3f8386cbd",
+    "object": "chat.completion",
+    "created": 1795630708,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `getInlineConfigNodes` function:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\nconst commentParser = require('eslint/lib/linter/comment-parser');\n\ndescribe('SourceCode.prototype.getInlineConfigNodes', () => {\n    // Helper function to create a SourceCode instance with custom AST\n    function createSourceCode(comments) {\n        return new SourceCode({\n            text: '',\n            ast: {\n                type: 'Program',\n                body: [],\n                comments,\n                tokens: [],\n                loc: { start: { line: 0, column: 0 }, end: { line: 0, column: 0 } },\n                range: [0, 0]\n            }\n        });\n    }\n\n    it('should return cached config nodes if available', () => {\n        const mockConfigNodes = [{ type: 'Block', value: 'eslint-env node' }];\n        const sourceCode = createSourceCode([]);\n        sourceCode[caches] = new Map();\n        sourceCode[caches].set('configNodes', mockConfigNodes);\n\n        const result = sourceCode.getInlineConfigNodes();\n        assert.deepStrictEqual(result, mockConfigNodes);\n    });\n\n    it('should filter out Shebang comments', () => {\n        const comments = [\n            { type: 'Shebang', value: '#!/usr/bin/env node', loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 20 } } }\n        ];\n        const sourceCode = createSourceCode(comments);\n        \n        const result = sourceCode.getInlineConfigNodes();\n        assert.strictEqual(result.length, 0);\n    });\n\n    it('should filter out non-directive comments', () => {\n        const comments = [\n            { type: 'Block', value: 'some comment', loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 13 } } }\n        ];\n        const sourceCode = createSourceCode(comments);\n        \n        const result = sourceCode.getInlineConfigNodes();\n        assert.strictEqual(result.length, 0);\n    });\n\n    it('should filter out non-eslint directives', () => {\n        const comments = [\n            { type: 'Block', value: 'jsdoc some-tag', loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 15 } } }\n        ];\n        const sourceCode = createSourceCode(comments);\n        \n        const result = sourceCode.getInlineConfigNodes();\n        assert.strictEqual(result.length, 0);\n    });\n\n    it('should include valid eslint directive comments', () => {\n        const comments = [\n            { type: 'Block', value: 'eslint-env node', loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 15 } } }\n        ];\n        const sourceCode = createSourceCode(comments);\n        \n        const result = sourceCode.getInlineConfigNodes();\n        assert.strictEqual(result.length, 1);\n        assert.deepStrictEqual(result, comments);\n    });\n\n    it('should include line comments only for specific eslint directives', () => {\n        const validLineComment = { type: 'Line', value: 'eslint-disable-line some-rule', loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 27 } } };\n        const invalidLineComment = { type: 'Line', value: 'eslint-env node', loc: { start: { line: 2, column: 0 }, end: { line: 2, column: 15 } } };\n        const blockComment = { type: 'Block', value: 'eslint-env node', loc: { start: { line: 3, column: 0 }, end: { line: 3, column: 15 } } };\n        \n        const sourceCode = createSourceCode([validLineComment, invalidLineComment, blockComment]);\n        \n        const result = sourceCode.getInlineConfigNodes();\n        assert.strictEqual(result.length, 2);\n        assert(result.includes(validLineComment));\n        assert(result.includes(blockComment));\n    });\n\n    it('should cache the result after first calculation', () => {\n        const comments = [\n            { type: 'Block', value: 'eslint-env node', loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 15 } } }\n        ];\n        const sourceCode = createSourceCode(comments);\n        \n        // First call - should calculate\n        const firstResult = sourceCode.getInlineConfigNodes();\n        assert.strictEqual(firstResult.length, 1);\n        \n        // Second call - should use cache\n        const secondResult = sourceCode.getInlineConfigNodes();\n        assert.strictEqual(secondResult.length, 1);\n        \n        // Verify it's the same array instance (not just equal content)\n        assert.strictEqual(firstResult, secondResult);\n    });\n});\n```\n\nThis test file covers the main functionality of the `getInlineConfigNodes` method:\n\n1. Cache behavior\n2. Shebang comment filtering\n3. Non-directive comment filtering\n4. Non-eslint directive filtering\n5. Valid eslint directive inclusion\n6. Special line comment handling\n7. Caching behavior\n\nThe tests use Node's built-in assert module and follow Mocha's describe/it pattern. A helper function `createSourceCode` is used to create test fixtures with custom comment structures."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 295,
+      "completion_tokens": 1209,
+      "total_tokens": 1504,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 295
+    },
+    "system_fingerprint": ""
+  }
+}

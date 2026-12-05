@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "addHelpText",
+  "tp_access_path": "commander.Command.prototype.addHelpText",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.addHelpText` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\naddHelpText(position, text) {\n    const allowedValues = ['beforeAll', 'before', 'after', 'afterAll'];\n    if (!allowedValues.includes(position)) {\n      throw new Error(`Unexpected value for position to addHelpText.\nExpecting one of '${allowedValues.join(\"', '\")}'`);\n    }\n\n    const helpEvent = `${position}Help`;\n    this.on(helpEvent, (/** @type {HelpTextEventContext} */ context) => {\n      let helpStr;\n      if (typeof text === 'function') {\n        helpStr = text({ error: context.error, command: context.command });\n      } else {\n        helpStr = text;\n      }\n      // Ignore falsy value when nothing to output.\n      if (helpStr) {\n        context.write(`${helpStr}\\n`);\n      }\n    });\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 304,
+    "completion_tokens": 981,
+    "total_tokens": 1285,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 304
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:05:33+00:00",
+  "response": {
+    "id": "01a213740b20935b273357d5da8aa5f5",
+    "object": "chat.completion",
+    "created": 1795622702,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's break down the testing approach for `commander.Command.prototype.addHelpText`:\n\n1. **Function Purpose**:\n   - Adds custom help text at specified positions in command help output\n   - Text can be a string or function that generates text\n   - Supports four positions: 'beforeAll', 'before', 'after', 'afterAll'\n\n2. **Key Test Cases**:\n   - Valid positions should register event listeners\n   - Invalid positions should throw error\n   - String text should be output as-is\n   - Function text should be called with context and output result\n   - Falsy values should be ignored (no output)\n   - Should maintain chainability (return `this`)\n\n3. **Edge Cases**:\n   - Empty string input\n   - Null/undefined text\n   - Function that returns falsy value\n   - Non-string/non-function text\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst sinon = require('sinon');\n\ndescribe('commander.Command.prototype.addHelpText', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command('test');\n  });\n\n  describe('position validation', function() {\n    it('should accept valid positions', function() {\n      const validPositions = ['beforeAll', 'before', 'after', 'afterAll'];\n      validPositions.forEach(position => {\n        assert.doesNotThrow(() => command.addHelpText(position, 'text'));\n      });\n    });\n\n    it('should throw error for invalid position', function() {\n      assert.throws(\n        () => command.addHelpText('invalid', 'text'),\n        /Unexpected value for position to addHelpText/\n      );\n    });\n  });\n\n  describe('text handling', function() {\n    it('should output string text', function() {\n      const writeSpy = sinon.spy();\n      command.on('beforeHelp', ({ write }) => write('test\\n'));\n      command.addHelpText('before', 'test text');\n      command.emit('beforeHelp', { write: writeSpy });\n      assert(writeSpy.calledWith('test text\\n'));\n    });\n\n    it('should call function text with context', function() {\n      const mockText = sinon.stub().returns('func text');\n      const context = { error: 'err', command: { name: 'test' } };\n      const writeSpy = sinon.spy();\n      \n      command.addHelpText('after', mockText);\n      command.emit('afterHelp', { ...context, write: writeSpy });\n      \n      assert(mockText.calledWith(context));\n      assert(writeSpy.calledWith('func text\\n'));\n    });\n\n    it('should ignore falsy string', function() {\n      const writeSpy = sinon.spy();\n      command.addHelpText('beforeAll', '');\n      command.emit('beforeAllHelp', { write: writeSpy });\n      assert(writeSpy.notCalled);\n    });\n\n    it('should ignore function returning falsy', function() {\n      const writeSpy = sinon.spy();\n      command.addHelpText('afterAll', () => null);\n      command.emit('afterAllHelp', { write: writeSpy });\n      assert(writeSpy.notCalled);\n    });\n  });\n\n  describe('chainability', function() {\n    it('should return command instance', function() {\n      const result = command.addHelpText('before', 'text');\n      assert.strictEqual(result, command);\n    });\n  });\n\n  describe('event triggering', function() {\n    it('should register correct event for each position', function() {\n      const positions = {\n        beforeAll: 'beforeAllHelp',\n        before: 'beforeHelp',\n        after: 'afterHelp',\n        afterAll: 'afterAllHelp'\n      };\n\n      Object.entries(positions).forEach(([position, event]) => {\n        const spy = sinon.spy();\n        command.on(event, spy);\n        command.addHelpText(position, 'text');\n        command.emit(event, { write: () => {} });\n        assert(spy.calledOnce);\n      });\n    });\n  });\n});\n```\n\nNotes:\n1. The tests use sinon for spies/stubs to verify function calls\n2. We test both the registration of events and their behavior when triggered\n3. Each key aspect (position validation, text handling, chainability) has its own test group\n4. We verify both happy paths and edge cases\n5. The beforeEach ensures clean command instance for each test\n\nYou'll need to install sinon for these tests (`npm install sinon`). The tests cover all the main functionality while keeping each test focused on one aspect."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 304,
+      "completion_tokens": 981,
+      "total_tokens": 1285,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 304
+    },
+    "system_fingerprint": ""
+  }
+}

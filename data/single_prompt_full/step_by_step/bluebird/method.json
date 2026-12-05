@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "method",
+  "tp_access_path": "bluebird.method",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.method` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (fn) {\n    if (typeof fn !== \"function\") {\n        throw new Promise.TypeError(\"expecting a function but got \" + util.classString(fn));\n    }\n    return function () {\n        var ret = new Promise(INTERNAL);\n        ret._captureStackTrace();\n        ret._pushContext();\n        var value = tryCatch(fn).apply(this, arguments);\n        var promiseCreated = ret._popContext();\n        debug.checkForgottenReturns(\n            value, promiseCreated, \"Promise.method\", ret);\n        ret._resolveFromSyncValue(value);\n        return ret;\n    };\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 246,
+    "completion_tokens": 866,
+    "total_tokens": 1112,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 246
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:34:31+00:00",
+  "response": {
+    "id": "01a213578f752a5eba01fd8d53689131",
+    "object": "chat.completion",
+    "created": 1795620835,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `bluebird.method` function first:\n\n1. **Purpose**: \n   - Creates a new function that wraps the given function `fn`\n   - When called, it returns a Promise that resolves to the return value of `fn`\n   - Handles both synchronous and asynchronous operations\n   - Provides stack trace capturing and return value checking\n\n2. **Inputs and edge cases to test**:\n   - **Valid function input**: Should return a function that returns a Promise\n   - **Non-function input**: Should throw TypeError\n   - **Synchronous function**: Should resolve with return value\n   - **Asynchronous function**: Should resolve with eventual value\n   - **Function that throws**: Should reject with the error\n   - `this` context: Should maintain proper context\n   - Arguments: Should pass arguments correctly\n\n3. **Special considerations**:\n   - Checks for forgotten returns (debug.checkForgottenReturns)\n   - Captures stack traces\n   - Uses internal Promise mechanisms\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\nconst Promise = bluebird;\n\ndescribe('bluebird.method', function() {\n    it('should return a function when given a function', function() {\n        const fn = function() {};\n        const method = bluebird.method(fn);\n        assert.strictEqual(typeof method, 'function');\n    });\n\n    it('should throw TypeError when given non-function input', function() {\n        const nonFunctions = [null, undefined, 123, 'string', {}, []];\n        nonFunctions.forEach(input => {\n            assert.throws(\n                () => bluebird.method(input),\n                {\n                    name: 'TypeError',\n                    message: /expecting a function/\n                }\n            );\n        });\n    });\n\n    it('should resolve with return value for sync functions', function(done) {\n        const syncFn = function(a, b) { return a + b; };\n        const method = bluebird.method(syncFn);\n        \n        method(2, 3).then(result => {\n            assert.strictEqual(result, 5);\n            done();\n        }).catch(done);\n    });\n\n    it('should resolve with eventual value for async functions', function(done) {\n        const asyncFn = function(a, b) {\n            return Promise.delay(10).then(() => a + b);\n        };\n        const method = bluebird.method(asyncFn);\n        \n        method(2, 3).then(result => {\n            assert.strictEqual(result, 5);\n            done();\n        }).catch(done);\n    });\n\n    it('should reject if function throws', function(done) {\n        const throwingFn = function() { throw new Error('test error'); };\n        const method = bluebird.method(throwingFn);\n        \n        method().then(() => {\n            done(new Error('Should have rejected'));\n        }).catch(err => {\n            assert.strictEqual(err.message, 'test error');\n            done();\n        });\n    });\n\n    it('should maintain proper this context', function(done) {\n        const context = { value: 42 };\n        const method = bluebird.method(function() {\n            return this.value;\n        });\n        \n        method.call(context).then(result => {\n            assert.strictEqual(result, 42);\n            done();\n        }).catch(done);\n    });\n\n    it('should pass through arguments correctly', function(done) {\n        const argFn = function(a, b, c) { return [a, b, c]; };\n        const method = bluebird.method(argFn);\n        \n        method(1, 2, 3).then(result => {\n            assert.deepStrictEqual(result, [1, 2, 3]);\n            done();\n        }).catch(done);\n    });\n\n    it('should warn about forgotten returns in debug mode', function() {\n        // This is harder to test directly as it depends on bluebird's internal debug checks\n        // We can at least verify it doesn't throw\n        const noReturnFn = function() {};\n        const method = bluebird.method(noReturnFn);\n        assert.doesNotThrow(() => method());\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 246,
+      "completion_tokens": 866,
+      "total_tokens": 1112,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 246
+    },
+    "system_fingerprint": ""
+  }
+}

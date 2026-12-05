@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getAllComments",
+  "tp_access_path": "eslint.SourceCode.prototype.getAllComments",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getAllComments` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetAllComments() {\n\t\treturn this.ast.comments;\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 95,
+    "completion_tokens": 729,
+    "total_tokens": 824,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 95
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:10:20+00:00",
+  "response": {
+    "id": "01a213e664be7a8a9d9dc21bdd4d179d",
+    "object": "chat.completion",
+    "created": 1795630196,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `getAllComments` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('eslint.SourceCode.prototype.getAllComments', () => {\n    it('should return all comments from the AST', () => {\n        // Create a mock SourceCode instance with a simple AST containing comments\n        const sourceCode = new eslint.SourceCode({\n            text: '/* comment1 */\\nvar x = 1; // comment2',\n            ast: {\n                type: 'Program',\n                body: [],\n                comments: [\n                    {\n                        type: 'Block',\n                        value: ' comment1 ',\n                        range: [0, 14],\n                        loc: {\n                            start: { line: 1, column: 0 },\n                            end: { line: 1, column: 14 }\n                        }\n                    },\n                    {\n                        type: 'Line',\n                        value: ' comment2',\n                        range: [23, 33],\n                        loc: {\n                            start: { line: 2, column: 10 },\n                            end: { line: 2, column: 20 }\n                        }\n                    }\n                ]\n            }\n        });\n\n        const comments = sourceCode.getAllComments();\n        \n        assert.strictEqual(comments.length, 2, 'Should return all comments');\n        assert.strictEqual(comments[0].type, 'Block', 'First comment should be Block type');\n        assert.strictEqual(comments[0].value, ' comment1 ', 'First comment value should match');\n        assert.strictEqual(comments[1].type, 'Line', 'Second comment should be Line type');\n        assert.strictEqual(comments[1].value, ' comment2', 'Second comment value should match');\n    });\n\n    it('should return an empty array when there are no comments', () => {\n        // Create a mock SourceCode instance with an AST that has no comments\n        const sourceCode = new eslint.SourceCode({\n            text: 'var x = 1;',\n            ast: {\n                type: 'Program',\n                body: [],\n                comments: []\n            }\n        });\n\n        const comments = sourceCode.getAllComments();\n        \n        assert.strictEqual(Array.isArray(comments), true, 'Should return an array');\n        assert.strictEqual(comments.length, 0, 'Array should be empty');\n    });\n\n    it('should return the exact same array reference from the AST', () => {\n        // Create a mock SourceCode instance\n        const ast = {\n            type: 'Program',\n            body: [],\n            comments: [{ type: 'Block', value: 'test' }]\n        };\n        const sourceCode = new eslint.SourceCode({\n            text: '/* test */',\n            ast: ast\n        });\n\n        const comments = sourceCode.getAllComments();\n        \n        assert.strictEqual(comments, ast.comments, 'Should return the exact same array reference');\n    });\n});\n```\n\nThis test file includes three test cases:\n1. Verifies that the function returns all comments from the AST with correct properties\n2. Checks that it returns an empty array when there are no comments\n3. Confirms that it returns the exact same array reference from the AST (not a copy)\n\nThe tests use the `SourceCode` constructor from eslint to create test instances with controlled ASTs containing comments. Each test verifies different aspects of the function's behavior using Node's assert module."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 95,
+      "completion_tokens": 729,
+      "total_tokens": 824,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 95
+    },
+    "system_fingerprint": ""
+  }
+}

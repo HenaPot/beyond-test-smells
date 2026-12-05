@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "commandUsage",
+  "tp_access_path": "commander.Help.prototype.commandUsage",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.commandUsage` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ncommandUsage(cmd) {\n    // Usage\n    let cmdName = cmd._name;\n    if (cmd._aliases[0]) {\n      cmdName = cmdName + '|' + cmd._aliases[0];\n    }\n    let ancestorCmdNames = '';\n    for (\n      let ancestorCmd = cmd.parent;\n      ancestorCmd;\n      ancestorCmd = ancestorCmd.parent\n    ) {\n      ancestorCmdNames = ancestorCmd.name() + ' ' + ancestorCmdNames;\n    }\n    return ancestorCmdNames + cmdName + ' ' + cmd.usage();\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 243,
+    "completion_tokens": 743,
+    "total_tokens": 986,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 243
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:21:05+00:00",
+  "response": {
+    "id": "01a213825bef6e5dd4080bcba2907e23",
+    "object": "chat.completion",
+    "created": 1795623640,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `commandUsage` function step by step:\n\nWhat the function does:\n1. Constructs a command usage string by combining:\n   - Parent command names (if any) from the command hierarchy\n   - The main command name\n   - The first alias (if available)\n   - The command's usage string\n2. The components are combined with spaces in between\n\nKey inputs and edge cases to test:\n1. Command with no parent and no alias\n2. Command with parent(s) but no alias\n3. Command with alias but no parent\n4. Command with both parent(s) and alias\n5. Command with multiple parents (deep hierarchy)\n6. Command with undefined/null input (should throw)\n7. Command with missing properties (_name, _aliases, etc.)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.prototype.commandUsage', function() {\n  it('should return basic command usage with just name and usage', function() {\n    const cmd = new commander.Command('test');\n    cmd.usage('args');\n    const help = new Help();\n    const result = help.commandUsage(cmd);\n    assert.strictEqual(result, 'test args');\n  });\n\n  it('should include alias when present', function() {\n    const cmd = new commander.Command('test');\n    cmd.alias('t');\n    cmd.usage('args');\n    const help = new Help();\n    const result = help.commandUsage(cmd);\n    assert.strictEqual(result, 'test|t args');\n  });\n\n  it('should include parent command name when present', function() {\n    const parent = new commander.Command('parent');\n    const cmd = parent.command('test');\n    cmd.usage('args');\n    const help = new Help();\n    const result = help.commandUsage(cmd);\n    assert.strictEqual(result, 'parent test args');\n  });\n\n  it('should include multiple parent commands in hierarchy', function() {\n    const grandparent = new commander.Command('grandparent');\n    const parent = grandparent.command('parent');\n    const cmd = parent.command('test');\n    cmd.usage('args');\n    const help = new Help();\n    const result = help.commandUsage(cmd);\n    assert.strictEqual(result, 'grandparent parent test args');\n  });\n\n  it('should handle both parent and alias', function() {\n    const parent = new commander.Command('parent');\n    const cmd = parent.command('test');\n    cmd.alias('t');\n    cmd.usage('args');\n    const help = new Help();\n    const result = help.commandUsage(cmd);\n    assert.strictEqual(result, 'parent test|t args');\n  });\n\n  it('should handle empty usage string', function() {\n    const cmd = new commander.Command('test');\n    cmd.usage('');\n    const help = new Help();\n    const result = help.commandUsage(cmd);\n    assert.strictEqual(result, 'test ');\n  });\n\n  it('should throw when command is missing', function() {\n    const help = new Help();\n    assert.throws(() => help.commandUsage(), /^TypeError: Cannot read property '_name' of undefined$/);\n  });\n\n  it('should handle command with missing _aliases property', function() {\n    const cmd = { _name: 'test', usage: () => 'args' };\n    const help = new Help();\n    const result = help.commandUsage(cmd);\n    assert.strictEqual(result, 'test args');\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 243,
+      "completion_tokens": 743,
+      "total_tokens": 986,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 243
+    },
+    "system_fingerprint": ""
+  }
+}

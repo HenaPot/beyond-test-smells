@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "copySync",
+  "tp_access_path": "fs-extra.copySync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.copySync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction copySync (src, dest, opts) {\n  if (typeof opts === 'function') {\n    opts = { filter: opts }\n  }\n\n  opts = opts || {}\n  opts.clobber = 'clobber' in opts ? !!opts.clobber : true // default to true for now\n  opts.overwrite = 'overwrite' in opts ? !!opts.overwrite : opts.clobber // overwrite falls back to clobber\n\n  // Warn about using preserveTimestamps on 32-bit node\n  if (opts.preserveTimestamps && process.arch === 'ia32') {\n    process.emitWarning(\n      'Using the preserveTimestamps option in 32-bit node is not recommended;\\n\\n' +\n      '\\tsee https://github.com/jprichardson/node-fs-extra/issues/269',\n      'Warning', 'fs-extra-WARN0002'\n    )\n  }\n\n  const { srcStat, destStat } = stat.checkPathsSync(src, dest, 'copy', opts)\n  stat.checkParentPathsSync(src, srcStat, dest, 'copy')\n  if (opts.filter && !opts.filter(src, dest)) return\n  const destParent = path.dirname(dest)\n  if (!fs.existsSync(destParent)) mkdirsSync(destParent)\n  return getStats(destStat, src, dest, opts)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 425,
+    "completion_tokens": 1205,
+    "total_tokens": 1630,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 425
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:38:50+00:00",
+  "response": {
+    "id": "01a214372c0f3f040843e0b152eef6e8",
+    "object": "chat.completion",
+    "created": 1795635490,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `copySync` function and determine what tests we need:\n\n1. **Function Purpose**: Synchronously copies files/directories from src to dest with various options.\n\n2. **Key Features to Test**:\n   - Basic file copying functionality\n   - Directory copying functionality\n   - Filter option behavior\n   - Overwrite/clobber options\n   - preserveTimestamps warning on 32-bit systems\n   - Error cases (nonexistent src, invalid paths)\n   - Directory creation when parent doesn't exist\n\n3. **Edge Cases**:\n   - When src doesn't exist\n   - When dest parent directory doesn't exist\n   - When filter returns false\n   - When overwrite is false and file exists\n   - On 32-bit systems with preserveTimestamps\n\n4. **Mocking Strategy**:\n   - Use temp directories to avoid polluting real filesystem\n   - Mock 32-bit architecture for warning test\n   - Clean up after tests\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\nconst os = require('os');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('fs_extra.copySync', () => {\n  let testDir;\n  let srcFile;\n  let destFile;\n  let srcDir;\n  let destDir;\n\n  beforeEach(() => {\n    // Create test directory structure\n    testDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-extra-test-'));\n    srcFile = path.join(testDir, 'srcFile.txt');\n    destFile = path.join(testDir, 'destFile.txt');\n    srcDir = path.join(testDir, 'srcDir');\n    destDir = path.join(testDir, 'destDir');\n\n    fs.writeFileSync(srcFile, 'test content');\n    fs.mkdirSync(srcDir);\n    fs.writeFileSync(path.join(srcDir, 'nested.txt'), 'nested content');\n  });\n\n  afterEach(() => {\n    // Clean up\n    fs_extra.removeSync(testDir);\n  });\n\n  it('should copy a file', () => {\n    fs_extra.copySync(srcFile, destFile);\n    assert.strictEqual(fs.readFileSync(destFile, 'utf8'), 'test content');\n  });\n\n  it('should copy a directory recursively', () => {\n    fs_extra.copySync(srcDir, destDir);\n    assert(fs.existsSync(path.join(destDir, 'nested.txt')));\n  });\n\n  it('should not overwrite when overwrite=false', () => {\n    fs.writeFileSync(destFile, 'original content');\n    fs_extra.copySync(srcFile, destFile, { overwrite: false });\n    assert.strictEqual(fs.readFileSync(destFile, 'utf8'), 'original content');\n  });\n\n  it('should overwrite when overwrite=true', () => {\n    fs.writeFileSync(destFile, 'original content');\n    fs_extra.copySync(srcFile, destFile, { overwrite: true });\n    assert.strictEqual(fs.readFileSync(destFile, 'utf8'), 'test content');\n  });\n\n  it('should respect filter function', () => {\n    const filter = (src) => !src.includes('nested');\n    fs_extra.copySync(srcDir, destDir, { filter });\n    assert(!fs.existsSync(path.join(destDir, 'nested.txt')));\n    assert(fs.existsSync(destDir));\n  });\n\n  it('should create parent directory if needed', () => {\n    const nestedDest = path.join(destDir, 'subdir', 'file.txt');\n    fs_extra.copySync(srcFile, nestedDest);\n    assert(fs.existsSync(nestedDest));\n  });\n\n  it('should throw when source does not exist', () => {\n    assert.throws(() => {\n      fs_extra.copySync(path.join(testDir, 'nonexistent'), destFile);\n    }, /ENOENT/);\n  });\n\n  it('should accept filter as direct option (backwards compat)', () => {\n    const filter = (src) => !src.includes('nested');\n    fs_extra.copySync(srcDir, destDir, filter);\n    assert(!fs.existsSync(path.join(destDir, 'nested.txt')));\n  });\n\n  it('should warn about preserveTimestamps on 32-bit', function() {\n    if (process.arch !== 'ia32') {\n      const originalArch = process.arch;\n      Object.defineProperty(process, 'arch', { value: 'ia32' });\n\n      let warningEmitted = false;\n      process.on('warning', (warning) => {\n        if (warning.code === 'fs-extra-WARN0002') {\n          warningEmitted = true;\n        }\n      });\n\n      fs_extra.copySync(srcFile, destFile, { preserveTimestamps: true });\n      assert(warningEmitted, 'Warning should be emitted');\n\n      // Restore original arch\n      Object.defineProperty(process, 'arch', { value: originalArch });\n      this.skip(); // Skip on non-32-bit systems\n    }\n  });\n});\n```\n\nThis test suite:\n1. Creates a fresh test directory for each test\n2. Tests all major functionality and edge cases\n3. Includes a special test for the 32-bit warning\n4. Cleans up after itself\n5. Uses assertions to verify behavior\n6. Follows Mocha's BDD style with describe/it\n\nThe tests cover the main functionality while being isolated and independent. The afterEach hook ensures no test pollution occurs between test cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 425,
+      "completion_tokens": 1205,
+      "total_tokens": 1630,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 425
+    },
+    "system_fingerprint": ""
+  }
+}

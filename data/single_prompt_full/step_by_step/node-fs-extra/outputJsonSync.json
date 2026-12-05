@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "outputJsonSync",
+  "tp_access_path": "fs-extra.outputJsonSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.outputJsonSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction outputJsonSync (file, data, options) {\n  const str = stringify(data, options)\n\n  outputFileSync(file, str, options)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 159,
+    "completion_tokens": 1016,
+    "total_tokens": 1175,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 159
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:54:34+00:00",
+  "response": {
+    "id": "01a214459953dcdfe94e212774c65cff",
+    "object": "chat.completion",
+    "created": 1795636435,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and plan the tests before writing them:\n\nAnalysis:\n1. Function purpose: `outputJsonSync` synchronously writes JSON data to a file:\n   - Converts data to JSON string using `stringify`\n   - Writes the string to file using `outputFileSync`\n\n2. Key aspects to test:\n   - Basic functionality: writes valid JSON correctly\n   - Options handling: passes options to both stringify and outputFileSync\n   - Error cases:\n     - Invalid file paths\n     - Invalid JSON data (circular references)\n     - Filesystem permission errors\n   - Edge cases:\n     - Empty objects/arrays\n     - Null/undefined values\n     - Non-object data (primitives)\n\n3. Mocking needed:\n   - Should mock fs-extra's `outputFileSync` to avoid actual file operations\n   - Should verify correct string and options are passed to it\n\n4. Test structure:\n   - Happy path tests (valid inputs)\n   - Error path tests (invalid inputs)\n   - Option propagation tests\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst sinon = require('sinon');\n\ndescribe('outputJsonSync', () => {\n  let outputFileSyncStub;\n\n  beforeEach(() => {\n    // Stub the underlying file operation\n    outputFileSyncStub = sinon.stub(fs_extra, 'outputFileSync');\n  });\n\n  afterEach(() => {\n    sinon.restore();\n  });\n\n  it('should write valid JSON data to file', () => {\n    const testData = { name: 'test', value: 42 };\n    const testFile = 'test.json';\n    \n    fs_extra.outputJsonSync(testFile, testData);\n    \n    assert.strictEqual(outputFileSyncStub.calledOnce, true);\n    assert.strictEqual(outputFileSyncStub.firstCall.args[0], testFile);\n    assert.strictEqual(outputFileSyncStub.firstCall.args[1], JSON.stringify(testData));\n  });\n\n  it('should handle empty objects', () => {\n    fs_extra.outputJsonSync('empty.json', {});\n    \n    assert.strictEqual(outputFileSyncStub.firstCall.args[1], '{}');\n  });\n\n  it('should handle primitive values', () => {\n    fs_extra.outputJsonSync('primitive.json', 42);\n    assert.strictEqual(outputFileSyncStub.firstCall.args[1], '42');\n  });\n\n  it('should pass options to stringify and outputFileSync', () => {\n    const options = { spaces: 2, flag: 'wx' };\n    const testData = { a: 1 };\n    \n    fs_extra.outputJsonSync('with-options.json', testData, options);\n    \n    // Verify stringify got spaces option\n    const writtenJson = outputFileSyncStub.firstCall.args[1];\n    assert.strictEqual(writtenJson.includes('\\n'), true);\n    \n    // Verify outputFileSync got the options\n    assert.deepStrictEqual(outputFileSyncStub.firstCall.args[2], options);\n  });\n\n  it('should throw on circular references', () => {\n    const circularObj = { a: 1 };\n    circularObj.self = circularObj;\n    \n    assert.throws(\n      () => fs_extra.outputJsonSync('circular.json', circularObj),\n      TypeError\n    );\n  });\n\n  it('should propagate filesystem errors', () => {\n    const testError = new Error('Permission denied');\n    outputFileSyncStub.throws(testError);\n    \n    assert.throws(\n      () => fs_extra.outputJsonSync('/root/protected.json', {}),\n      testError\n    );\n  });\n\n  it('should handle null and undefined values', () => {\n    fs_extra.outputJsonSync('null.json', null);\n    assert.strictEqual(outputFileSyncStub.firstCall.args[1], 'null');\n    \n    fs_extra.outputJsonSync('undefined.json', undefined);\n    assert.strictEqual(outputFileSyncStub.firstCall.args[1], undefined);\n  });\n});\n```\n\nKey notes about the test file:\n1. Uses sinon for stubbing the file operations\n2. Tests all major scenarios identified in the analysis\n3. Verifies both successful cases and error cases\n4. Checks proper option propagation\n5. Uses Node's assert for assertions\n6. Follows Mocha's describe/it structure\n7. Cleans up stubs after each test\n\nThe tests cover:\n- Basic JSON writing\n- Edge cases (primitives, null/undefined)\n- Error cases (circular refs, fs errors)\n- Option handling\n- File path handling (implicitly through the stub)\n\nYou'll need to have sinon installed (`npm install sinon`) for the stubbing to work."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 159,
+      "completion_tokens": 1016,
+      "total_tokens": 1175,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 159
+    },
+    "system_fingerprint": ""
+  }
+}

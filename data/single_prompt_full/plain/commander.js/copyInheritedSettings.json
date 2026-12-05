@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "copyInheritedSettings",
+  "tp_access_path": "commander.Command.prototype.copyInheritedSettings",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.copyInheritedSettings` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ncopyInheritedSettings(sourceCommand) {\n    this._outputConfiguration = sourceCommand._outputConfiguration;\n    this._helpOption = sourceCommand._helpOption;\n    this._helpCommand = sourceCommand._helpCommand;\n    this._helpConfiguration = sourceCommand._helpConfiguration;\n    this._exitCallback = sourceCommand._exitCallback;\n    this._storeOptionsAsProperties = sourceCommand._storeOptionsAsProperties;\n    this._combineFlagAndOptionalValue =\n      sourceCommand._combineFlagAndOptionalValue;\n    this._allowExcessArguments = sourceCommand._allowExcessArguments;\n    this._enablePositionalOptions = sourceCommand._enablePositionalOptions;\n    this._showHelpAfterError = sourceCommand._showHelpAfterError;\n    this._showSuggestionAfterError = sourceCommand._showSuggestionAfterError;\n\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 259,
+    "completion_tokens": 1112,
+    "total_tokens": 1371,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 259
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:28:34+00:00",
+  "response": {
+    "id": "01a213883067c0c40bf9d131ae34b504",
+    "object": "chat.completion",
+    "created": 1795624022,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `copyInheritedSettings` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.copyInheritedSettings', function() {\n  it('should copy all inherited settings from source command', function() {\n    // Create source command with specific settings\n    const sourceCommand = new commander.Command('source');\n    sourceCommand._outputConfiguration = { color: true };\n    sourceCommand._helpOption = true;\n    sourceCommand._helpCommand = true;\n    sourceCommand._helpConfiguration = { sortSubcommands: true };\n    sourceCommand._exitCallback = (code) => code;\n    sourceCommand._storeOptionsAsProperties = true;\n    sourceCommand._combineFlagAndOptionalValue = true;\n    sourceCommand._allowExcessArguments = true;\n    sourceCommand._enablePositionalOptions = true;\n    sourceCommand._showHelpAfterError = true;\n    sourceCommand._showSuggestionAfterError = true;\n\n    // Create target command\n    const targetCommand = new commander.Command('target');\n\n    // Verify target command has different settings initially\n    assert.notStrictEqual(targetCommand._outputConfiguration, sourceCommand._outputConfiguration);\n    assert.notStrictEqual(targetCommand._helpOption, sourceCommand._helpOption);\n    assert.notStrictEqual(targetCommand._helpCommand, sourceCommand._helpCommand);\n    assert.notStrictEqual(targetCommand._helpConfiguration, sourceCommand._helpConfiguration);\n    assert.notStrictEqual(targetCommand._exitCallback, sourceCommand._exitCallback);\n    assert.notStrictEqual(targetCommand._storeOptionsAsProperties, sourceCommand._storeOptionsAsProperties);\n    assert.notStrictEqual(targetCommand._combineFlagAndOptionalValue, sourceCommand._combineFlagAndOptionalValue);\n    assert.notStrictEqual(targetCommand._allowExcessArguments, sourceCommand._allowExcessArguments);\n    assert.notStrictEqual(targetCommand._enablePositionalOptions, sourceCommand._enablePositionalOptions);\n    assert.notStrictEqual(targetCommand._showHelpAfterError, sourceCommand._showHelpAfterError);\n    assert.notStrictEqual(targetCommand._showSuggestionAfterError, sourceCommand._showSuggestionAfterError);\n\n    // Copy settings\n    const returnedCommand = targetCommand.copyInheritedSettings(sourceCommand);\n\n    // Verify all settings were copied\n    assert.strictEqual(targetCommand._outputConfiguration, sourceCommand._outputConfiguration);\n    assert.strictEqual(targetCommand._helpOption, sourceCommand._helpOption);\n    assert.strictEqual(targetCommand._helpCommand, sourceCommand._helpCommand);\n    assert.strictEqual(targetCommand._helpConfiguration, sourceCommand._helpConfiguration);\n    assert.strictEqual(targetCommand._exitCallback, sourceCommand._exitCallback);\n    assert.strictEqual(targetCommand._storeOptionsAsProperties, sourceCommand._storeOptionsAsProperties);\n    assert.strictEqual(targetCommand._combineFlagAndOptionalValue, sourceCommand._combineFlagAndOptionalValue);\n    assert.strictEqual(targetCommand._allowExcessArguments, sourceCommand._allowExcessArguments);\n    assert.strictEqual(targetCommand._enablePositionalOptions, sourceCommand._enablePositionalOptions);\n    assert.strictEqual(targetCommand._showHelpAfterError, sourceCommand._showHelpAfterError);\n    assert.strictEqual(targetCommand._showSuggestionAfterError, sourceCommand._showSuggestionAfterError);\n\n    // Verify method returns the command instance for chaining\n    assert.strictEqual(returnedCommand, targetCommand);\n  });\n\n  it('should handle copying from command with undefined settings', function() {\n    const sourceCommand = new commander.Command('source');\n    // Leave all settings as undefined\n    \n    const targetCommand = new commander.Command('target');\n    // Set some values to ensure they get cleared\n    targetCommand._outputConfiguration = { color: true };\n    targetCommand._helpOption = true;\n    targetCommand._helpCommand = true;\n\n    targetCommand.copyInheritedSettings(sourceCommand);\n\n    assert.strictEqual(targetCommand._outputConfiguration, undefined);\n    assert.strictEqual(targetCommand._helpOption, undefined);\n    assert.strictEqual(targetCommand._helpCommand, undefined);\n    assert.strictEqual(targetCommand._helpConfiguration, undefined);\n    assert.strictEqual(targetCommand._exitCallback, undefined);\n    assert.strictEqual(targetCommand._storeOptionsAsProperties, undefined);\n    assert.strictEqual(targetCommand._combineFlagAndOptionalValue, undefined);\n    assert.strictEqual(targetCommand._allowExcessArguments, undefined);\n    assert.strictEqual(targetCommand._enablePositionalOptions, undefined);\n    assert.strictEqual(targetCommand._showHelpAfterError, undefined);\n    assert.strictEqual(targetCommand._showSuggestionAfterError, undefined);\n  });\n});\n```\n\nThis test file includes:\n1. A test that verifies all settings are properly copied from a source command to a target command\n2. A test that verifies the behavior when copying from a command with undefined settings\n3. Verification that the method returns the command instance for chaining\n4. Uses both strict equality checks to verify reference copying and notStrictEqual for initial differences\n5. Tests both defined and undefined values for the settings\n\nThe tests cover all the properties listed in the `copyInheritedSettings` method implementation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 259,
+      "completion_tokens": 1112,
+      "total_tokens": 1371,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 259
+    },
+    "system_fingerprint": ""
+  }
+}

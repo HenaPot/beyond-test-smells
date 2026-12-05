@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "jszip",
+  "target": "generateNodeStream",
+  "tp_access_path": "jszip.prototype.generateNodeStream",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.generateNodeStream` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction(options, onUpdate) {\n        options = options || {};\n        if (!options.type) {\n            options.type = \"nodebuffer\";\n        }\n        return this.generateInternalStream(options).toNodejsStream(onUpdate);\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 127,
+    "completion_tokens": 911,
+    "total_tokens": 1038,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 127
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:13:32+00:00",
+  "response": {
+    "id": "01a214200c0f30c5fb0fe7f3ebad9a3c",
+    "object": "chat.completion",
+    "created": 1795633974,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for `jszip.prototype.generateNodeStream` using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\nconst { PassThrough } = require('stream');\n\ndescribe('JSZip.prototype.generateNodeStream', function() {\n    it('should generate a Node.js stream with default options', function(done) {\n        const zip = new JSZip();\n        zip.file('test.txt', 'Hello World');\n\n        const stream = zip.generateNodeStream();\n        assert.ok(stream instanceof PassThrough, 'Should return a PassThrough stream');\n\n        let chunks = [];\n        stream.on('data', (chunk) => chunks.push(chunk));\n        stream.on('end', () => {\n            const result = Buffer.concat(chunks);\n            assert.ok(Buffer.isBuffer(result), 'Should generate a buffer by default');\n            done();\n        });\n        stream.on('error', done);\n    });\n\n    it('should respect the type option', function(done) {\n        const zip = new JSZip();\n        zip.file('test.txt', 'Hello World');\n\n        const stream = zip.generateNodeStream({ type: 'uint8array' });\n        let chunks = [];\n        stream.on('data', (chunk) => chunks.push(chunk));\n        stream.on('end', () => {\n            const result = chunks[0]; // For uint8array, it's a single chunk\n            assert.ok(result instanceof Uint8Array, 'Should generate a Uint8Array when specified');\n            done();\n        });\n        stream.on('error', done);\n    });\n\n    it('should call the onUpdate callback during generation', function(done) {\n        const zip = new JSZip();\n        zip.file('test.txt', 'Hello World'.repeat(1000)); // Larger file to ensure multiple updates\n\n        let updateCalled = false;\n        const stream = zip.generateNodeStream({}, (metadata) => {\n            assert.ok(metadata.percent > 0, 'Should report progress > 0%');\n            assert.ok(metadata.percent <= 100, 'Should report progress ≤ 100%');\n            updateCalled = true;\n        });\n\n        stream.on('end', () => {\n            assert.ok(updateCalled, 'onUpdate callback should have been called');\n            done();\n        });\n        stream.on('error', done);\n    });\n\n    it('should handle empty zip files', function(done) {\n        const zip = new JSZip();\n        const stream = zip.generateNodeStream();\n\n        let chunks = [];\n        stream.on('data', (chunk) => chunks.push(chunk));\n        stream.on('end', () => {\n            const result = Buffer.concat(chunks);\n            assert.ok(result.length > 0, 'Empty zip should still generate data');\n            done();\n        });\n        stream.on('error', done);\n    });\n\n    it('should handle stream errors', function(done) {\n        // This test simulates an error during stream generation\n        // Note: We need to mock the internal stream generation for this test\n        const originalGenerateInternalStream = JSZip.prototype.generateInternalStream;\n        \n        JSZip.prototype.generateInternalStream = function() {\n            return {\n                toNodejsStream: function() {\n                    const stream = new PassThrough();\n                    process.nextTick(() => stream.emit('error', new Error('Simulated error')));\n                    return stream;\n                }\n            };\n        };\n\n        const zip = new JSZip();\n        const stream = zip.generateNodeStream();\n\n        stream.on('error', (err) => {\n            assert.strictEqual(err.message, 'Simulated error');\n            // Restore original implementation\n            JSZip.prototype.generateInternalStream = originalGenerateInternalStream;\n            done();\n        });\n    });\n});\n```\n\nThis test file covers:\n1. Basic functionality with default options\n2. Custom type option handling\n3. Progress update callback\n4. Edge case with empty zip files\n5. Error handling\n\nThe tests use Mocha's asynchronous testing capabilities (done callback) since we're dealing with streams. The last test uses a simple mock to simulate an error condition since JSZip doesn't provide an easy way to trigger errors during normal operation.\n\nNote that some tests might need adjustment based on your specific Node.js version and JSZip implementation details. The error simulation test modifies the prototype temporarily and restores it afterward to avoid affecting other tests."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 127,
+      "completion_tokens": 911,
+      "total_tokens": 1038,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 127
+    },
+    "system_fingerprint": ""
+  }
+}

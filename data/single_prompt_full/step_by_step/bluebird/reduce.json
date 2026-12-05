@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "reduce",
+  "tp_access_path": "bluebird.reduce",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.reduce` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (promises, fn, initialValue, _each) {\n    return reduce(promises, fn, initialValue, _each);\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 150,
+    "completion_tokens": 1085,
+    "total_tokens": 1235,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 150
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:40:18+00:00",
+  "response": {
+    "id": "01a2135c72f30a481c57ebc4eda75785",
+    "object": "chat.completion",
+    "created": 1795621155,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `bluebird.reduce` function step by step before writing the tests:\n\n1. **Function Purpose**: \n   - This is a Promise-aware version of array reduction that works with Promises\n   - It takes an iterable (promises/values), a reducer function, and an initial value\n   - It processes items sequentially, applying the reducer to accumulate a result\n\n2. **Key Behaviors to Test**:\n   - Basic reduction with values (non-promise)\n   - Reduction with promise values\n   - Empty input cases (should return initial value)\n   - Error cases:\n     - Invalid input (non-iterable)\n     - Reducer function throws\n     - Input promises reject\n\n3. **Edge Cases**:\n   - Undefined/null initialValue\n   - Reducer returns a promise\n   - Reducer returns undefined\n   - Sparse arrays\n   - Non-array iterables\n\n4. **Expected Outputs**:\n   - Should return a promise that resolves to final reduced value\n   - Should reject if any promise rejects or reducer throws\n   - Should maintain order of operations\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.reduce', function() {\n    it('should reduce array of values', function() {\n        const input = [1, 2, 3];\n        const reducer = (a, b) => a + b;\n        return bluebird.reduce(input, reducer, 0)\n            .then(result => assert.strictEqual(result, 6));\n    });\n\n    it('should reduce array of promises', function() {\n        const input = [Promise.resolve(1), Promise.resolve(2), Promise.resolve(3)];\n        const reducer = (a, b) => a + b;\n        return bluebird.reduce(input, reducer, 10)\n            .then(result => assert.strictEqual(result, 16));\n    });\n\n    it('should work with promise-returning reducer', function() {\n        const input = [1, 2, 3];\n        const reducer = (a, b) => Promise.resolve(a + b);\n        return bluebird.reduce(input, reducer, 0)\n            .then(result => assert.strictEqual(result, 6));\n    });\n\n    it('should return initial value for empty array', function() {\n        return bluebird.reduce([], (a, b) => a + b, 'empty')\n            .then(result => assert.strictEqual(result, 'empty'));\n    });\n\n    it('should reject if input promise rejects', function() {\n        const input = [Promise.resolve(1), Promise.reject(new Error('fail')), Promise.resolve(3)];\n        return bluebird.reduce(input, (a, b) => a + b, 0)\n            .then(() => assert.fail('should have rejected'), \n                  err => assert.strictEqual(err.message, 'fail'));\n    });\n\n    it('should reject if reducer throws', function() {\n        const input = [1, 2, 3];\n        const reducer = () => { throw new Error('reducer error'); };\n        return bluebird.reduce(input, reducer, 0)\n            .then(() => assert.fail('should have rejected'),\n                  err => assert.strictEqual(err.message, 'reducer error'));\n    });\n\n    it('should work with undefined initialValue', function() {\n        const input = ['a', 'b', 'c'];\n        return bluebird.reduce(input, (a, b) => (a || '') + b)\n            .then(result => assert.strictEqual(result, 'abc'));\n    });\n\n    it('should work with non-array iterables', function() {\n        const input = new Set([1, 2, 3]);\n        return bluebird.reduce(input, (a, b) => a + b, 0)\n            .then(result => assert.strictEqual(result, 6));\n    });\n\n    it('should reject if input is not iterable', function() {\n        return bluebird.reduce(123, (a, b) => a + b, 0)\n            .then(() => assert.fail('should have rejected'),\n                  err => assert(err instanceof TypeError));\n    });\n\n    it('should process items in order', function() {\n        const results = [];\n        const input = [1, Promise.resolve(2), 3];\n        const reducer = (a, b) => {\n            results.push(b);\n            return a + b;\n        };\n        return bluebird.reduce(input, reducer, 0)\n            .then(() => assert.deepStrictEqual(results, [1, 2, 3]));\n    });\n});\n```\n\nThe test file covers:\n1. Basic happy path with regular values\n2. Promise values handling\n3. Different initial value scenarios\n4. Error cases (rejections and throws)\n5. Order preservation\n6. Edge cases like empty inputs and non-array iterables\n7. Type safety checks\n\nEach test follows the Mocha pattern with clear assertions about expected behavior, both for successful and failing cases. The tests use both the promise resolution path (then) and rejection path (error callback) where appropriate."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 150,
+      "completion_tokens": 1085,
+      "total_tokens": 1235,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 150
+    },
+    "system_fingerprint": ""
+  }
+}

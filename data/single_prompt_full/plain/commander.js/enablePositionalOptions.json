@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "enablePositionalOptions",
+  "tp_access_path": "commander.Command.prototype.enablePositionalOptions",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.enablePositionalOptions` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nenablePositionalOptions(positional = true) {\n    this._enablePositionalOptions = !!positional;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 109,
+    "completion_tokens": 633,
+    "total_tokens": 742,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 109
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:34:50+00:00",
+  "response": {
+    "id": "01a2138f030bdd8f8fa9ef3f77ad0a7c",
+    "object": "chat.completion",
+    "created": 1795624469,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `enablePositionalOptions` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.enablePositionalOptions', function() {\n  it('should enable positional options when called with true or no argument', function() {\n    const cmd = new commander.Command();\n    \n    // Test with no argument (defaults to true)\n    const result1 = cmd.enablePositionalOptions();\n    assert.strictEqual(cmd._enablePositionalOptions, true);\n    assert.strictEqual(result1, cmd); // Should return command for chaining\n    \n    // Test with true\n    const result2 = cmd.enablePositionalOptions(true);\n    assert.strictEqual(cmd._enablePositionalOptions, true);\n    assert.strictEqual(result2, cmd);\n  });\n\n  it('should disable positional options when called with false', function() {\n    const cmd = new commander.Command();\n    \n    const result = cmd.enablePositionalOptions(false);\n    assert.strictEqual(cmd._enablePositionalOptions, false);\n    assert.strictEqual(result, cmd); // Should return command for chaining\n  });\n\n  it('should handle truthy/falsy values correctly', function() {\n    const cmd = new commander.Command();\n    \n    // Test with truthy values\n    cmd.enablePositionalOptions('foo');\n    assert.strictEqual(cmd._enablePositionalOptions, true);\n    \n    cmd.enablePositionalOptions(1);\n    assert.strictEqual(cmd._enablePositionalOptions, true);\n    \n    cmd.enablePositionalOptions({});\n    assert.strictEqual(cmd._enablePositionalOptions, true);\n    \n    // Test with falsy values\n    cmd.enablePositionalOptions('');\n    assert.strictEqual(cmd._enablePositionalOptions, false);\n    \n    cmd.enablePositionalOptions(0);\n    assert.strictEqual(cmd._enablePositionalOptions, false);\n    \n    cmd.enablePositionalOptions(null);\n    assert.strictEqual(cmd._enablePositionalOptions, false);\n  });\n\n  it('should not affect other command instances', function() {\n    const cmd1 = new commander.Command();\n    const cmd2 = new commander.Command();\n    \n    cmd1.enablePositionalOptions(true);\n    cmd2.enablePositionalOptions(false);\n    \n    assert.strictEqual(cmd1._enablePositionalOptions, true);\n    assert.strictEqual(cmd2._enablePositionalOptions, false);\n  });\n});\n```\n\nThis test suite covers:\n1. The default behavior when no argument is provided\n2. Explicit true/false cases\n3. Truthy/falsy value handling\n4. Return value verification (command chaining)\n5. Isolation between command instances\n6. Proper type coercion (using !! in the implementation)\n\nThe tests follow the principle of testing one thing per test case and verify both the internal state and the return value of the method."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 109,
+      "completion_tokens": 633,
+      "total_tokens": 742,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 109
+    },
+    "system_fingerprint": ""
+  }
+}

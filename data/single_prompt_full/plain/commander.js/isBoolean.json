@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "isBoolean",
+  "tp_access_path": "commander.Option.prototype.isBoolean",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Option.prototype.isBoolean` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nisBoolean() {\n    return !this.required && !this.optional && !this.negate;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 103,
+    "completion_tokens": 682,
+    "total_tokens": 785,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 103
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:52:09+00:00",
+  "response": {
+    "id": "01a2139ecfd5bf5514e6eafe4944f0f2",
+    "object": "chat.completion",
+    "created": 1795625504,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Option.prototype.isBoolean` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Option.prototype.isBoolean', function() {\n  it('should return true when not required, not optional, and not negate', function() {\n    const option = new commander.Option('-b, --bool');\n    option.required = false;\n    option.optional = false;\n    option.negate = false;\n    \n    assert.strictEqual(option.isBoolean(), true);\n  });\n\n  it('should return false when required', function() {\n    const option = new commander.Option('-b, --bool');\n    option.required = true;\n    option.optional = false;\n    option.negate = false;\n    \n    assert.strictEqual(option.isBoolean(), false);\n  });\n\n  it('should return false when optional', function() {\n    const option = new commander.Option('-b, --bool');\n    option.required = false;\n    option.optional = true;\n    option.negate = false;\n    \n    assert.strictEqual(option.isBoolean(), false);\n  });\n\n  it('should return false when negate', function() {\n    const option = new commander.Option('-b, --bool');\n    option.required = false;\n    option.optional = false;\n    option.negate = true;\n    \n    assert.strictEqual(option.isBoolean(), false);\n  });\n\n  it('should return false when required and optional', function() {\n    const option = new commander.Option('-b, --bool');\n    option.required = true;\n    option.optional = true;\n    option.negate = false;\n    \n    assert.strictEqual(option.isBoolean(), false);\n  });\n\n  it('should return false when required and negate', function() {\n    const option = new commander.Option('-b, --bool');\n    option.required = true;\n    option.optional = false;\n    option.negate = true;\n    \n    assert.strictEqual(option.isBoolean(), false);\n  });\n\n  it('should return false when optional and negate', function() {\n    const option = new commander.Option('-b, --bool');\n    option.required = false;\n    option.optional = true;\n    option.negate = true;\n    \n    assert.strictEqual(option.isBoolean(), false);\n  });\n\n  it('should return false when required, optional, and negate', function() {\n    const option = new commander.Option('-b, --bool');\n    option.required = true;\n    option.optional = true;\n    option.negate = true;\n    \n    assert.strictEqual(option.isBoolean(), false);\n  });\n});\n```\n\nThis test suite covers:\n1. The base case where none of the flags are set (should return true)\n2. All individual flags being set (required, optional, negate)\n3. All combinations of two flags being set\n4. All three flags being set together\n\nEach test creates a new Option instance, sets the relevant properties, and verifies the return value of `isBoolean()` matches expectations. The tests use strict equality checks to ensure precise boolean results."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 103,
+      "completion_tokens": 682,
+      "total_tokens": 785,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 103
+    },
+    "system_fingerprint": ""
+  }
+}

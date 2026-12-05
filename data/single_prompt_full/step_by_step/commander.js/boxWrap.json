@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "boxWrap",
+  "tp_access_path": "commander.Help.prototype.boxWrap",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.boxWrap` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nboxWrap(str, width) {\n    if (width < this.minWidthToWrap) return str;\n\n    const rawLines = str.split(/\\r\\n|\\n/);\n    // split up text by whitespace\n    const chunkPattern = /[\\s]*[^\\s]+/g;\n    const wrappedLines = [];\n    rawLines.forEach((line) => {\n      const chunks = line.match(chunkPattern);\n      if (chunks === null) {\n        wrappedLines.push('');\n        return;\n      }\n\n      let sumChunks = [chunks.shift()];\n      let sumWidth = this.displayWidth(sumChunks[0]);\n      chunks.forEach((chunk) => {\n        const visibleWidth = this.displayWidth(chunk);\n        // Accumulate chunks while they fit into width.\n        if (sumWidth + visibleWidth <= width) {\n          sumChunks.push(chunk);\n          sumWidth += visibleWidth;\n          return;\n        }\n        wrappedLines.push(sumChunks.join(''));\n\n        const nextChunk = chunk.trimStart(); // trim space at line break\n        sumChunks = [nextChunk];\n        sumWidth = this.displayWidth(nextChunk);\n      });\n      wrappedLines.push(sumChunks.join(''));\n    });\n\n    return wrappedLines.join('\\n');\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 391,
+    "completion_tokens": 974,
+    "total_tokens": 1365,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 391
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:18:28+00:00",
+  "response": {
+    "id": "01a2137f0877a0c5ce1fbece7ca090d4",
+    "object": "chat.completion",
+    "created": 1795623422,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `boxWrap` function and plan the tests:\n\nAnalysis:\n1. Function Purpose:\n- Wraps text into lines of specified width\n- Preserves existing newlines and handles both Windows (\\r\\n) and Unix (\\n)\n- Splits text on whitespace boundaries (words)\n- Trims leading spaces when breaking lines\n- Uses displayWidth() for calculating visible width (might handle special chars)\n\n2. Key Inputs to Test:\n- Empty string\n- Single line shorter than width\n- Single line needing wrapping\n- Multi-line input\n- Input with Windows line endings\n- Edge cases around width boundaries\n- Strings with special chars (if displayWidth handles them)\n\n3. Expected Behavior:\n- Returns original string if width < minWidthToWrap\n- Preserves empty lines\n- Wraps long lines at word boundaries\n- Handles leading/trailing spaces properly\n- Joins wrapped lines with \\n regardless of input line endings\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.boxWrap', function() {\n  let help;\n\n  before(function() {\n    // Create instance with mock displayWidth (assuming 1 char = 1 width)\n    help = new commander.Help();\n    help.minWidthToWrap = 4;\n    help.displayWidth = (str) => str.length;\n  });\n\n  it('should return original string when width < minWidthToWrap', function() {\n    const input = 'This should not wrap';\n    const result = help.boxWrap(input, 3);\n    assert.strictEqual(result, input);\n  });\n\n  it('should return empty string unchanged', function() {\n    const result = help.boxWrap('', 10);\n    assert.strictEqual(result, '');\n  });\n\n  it('should preserve short lines', function() {\n    const input = 'Short line';\n    const result = help.boxWrap(input, 20);\n    assert.strictEqual(result, input);\n  });\n\n  it('should wrap long lines at word boundaries', function() {\n    const input = 'This line should wrap at spaces';\n    const expected = 'This line\\nshould\\nwrap at\\nspaces';\n    const result = help.boxWrap(input, 10);\n    assert.strictEqual(result, expected);\n  });\n\n  it('should handle multiple lines in input', function() {\n    const input = 'First line\\nSecond longer line that should wrap';\n    const expected = 'First line\\nSecond\\nlonger line\\nthat should\\nwrap';\n    const result = help.boxWrap(input, 10);\n    assert.strictEqual(result, expected);\n  });\n\n  it('should handle Windows line endings', function() {\n    const input = 'First line\\r\\nSecond line';\n    const expected = 'First line\\nSecond line';\n    const result = help.boxWrap(input, 20);\n    assert.strictEqual(result, expected);\n  });\n\n  it('should preserve empty lines', function() {\n    const input = 'First line\\n\\nThird line';\n    const expected = 'First line\\n\\nThird line';\n    const result = help.boxWrap(input, 10);\n    assert.strictEqual(result, expected);\n  });\n\n  it('should trim leading spaces when wrapping', function() {\n    const input = 'This    has extra spaces between words';\n    const expected = 'This    has\\nextra\\nspaces\\nbetween\\nwords';\n    const result = help.boxWrap(input, 10);\n    assert.strictEqual(result, expected);\n  });\n\n  it('should handle exact width fits', function() {\n    const input = 'abcd efgh';\n    const result1 = help.boxWrap(input, 4);\n    assert.strictEqual(result1, 'abcd\\nefgh');\n    \n    const result2 = help.boxWrap(input, 5);\n    assert.strictEqual(result2, 'abcd\\nefgh');\n  });\n\n  it('should handle leading/trailing spaces', function() {\n    const input = '  leading  trailing  ';\n    const expected = '  leading  \\ntrailing  ';\n    const result = help.boxWrap(input, 12);\n    assert.strictEqual(result, expected);\n  });\n});\n```\n\nThe tests cover:\n1. Minimum width behavior\n2. Empty string handling\n3. Basic wrapping functionality\n4. Multi-line inputs\n5. Different line endings\n6. Space handling\n7. Edge cases around width boundaries\n8. Leading/trailing space preservation\n\nThe mock displayWidth assumes simple string lengths - in a real scenario, you might want to test with different displayWidth implementations that handle special characters differently."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 391,
+      "completion_tokens": 974,
+      "total_tokens": 1365,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 391
+    },
+    "system_fingerprint": ""
+  }
+}

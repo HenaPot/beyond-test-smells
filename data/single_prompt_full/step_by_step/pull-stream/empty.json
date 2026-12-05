@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "empty",
+  "tp_access_path": "pull-stream.empty",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.empty` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction empty () {\n  return function (abort, cb) {\n    cb(true)\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 141,
+    "completion_tokens": 675,
+    "total_tokens": 816,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 141
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:38:46+00:00",
+  "response": {
+    "id": "01a2146e403eaea15dbe2f4673d29f92",
+    "object": "chat.completion",
+    "created": 1795639099,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.empty` function step by step before writing the tests:\n\n1. **Function Purpose**:\n   - Creates a pull-stream that immediately ends (no data)\n   - Used as a terminator in stream pipelines or to represent an empty source\n\n2. **Behavior**:\n   - Returns a source function (pull-stream convention)\n   - The source function immediately calls the callback with `true` (stream end signal)\n   - Never provides any data\n   - Handles abort by also ending (since it has no data to abort anyway)\n\n3. **Inputs/Edge Cases**:\n   - Normal case: Call the returned function with callback\n   - Abort case: Call with abort=true before callback\n   - Multiple calls: Should keep returning end signal\n   - Timing: Should always end immediately\n\n4. **Expected Outputs**:\n   - Should always call callback with `true` (end signal)\n   - Should never call callback with data\n   - Should handle abort gracefully\n\n5. **Test Strategy**:\n   - Test immediate end on first call\n   - Test behavior when aborted\n   - Test multiple calls (should keep ending)\n   - Test no data is ever provided\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.empty', () => {\n  it('should immediately end the stream on first call', (done) => {\n    const source = pull_stream.empty();\n    \n    source(null, (end, data) => {\n      assert.strictEqual(end, true, 'should end with true');\n      assert.strictEqual(data, undefined, 'should not provide any data');\n      done();\n    });\n  });\n\n  it('should handle abort by ending', (done) => {\n    const source = pull_stream.empty();\n    \n    source(true, (end, data) => {\n      assert.strictEqual(end, true, 'should end with true on abort');\n      assert.strictEqual(data, undefined, 'should not provide any data on abort');\n      done();\n    });\n  });\n\n  it('should keep ending on subsequent calls', (done) => {\n    const source = pull_stream.empty();\n    let callCount = 0;\n    \n    function testCallback(end, data) {\n      callCount++;\n      assert.strictEqual(end, true, 'should end with true');\n      assert.strictEqual(data, undefined, 'should not provide any data');\n      \n      if (callCount === 1) {\n        // Make second call\n        source(null, testCallback);\n      } else if (callCount === 2) {\n        done();\n      }\n    }\n    \n    source(null, testCallback);\n  });\n\n  it('should never provide data', (done) => {\n    const source = pull_stream.empty();\n    let gotData = false;\n    \n    // This is just extra protection - the other tests already check this\n    source(null, (end, data) => {\n      if (data !== undefined) {\n        gotData = true;\n      }\n    });\n    \n    setTimeout(() => {\n      assert.strictEqual(gotData, false, 'should never receive data');\n      done();\n    }, 10);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 141,
+      "completion_tokens": 675,
+      "total_tokens": 816,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 141
+    },
+    "system_fingerprint": ""
+  }
+}

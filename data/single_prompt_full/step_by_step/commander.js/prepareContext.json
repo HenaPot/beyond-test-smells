@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "prepareContext",
+  "tp_access_path": "commander.Help.prototype.prepareContext",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.prepareContext` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nprepareContext(contextOptions) {\n    this.helpWidth = this.helpWidth ?? contextOptions.helpWidth ?? 80;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 153,
+    "completion_tokens": 706,
+    "total_tokens": 859,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 153
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:16:08+00:00",
+  "response": {
+    "id": "01a213b4b8bc206bba2886344c8301ad",
+    "object": "chat.completion",
+    "created": 1795626940,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `prepareContext` function and determine what tests we should write:\n\n1. **Function Analysis**:\n   - The function sets the `helpWidth` property on the `Help` instance\n   - It uses the nullish coalescing operator (??) to determine the value in this priority:\n     1. Existing `this.helpWidth` if not null/undefined\n     2. `contextOptions.helpWidth` if not null/undefined\n     3. Default to 80 if both above are null/undefined\n\n2. **Test Cases Needed**:\n   - When `this.helpWidth` already has a value (should keep it)\n   - When `this.helpWidth` is null/undefined but `contextOptions.helpWidth` exists\n   - When both are null/undefined (should use default 80)\n   - Edge cases:\n     - `contextOptions` is null/undefined\n     - `contextOptions.helpWidth` is 0 (falsy but not null/undefined)\n     - Non-numeric values\n\n3. **Expected Behavior**:\n   - Should never throw (handles undefined/null gracefully)\n   - Should preserve existing `helpWidth` if set\n   - Should only fall back to default if all higher priority values are null/undefined\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.prepareContext', function() {\n  let Help;\n  let helpInstance;\n\n  beforeEach(function() {\n    Help = commander.Help.prototype.constructor;\n    helpInstance = new Help();\n  });\n\n  it('should preserve existing helpWidth if set', function() {\n    helpInstance.helpWidth = 120;\n    helpInstance.prepareContext({ helpWidth: 100 });\n    assert.strictEqual(helpInstance.helpWidth, 120);\n  });\n\n  it('should use contextOptions.helpWidth when no existing helpWidth', function() {\n    helpInstance.prepareContext({ helpWidth: 100 });\n    assert.strictEqual(helpInstance.helpWidth, 100);\n  });\n\n  it('should use default 80 when no helpWidth provided', function() {\n    helpInstance.prepareContext({});\n    assert.strictEqual(helpInstance.helpWidth, 80);\n  });\n\n  it('should handle null contextOptions', function() {\n    helpInstance.prepareContext(null);\n    assert.strictEqual(helpInstance.helpWidth, 80);\n  });\n\n  it('should handle undefined contextOptions', function() {\n    helpInstance.prepareContext(undefined);\n    assert.strictEqual(helpInstance.helpWidth, 80);\n  });\n\n  it('should accept 0 as valid helpWidth', function() {\n    helpInstance.prepareContext({ helpWidth: 0 });\n    assert.strictEqual(helpInstance.helpWidth, 0);\n  });\n\n  it('should handle undefined helpWidth in contextOptions', function() {\n    helpInstance.prepareContext({ helpWidth: undefined });\n    assert.strictEqual(helpInstance.helpWidth, 80);\n  });\n\n  it('should handle null helpWidth in contextOptions', function() {\n    helpInstance.prepareContext({ helpWidth: null });\n    assert.strictEqual(helpInstance.helpWidth, 80);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 153,
+      "completion_tokens": 706,
+      "total_tokens": 859,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 153
+    },
+    "system_fingerprint": ""
+  }
+}

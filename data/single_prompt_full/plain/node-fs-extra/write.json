@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "write",
+  "tp_access_path": "fs-extra.write",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.write` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (fd, buffer, ...args) {\n  if (typeof args[args.length - 1] === 'function') {\n    return fs.write(fd, buffer, ...args)\n  }\n\n  return new Promise((resolve, reject) => {\n    fs.write(fd, buffer, ...args, (err, bytesWritten, buffer) => {\n      if (err) return reject(err)\n      resolve({ bytesWritten, buffer })\n    })\n  })\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 175,
+    "completion_tokens": 754,
+    "total_tokens": 929,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 175
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:01:16+00:00",
+  "response": {
+    "id": "01a2144be8c3040a1943f21987b37af7",
+    "object": "chat.completion",
+    "created": 1795636848,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.write` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst fs = require('fs');\nconst { describe, it, before, after } = require('mocha');\nconst path = require('path');\nconst tempy = require('tempy');\n\ndescribe('fs_extra.write', function() {\n  let tempFile;\n  let fileDescriptor;\n  const testContent = Buffer.from('test content');\n\n  before(function(done) {\n    tempFile = tempy.file();\n    fs.writeFile(tempFile, '', done);\n  });\n\n  before(function(done) {\n    fs.open(tempFile, 'r+', (err, fd) => {\n      if (err) return done(err);\n      fileDescriptor = fd;\n      done();\n    });\n  });\n\n  after(function(done) {\n    if (fileDescriptor) {\n      fs.close(fileDescriptor, done);\n    } else {\n      done();\n    }\n  });\n\n  after(function(done) {\n    fs.unlink(tempFile, done);\n  });\n\n  describe('callback version', function() {\n    it('should write buffer to file and call callback', function(done) {\n      fs_extra.write(fileDescriptor, testContent, (err, bytesWritten, buffer) => {\n        assert.ifError(err);\n        assert.strictEqual(bytesWritten, testContent.length);\n        assert.ok(Buffer.isBuffer(buffer));\n        done();\n      });\n    });\n\n    it('should return error for invalid file descriptor', function(done) {\n      const invalidFd = -1;\n      fs_extra.write(invalidFd, testContent, (err) => {\n        assert(err);\n        assert.strictEqual(err.code, 'EBADF');\n        done();\n      });\n    });\n  });\n\n  describe('promise version', function() {\n    it('should write buffer to file and return promise', function() {\n      return fs_extra.write(fileDescriptor, testContent)\n        .then(({ bytesWritten, buffer }) => {\n          assert.strictEqual(bytesWritten, testContent.length);\n          assert.ok(Buffer.isBuffer(buffer));\n        });\n    });\n\n    it('should reject for invalid file descriptor', function() {\n      const invalidFd = -1;\n      return fs_extra.write(invalidFd, testContent)\n        .then(() => {\n          assert.fail('Promise should have rejected');\n        })\n        .catch((err) => {\n          assert.strictEqual(err.code, 'EBADF');\n        });\n    });\n\n    it('should handle optional position and encoding parameters', function() {\n      const position = 0;\n      const encoding = 'utf8';\n      return fs_extra.write(fileDescriptor, testContent, position, encoding)\n        .then(({ bytesWritten }) => {\n          assert.strictEqual(bytesWritten, testContent.length);\n        });\n    });\n  });\n});\n```\n\nThis test file includes:\n\n1. Setup and teardown with temporary files\n2. Tests for both callback and promise versions\n3. Error case testing\n4. Testing with optional parameters (position and encoding)\n5. Proper cleanup of resources\n\nNote that I used the `tempy` package for creating temporary files, which is a common practice for file system tests. You'll need to install it as a dev dependency:\n\n```\nnpm install --save-dev tempy\n```\n\nThe tests verify:\n- Successful writes with both callback and promise styles\n- Proper error handling\n- Correct return values (bytesWritten and buffer)\n- Handling of optional parameters\n- Clean resource management"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 175,
+      "completion_tokens": 754,
+      "total_tokens": 929,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 175
+    },
+    "system_fingerprint": ""
+  }
+}

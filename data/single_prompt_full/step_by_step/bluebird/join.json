@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "join",
+  "tp_access_path": "bluebird.join",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.join` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction () {\n    var last = arguments.length - 1;\n    var fn;\n    if (last > 0 && typeof arguments[last] === \"function\") {\n        fn = arguments[last];\n        if (!false) {\n            if (last <= 8 && canEvaluate) {\n                var ret = new Promise(INTERNAL);\n                ret._captureStackTrace();\n                var HolderClass = holderClasses[last - 1];\n                var holder = new HolderClass(fn);\n                var callbacks = thenCallbacks;\n\n                for (var i = 0; i < last; ++i) {\n                    var maybePromise = tryConvertToPromise(arguments[i], ret);\n                    if (maybePromise instanceof Promise) {\n                        maybePromise = maybePromise._target();\n                        var bitField = maybePromise._bitField;\n                        ;\n                        if (((bitField & 50397184) === 0)) {\n                            maybePromise._then(callbacks[i], reject,\n                                               undefined, ret, holder);\n                            promiseSetters[i](maybePromise, holder);\n                            holder.asyncNeeded = false;\n                        } else if (((bitField & 33554432) !== 0)) {\n                            callbacks[i].call(ret,\n                                              maybePromise._value(), holder);\n                        } else if (((bitField & 16777216) !== 0)) {\n                            ret._reject(maybePromise._reason());\n                        } else {\n                            ret._cancel();\n                        }\n                    } else {\n                        callbacks[i].call(ret, maybePromise, holder);\n                    }\n                }\n\n                if (!ret._isFateSealed()) {\n                    if (holder.asyncNeeded) {\n                        var context = Promise._getContext();\n                        holder.fn = util.contextBind(context, holder.fn);\n                    }\n                    ret._setAsyncGuaranteed();\n                    ret._setOnCancel(holder);\n                }\n                return ret;\n            }\n        }\n    }\n    var $_len = arguments.length;var args = new Array($_len); for(var $_i = 0; $_i < $_len ; ++$_i) {args[$_i] = arguments[$_i ];};\n    if (fn) args.pop();\n    var ret = new PromiseArray(args).promise();\n    return fn !== undefined ? ret.spread(fn) : ret;\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 603,
+    "completion_tokens": 1041,
+    "total_tokens": 1644,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 603
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:32:02+00:00",
+  "response": {
+    "id": "01a213553ac665d1e170f77955d344c3",
+    "object": "chat.completion",
+    "created": 1795620682,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `bluebird.join` function first:\n\n1. **Purpose**: `bluebird.join` is used to combine multiple promises into a single promise that resolves when all input promises resolve. It's similar to `Promise.all` but with a different syntax - it accepts promises as separate arguments and optionally a callback function as the last argument.\n\n2. **Behavior**:\n   - Takes multiple promises/values as arguments\n   - Last argument can be a callback function (optional)\n   - Returns a promise that resolves with:\n     - Array of resolved values (if no callback provided)\n     - Result of callback called with resolved values (if callback provided)\n   - Handles both promise and non-promise values\n   - Propagates errors if any promise rejects\n\n3. **Key test cases**:\n   - Basic functionality with promises\n   - With non-promise values\n   - With callback function\n   - Without callback function\n   - Error cases (rejected promises)\n   - Edge cases (empty arguments, non-function callback, etc.)\n\n4. **Edge cases**:\n   - No arguments provided\n   - Only callback provided\n   - Non-function as last argument\n   - Mixed promise/non-promise values\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.join', function() {\n    it('should resolve with array of values when no callback provided', function() {\n        const p1 = bluebird.resolve(1);\n        const p2 = bluebird.resolve(2);\n        \n        return bluebird.join(p1, p2)\n            .then(result => assert.deepStrictEqual(result, [1, 2]));\n    });\n\n    it('should call callback with resolved values when provided', function() {\n        const p1 = bluebird.resolve('a');\n        const p2 = bluebird.resolve('b');\n        \n        return bluebird.join(p1, p2, (a, b) => a + b)\n            .then(result => assert.strictEqual(result, 'ab'));\n    });\n\n    it('should work with non-promise values', function() {\n        return bluebird.join(1, 2, 3, (a, b, c) => a + b + c)\n            .then(result => assert.strictEqual(result, 6));\n    });\n\n    it('should handle mixed promise and non-promise values', function() {\n        const p1 = bluebird.resolve('x');\n        \n        return bluebird.join(p1, 'y', (a, b) => a + b)\n            .then(result => assert.strictEqual(result, 'xy'));\n    });\n\n    it('should reject if any promise rejects', function() {\n        const p1 = bluebird.resolve(1);\n        const p2 = bluebird.reject(new Error('fail'));\n        \n        return bluebird.join(p1, p2)\n            .then(() => assert.fail('should not resolve'), \n                  err => assert.strictEqual(err.message, 'fail'));\n    });\n\n    it('should work with single promise argument', function() {\n        const p1 = bluebird.resolve(42);\n        \n        return bluebird.join(p1)\n            .then(result => assert.deepStrictEqual(result, [42]));\n    });\n\n    it('should work with single non-promise argument', function() {\n        return bluebird.join(99)\n            .then(result => assert.deepStrictEqual(result, [99]));\n    });\n\n    it('should handle empty arguments', function() {\n        return bluebird.join()\n            .then(result => assert.deepStrictEqual(result, []));\n    });\n\n    it('should handle only callback provided', function() {\n        return bluebird.join(() => 'empty')\n            .then(result => assert.strictEqual(result, 'empty'));\n    });\n\n    it('should throw if last argument is not a function', function() {\n        assert.throws(() => {\n            bluebird.join(1, 2, 'not-a-function');\n        }, /Expected the last argument to be a function/);\n    });\n\n    it('should maintain order of resolved values', function() {\n        const slow = bluebird.delay(50).then(() => 'slow');\n        const fast = bluebird.resolve('fast');\n        \n        return bluebird.join(slow, fast, (first, second) => {\n            assert.strictEqual(first, 'slow');\n            assert.strictEqual(second, 'fast');\n        });\n    });\n});\n```\n\nKey points about the tests:\n1. Covers all major functionality paths\n2. Tests both success and error cases\n3. Verifies correct behavior with different argument combinations\n4. Checks edge cases like empty arguments\n5. Ensures proper value ordering is maintained\n6. Uses Node's assert module as requested\n7. Follows Mocha's describe/it structure\n8. Returns promises for proper async testing\n\nThe tests should provide good coverage of the `bluebird.join` functionality while being maintainable and clear in their intent."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 603,
+      "completion_tokens": 1041,
+      "total_tokens": 1644,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 603
+    },
+    "system_fingerprint": ""
+  }
+}

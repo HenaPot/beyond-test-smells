@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "commandsGroup",
+  "tp_access_path": "commander.Command.prototype.commandsGroup",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.commandsGroup` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ncommandsGroup(heading) {\n    if (heading === undefined) return this._defaultCommandGroup ?? '';\n    this._defaultCommandGroup = heading;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 427,
+    "total_tokens": 542,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 115
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:22:34+00:00",
+  "response": {
+    "id": "01a21382bf68258a4c88026e40d6b310",
+    "object": "chat.completion",
+    "created": 1795623665,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commandsGroup` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.commandsGroup', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should return empty string when no default group is set', function() {\n    const result = command.commandsGroup();\n    assert.strictEqual(result, '');\n  });\n\n  it('should return the set default group when called with undefined', function() {\n    const expected = 'Test Group';\n    command._defaultCommandGroup = expected;\n    const result = command.commandsGroup();\n    assert.strictEqual(result, expected);\n  });\n\n  it('should set the default command group and return the command instance', function() {\n    const heading = 'New Group';\n    const result = command.commandsGroup(heading);\n    assert.strictEqual(command._defaultCommandGroup, heading);\n    assert.strictEqual(result, command);\n  });\n\n  it('should overwrite existing default command group', function() {\n    command._defaultCommandGroup = 'Old Group';\n    const newHeading = 'New Group';\n    command.commandsGroup(newHeading);\n    assert.strictEqual(command._defaultCommandGroup, newHeading);\n  });\n\n  it('should chain multiple calls correctly', function() {\n    const result = command\n      .commandsGroup('Group 1')\n      .commandsGroup('Group 2');\n    assert.strictEqual(command._defaultCommandGroup, 'Group 2');\n    assert.strictEqual(result, command);\n  });\n});\n```\n\nThis test file includes tests for:\n1. The default case when no group is set\n2. Retrieving an existing default group\n3. Setting a new default group and verifying the return value\n4. Overwriting an existing default group\n5. Chaining multiple calls to verify fluent interface behavior\n\nThe tests cover all aspects of the function's behavior including both the getter and setter functionality."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 115,
+      "completion_tokens": 427,
+      "total_tokens": 542,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 115
+    },
+    "system_fingerprint": ""
+  }
+}

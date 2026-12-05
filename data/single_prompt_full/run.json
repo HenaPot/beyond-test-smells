@@ -1,0 +1,32 @@
+{
+  "model": "deepseek-ai/DeepSeek-V3",
+  "base_url": "https://api.siliconflow.com/v1",
+  "temperature": 0.7,
+  "system_prompt": null,
+  "answers_per_prompt": 1,
+  "prompts": {
+    "plain": "Write unit tests for the function `{access}` from the npm package `{package}`.\nLoad the package with: const {var} = require('{package}');\n\nHere is the function's code:\n```js\n{code}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+    "step_by_step": "Write unit tests for the function `{access}` from the npm package `{package}`.\nLoad the package with: const {var} = require('{package}');\n\nHere is the function's code:\n```js\n{code}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block."
+  },
+  "calls": 556,
+  "resumed_calls": 56,
+  "without_code_block": 0,
+  "finish_reasons": {
+    "stop": 556
+  },
+  "several_code_blocks": [
+    "plain/commander.js/addHelpOption",
+    "plain/commander.js/missingMandatoryOptionValue",
+    "plain/eslint/calculateConfigForFile",
+    "plain/eslint/isSpaceBetweenTokens",
+    "plain/node-fs-extra/write"
+  ],
+  "models_reported": [
+    "deepseek-ai/DeepSeek-V3"
+  ],
+  "tokens": {
+    "prompt_tokens": 233560,
+    "completion_tokens": 468483
+  },
+  "finished_utc": "2026-11-25T20:59:12+00:00"
+}

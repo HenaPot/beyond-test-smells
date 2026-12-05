@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "toLatLngArray",
+  "tp_access_path": "geo-point.GeoPoint.prototype.toLatLngArray",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.prototype.toLatLngArray` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ntoLatLngArray() {\n        return [this.latitude, this.longitude];\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 149,
+    "completion_tokens": 705,
+    "total_tokens": 854,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 149
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:17:05+00:00",
+  "response": {
+    "id": "01a2145a61d5c3f826064d1981497efa",
+    "object": "chat.completion",
+    "created": 1795637797,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `toLatLngArray` function and determine what tests we need:\n\nReasoning:\n1. Function Purpose:\n   - Converts a GeoPoint instance into a simple array format [latitude, longitude]\n   - The order is important: latitude first, then longitude\n\n2. Test Cases Needed:\n   - Basic case: should return correct array for valid coordinates\n   - Edge cases:\n     * Maximum valid coordinates (90, 180)\n     * Minimum valid coordinates (-90, -180)\n     * Zero coordinates (0, 0)\n   - Type check: should always return an array\n   - Format check: should always return array length of 2\n   - Value check: array elements should match the point's coordinates\n\n3. No error cases needed since:\n   - The function doesn't validate inputs (that would be the constructor's job)\n   - It's a simple getter-style function with no parameters\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toLatLngArray', function() {\n    it('should return an array with latitude and longitude in correct order', function() {\n        const point = new geo_point.GeoPoint(40.7128, -74.0060);\n        const result = point.toLatLngArray();\n        assert.deepStrictEqual(result, [40.7128, -74.0060]);\n    });\n\n    it('should return correct array for maximum valid coordinates', function() {\n        const point = new geo_point.GeoPoint(90, 180);\n        const result = point.toLatLngArray();\n        assert.deepStrictEqual(result, [90, 180]);\n    });\n\n    it('should return correct array for minimum valid coordinates', function() {\n        const point = new geo_point.GeoPoint(-90, -180);\n        const result = point.toLatLngArray();\n        assert.deepStrictEqual(result, [-90, -180]);\n    });\n\n    it('should return correct array for zero coordinates', function() {\n        const point = new geo_point.GeoPoint(0, 0);\n        const result = point.toLatLngArray();\n        assert.deepStrictEqual(result, [0, 0]);\n    });\n\n    it('should always return an array', function() {\n        const point = new geo_point.GeoPoint(34.0522, -118.2437);\n        const result = point.toLatLngArray();\n        assert(Array.isArray(result), 'Result should be an array');\n    });\n\n    it('should always return array with length 2', function() {\n        const point = new geo_point.GeoPoint(-33.8688, 151.2093);\n        const result = point.toLatLngArray();\n        assert.strictEqual(result.length, 2);\n    });\n\n    it('array elements should match the point coordinates', function() {\n        const lat = 51.5074;\n        const lng = -0.1278;\n        const point = new geo_point.GeoPoint(lat, lng);\n        const result = point.toLatLngArray();\n        assert.strictEqual(result[0], lat, 'First element should be latitude');\n        assert.strictEqual(result[1], lng, 'Second element should be longitude');\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 149,
+      "completion_tokens": 705,
+      "total_tokens": 854,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 149
+    },
+    "system_fingerprint": ""
+  }
+}

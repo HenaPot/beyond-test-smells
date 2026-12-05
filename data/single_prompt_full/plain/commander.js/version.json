@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "version",
+  "tp_access_path": "commander.Command.prototype.version",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.version` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nversion(str, flags, description) {\n    if (str === undefined) return this._version;\n    this._version = str;\n    flags = flags || '-V, --version';\n    description = description || 'output the version number';\n    const versionOption = this.createOption(flags, description);\n    this._versionOptionName = versionOption.attributeName();\n    this._registerOption(versionOption);\n\n    this.on('option:' + versionOption.name(), () => {\n      this._outputConfiguration.writeOut(`${str}\\n`);\n      this._exit(0, 'commander.version', str);\n    });\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 209,
+    "completion_tokens": 769,
+    "total_tokens": 978,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 209
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:44:47+00:00",
+  "response": {
+    "id": "01a213cee92aa0a02295c6561e5cb6a3",
+    "object": "chat.completion",
+    "created": 1795628657,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.version` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst sinon = require('sinon');\n\ndescribe('Command.prototype.version', () => {\n  let command;\n  let writeOutStub;\n  let exitStub;\n\n  beforeEach(() => {\n    command = new commander.Command();\n    writeOutStub = sinon.stub(command._outputConfiguration, 'writeOut');\n    exitStub = sinon.stub(command, '_exit');\n  });\n\n  afterEach(() => {\n    sinon.restore();\n  });\n\n  it('should return the current version when called with no arguments', () => {\n    command._version = '1.0.0';\n    const result = command.version();\n    assert.strictEqual(result, '1.0.0');\n  });\n\n  it('should set the version and return the command instance', () => {\n    const result = command.version('1.2.3');\n    assert.strictEqual(command._version, '1.2.3');\n    assert.strictEqual(result, command);\n  });\n\n  it('should create a version option with default flags and description', () => {\n    command.version('1.0.0');\n    const option = command.options[0];\n    assert.strictEqual(option.flags, '-V, --version');\n    assert.strictEqual(option.description, 'output the version number');\n  });\n\n  it('should create a version option with custom flags and description', () => {\n    command.version('1.0.0', '-v, --version-info', 'show version info');\n    const option = command.options[0];\n    assert.strictEqual(option.flags, '-v, --version-info');\n    assert.strictEqual(option.description, 'show version info');\n  });\n\n  it('should set _versionOptionName with the attribute name of the version option', () => {\n    command.version('1.0.0');\n    const option = command.options[0];\n    assert.strictEqual(command._versionOptionName, option.attributeName());\n  });\n\n  it('should output version and exit when version option is triggered', () => {\n    const versionStr = '2.3.4';\n    command.version(versionStr);\n    \n    // Simulate the version option being triggered\n    const option = command.options[0];\n    command.emit(`option:${option.name()}`);\n    \n    sinon.assert.calledOnceWithExactly(writeOutStub, `${versionStr}\\n`);\n    sinon.assert.calledOnceWithExactly(exitStub, 0, 'commander.version', versionStr);\n  });\n\n  it('should not register multiple version options', () => {\n    command.version('1.0.0');\n    command.version('2.0.0');\n    assert.strictEqual(command.options.length, 1);\n    assert.strictEqual(command._version, '2.0.0');\n  });\n});\n```\n\nNote that this test file uses Sinon for stubbing and spying, which is a common testing utility. The tests cover:\n\n1. Getting the current version\n2. Setting a new version\n3. Default and custom option flags/description\n4. Proper option registration\n5. Behavior when the version option is triggered\n6. Prevention of multiple version options\n\nYou'll need to install Sinon as a dev dependency to run these tests:\n```bash\nnpm install sinon --save-dev\n```\n\nThe tests assume you're using a modern version of Commander where the internal methods and properties being tested are available. If you're using an older version, some adjustments might be needed."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 209,
+      "completion_tokens": 769,
+      "total_tokens": 978,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 209
+    },
+    "system_fingerprint": ""
+  }
+}

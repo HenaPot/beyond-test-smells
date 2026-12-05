@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "method",
+  "tp_access_path": "bluebird.method",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.method` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (fn) {\n    if (typeof fn !== \"function\") {\n        throw new Promise.TypeError(\"expecting a function but got \" + util.classString(fn));\n    }\n    return function () {\n        var ret = new Promise(INTERNAL);\n        ret._captureStackTrace();\n        ret._pushContext();\n        var value = tryCatch(fn).apply(this, arguments);\n        var promiseCreated = ret._popContext();\n        debug.checkForgottenReturns(\n            value, promiseCreated, \"Promise.method\", ret);\n        ret._resolveFromSyncValue(value);\n        return ret;\n    };\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 202,
+    "completion_tokens": 816,
+    "total_tokens": 1018,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 202
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:33:54+00:00",
+  "response": {
+    "id": "01a21356fc948b7f59afb99a5b020359",
+    "object": "chat.completion",
+    "created": 1795620797,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `bluebird.method` function using Mocha and Node's assert module:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\nconst Promise = bluebird;\n\ndescribe('bluebird.method', function() {\n    it('should throw TypeError when non-function is passed', function() {\n        const nonFunctions = [null, undefined, 42, 'string', {}, [], true];\n\n        nonFunctions.forEach((nonFn) => {\n            assert.throws(\n                () => bluebird.method(nonFn),\n                {\n                    name: 'TypeError',\n                    message: `expecting a function but got ${bluebird.util.classString(nonFn)}`\n                }\n            );\n        });\n    });\n\n    it('should return a function that returns a promise', function() {\n        const fn = bluebird.method(function() {});\n        const result = fn();\n        \n        assert(result instanceof Promise);\n    });\n\n    it('should preserve the this context', function(done) {\n        const obj = {\n            value: 42,\n            getValue: bluebird.method(function() {\n                return this.value;\n            })\n        };\n\n        obj.getValue().then((val) => {\n            assert.strictEqual(val, 42);\n            done();\n        }).catch(done);\n    });\n\n    it('should resolve with the returned value', function(done) {\n        const expected = { foo: 'bar' };\n        const fn = bluebird.method(() => expected);\n        \n        fn().then((actual) => {\n            assert.strictEqual(actual, expected);\n            done();\n        }).catch(done);\n    });\n\n    it('should resolve with undefined when function returns nothing', function(done) {\n        const fn = bluebird.method(() => {});\n        \n        fn().then((val) => {\n            assert.strictEqual(val, undefined);\n            done();\n        }).catch(done);\n    });\n\n    it('should pass through arguments correctly', function(done) {\n        const fn = bluebird.method((a, b, c) => {\n            return a + b + c;\n        });\n        \n        fn(1, 2, 3).then((result) => {\n            assert.strictEqual(result, 6);\n            done();\n        }).catch(done);\n    });\n\n    it('should reject if the function throws', function(done) {\n        const error = new Error('test error');\n        const fn = bluebird.method(() => {\n            throw error;\n        });\n        \n        fn().catch((err) => {\n            assert.strictEqual(err, error);\n            done();\n        }).catch(done);\n    });\n\n    it('should warn about forgotten returns in development', function() {\n        // This test is more about behavior verification than assertion\n        // Actual implementation might need to spy on debug.checkForgottenReturns\n        const originalEnv = process.env.NODE_ENV;\n        process.env.NODE_ENV = 'development';\n\n        let warned = false;\n        const originalWarn = console.warn;\n        console.warn = () => { warned = true; };\n\n        const fn = bluebird.method(function() {\n            // no return\n        });\n        \n        fn();\n        \n        console.warn = originalWarn;\n        process.env.NODE_ENV = originalEnv;\n        \n        // We can't directly assert on the warning due to implementation details,\n        // but this test structure shows the intent\n    });\n});\n```\n\nThis test suite covers:\n1. Input validation (non-function inputs)\n2. Basic functionality (returns a promise)\n3. Context preservation (this binding)\n4. Return value handling\n5. Argument passing\n6. Error handling\n7. Forgotten return warnings (in development mode)\n\nNote that the last test for forgotten returns is more conceptual since it depends on implementation details of the warning system. In a real project, you might want to use a spy/mock library to properly verify the warning behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 202,
+      "completion_tokens": 816,
+      "total_tokens": 1018,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 202
+    },
+    "system_fingerprint": ""
+  }
+}

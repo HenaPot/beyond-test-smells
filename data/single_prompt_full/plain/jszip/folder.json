@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "jszip",
+  "target": "folder",
+  "tp_access_path": "jszip.prototype.folder",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.folder` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction(arg) {\n        if (!arg) {\n            return this;\n        }\n\n        if (isRegExp(arg)) {\n            return this.filter(function(relativePath, file) {\n                return file.dir && arg.test(relativePath);\n            });\n        }\n\n        // else, name is a new folder\n        var name = this.root + arg;\n        var newFolder = folderAdd.call(this, name);\n\n        // Allow chaining by returning a new object with this folder as the root\n        var ret = this.clone();\n        ret.root = newFolder.name;\n        return ret;\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 200,
+    "completion_tokens": 770,
+    "total_tokens": 970,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 200
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:08:34+00:00",
+  "response": {
+    "id": "01a2141b92abf07325a019fffd714b41",
+    "object": "chat.completion",
+    "created": 1795633681,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `jszip.prototype.folder` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\nconst jszip = new JSZip();\n\ndescribe('JSZip.prototype.folder', function() {\n  it('should return the same instance when no argument is provided', function() {\n    const result = jszip.folder();\n    assert.strictEqual(result, jszip);\n  });\n\n  it('should return a filtered set of folders when a regex is provided', function() {\n    // Setup: create some folders\n    const zip = new JSZip();\n    zip.folder('test1');\n    zip.folder('test2');\n    zip.folder('nottest').file('file.txt', 'content');\n    \n    const regex = /^test/;\n    const result = zip.folder(regex);\n    \n    // Check if it contains only folders matching the regex\n    const files = result.files;\n    assert.strictEqual(Object.keys(files).length, 2);\n    assert.ok('test1/' in files);\n    assert.ok('test2/' in files);\n    assert.ok(!('nottest/' in files));\n  });\n\n  it('should create a new folder when a string name is provided', function() {\n    const zip = new JSZip();\n    const folderName = 'new-folder';\n    const result = zip.folder(folderName);\n    \n    // Check if folder was created in original zip\n    assert.ok(folderName + '/' in zip.files);\n    \n    // Check if result has the new folder as root\n    assert.strictEqual(result.root, folderName + '/');\n    \n    // Check that adding to the result adds to the subfolder\n    result.file('test.txt', 'content');\n    assert.ok(folderName + '/test.txt' in zip.files);\n  });\n\n  it('should allow chaining of folder creation', function() {\n    const zip = new JSZip();\n    const result = zip.folder('parent').folder('child');\n    \n    // Check folder structure\n    assert.ok('parent/' in zip.files);\n    assert.ok('parent/child/' in zip.files);\n    \n    // Check result's root is correct\n    assert.strictEqual(result.root, 'parent/child/');\n    \n    // Check adding files goes to correct location\n    result.file('file.txt', 'content');\n    assert.ok('parent/child/file.txt' in zip.files);\n  });\n\n  it('should handle empty string as folder name', function() {\n    const zip = new JSZip();\n    const result = zip.folder('');\n    \n    // Should act the same as no argument\n    assert.strictEqual(result, zip);\n  });\n\n  it('should handle folder names with trailing slashes', function() {\n    const zip = new JSZip();\n    const result = zip.folder('test/');\n    \n    // Should normalize the name\n    assert.ok('test/' in zip.files);\n    assert.strictEqual(result.root, 'test/');\n  });\n});\n```\n\nThis test suite covers:\n1. The no-argument case\n2. The regex filtering functionality\n3. Basic folder creation\n4. Chaining of folder creation\n5. Edge cases like empty strings and trailing slashes\n\nEach test creates a fresh JSZip instance to ensure isolation between tests. The tests verify both the internal state of the zip object and the behavior of the returned values.\n\nThe assertions check:\n- Reference equality for the no-argument case\n- Correct filtering for regex cases\n- Proper folder creation and path handling\n- Correct chaining behavior\n- Edge case handling"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 200,
+      "completion_tokens": 770,
+      "total_tokens": 970,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 200
+    },
+    "system_fingerprint": ""
+  }
+}

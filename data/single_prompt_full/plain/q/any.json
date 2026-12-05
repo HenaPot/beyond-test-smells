@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "q",
+  "target": "any",
+  "tp_access_path": "q.any",
+  "package": "q",
+  "prompt": "Write unit tests for the function `q.any` from the npm package `q`.\nLoad the package with: const q = require('q');\n\nHere is the function's code:\n```js\nfunction any(promises) {\n    if (promises.length === 0) {\n        return Q.resolve();\n    }\n\n    var deferred = Q.defer();\n    var pendingCount = 0;\n    array_reduce(promises, function (prev, current, index) {\n        var promise = promises[index];\n\n        pendingCount++;\n\n        when(promise, onFulfilled, onRejected, onProgress);\n        function onFulfilled(result) {\n            deferred.resolve(result);\n        }\n        function onRejected(err) {\n            pendingCount--;\n            if (pendingCount === 0) {\n                var rejection = err || new Error(\"\" + err);\n\n                rejection.message = (\"Q can't get fulfillment value from any promise, all \" +\n                    \"promises were rejected. Last error message: \" + rejection.message);\n\n                deferred.reject(rejection);\n            }\n        }\n        function onProgress(progress) {\n            deferred.notify({\n                index: index,\n                value: progress\n            });\n        }\n    }, undefined);\n\n    return deferred.promise;\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 293,
+    "completion_tokens": 777,
+    "total_tokens": 1070,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 293
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:58:38+00:00",
+  "response": {
+    "id": "01a214807013aa65c544ce699e2018b4",
+    "object": "chat.completion",
+    "created": 1795640291,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `q.any` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst q = require('q');\n\ndescribe('q.any', function() {\n    it('should resolve with the first fulfilled promise', function(done) {\n        const promises = [\n            q.reject(new Error('first error')),\n            q.delay(100).then(() => 'success'),\n            q.reject(new Error('second error'))\n        ];\n\n        q.any(promises).then(function(result) {\n            assert.strictEqual(result, 'success');\n            done();\n        }).catch(done);\n    });\n\n    it('should reject when all promises are rejected', function(done) {\n        const promises = [\n            q.reject(new Error('error 1')),\n            q.reject(new Error('error 2')),\n            q.reject(new Error('error 3'))\n        ];\n\n        q.any(promises).then(function() {\n            done(new Error('Should not resolve'));\n        }).catch(function(err) {\n            assert(err instanceof Error);\n            assert(err.message.includes(\"Q can't get fulfillment value from any promise\"));\n            assert(err.message.includes(\"error 3\")); // Last error message\n            done();\n        });\n    });\n\n    it('should immediately resolve with undefined for empty array', function(done) {\n        q.any([]).then(function(result) {\n            assert.strictEqual(result, undefined);\n            done();\n        }).catch(done);\n    });\n\n    it('should support progress notifications', function(done) {\n        const deferred1 = q.defer();\n        const deferred2 = q.defer();\n        const promises = [deferred1.promise, deferred2.promise];\n        \n        const progressValues = [];\n        q.any(promises).progress(function(progress) {\n            progressValues.push(progress);\n            if (progressValues.length === 2) {\n                assert.deepStrictEqual(progressValues, [\n                    { index: 0, value: 0.5 },\n                    { index: 1, value: 0.75 }\n                ]);\n                deferred1.resolve('done');\n            }\n        }).then(function(result) {\n            assert.strictEqual(result, 'done');\n            done();\n        }).catch(done);\n\n        deferred1.notify(0.5);\n        deferred2.notify(0.75);\n    });\n\n    it('should work with non-promise values', function(done) {\n        const promises = [\n            q.reject(new Error('error')),\n            42,\n            'string'\n        ];\n\n        q.any(promises).then(function(result) {\n            assert.strictEqual(result, 42);\n            done();\n        }).catch(done);\n    });\n\n    it('should preserve the order of resolution when multiple promises fulfill', function(done) {\n        // The first fulfilled promise should be the one that resolves\n        const fastPromise = q.delay(50).then(() => 'fast');\n        const slowPromise = q.delay(100).then(() => 'slow');\n\n        q.any([fastPromise, slowPromise]).then(function(result) {\n            assert.strictEqual(result, 'fast');\n            done();\n        }).catch(done);\n    });\n});\n```\n\nThis test suite covers:\n1. Basic functionality (resolving with the first fulfilled promise)\n2. Error case when all promises are rejected\n3. Edge case with empty input array\n4. Progress notifications\n5. Handling of non-promise values\n6. Order of resolution when multiple promises could fulfill\n\nThe tests use q's own promise implementation for consistency and test both the happy path and error cases. The progress notification test verifies that the index and value are properly passed through."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 293,
+      "completion_tokens": 777,
+      "total_tokens": 1070,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 293
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "fromLatLngArray",
+  "tp_access_path": "geo-point.GeoPoint.fromLatLngArray",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.fromLatLngArray` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\nfromLatLngArray(array) {\n        return new GeoPoint(array[0], array[1]);\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 534,
+    "total_tokens": 640,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 106
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:12:49+00:00",
+  "response": {
+    "id": "01a2145699a3c7a80dae4c209e443be5",
+    "object": "chat.completion",
+    "created": 1795637549,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `geo_point.GeoPoint.fromLatLngArray` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.fromLatLngArray', function() {\n    it('should create a GeoPoint from a valid lat-lng array', function() {\n        const array = [40.7128, -74.0060]; // New York coordinates\n        const point = geo_point.GeoPoint.fromLatLngArray(array);\n        \n        assert.strictEqual(point.lat(), array[0]);\n        assert.strictEqual(point.lng(), array[1]);\n    });\n\n    it('should handle negative latitude values', function() {\n        const array = [-33.8688, 151.2093]; // Sydney coordinates\n        const point = geo_point.GeoPoint.fromLatLngArray(array);\n        \n        assert.strictEqual(point.lat(), array[0]);\n        assert.strictEqual(point.lng(), array[1]);\n    });\n\n    it('should handle negative longitude values', function() {\n        const array = [51.5074, -0.1278]; // London coordinates\n        const point = geo_point.GeoPoint.fromLatLngArray(array);\n        \n        assert.strictEqual(point.lat(), array[0]);\n        assert.strictEqual(point.lng(), array[1]);\n    });\n\n    it('should throw an error when array is undefined', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLatLngArray(undefined);\n        }, TypeError);\n    });\n\n    it('should throw an error when array has insufficient elements', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLatLngArray([40.7128]);\n        }, Error);\n    });\n\n    it('should throw an error when array elements are not numbers', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLatLngArray(['40.7128', '-74.0060']);\n        }, TypeError);\n    });\n});\n```\n\nThis test suite includes:\n1. A basic test for valid coordinates\n2. Tests for negative latitude and longitude values\n3. Error cases for:\n   - Undefined input\n   - Insufficient array elements\n   - Non-number array elements\n\nThe tests verify both the happy path and error conditions, ensuring the function behaves as expected. The assert module's strict equality checks ensure precise comparisons, and the error cases verify proper error handling."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 106,
+      "completion_tokens": 534,
+      "total_tokens": 640,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 106
+    },
+    "system_fingerprint": ""
+  }
+}

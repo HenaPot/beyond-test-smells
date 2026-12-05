@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "longestArgumentTermLength",
+  "tp_access_path": "commander.Help.prototype.longestArgumentTermLength",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.longestArgumentTermLength` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nlongestArgumentTermLength(cmd, helper) {\n    return helper.visibleArguments(cmd).reduce((max, argument) => {\n      return Math.max(\n        max,\n        this.displayWidth(\n          helper.styleArgumentTerm(helper.argumentTerm(argument)),\n        ),\n      );\n    }, 0);\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 192,
+    "completion_tokens": 1080,
+    "total_tokens": 1272,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 192
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:53:34+00:00",
+  "response": {
+    "id": "01a2139fec54c8b34f8c0b546a5da97d",
+    "object": "chat.completion",
+    "created": 1795625577,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the function step by step before writing the tests:\n\n1. **Function Purpose**: \n   - Determines the longest visible argument term length for a command in a CLI application\n   - Used for formatting help text by finding the maximum width of argument terms\n\n2. **Key Components**:\n   - Takes a command (`cmd`) and a helper object\n   - Uses helper methods to:\n     - Get visible arguments (`visibleArguments`)\n     - Style argument terms (`styleArgumentTerm`)\n     - Get raw argument terms (`argumentTerm`)\n   - Uses `displayWidth` to calculate the display length of styled terms\n\n3. **Inputs to Consider**:\n   - Commands with:\n     - No arguments (should return 0)\n     - Single argument (should return its width)\n     - Multiple arguments (should return max width)\n     - Arguments with different lengths\n   - Styled vs unstyled terms (since styling might affect display width)\n\n4. **Edge Cases**:\n   - Empty command object\n   - Hidden arguments (shouldn't be counted)\n   - Unicode characters (might affect display width)\n   - Long arguments that need wrapping\n\n5. **Mocking Strategy**:\n   - Need to mock the helper object with its methods\n   - Need to provide mock commands with arguments\n   - Should test both the happy path and edge cases\n\nHere's the complete test file:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\nconst { describe, it } = require('mocha');\n\ndescribe('commander.Help.prototype.longestArgumentTermLength', function() {\n  function createMockHelper(args, displayWidth = str => str.length) {\n    return {\n      visibleArguments: () => args,\n      styleArgumentTerm: term => term, // no styling by default\n      argumentTerm: arg => arg,\n    };\n  }\n\n  it('should return 0 for command with no arguments', function() {\n    const help = new commander.Help();\n    const helper = createMockHelper([]);\n    const result = help.longestArgumentTermLength({}, helper);\n    assert.strictEqual(result, 0);\n  });\n\n  it('should return length of single argument', function() {\n    const help = new commander.Help();\n    const helper = createMockHelper(['<file>']);\n    const result = help.longestArgumentTermLength({}, helper);\n    assert.strictEqual(result, 6); // length of '<file>'\n  });\n\n  it('should return longest length among multiple arguments', function() {\n    const help = new commander.Help();\n    const helper = createMockHelper(['<input>', '<output-file>', '<x>']);\n    const result = help.longestArgumentTermLength({}, helper);\n    assert.strictEqual(result, 12); // length of '<output-file>'\n  });\n\n  it('should handle styled argument terms', function() {\n    const help = new commander.Help();\n    const helper = {\n      visibleArguments: () => ['<file>', '<dir>'],\n      styleArgumentTerm: term => `\\x1B[32m${term}\\x1B[0m`, // add color codes\n      argumentTerm: arg => arg,\n    };\n    // displayWidth should strip ANSI codes before measuring\n    const result = help.longestArgumentTermLength({}, helper);\n    assert.strictEqual(result, 5); // length of '<dir>' (longer than '<file>')\n  });\n\n  it('should handle unicode characters correctly', function() {\n    const help = new commander.Help();\n    // 'áéíóú' is 5 chars but may have different display width\n    const helper = createMockHelper(['<file>', '<áéíóú>'], str => {\n      // Simple mock: count each accented char as 1 width\n      return str.replace(/[^\\x00-\\x7F]/g, 'a').length;\n    });\n    const result = help.longestArgumentTermLength({}, helper);\n    assert.strictEqual(result, 7); // length of '<áéíóú>'\n  });\n\n  it('should ignore hidden arguments', function() {\n    const help = new commander.Help();\n    const helper = {\n      visibleArguments: () => ['<visible>'], // would include hidden args normally\n      styleArgumentTerm: term => term,\n      argumentTerm: arg => arg,\n    };\n    const result = help.longestArgumentTermLength({}, helper);\n    assert.strictEqual(result, 8); // only visible arg is considered\n  });\n});\n```\n\nKey notes about the test implementation:\n1. Created a mock helper factory function for easier test setup\n2. Tested all major scenarios (empty, single, multiple arguments)\n3. Included tests for styling and unicode handling\n4. Verified hidden arguments are excluded (via the mock)\n5. Used simple assert statements for clarity\n6. Followed standard Mocha/Node.js testing practices\n\nThe tests cover the main functionality while being maintainable and readable. You could add more edge cases if needed, but these cover the core behavior well."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 192,
+      "completion_tokens": 1080,
+      "total_tokens": 1272,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 192
+    },
+    "system_fingerprint": ""
+  }
+}

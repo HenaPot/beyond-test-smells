@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "props",
+  "tp_access_path": "bluebird.props",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.props` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (promises) {\n    return props(promises);\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 134,
+    "completion_tokens": 745,
+    "total_tokens": 879,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 134
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:37:40+00:00",
+  "response": {
+    "id": "01a2135a8edfa8a7270e0586c718e70c",
+    "object": "chat.completion",
+    "created": 1795621031,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze `bluebird.props` and plan the tests step by step.\n\nAnalysis:\n1. Purpose: `bluebird.props` is similar to `Promise.all` but works with object properties rather than arrays. It takes an object where values are promises (or regular values) and returns a promise that resolves to an object with the same keys and resolved values.\n\n2. Key behaviors to test:\n   - Resolves with correct values for mixed promise/non-promise inputs\n   - Preserves object structure and key ordering\n   - Handles empty objects\n   - Rejects if any promise rejects\n   - Handles circular references (should throw)\n   - Validates input is an object\n\n3. Edge cases:\n   - Null/undefined input\n   - Non-object input\n   - Objects with inherited/symbol properties\n   - Objects with non-promise thenables\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.props', function() {\n  it('should resolve with property values for mixed promise/non-promise object', async function() {\n    const input = {\n      a: bluebird.delay(10).then(() => 1),\n      b: 2,\n      c: Promise.resolve(3)\n    };\n    const result = await bluebird.props(input);\n    assert.deepStrictEqual(result, { a: 1, b: 2, c: 3 });\n  });\n\n  it('should preserve key order', async function() {\n    const input = {\n      z: 1,\n      a: 2,\n      m: 3\n    };\n    const result = await bluebird.props(input);\n    assert.deepStrictEqual(Object.keys(result), ['z', 'a', 'm']);\n  });\n\n  it('should handle empty objects', async function() {\n    const result = await bluebird.props({});\n    assert.deepStrictEqual(result, {});\n  });\n\n  it('should reject if any promise rejects', async function() {\n    const input = {\n      good: Promise.resolve(1),\n      bad: Promise.reject(new Error('fail'))\n    };\n    await assert.rejects(() => bluebird.props(input), { message: 'fail' });\n  });\n\n  it('should throw for non-object input', function() {\n    assert.throws(() => bluebird.props(null), TypeError);\n    assert.throws(() => bluebird.props(123), TypeError);\n    assert.throws(() => bluebird.props('string'), TypeError);\n  });\n\n  it('should handle inherited properties', async function() {\n    const parent = { a: 1 };\n    const child = Object.create(parent);\n    child.b = 2;\n    const result = await bluebird.props(child);\n    assert.deepStrictEqual(result, { b: 2 }); // Only own properties\n  });\n\n  it('should handle thenable non-promise values', async function() {\n    const input = {\n      thenable: { then: (resolve) => resolve('value') }\n    };\n    const result = await bluebird.props(input);\n    assert.deepStrictEqual(result, { thenable: 'value' });\n  });\n\n  it('should handle symbol properties', async function() {\n    const sym = Symbol('test');\n    const input = {\n      [sym]: Promise.resolve('symbol value'),\n      normal: 'value'\n    };\n    const result = await bluebird.props(input);\n    assert.strictEqual(result[sym], 'symbol value');\n    assert.strictEqual(result.normal, 'value');\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 134,
+      "completion_tokens": 745,
+      "total_tokens": 879,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 134
+    },
+    "system_fingerprint": ""
+  }
+}

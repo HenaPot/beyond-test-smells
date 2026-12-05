@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "jszip",
+  "target": "remove",
+  "tp_access_path": "jszip.prototype.remove",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.remove` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction(name) {\n        name = this.root + name;\n        var file = this.files[name];\n        if (!file) {\n            // Look for any folders\n            if (name.slice(-1) !== \"/\") {\n                name += \"/\";\n            }\n            file = this.files[name];\n        }\n\n        if (file && !file.dir) {\n            // file\n            delete this.files[name];\n        } else {\n            // maybe a folder, delete recursively\n            var kids = this.filter(function(relativePath, file) {\n                return file.name.slice(0, name.length) === name;\n            });\n            for (var i = 0; i < kids.length; i++) {\n                delete this.files[kids[i].name];\n            }\n        }\n\n        return this;\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 243,
+    "completion_tokens": 819,
+    "total_tokens": 1062,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 243
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:16:43+00:00",
+  "response": {
+    "id": "01a21422f04b7156996d9f76f1fe1a00",
+    "object": "chat.completion",
+    "created": 1795634164,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `jszip.prototype.remove` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\n\ndescribe('JSZip.prototype.remove', function() {\n    let zip;\n\n    beforeEach(function() {\n        zip = new JSZip();\n    });\n\n    it('should remove an existing file', function() {\n        // Setup\n        const fileName = 'test.txt';\n        zip.file(fileName, 'content');\n\n        // Test\n        const result = zip.remove(fileName);\n\n        // Assert\n        assert.strictEqual(result, zip); // should return the instance\n        assert.strictEqual(zip.files[fileName], undefined);\n    });\n\n    it('should return the instance when file doesn\\'t exist', function() {\n        // Test\n        const result = zip.remove('nonexistent.txt');\n\n        // Assert\n        assert.strictEqual(result, zip);\n    });\n\n    it('should remove a folder and its contents', function() {\n        // Setup\n        const folderName = 'folder/';\n        const fileInFolder = 'folder/file.txt';\n        zip.file(fileInFolder, 'content');\n\n        // Test\n        const result = zip.remove(folderName);\n\n        // Assert\n        assert.strictEqual(result, zip);\n        assert.strictEqual(zip.files[folderName], undefined);\n        assert.strictEqual(zip.files[fileInFolder], undefined);\n    });\n\n    it('should remove a folder when given path without trailing slash', function() {\n        // Setup\n        const folderName = 'folder';\n        const fileInFolder = 'folder/file.txt';\n        zip.file(fileInFolder, 'content');\n\n        // Test\n        const result = zip.remove(folderName);\n\n        // Assert\n        assert.strictEqual(result, zip);\n        assert.strictEqual(zip.files[folderName + '/'], undefined);\n        assert.strictEqual(zip.files[fileInFolder], undefined);\n    });\n\n    it('should handle root folder correctly', function() {\n        // Setup\n        zip.root = 'prefix/';\n        const fileName = 'prefix/test.txt';\n        zip.file(fileName, 'content');\n\n        // Test\n        const result = zip.remove('test.txt');\n\n        // Assert\n        assert.strictEqual(result, zip);\n        assert.strictEqual(zip.files[fileName], undefined);\n    });\n\n    it('should not throw when removing from empty zip', function() {\n        assert.doesNotThrow(() => {\n            zip.remove('anything');\n        });\n    });\n\n    it('should only remove files within the specified folder', function() {\n        // Setup\n        const folderName = 'target/';\n        const fileToKeep = 'other/file.txt';\n        const fileToRemove1 = 'target/file1.txt';\n        const fileToRemove2 = 'target/sub/file2.txt';\n        zip.file(fileToKeep, 'content');\n        zip.file(fileToRemove1, 'content');\n        zip.file(fileToRemove2, 'content');\n\n        // Test\n        const result = zip.remove(folderName);\n\n        // Assert\n        assert.strictEqual(result, zip);\n        assert.ok(zip.files[fileToKeep], 'File outside folder should remain');\n        assert.strictEqual(zip.files[fileToRemove1], undefined);\n        assert.strictEqual(zip.files[fileToRemove2], undefined);\n    });\n});\n```\n\nThis test suite covers:\n1. Basic file removal\n2. Non-existent file case\n3. Folder removal (with and without trailing slash)\n4. Interaction with root path\n5. Empty zip case\n6. Selective removal (only within specified folder)\n\nThe tests verify both the functionality (correct removal of files/folders) and the API contract (returning the instance for chaining). Each test is isolated using the beforeEach hook to create a fresh JSZip instance."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 243,
+      "completion_tokens": 819,
+      "total_tokens": 1062,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 243
+    },
+    "system_fingerprint": ""
+  }
+}

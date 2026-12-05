@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "outputFile",
+  "tp_access_path": "fs-extra.outputFile",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.outputFile` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 186,
+    "completion_tokens": 835,
+    "total_tokens": 1021,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 186
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:51:08+00:00",
+  "response": {
+    "id": "01a214429b935d57ba638cc45f24fa77",
+    "object": "chat.completion",
+    "created": 1795636239,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `fs_extra.outputFile` function and plan the tests:\n\nAnalysis:\n1. This appears to be a wrapper function that handles both callback-style and promise-style usage:\n   - If last argument is not a function, it calls `fn` directly (promise mode)\n   - If last argument is a function (callback), it calls `fn` and handles promise resolution/rejection\n\nKey Test Cases:\n1. Promise mode:\n   - Should resolve when successful\n   - Should reject when error occurs\n2. Callback mode:\n   - Should call callback with (null, result) on success\n   - Should call callback with error on failure\n3. Edge cases:\n   - No arguments provided\n   - Invalid arguments (wrong types)\n   - Empty callback case\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst { promises: fs } = require('fs');\nconst path = require('path');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('fs_extra.outputFile', () => {\n  const testDir = path.join(__dirname, 'test-temp');\n  const testFile = path.join(testDir, 'test.txt');\n  const testContent = 'Hello World';\n\n  beforeEach(async () => {\n    await fs.mkdir(testDir, { recursive: true });\n  });\n\n  afterEach(async () => {\n    await fs.rm(testDir, { recursive: true, force: true });\n  });\n\n  describe('Promise mode', () => {\n    it('should resolve when file is written successfully', async () => {\n      await assert.doesNotReject(\n        fs_extra.outputFile(testFile, testContent)\n      );\n    });\n\n    it('should reject when path is invalid', async () => {\n      await assert.rejects(\n        fs_extra.outputFile('', testContent),\n        { code: 'ENOENT' }\n      );\n    });\n\n    it('should handle empty arguments', async () => {\n      await assert.rejects(\n        fs_extra.outputFile(),\n        { message: /path must be a string or Buffer/ }\n      );\n    });\n  });\n\n  describe('Callback mode', () => {\n    it('should call callback with (null, result) on success', (done) => {\n      fs_extra.outputFile(testFile, testContent, (err, result) => {\n        assert.strictEqual(err, null);\n        assert.ok(result === undefined); // outputFile resolves with undefined\n        done();\n      });\n    });\n\n    it('should call callback with error on failure', (done) => {\n      fs_extra.outputFile('', testContent, (err) => {\n        assert.ok(err);\n        assert.strictEqual(err.code, 'ENOENT');\n        done();\n      });\n    });\n\n    it('should throw when callback is not a function', () => {\n      assert.throws(\n        () => fs_extra.outputFile(testFile, testContent, 'not-a-function'),\n        { message: /Callback must be a function/ }\n      );\n    });\n  });\n\n  describe('Edge cases', () => {\n    it('should handle empty file content', async () => {\n      await assert.doesNotReject(\n        fs_extra.outputFile(testFile, '')\n      );\n    });\n\n    it('should handle non-string content (Buffer)', async () => {\n      await assert.doesNotReject(\n        fs_extra.outputFile(testFile, Buffer.from(testContent))\n      );\n    });\n  });\n});\n```\n\nThe test file includes:\n1. Setup/teardown for test directory\n2. Tests for both promise and callback modes\n3. Error case handling\n4. Edge cases like empty content and Buffer input\n5. Uses Node's assert for assertions\n6. Follows Mocha's describe/it structure\n\nEach test verifies a specific behavior while keeping tests isolated and clean. The afterEach hook ensures no test artifacts remain after tests complete."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 186,
+      "completion_tokens": 835,
+      "total_tokens": 1021,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 186
+    },
+    "system_fingerprint": ""
+  }
+}

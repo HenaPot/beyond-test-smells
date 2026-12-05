@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "isSpaceBetween",
+  "tp_access_path": "eslint.SourceCode.prototype.isSpaceBetween",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.isSpaceBetween` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nisSpaceBetween(first, second) {\n\t\treturn isSpaceBetween(this, first, second, false);\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 104,
+    "completion_tokens": 793,
+    "total_tokens": 897,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 104
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:40:00+00:00",
+  "response": {
+    "id": "01a21401667f68e21c09171017a14818",
+    "object": "chat.completion",
+    "created": 1795631966,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `isSpaceBetween` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\n\ndescribe('SourceCode.prototype.isSpaceBetween', () => {\n    let sourceCode;\n\n    before(() => {\n        // Create a SourceCode instance with sample code for testing\n        const text = 'var x = 1; // comment\\nconst y = 2;';\n        const ast = new eslint.Linter().verify(text, {\n            parserOptions: { ecmaVersion: 2020 },\n            rules: {}\n        });\n        sourceCode = new SourceCode(text, ast);\n    });\n\n    it('should return true when there is whitespace between tokens', () => {\n        const varToken = sourceCode.getFirstToken();\n        const xToken = sourceCode.getTokenAfter(varToken);\n        assert.strictEqual(sourceCode.isSpaceBetween(varToken, xToken), true);\n    });\n\n    it('should return false when there is no whitespace between tokens', () => {\n        const xToken = sourceCode.getTokenAfter(sourceCode.getFirstToken());\n        const equalsToken = sourceCode.getTokenAfter(xToken);\n        assert.strictEqual(sourceCode.isSpaceBetween(xToken, equalsToken), false);\n    });\n\n    it('should return true when there are multiple spaces between tokens', () => {\n        const text = 'let  x = 1;'; // Notice two spaces\n        const ast = new eslint.Linter().verify(text, {\n            parserOptions: { ecmaVersion: 2020 },\n            rules: {}\n        });\n        const customSourceCode = new SourceCode(text, ast);\n        const letToken = customSourceCode.getFirstToken();\n        const xToken = customSourceCode.getTokenAfter(letToken);\n        assert.strictEqual(customSourceCode.isSpaceBetween(letToken, xToken), true);\n    });\n\n    it('should return false for adjacent punctuation tokens', () => {\n        const equalsToken = sourceCode.getTokenByRangeStart(7); // = token\n        const oneToken = sourceCode.getTokenAfter(equalsToken);\n        assert.strictEqual(sourceCode.isSpaceBetween(equalsToken, oneToken), false);\n    });\n\n    it('should return true between line comment and next token', () => {\n        const semicolonToken = sourceCode.getTokenByRangeStart(8); // ; after 1\n        const constToken = sourceCode.getTokenAfter(semicolonToken, { includeComments: true });\n        const nextToken = sourceCode.getTokenAfter(constToken);\n        assert.strictEqual(sourceCode.isSpaceBetween(constToken, nextToken), true);\n    });\n\n    it('should throw when either token is invalid', () => {\n        const validToken = sourceCode.getFirstToken();\n        assert.throws(() => sourceCode.isSpaceBetween(null, validToken), TypeError);\n        assert.throws(() => sourceCode.isSpaceBetween(validToken, {}), TypeError);\n    });\n});\n```\n\nThis test file includes:\n\n1. Setup of a SourceCode instance with sample code in the `before` hook\n2. Tests for various scenarios:\n   - Single whitespace between tokens\n   - No whitespace between tokens\n   - Multiple whitespaces\n   - Punctuation tokens\n   - Comments and their surrounding tokens\n   - Error cases with invalid tokens\n\nThe tests use the actual ESLint API to create tokens and verify the behavior of `isSpaceBetween`. The sample code provides enough variety to test different token relationships.\n\nNote that some token positions are hardcoded based on the sample text (like range start 7 for '='), which assumes the text doesn't change. In a real project, you might want to make these positions more dynamic or use different test cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 104,
+      "completion_tokens": 793,
+      "total_tokens": 897,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 104
+    },
+    "system_fingerprint": ""
+  }
+}

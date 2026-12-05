@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "error",
+  "tp_access_path": "pull-stream.error",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.error` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction error (err) {\n  return function (abort, cb) {\n    cb(err)\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 143,
+    "completion_tokens": 784,
+    "total_tokens": 927,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 143
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:39:32+00:00",
+  "response": {
+    "id": "01a2146eea1668166546d698e2e818db",
+    "object": "chat.completion",
+    "created": 1795639143,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.error` function step by step before writing the tests:\n\n1. **Function Purpose**:\n   - The function creates a pull-stream source that immediately errors with the given error.\n   - It's useful for propagating errors in pull-stream pipelines.\n\n2. **Behavior**:\n   - Returns a function (pull-stream source) that when called, immediately invokes the callback with the error.\n   - Ignores the `abort` parameter (doesn't check or use it).\n   - Always calls back with the error, regardless of input parameters.\n\n3. **Inputs to Test**:\n   - Error objects (instance of Error)\n   - Falsy values (null, undefined)\n   - Primitives (strings, numbers)\n   - No input (though the wrapper function requires one)\n\n4. **Edge Cases**:\n   - When called multiple times - should keep returning the same error\n   - Different types of error values\n   - Behavior with abort=true vs abort=false (should be the same)\n\n5. **Expected Outputs**:\n   - The returned source function should always call back with the provided error\n   - Should not throw, but pass the error to the callback\n   - Should work synchronously (no async behavior)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.error', () => {\n  it('should return a source function that calls back with the error', () => {\n    const err = new Error('test error');\n    const source = pull_stream.error(err);\n    \n    source(null, (actualErr) => {\n      assert.strictEqual(actualErr, err);\n    });\n  });\n\n  it('should work with any error value (Error instance)', () => {\n    const err = new TypeError('type error');\n    const source = pull_stream.error(err);\n    \n    source(null, (actualErr) => {\n      assert.strictEqual(actualErr, err);\n    });\n  });\n\n  it('should work with string errors', () => {\n    const err = 'simple string error';\n    const source = pull_stream.error(err);\n    \n    source(null, (actualErr) => {\n      assert.strictEqual(actualErr, err);\n    });\n  });\n\n  it('should work with falsy error values (null)', () => {\n    const source = pull_stream.error(null);\n    \n    source(null, (actualErr) => {\n      assert.strictEqual(actualErr, null);\n    });\n  });\n\n  it('should work with falsy error values (undefined)', () => {\n    const source = pull_stream.error(undefined);\n    \n    source(null, (actualErr) => {\n      assert.strictEqual(actualErr, undefined);\n    });\n  });\n\n  it('should ignore the abort parameter', () => {\n    const err = new Error('abort test');\n    const source = pull_stream.error(err);\n    \n    // Test with abort=true\n    source(true, (actualErr) => {\n      assert.strictEqual(actualErr, err);\n    });\n    \n    // Test with abort=false\n    source(false, (actualErr) => {\n      assert.strictEqual(actualErr, err);\n    });\n  });\n\n  it('should consistently return the same error on multiple calls', () => {\n    const err = new Error('multi call');\n    const source = pull_stream.error(err);\n    \n    let callCount = 0;\n    const callback = (actualErr) => {\n      callCount++;\n      assert.strictEqual(actualErr, err);\n    };\n    \n    source(null, callback);\n    source(null, callback);\n    source(null, callback);\n    \n    assert.strictEqual(callCount, 3);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 143,
+      "completion_tokens": 784,
+      "total_tokens": 927,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 143
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "nameFromFilename",
+  "tp_access_path": "commander.Command.prototype.nameFromFilename",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.nameFromFilename` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nnameFromFilename(filename) {\n    this._name = path.basename(filename, path.extname(filename));\n\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 151,
+    "completion_tokens": 656,
+    "total_tokens": 807,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 151
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:01:39+00:00",
+  "response": {
+    "id": "01a213a73b4e79c9e159346b83985008",
+    "object": "chat.completion",
+    "created": 1795626056,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `nameFromFilename` function step by step:\n\n1. **Function Purpose**:\n   - Takes a filename as input\n   - Extracts the basename (without directory path)\n   - Removes the file extension\n   - Sets the `_name` property of the Command instance to this value\n   - Returns the Command instance for chaining\n\n2. **Key Inputs/Edge Cases to Test**:\n   - Basic filenames with common extensions (e.g., \"app.js\")\n   - Filenames with multiple extensions (e.g., \"config.tar.gz\")\n   - Filenames without any extension (e.g., \"Makefile\")\n   - Filenames with dots not representing extensions (e.g., \".env\")\n   - Empty string input\n   - Non-string inputs (should probably throw)\n   - Paths with directories (should only take basename)\n   - Windows vs Unix style paths (should handle both)\n\n3. **Expected Behavior**:\n   - Should always return the Command instance (this)\n   - Should correctly parse the name portion regardless of path/extension\n   - Should handle edge cases appropriately\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst path = require('path');\nconst commander = require('commander');\n\ndescribe('Command.prototype.nameFromFilename', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should return the command instance for chaining', function() {\n    const result = command.nameFromFilename('app.js');\n    assert.strictEqual(result, command);\n  });\n\n  it('should set _name to filename without extension', function() {\n    command.nameFromFilename('app.js');\n    assert.strictEqual(command._name, 'app');\n  });\n\n  it('should handle filenames with multiple extensions', function() {\n    command.nameFromFilename('archive.tar.gz');\n    assert.strictEqual(command._name, 'archive.tar');\n  });\n\n  it('should handle filenames without extensions', function() {\n    command.nameFromFilename('Makefile');\n    assert.strictEqual(command._name, 'Makefile');\n  });\n\n  it('should handle dotfiles', function() {\n    command.nameFromFilename('.env');\n    assert.strictEqual(command._name, '.env');\n  });\n\n  it('should handle empty string', function() {\n    command.nameFromFilename('');\n    assert.strictEqual(command._name, '');\n  });\n\n  it('should handle paths and only take basename', function() {\n    command.nameFromFilename('/path/to/app.js');\n    assert.strictEqual(command._name, 'app');\n  });\n\n  it('should handle Windows paths', function() {\n    command.nameFromFilename('C:\\\\path\\\\to\\\\app.js');\n    assert.strictEqual(command._name, 'app');\n  });\n\n  it('should throw on non-string input', function() {\n    assert.throws(() => command.nameFromFilename(null), TypeError);\n    assert.throws(() => command.nameFromFilename(123), TypeError);\n    assert.throws(() => command.nameFromFilename({}), TypeError);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 151,
+      "completion_tokens": 656,
+      "total_tokens": 807,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 151
+    },
+    "system_fingerprint": ""
+  }
+}

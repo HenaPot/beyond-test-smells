@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "styleArgumentDescription",
+  "tp_access_path": "commander.Help.prototype.styleArgumentDescription",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleArgumentDescription` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleArgumentDescription(str) {\n    return this.styleDescriptionText(str);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 96,
+    "completion_tokens": 518,
+    "total_tokens": 614,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 96
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:24:26+00:00",
+  "response": {
+    "id": "01a213bc1656c58a5f5c358a60dba68b",
+    "object": "chat.completion",
+    "created": 1795627423,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `styleArgumentDescription` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.styleArgumentDescription', function() {\n  let helpInstance;\n  \n  beforeEach(function() {\n    // Create a new instance of Help for each test\n    helpInstance = new commander.Help();\n  });\n\n  it('should return the same string when no styling is applied', function() {\n    const input = 'This is a plain description';\n    const result = helpInstance.styleArgumentDescription(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should delegate to styleDescriptionText', function() {\n    // Mock styleDescriptionText to verify delegation\n    const mockText = 'mock description';\n    const originalStyleDescriptionText = helpInstance.styleDescriptionText;\n    \n    helpInstance.styleDescriptionText = function(str) {\n      assert.strictEqual(str, mockText);\n      return 'styled ' + str;\n    };\n    \n    const result = helpInstance.styleArgumentDescription(mockText);\n    assert.strictEqual(result, 'styled ' + mockText);\n    \n    // Restore original method\n    helpInstance.styleDescriptionText = originalStyleDescriptionText;\n  });\n\n  it('should handle empty string', function() {\n    const result = helpInstance.styleArgumentDescription('');\n    assert.strictEqual(result, '');\n  });\n\n  it('should handle special characters', function() {\n    const input = 'Description with special chars: !@#$%^&*()';\n    const result = helpInstance.styleArgumentDescription(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should preserve whitespace', function() {\n    const input = '  Description with  whitespace  ';\n    const result = helpInstance.styleArgumentDescription(input);\n    assert.strictEqual(result, input);\n  });\n});\n```\n\nThis test suite includes:\n1. A basic test for plain text input\n2. A test that verifies delegation to `styleDescriptionText`\n3. Edge case tests for empty string and strings with special characters/whitespace\n4. Proper setup and teardown with beforeEach\n5. Mocking of the `styleDescriptionText` method to verify delegation behavior\n\nThe tests use Node's built-in assert module for simplicity, with strictEqual for precise comparisons. The mock test verifies that `styleArgumentDescription` properly delegates to `styleDescriptionText` as its implementation suggests."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 96,
+      "completion_tokens": 518,
+      "total_tokens": 614,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 96
+    },
+    "system_fingerprint": ""
+  }
+}

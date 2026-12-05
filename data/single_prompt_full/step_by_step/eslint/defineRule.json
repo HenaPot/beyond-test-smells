@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "defineRule",
+  "tp_access_path": "eslint.Linter.prototype.defineRule",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.defineRule` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ndefineRule(ruleId, rule) {\n\t\tassertEslintrcConfig(this);\n\t\tinternalSlotsMap.get(this).ruleMap.define(ruleId, rule);\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 163,
+    "completion_tokens": 929,
+    "total_tokens": 1092,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 163
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:06:14+00:00",
+  "response": {
+    "id": "01a213e254b65889e4d30ee3635233a5",
+    "object": "chat.completion",
+    "created": 1795629929,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `defineRule` function step by step before writing the tests:\n\n1. **Function Purpose**: This function allows adding custom rules to an ESLint linter instance by defining a rule ID and its implementation.\n\n2. **Key Aspects to Test**:\n   - Valid inputs (proper ruleId string and rule object)\n   - Invalid inputs:\n     - Non-string ruleId\n     - Empty string ruleId\n     - Missing/undefined rule\n     - Non-object rule\n   - Error cases:\n     - Calling without proper eslintrc config (should throw)\n     - Duplicate rule definitions (behavior depends on internal implementation)\n   - Side effects: Verify the rule is actually added to the linter's ruleMap\n\n3. **Edge Cases**:\n   - RuleId with special characters\n   - RuleId that matches existing core rule\n   - Null/undefined inputs\n   - Rule object with missing required properties\n\n4. **Expected Behavior**:\n   - Should throw TypeError for invalid inputs\n   - Should throw Error when eslintrc config is invalid\n   - Should silently overwrite existing rules (or throw, depending on implementation)\n   - Should return undefined (implied from code)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\n\ndescribe('eslint.Linter.prototype.defineRule', function() {\n    let linter;\n\n    beforeEach(function() {\n        linter = new Linter();\n        // Ensure we have valid eslintrc config\n        linter.defineRule('test-rule', {});\n    });\n\n    it('should successfully define a valid rule', function() {\n        const ruleId = 'custom-rule';\n        const rule = {\n            meta: {},\n            create: function() {}\n        };\n\n        assert.doesNotThrow(() => {\n            linter.defineRule(ruleId, rule);\n        });\n    });\n\n    it('should throw TypeError when ruleId is not a string', function() {\n        const invalidIds = [null, undefined, 123, {}, []];\n        const rule = { meta: {}, create: function() {} };\n\n        invalidIds.forEach(id => {\n            assert.throws(() => {\n                linter.defineRule(id, rule);\n            }, TypeError);\n        });\n    });\n\n    it('should throw TypeError when ruleId is empty string', function() {\n        assert.throws(() => {\n            linter.defineRule('', { meta: {}, create: function() {} });\n        }, TypeError);\n    });\n\n    it('should throw TypeError when rule is not an object', function() {\n        const invalidRules = [null, undefined, 'string', 123, []];\n\n        invalidRules.forEach(rule => {\n            assert.throws(() => {\n                linter.defineRule('test-rule', rule);\n            }, TypeError);\n        });\n    });\n\n    it('should throw Error when eslintrc config is invalid', function() {\n        // Create new linter without any config\n        const freshLinter = new Linter();\n        \n        assert.throws(() => {\n            freshLinter.defineRule('test-rule', { meta: {}, create: function() {} });\n        }, Error);\n    });\n\n    it('should allow ruleId with special characters', function() {\n        const specialIds = ['@scope/rule', 'rule-with-hyphens', 'rule_with_underscores'];\n\n        specialIds.forEach(id => {\n            assert.doesNotThrow(() => {\n                linter.defineRule(id, { meta: {}, create: function() {} });\n            });\n        });\n    });\n\n    it('should overwrite existing rule when called with same ruleId', function() {\n        const ruleId = 'duplicate-rule';\n        const firstRule = { meta: {}, create: function() {} };\n        const secondRule = { meta: { docs: {} }, create: function() {} };\n\n        linter.defineRule(ruleId, firstRule);\n        assert.doesNotThrow(() => {\n            linter.defineRule(ruleId, secondRule);\n        });\n    });\n});\n```\n\nThis test suite covers:\n1. Happy path with valid inputs\n2. Type validation for both parameters\n3. Configuration requirements\n4. Edge cases for rule IDs\n5. Duplicate rule handling\n6. Proper error types thrown\n\nThe tests use Node's assert module and Mocha's describe/it structure as requested. Each test case is isolated and focuses on one specific behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 163,
+      "completion_tokens": 929,
+      "total_tokens": 1092,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 163
+    },
+    "system_fingerprint": ""
+  }
+}

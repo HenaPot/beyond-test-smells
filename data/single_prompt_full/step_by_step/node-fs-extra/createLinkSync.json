@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "createLinkSync",
+  "tp_access_path": "fs-extra.createLinkSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.createLinkSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction createLinkSync (srcpath, dstpath) {\n  let dstStat\n  try {\n    dstStat = fs.lstatSync(dstpath)\n  } catch {}\n\n  try {\n    const srcStat = fs.lstatSync(srcpath)\n    if (dstStat && areIdentical(srcStat, dstStat)) return\n  } catch (err) {\n    err.message = err.message.replace('lstat', 'ensureLink')\n    throw err\n  }\n\n  const dir = path.dirname(dstpath)\n  const dirExists = fs.existsSync(dir)\n  if (dirExists) return fs.linkSync(srcpath, dstpath)\n  mkdir.mkdirsSync(dir)\n\n  return fs.linkSync(srcpath, dstpath)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 281,
+    "completion_tokens": 1080,
+    "total_tokens": 1361,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 281
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:43:34+00:00",
+  "response": {
+    "id": "01a2143b7870c5e087e7070b1e47bdc5",
+    "object": "chat.completion",
+    "created": 1795635771,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `createLinkSync` function first:\n\nKey behaviors to test:\n1. Basic functionality - creates a hard link from srcpath to dstpath\n2. When source file doesn't exist - should throw an error with modified message\n3. When destination already exists and is identical to source - should do nothing\n4. When destination exists but is different from source - should overwrite?\n5. When parent directory doesn't exist - should create directories first\n6. Error cases: invalid paths, permission issues, etc.\n\nEdge cases:\n- Paths with special characters\n- Relative vs absolute paths\n- Cross-device linking (though that would fail at OS level)\n- Directory as source (though hard links to directories are typically not allowed)\n\nNow the test file:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\nconst os = require('os');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('createLinkSync', () => {\n  let tempDir;\n  let srcFile;\n  let dstFile;\n\n  beforeEach(() => {\n    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-extra-test-'));\n    srcFile = path.join(tempDir, 'source.txt');\n    dstFile = path.join(tempDir, 'destination.txt');\n    fs.writeFileSync(srcFile, 'test content');\n  });\n\n  afterEach(() => {\n    try {\n      fs.rmSync(tempDir, { recursive: true, force: true });\n    } catch (err) {\n      // Ignore cleanup errors\n    }\n  });\n\n  it('should create a hard link when destination does not exist', () => {\n    fs_extra.createLinkSync(srcFile, dstFile);\n    assert.strictEqual(fs.existsSync(dstFile), true);\n    assert.strictEqual(fs.readFileSync(dstFile, 'utf8'), 'test content');\n    assert.strictEqual(fs.lstatSync(srcFile).ino, fs.lstatSync(dstFile).ino);\n  });\n\n  it('should throw error when source does not exist', () => {\n    const badSrc = path.join(tempDir, 'nonexistent.txt');\n    assert.throws(\n      () => fs_extra.createLinkSync(badSrc, dstFile),\n      /ensureLink/\n    );\n  });\n\n  it('should do nothing when destination already exists and is identical', () => {\n    // First create the link\n    fs_extra.createLinkSync(srcFile, dstFile);\n    const originalIno = fs.lstatSync(dstFile).ino;\n    \n    // Try to create again\n    fs_extra.createLinkSync(srcFile, dstFile);\n    \n    // Should be unchanged\n    assert.strictEqual(fs.lstatSync(dstFile).ino, originalIno);\n  });\n\n  it('should create parent directories if needed', () => {\n    const nestedDst = path.join(tempDir, 'nested', 'dir', 'destination.txt');\n    fs_extra.createLinkSync(srcFile, nestedDst);\n    assert.strictEqual(fs.existsSync(nestedDst), true);\n    assert.strictEqual(fs.readFileSync(nestedDst, 'utf8'), 'test content');\n  });\n\n  it('should overwrite existing destination if different', () => {\n    // Create a different file at destination\n    fs.writeFileSync(dstFile, 'different content');\n    \n    fs_extra.createLinkSync(srcFile, dstFile);\n    \n    // Should now be linked to source\n    assert.strictEqual(fs.readFileSync(dstFile, 'utf8'), 'test content');\n    assert.strictEqual(fs.lstatSync(srcFile).ino, fs.lstatSync(dstFile).ino);\n  });\n\n  it('should handle paths with special characters', () => {\n    const specialSrc = path.join(tempDir, 'source #$%^&.txt');\n    const specialDst = path.join(tempDir, 'dest #$%^&.txt');\n    fs.writeFileSync(specialSrc, 'special chars');\n    \n    fs_extra.createLinkSync(specialSrc, specialDst);\n    \n    assert.strictEqual(fs.existsSync(specialDst), true);\n    assert.strictEqual(fs.readFileSync(specialDst, 'utf8'), 'special chars');\n  });\n});\n```\n\nThis test suite:\n1. Creates a fresh temp directory for each test\n2. Tests all the main scenarios mentioned in the analysis\n3. Cleans up after each test\n4. Uses proper assertions to verify behavior\n5. Tests both happy paths and error cases\n\nThe tests verify:\n- Link creation works\n- Error handling is correct\n- Existing identical files are handled\n- Parent directories are created\n- Overwriting works\n- Special characters are handled\n\nNote that in a real project you might want to:\n1. Add more edge cases\n2. Test on different platforms (Windows/Unix)\n3. Add tests for permission-related cases\n4. Possibly mock the filesystem for certain tests"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 281,
+      "completion_tokens": 1080,
+      "total_tokens": 1361,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 281
+    },
+    "system_fingerprint": ""
+  }
+}

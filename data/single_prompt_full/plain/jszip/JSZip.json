@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "jszip",
+  "target": "JSZip",
+  "tp_access_path": "jszip",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction JSZip() {\n    // if this constructor is used without `new`, it adds `new` before itself:\n    if(!(this instanceof JSZip)) {\n        return new JSZip();\n    }\n\n    if(arguments.length) {\n        throw new Error(\"The constructor with parameters has been removed in JSZip 3.0, please check the upgrade guide.\");\n    }\n\n    // object containing the files :\n    // {\n    //   \"folder/\" : {...},\n    //   \"folder/data.txt\" : {...}\n    // }\n    // NOTE: we use a null prototype because we do not\n    // want filenames like \"toString\" coming from a zip file\n    // to overwrite methods and attributes in a normal Object.\n    this.files = Object.create(null);\n\n    this.comment = null;\n\n    // Where we are in the hierarchy\n    this.root = \"\";\n    this.clone = function() {\n        var newObj = new JSZip();\n        for (var i in this) {\n            if (typeof this[i] !== \"function\") {\n                newObj[i] = this[i];\n            }\n        }\n        return newObj;\n    };\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 317,
+    "completion_tokens": 809,
+    "total_tokens": 1126,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 317
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:06:02+00:00",
+  "response": {
+    "id": "01a214196810c217e97a96efcd653f77",
+    "object": "chat.completion",
+    "created": 1795633539,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `JSZip` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\n\ndescribe('JSZip', function() {\n  describe('Constructor', function() {\n    it('should create instance when called with new', function() {\n      const zip = new JSZip();\n      assert.ok(zip instanceof JSZip);\n    });\n\n    it('should create instance when called without new', function() {\n      const zip = JSZip();\n      assert.ok(zip instanceof JSZip);\n    });\n\n    it('should throw error when called with parameters', function() {\n      assert.throws(() => {\n        new JSZip('invalid');\n      }, {\n        name: 'Error',\n        message: 'The constructor with parameters has been removed in JSZip 3.0, please check the upgrade guide.'\n      });\n    });\n\n    it('should initialize with empty files object', function() {\n      const zip = new JSZip();\n      assert.deepStrictEqual(zip.files, Object.create(null));\n    });\n\n    it('should initialize with null comment', function() {\n      const zip = new JSZip();\n      assert.strictEqual(zip.comment, null);\n    });\n\n    it('should initialize with empty root string', function() {\n      const zip = new JSZip();\n      assert.strictEqual(zip.root, '');\n    });\n  });\n\n  describe('clone()', function() {\n    it('should return a new JSZip instance', function() {\n      const zip = new JSZip();\n      const clone = zip.clone();\n      assert.ok(clone instanceof JSZip);\n      assert.notStrictEqual(zip, clone);\n    });\n\n    it('should copy all non-function properties', function() {\n      const zip = new JSZip();\n      zip.files['test.txt'] = { name: 'test.txt' };\n      zip.comment = 'test comment';\n      zip.root = 'test/';\n\n      const clone = zip.clone();\n      \n      assert.deepStrictEqual(clone.files, zip.files);\n      assert.strictEqual(clone.comment, zip.comment);\n      assert.strictEqual(clone.root, zip.root);\n    });\n\n    it('should not copy function properties', function() {\n      const zip = new JSZip();\n      zip.someFunction = function() {};\n      \n      const clone = zip.clone();\n      assert.strictEqual(typeof clone.someFunction, 'undefined');\n    });\n\n    it('should have independent properties from original', function() {\n      const zip = new JSZip();\n      const clone = zip.clone();\n      \n      clone.files['test.txt'] = { name: 'test.txt' };\n      clone.comment = 'modified';\n      clone.root = 'changed/';\n      \n      assert.deepStrictEqual(zip.files, Object.create(null));\n      assert.strictEqual(zip.comment, null);\n      assert.strictEqual(zip.root, '');\n    });\n  });\n\n  describe('files object', function() {\n    it('should have null prototype', function() {\n      const zip = new JSZip();\n      assert.strictEqual(Object.getPrototypeOf(zip.files), null);\n    });\n\n    it('should not have Object.prototype properties', function() {\n      const zip = new JSZip();\n      assert.strictEqual('toString' in zip.files, false);\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. The constructor behavior with and without `new`\n2. Error handling for constructor parameters\n3. Initial property values\n4. The clone() method functionality\n5. The special behavior of the files object (null prototype)\n6. Property independence between clones\n\nThe tests use a variety of assert methods to verify both the existence and values of properties, as well as the behavior of methods. The tests also verify edge cases like prototype behavior and property copying in clone()."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 317,
+      "completion_tokens": 809,
+      "total_tokens": 1126,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 317
+    },
+    "system_fingerprint": ""
+  }
+}

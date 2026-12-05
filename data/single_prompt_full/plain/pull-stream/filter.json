@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "filter",
+  "tp_access_path": "pull-stream.filter",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.filter` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction filter (test) {\n  //regexp\n  test = tester(test)\n  return function (read) {\n    return function next (end, cb) {\n      var sync, loop = true\n      while(loop) {\n        loop = false\n        sync = true\n        read(end, function (end, data) {\n          if(!end && !test(data))\n            return sync ? loop = true : next(end, cb)\n          cb(end, data)\n        })\n        sync = false\n      }\n    }\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 187,
+    "completion_tokens": 696,
+    "total_tokens": 883,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 187
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:40:02+00:00",
+  "response": {
+    "id": "01a2146f5ccfb6998684d077adcbf270",
+    "object": "chat.completion",
+    "created": 1795639172,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.filter` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { describe, it } = require('mocha');\n\ndescribe('pull-stream.filter', () => {\n  it('should filter values based on the test function', (done) => {\n    const testFilter = x => x % 2 === 0; // keep even numbers\n    const filterStream = pull_stream.filter(testFilter);\n\n    const values = [1, 2, 3, 4, 5];\n    const expected = [2, 4];\n    const result = [];\n\n    pull_stream(\n      pull_stream.values(values),\n      filterStream,\n      pull_stream.collect((err, data) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(data, expected);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty streams', (done) => {\n    const testFilter = x => x > 10;\n    const filterStream = pull_stream.filter(testFilter);\n\n    pull_stream(\n      pull_stream.values([]),\n      filterStream,\n      pull_stream.collect((err, data) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(data, []);\n        done();\n      })\n    );\n  });\n\n  it('should work with regex test', (done) => {\n    const testFilter = /^a/; // strings starting with 'a'\n    const filterStream = pull_stream.filter(testFilter);\n\n    const values = ['apple', 'banana', 'avocado', 'orange'];\n    const expected = ['apple', 'avocado'];\n    const result = [];\n\n    pull_stream(\n      pull_stream.values(values),\n      filterStream,\n      pull_stream.collect((err, data) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(data, expected);\n        done();\n      })\n    );\n  });\n\n  it('should propagate end signals', (done) => {\n    const testFilter = () => true;\n    const filterStream = pull_stream.filter(testFilter);\n\n    pull_stream(\n      pull_stream.values([]),\n      filterStream,\n      pull_stream.collect((err, data) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(data, []);\n        done();\n      })\n    );\n  });\n\n  it('should handle errors in the source stream', (done) => {\n    const testFilter = x => x > 0;\n    const filterStream = pull_stream.filter(testFilter);\n\n    const error = new Error('test error');\n    function source(abort, cb) {\n      cb(error);\n    }\n\n    pull_stream(\n      source,\n      filterStream,\n      pull_stream.collect((err, data) => {\n        assert.strictEqual(err, error);\n        done();\n      })\n    );\n  });\n});\n```\n\nThis test suite covers:\n1. Basic filtering functionality\n2. Empty stream handling\n3. Regex pattern matching\n4. Proper propagation of end signals\n5. Error handling\n\nThe tests use pull-stream's built-in helpers (`values`, `collect`) to create test streams and verify the results. Each test follows the standard Mocha structure with `describe` and `it` blocks, and uses Node's `assert` module for assertions."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 187,
+      "completion_tokens": 696,
+      "total_tokens": 883,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 187
+    },
+    "system_fingerprint": ""
+  }
+}

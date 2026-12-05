@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dirty",
+  "target": "size",
+  "tp_access_path": "dirty.Dirty.prototype.size",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.size` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nsize() {\n    return this._data.size;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 90,
+    "completion_tokens": 458,
+    "total_tokens": 548,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 90
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:34:20+00:00",
+  "response": {
+    "id": "01a214336610bd226aaa139f14b804d8",
+    "object": "chat.completion",
+    "created": 1795635242,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `dirty.Dirty.prototype.size` function:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\n\ndescribe('Dirty', function() {\n  describe('#size()', function() {\n    it('should return 0 for a new empty database', function() {\n      const db = dirty();\n      assert.strictEqual(db.size(), 0);\n    });\n\n    it('should return the correct count after adding items', function() {\n      const db = dirty();\n      db.set('key1', 'value1');\n      db.set('key2', 'value2');\n      assert.strictEqual(db.size(), 2);\n    });\n\n    it('should return the correct count after removing items', function() {\n      const db = dirty();\n      db.set('key1', 'value1');\n      db.set('key2', 'value2');\n      db.rm('key1');\n      assert.strictEqual(db.size(), 1);\n    });\n\n    it('should return 0 after clearing the database', function() {\n      const db = dirty();\n      db.set('key1', 'value1');\n      db.set('key2', 'value2');\n      db.clear();\n      assert.strictEqual(db.size(), 0);\n    });\n\n    it('should not count duplicate keys multiple times', function() {\n      const db = dirty();\n      db.set('key1', 'value1');\n      db.set('key1', 'value2');\n      db.set('key1', 'value3');\n      assert.strictEqual(db.size(), 1);\n    });\n  });\n});\n```\n\nThis test suite includes:\n1. A test for an empty database\n2. A test for adding items\n3. A test for removing items\n4. A test for clearing the database\n5. A test for duplicate keys\n\nEach test creates a fresh Dirty database instance and verifies that the `size()` method returns the expected value after various operations. The tests use Node's built-in `assert` module with strict equality comparison (`assert.strictEqual`) for precise checking.\n\nThe tests cover the basic functionality of the `size()` method and its interaction with other common database operations."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 90,
+      "completion_tokens": 458,
+      "total_tokens": 548,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 90
+    },
+    "system_fingerprint": ""
+  }
+}

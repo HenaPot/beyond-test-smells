@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "copySync",
+  "tp_access_path": "fs-extra.copySync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.copySync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction copySync (src, dest, opts) {\n  if (typeof opts === 'function') {\n    opts = { filter: opts }\n  }\n\n  opts = opts || {}\n  opts.clobber = 'clobber' in opts ? !!opts.clobber : true // default to true for now\n  opts.overwrite = 'overwrite' in opts ? !!opts.overwrite : opts.clobber // overwrite falls back to clobber\n\n  // Warn about using preserveTimestamps on 32-bit node\n  if (opts.preserveTimestamps && process.arch === 'ia32') {\n    process.emitWarning(\n      'Using the preserveTimestamps option in 32-bit node is not recommended;\\n\\n' +\n      '\\tsee https://github.com/jprichardson/node-fs-extra/issues/269',\n      'Warning', 'fs-extra-WARN0002'\n    )\n  }\n\n  const { srcStat, destStat } = stat.checkPathsSync(src, dest, 'copy', opts)\n  stat.checkParentPathsSync(src, srcStat, dest, 'copy')\n  if (opts.filter && !opts.filter(src, dest)) return\n  const destParent = path.dirname(dest)\n  if (!fs.existsSync(destParent)) mkdirsSync(destParent)\n  return getStats(destStat, src, dest, opts)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 381,
+    "completion_tokens": 1085,
+    "total_tokens": 1466,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 381
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:38:09+00:00",
+  "response": {
+    "id": "01a214369419d30ec177ac02587ba611",
+    "object": "chat.completion",
+    "created": 1795635451,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for `fs_extra.copySync` using Mocha and Node's assert module:\n\n```js\nconst fs_extra = require('fs-extra');\nconst assert = require('assert');\nconst path = require('path');\nconst fs = require('fs');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('fs_extra.copySync', () => {\n  const testDir = path.join(__dirname, 'test-temp');\n  const srcDir = path.join(testDir, 'src');\n  const destDir = path.join(testDir, 'dest');\n\n  beforeEach(() => {\n    // Create test directories\n    fs.mkdirSync(testDir, { recursive: true });\n    fs.mkdirSync(srcDir, { recursive: true });\n\n    // Create test files\n    fs.writeFileSync(path.join(srcDir, 'file1.txt'), 'Test content');\n    fs.mkdirSync(path.join(srcDir, 'subdir'));\n    fs.writeFileSync(path.join(srcDir, 'subdir', 'file2.txt'), 'Nested content');\n  });\n\n  afterEach(() => {\n    // Clean up test directories\n    fs.rmSync(testDir, { recursive: true, force: true });\n  });\n\n  it('should copy a file to destination', () => {\n    const srcFile = path.join(srcDir, 'file1.txt');\n    const destFile = path.join(destDir, 'file1-copy.txt');\n\n    fs_extra.copySync(srcFile, destFile);\n\n    assert.strictEqual(fs.existsSync(destFile), true);\n    assert.strictEqual(fs.readFileSync(destFile, 'utf8'), 'Test content');\n  });\n\n  it('should copy a directory recursively', () => {\n    fs_extra.copySync(srcDir, destDir);\n\n    assert.strictEqual(fs.existsSync(destDir), true);\n    assert.strictEqual(fs.existsSync(path.join(destDir, 'file1.txt')), true);\n    assert.strictEqual(fs.existsSync(path.join(destDir, 'subdir')), true);\n    assert.strictEqual(fs.existsSync(path.join(destDir, 'subdir', 'file2.txt')), true);\n  });\n\n  it('should not overwrite existing files when overwrite=false', () => {\n    const srcFile = path.join(srcDir, 'file1.txt');\n    const destFile = path.join(destDir, 'file1.txt');\n\n    // Create destination file first with different content\n    fs.mkdirSync(destDir, { recursive: true });\n    fs.writeFileSync(destFile, 'Original content');\n\n    fs_extra.copySync(srcFile, destFile, { overwrite: false });\n\n    assert.strictEqual(fs.readFileSync(destFile, 'utf8'), 'Original content');\n  });\n\n  it('should overwrite existing files when overwrite=true', () => {\n    const srcFile = path.join(srcDir, 'file1.txt');\n    const destFile = path.join(destDir, 'file1.txt');\n\n    // Create destination file first with different content\n    fs.mkdirSync(destDir, { recursive: true });\n    fs.writeFileSync(destFile, 'Original content');\n\n    fs_extra.copySync(srcFile, destFile, { overwrite: true });\n\n    assert.strictEqual(fs.readFileSync(destFile, 'utf8'), 'Test content');\n  });\n\n  it('should respect filter function', () => {\n    const filter = (src) => !src.includes('subdir');\n\n    fs_extra.copySync(srcDir, destDir, { filter });\n\n    assert.strictEqual(fs.existsSync(path.join(destDir, 'file1.txt')), true);\n    assert.strictEqual(fs.existsSync(path.join(destDir, 'subdir')), false);\n  });\n\n  it('should create parent directories if they don\\'t exist', () => {\n    const srcFile = path.join(srcDir, 'file1.txt');\n    const destFile = path.join(destDir, 'nested', 'path', 'file1.txt');\n\n    fs_extra.copySync(srcFile, destFile);\n\n    assert.strictEqual(fs.existsSync(destFile), true);\n  });\n\n  it('should handle filter function passed directly as option', () => {\n    const filter = (src) => !src.includes('file1.txt');\n\n    fs_extra.copySync(srcDir, destDir, filter);\n\n    assert.strictEqual(fs.existsSync(path.join(destDir, 'file1.txt')), false);\n    assert.strictEqual(fs.existsSync(path.join(destDir, 'subdir')), true);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic file copying\n2. Directory recursion\n3. Overwrite behavior (both true and false cases)\n4. Filter functionality\n5. Parent directory creation\n6. Legacy filter function as direct option\n7. Clean setup and teardown\n\nThe tests create a temporary directory structure before each test and clean it up afterward to ensure isolation between tests. The test cases verify both file content and directory structure preservation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 381,
+      "completion_tokens": 1085,
+      "total_tokens": 1466,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 381
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "outputHelp",
+  "tp_access_path": "commander.Command.prototype.outputHelp",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.outputHelp` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\noutputHelp(contextOptions) {\n    let deprecatedCallback;\n    if (typeof contextOptions === 'function') {\n      deprecatedCallback = contextOptions;\n      contextOptions = undefined;\n    }\n\n    const outputContext = this._getOutputContext(contextOptions);\n    /** @type {HelpTextEventContext} */\n    const eventContext = {\n      error: outputContext.error,\n      write: outputContext.write,\n      command: this,\n    };\n\n    this._getCommandAndAncestors()\n      .reverse()\n      .forEach((command) => command.emit('beforeAllHelp', eventContext));\n    this.emit('beforeHelp', eventContext);\n\n    let helpInformation = this.helpInformation({ error: outputContext.error });\n    if (deprecatedCallback) {\n      helpInformation = deprecatedCallback(helpInformation);\n      if (\n        typeof helpInformation !== 'string' &&\n        !Buffer.isBuffer(helpInformation)\n      ) {\n        throw new Error('outputHelp callback must return a string or a Buffer');\n      }\n    }\n    outputContext.write(helpInformation);\n\n    if (this._getHelpOption()?.long) {\n      this.emit(this._getHelpOption().long); // deprecated\n    }\n    this.emit('afterHelp', eventContext);\n    this._getCommandAndAncestors().forEach((command) =>\n      command.emit('afterAllHelp', eventContext),\n    );\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 413,
+    "completion_tokens": 880,
+    "total_tokens": 1293,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 413
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:08:24+00:00",
+  "response": {
+    "id": "01a213ad97583d2469a3b5195aaeca47",
+    "object": "chat.completion",
+    "created": 1795626473,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `outputHelp` function first to understand what needs testing:\n\nKey Functionality:\n1. Outputs help text for a command\n2. Handles both direct calls and deprecated callback style\n3. Emits several events during the help output process\n4. Writes the help information to the output stream\n5. Processes context options that can modify output behavior\n\nImportant Inputs/Edge Cases:\n1. Calling with no arguments (standard use case)\n2. Calling with contextOptions object (custom output)\n3. Calling with deprecated callback function \n4. Invalid callback return value (should throw)\n5. Event emission verification\n6. Output stream verification (what gets written)\n\nTest Strategy:\n1. Test basic help output with no args\n2. Test with contextOptions\n3. Test deprecated callback functionality\n4. Test error case with invalid callback return\n5. Verify event emission sequence\n6. Verify output stream writes\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst sinon = require('sinon');\n\ndescribe('commander.Command.prototype.outputHelp', function() {\n  let command;\n  let writeSpy;\n\n  beforeEach(function() {\n    command = new commander.Command('test');\n    writeSpy = sinon.spy();\n    command.configureOutput({\n      writeOut: writeSpy,\n      writeErr: writeSpy\n    });\n  });\n\n  it('should output help text when called with no arguments', function() {\n    command.outputHelp();\n    assert(writeSpy.calledOnce);\n    const output = writeSpy.firstCall.args[0];\n    assert.match(output, /Usage: test/);\n  });\n\n  it('should handle contextOptions for custom output', function() {\n    const contextOptions = { error: true };\n    command.outputHelp(contextOptions);\n    assert(writeSpy.calledOnce);\n  });\n\n  it('should support deprecated callback style', function() {\n    const callback = (help) => `MODIFIED: ${help}`;\n    command.outputHelp(callback);\n    assert(writeSpy.calledOnce);\n    const output = writeSpy.firstCall.args[0];\n    assert.match(output, /^MODIFIED: /);\n    assert.match(output, /Usage: test/);\n  });\n\n  it('should throw when callback returns invalid type', function() {\n    const callback = () => 123; // returns number instead of string/Buffer\n    assert.throws(() => command.outputHelp(callback), \n      /outputHelp callback must return a string or a Buffer/);\n  });\n\n  it('should emit events in correct order', function() {\n    const events = [];\n    command.on('beforeAllHelp', () => events.push('beforeAllHelp'));\n    command.on('beforeHelp', () => events.push('beforeHelp'));\n    command.on('afterHelp', () => events.push('afterHelp'));\n    command.on('afterAllHelp', () => events.push('afterAllHelp'));\n\n    command.outputHelp();\n\n    assert.deepStrictEqual(events, [\n      'beforeAllHelp',\n      'beforeHelp',\n      'afterHelp',\n      'afterAllHelp'\n    ]);\n  });\n\n  it('should write help information to output stream', function() {\n    command.helpInformation = () => 'test help text';\n    command.outputHelp();\n    assert(writeSpy.calledOnceWithExactly('test help text'));\n  });\n\n  it('should handle help option long form emission', function() {\n    command.helpOption('-h, --help', 'display help');\n    const helpSpy = sinon.spy();\n    command.on('help', helpSpy);\n\n    command.outputHelp();\n    \n    assert(helpSpy.calledOnce);\n  });\n});\n```\n\nKey notes about the tests:\n1. Uses sinon for spies to verify function calls and event emissions\n2. Tests both happy paths and error cases\n3. Verifies the exact sequence of event emissions\n4. Checks output stream writes\n5. Includes test for deprecated callback functionality\n6. Tests both with and without options\n\nThe tests cover all major functionality while being concise and focused on behavior rather than implementation details. We use the real commander package rather than mocking it to ensure realistic behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 413,
+      "completion_tokens": 880,
+      "total_tokens": 1293,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 413
+    },
+    "system_fingerprint": ""
+  }
+}

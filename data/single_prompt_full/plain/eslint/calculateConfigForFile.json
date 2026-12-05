@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "calculateConfigForFile",
+  "tp_access_path": "eslint.ESLint.prototype.calculateConfigForFile",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.ESLint.prototype.calculateConfigForFile` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nasync calculateConfigForFile(filePath) {\n\t\tif (!isNonEmptyString(filePath)) {\n\t\t\tthrow new Error(\"'filePath' must be a non-empty string\");\n\t\t}\n\t\tconst options = privateMembers.get(this).options;\n\t\tconst absolutePath = path.resolve(options.cwd, filePath);\n\t\tconst configs =\n\t\t\tawait this.#configLoader.loadConfigArrayForFile(absolutePath);\n\n\t\tif (!configs) {\n\t\t\tconst error = new Error(\"Could not find config file.\");\n\n\t\t\terror.messageTemplate = \"config-file-missing\";\n\t\t\tthrow error;\n\t\t}\n\n\t\treturn configs.getConfig(absolutePath);\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 221,
+    "completion_tokens": 765,
+    "total_tokens": 986,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 221
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:03:26+00:00",
+  "response": {
+    "id": "01a213e002181fe83ccda101d1e6fe29",
+    "object": "chat.completion",
+    "created": 1795629777,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `calculateConfigForFile` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst path = require('path');\nconst sinon = require('sinon');\nconst eslint = require('eslint');\n\ndescribe('ESLint.prototype.calculateConfigForFile', function() {\n    let ESLint;\n    let eslintInstance;\n    let configLoaderStub;\n\n    beforeEach(function() {\n        ESLint = new eslint.ESLint();\n        eslintInstance = new ESLint();\n        \n        // Stub the private configLoader\n        configLoaderStub = {\n            loadConfigArrayForFile: sinon.stub()\n        };\n        \n        // Replace the private member with our stub\n        const privateMembers = new WeakMap();\n        privateMembers.set(eslintInstance, {\n            options: { cwd: process.cwd() },\n            configLoader: configLoaderStub\n        });\n        sinon.stub(eslint, 'ESLint').returns(eslintInstance);\n    });\n\n    afterEach(function() {\n        sinon.restore();\n    });\n\n    it('should throw an error when filePath is not a non-empty string', async function() {\n        const invalidInputs = [null, undefined, '', 123, {}, []];\n\n        for (const input of invalidInputs) {\n            await assert.rejects(\n                async () => eslintInstance.calculateConfigForFile(input),\n                {\n                    name: 'Error',\n                    message: \"'filePath' must be a non-empty string\"\n                }\n            );\n        }\n    });\n\n    it('should resolve the absolute path using options.cwd', async function() {\n        const relativePath = 'test.js';\n        const expectedPath = path.resolve(process.cwd(), relativePath);\n        const mockConfig = { rules: {} };\n        \n        configLoaderStub.loadConfigArrayForFile.resolves({\n            getConfig: () => mockConfig\n        });\n\n        await eslintInstance.calculateConfigForFile(relativePath);\n        \n        assert.ok(configLoaderStub.loadConfigArrayForFile.calledWith(expectedPath));\n    });\n\n    it('should throw an error when config file is missing', async function() {\n        configLoaderStub.loadConfigArrayForFile.resolves(null);\n        \n        await assert.rejects(\n            async () => eslintInstance.calculateConfigForFile('test.js'),\n            {\n                name: 'Error',\n                message: 'Could not find config file.',\n                messageTemplate: 'config-file-missing'\n            }\n        );\n    });\n\n    it('should return the config for the given file', async function() {\n        const mockConfig = { rules: { semi: 'error' } };\n        const mockConfigArray = {\n            getConfig: sinon.stub().returns(mockConfig)\n        };\n        \n        configLoaderStub.loadConfigArrayForFile.resolves(mockConfigArray);\n\n        const result = await eslintInstance.calculateConfigForFile('test.js');\n        \n        assert.deepStrictEqual(result, mockConfig);\n        assert.ok(mockConfigArray.getConfig.calledOnce);\n    });\n});\n```\n\nNotes about this test file:\n1. It uses sinon for stubbing private members and methods\n2. It tests all the main functionality including error cases\n3. The beforeEach/afterEach hooks properly set up and clean up the test environment\n4. It verifies both happy path and error cases\n5. The tests follow the Arrange-Act-Assert pattern\n\nTo run these tests, you'll need to install the required dependencies:\n```bash\nnpm install --save-dev mocha sinon eslint\n```\n\nThen you can run the tests with:\n```bash\nmocha test-file.js\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 221,
+      "completion_tokens": 765,
+      "total_tokens": 986,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 221
+    },
+    "system_fingerprint": ""
+  }
+}

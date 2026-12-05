@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Step 3a: copy every test file (JSTestCraft, TestPilot, human, single prompt) into output/corpus/.
+Step 3a: copy every test file (JSTestCraft, TestPilot, human, single prompt) into output/corpus/<study>/.
 Usage: python scripts/import_external.py
 """
 import csv, json, re, sys
@@ -42,6 +42,8 @@ HUMAN = {
     "q": ("jasmine", ["spec/*-spec.js"]),                          # jasmine-node spec
     "yo": ("mocha", ["test/*.js"]),                                # esmocha default spec
 }
+HUMAN_FLAT = {"commander.js": "tests/", "github-readme-stats": "tests/", "crawler-url-parser": "test/",
+              "image-downloader": "test/", "node-dir": "test/"}
 
 
 def lang_for(path):
@@ -85,7 +87,7 @@ def import_jstestcraft():
             module = rel.name.split(".test.")[0]
             null = NULL_SNIPPET.search(open(dest, encoding="utf-8", errors="replace").read())
             items.append(entry("jstestcraft", proj_dir.name, module, dest, "mocha", "agent",
-                               null_snippet=int(bool(null))))
+                               null_snippet=int(bool(null)), run_path="test/" + rel.as_posix()))
     print(f"jstestcraft: {len(items)} files ({skipped} empty skipped)")
     return items
 
@@ -154,7 +156,7 @@ def import_testpilot():
             api, status, error = report.get(test, ("", "", ""))
             items.append(entry("testpilot", proj, api, dest, "mocha", "feedback_loop", tp_status=status,
                                tp_origin=ORIGINS[origin[test]],
-                               tp_error=error or ("other error" if status == "FAILED" else "")))
+                               tp_error=error or ("other error" if status == "FAILED" else ""), run_path="test/" + test))
             meta[items[-1]["file_id"]] = {"status": status, "report_ok": report_ok}
         print(f"testpilot/{proj}: {len(seen)} tests (report.json parsed={report_ok})")
     return items, meta
@@ -167,15 +169,18 @@ SINGLE = {"plain": "single_plain", "step_by_step": "single_step"}
 def import_single_prompt():
     items = []
     if not RAW_SINGLE.is_dir():
-        print("single_prompt: not generated yet (pilot step 2), skipped")
+        print(f"{RAW_SINGLE.name}: not generated yet (generate_single_prompt.py), skipped")
         return items
     for variant, source in SINGLE.items():
         for f in sorted((RAW_SINGLE / variant).glob("*/*.test.js")):
             dest = EXT / source / f.parent.name / f.name
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(f.read_bytes())
-            module = f.name.split(".test.")[0]
-            items.append(entry(source, f.parent.name, module, dest, "mocha", "single_prompt"))
+            record = f.with_name(f.name.split(".test.")[0] + ".json")
+            module = (json.loads(record.read_text(encoding="utf-8"))["target"] if record.exists()
+                      else f.name.split(".test.")[0])
+            items.append(entry(source, f.parent.name, module, dest, "mocha", "single_prompt",
+                               run_path="test/" + f.name))
         print(f"{source}: {sum(it['source'] == source for it in items)} files")
     return items
 
@@ -189,7 +194,8 @@ def import_human():
             dest = EXT / "human" / proj / "__".join(f.relative_to(root).parts)
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(f.read_bytes())
-            items.append(entry("human", proj, f.name.split(".")[0], dest, fw, ""))
+            items.append(entry("human", proj, f.name.split(".")[0], dest, fw, "",
+                               run_path=HUMAN_FLAT.get(proj, "") + f.relative_to(root).as_posix()))
         print(f"human/{proj}: {len(files)} files")
     return items
 

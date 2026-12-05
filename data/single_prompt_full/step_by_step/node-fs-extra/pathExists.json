@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "pathExists",
+  "tp_access_path": "fs-extra.pathExists",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.pathExists` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 186,
+    "completion_tokens": 1042,
+    "total_tokens": 1228,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 186
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:55:52+00:00",
+  "response": {
+    "id": "01a21446b3ae61520fd03dedb6ea7a19",
+    "object": "chat.completion",
+    "created": 1795636507,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and plan the tests:\n\nAnalysis:\n1. This is a wrapper function that handles both callback and promise styles for `pathExists`\n2. Behavior:\n   - If last arg is not a function: assumes promise style, passes args through to `fn`\n   - If last arg is a function: assumes callback style, removes the callback, calls `fn` with remaining args, then handles promise resolution/rejection with callback\n3. Key test cases:\n   - Promise style (no callback)\n     - Should return a promise\n     - Should resolve/reject based on underlying fn\n   - Callback style\n     - Should call callback with (null, result) on success\n     - Should call callback with error on failure\n   - Edge cases:\n     - Empty args\n     - Non-function last arg\n     - Invalid path inputs\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst { promises: fs } = require('fs');\nconst path = require('path');\nconst sinon = require('sinon');\n\ndescribe('fs_extra.pathExists', () => {\n  const testDir = path.join(__dirname, 'test-dir');\n  const testFile = path.join(testDir, 'test.txt');\n\n  before(async () => {\n    await fs.mkdir(testDir);\n    await fs.writeFile(testFile, 'test');\n  });\n\n  after(async () => {\n    await fs.rm(testDir, { recursive: true, force: true });\n  });\n\n  describe('promise style', () => {\n    it('should return a promise when no callback provided', () => {\n      const result = fs_extra.pathExists(testFile);\n      assert(result instanceof Promise, 'Should return a promise');\n    });\n\n    it('should resolve with true for existing path', async () => {\n      const exists = await fs_extra.pathExists(testFile);\n      assert.strictEqual(exists, true);\n    });\n\n    it('should resolve with false for non-existing path', async () => {\n      const exists = await fs_extra.pathExists(path.join(testDir, 'nonexistent'));\n      assert.strictEqual(exists, false);\n    });\n\n    it('should reject for invalid path input', async () => {\n      try {\n        await fs_extra.pathExists(null);\n        assert.fail('Should have thrown error');\n      } catch (err) {\n        assert(err instanceof Error);\n      }\n    });\n  });\n\n  describe('callback style', () => {\n    it('should call callback with (null, true) for existing path', (done) => {\n      fs_extra.pathExists(testFile, (err, exists) => {\n        assert.ifError(err);\n        assert.strictEqual(exists, true);\n        done();\n      });\n    });\n\n    it('should call callback with (null, false) for non-existing path', (done) => {\n      fs_extra.pathExists(path.join(testDir, 'nonexistent'), (err, exists) => {\n        assert.ifError(err);\n        assert.strictEqual(exists, false);\n        done();\n      });\n    });\n\n    it('should call callback with error for invalid path input', (done) => {\n      fs_extra.pathExists(null, (err, exists) => {\n        assert(err instanceof Error);\n        assert.strictEqual(exists, undefined);\n        done();\n      });\n    });\n\n    it('should handle empty arguments', () => {\n      // This tests the edge case where args is empty or malformed\n      const stub = sinon.stub(fs_extra, 'pathExists').callThrough();\n      try {\n        fs_extra.pathExists();\n        assert.fail('Should have thrown');\n      } catch (err) {\n        assert(err instanceof Error);\n      } finally {\n        stub.restore();\n      }\n    });\n  });\n\n  describe('edge cases', () => {\n    it('should treat non-function last arg as promise style', async () => {\n      const result = fs_extra.pathExists(testFile, 'not-a-function');\n      assert(result instanceof Promise);\n      const exists = await result;\n      assert.strictEqual(exists, true);\n    });\n\n    it('should handle mixed args correctly', (done) => {\n      fs_extra.pathExists(testFile, { some: 'option' }, (err, exists) => {\n        assert.ifError(err);\n        assert.strictEqual(exists, true);\n        done();\n      });\n    });\n  });\n});\n```\n\nKey points about the tests:\n1. Sets up and cleans up test directory/file\n2. Tests both promise and callback styles\n3. Verifies success, failure, and error cases\n4. Handles edge cases (empty args, non-function last arg)\n5. Uses sinon to test internal behavior when needed\n6. Follows AAA pattern (Arrange-Act-Assert)\n7. Includes both positive and negative test cases\n\nThe tests verify the dual callback/promise behavior while checking various input scenarios and edge cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 186,
+      "completion_tokens": 1042,
+      "total_tokens": 1228,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 186
+    },
+    "system_fingerprint": ""
+  }
+}

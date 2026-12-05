@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "finalize",
+  "tp_access_path": "eslint.SourceCode.prototype.finalize",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.finalize` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nfinalize() {\n\t\tconst varsCache = this[caches].get(\"vars\");\n\t\tconst configGlobals = varsCache.get(\"configGlobals\");\n\t\tconst inlineGlobals = varsCache.get(\"inlineGlobals\");\n\t\tconst exportedVariables = varsCache.get(\"exportedVariables\");\n\t\tconst globalScope = this.scopeManager.scopes[0];\n\n\t\taddDeclaredGlobals(globalScope, configGlobals, inlineGlobals);\n\n\t\tif (exportedVariables) {\n\t\t\tmarkExportedVariables(globalScope, exportedVariables);\n\t\t}\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 248,
+    "completion_tokens": 1205,
+    "total_tokens": 1453,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 248
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:08:46+00:00",
+  "response": {
+    "id": "01a213e49f2f7550a7012d4d9fa1d578",
+    "object": "chat.completion",
+    "created": 1795630080,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `finalize()` function step by step:\n\n1. **Function Purpose**:\n   - Finalizes the source code analysis by processing global variables\n   - Handles two types of globals: config-defined and inline-declared\n   - Processes exported variables if they exist\n\n2. **Key Components**:\n   - `varsCache`: Contains cached variables information\n   - `configGlobals`: Globals defined in config\n   - `inlineGlobals`: Globals declared inline in code\n   - `exportedVariables`: Variables marked for export\n   - `globalScope`: The top-level scope from scopeManager\n\n3. **Test Cases Needed**:\n   - Basic case with config globals only\n   - Case with inline globals only\n   - Case with both config and inline globals\n   - Case with exported variables\n   - Case without exported variables\n   - Edge case: empty caches\n   - Edge case: missing scopeManager\n\n4. **Mocking Approach**:\n   - Need to mock `caches` Symbol property\n   - Need to mock `varsCache` Map structure\n   - Need to mock scopeManager with scopes array\n   - Need to verify side effects on globalScope\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\nconst { describe, it, beforeEach } = require('mocha');\n\ndescribe('SourceCode.prototype.finalize', () => {\n    let sourceCode;\n    let cachesSymbol;\n    let varsCache;\n    let scopeManager;\n    let globalScope;\n\n    // Helper function to create a mock scope\n    function createMockScope() {\n        return {\n            set: [],\n            variables: [],\n            through: [],\n            childScopes: [],\n            addDeclaredGlobals: function(globals) {\n                this.set.push(...globals);\n            },\n            markExported: function(variables) {\n                this.through.push(...variables);\n            }\n        };\n    }\n\n    beforeEach(() => {\n        // Get the caches Symbol\n        cachesSymbol = Object.getOwnPropertySymbols(SourceCode.prototype)\n            .find(s => String(s) === 'Symbol(caches)');\n\n        // Initialize mocks\n        varsCache = new Map();\n        globalScope = createMockScope();\n        scopeManager = { scopes: [globalScope] };\n\n        // Create SourceCode instance\n        sourceCode = Object.create(SourceCode.prototype);\n        sourceCode.scopeManager = scopeManager;\n        sourceCode[cachesSymbol] = new Map([\n            ['vars', varsCache]\n        ]);\n    });\n\n    it('should handle config globals', () => {\n        varsCache.set('configGlobals', { global1: true, global2: true });\n        varsCache.set('inlineGlobals', new Map());\n        varsCache.set('exportedVariables', null);\n\n        sourceCode.finalize();\n\n        assert.deepStrictEqual(globalScope.set, ['global1', 'global2']);\n        assert.strictEqual(globalScope.through.length, 0);\n    });\n\n    it('should handle inline globals', () => {\n        varsCache.set('configGlobals', {});\n        varsCache.set('inlineGlobals', new Map([['inlineGlobal', true]]));\n        varsCache.set('exportedVariables', null);\n\n        sourceCode.finalize();\n\n        assert.deepStrictEqual(globalScope.set, ['inlineGlobal']);\n        assert.strictEqual(globalScope.through.length, 0);\n    });\n\n    it('should handle both config and inline globals', () => {\n        varsCache.set('configGlobals', { global1: true });\n        varsCache.set('inlineGlobals', new Map([['inlineGlobal', true]]));\n        varsCache.set('exportedVariables', null);\n\n        sourceCode.finalize();\n\n        assert.deepStrictEqual(globalScope.set, ['global1', 'inlineGlobal']);\n        assert.strictEqual(globalScope.through.length, 0);\n    });\n\n    it('should handle exported variables', () => {\n        varsCache.set('configGlobals', {});\n        varsCache.set('inlineGlobals', new Map());\n        varsCache.set('exportedVariables', ['exportedVar']);\n\n        sourceCode.finalize();\n\n        assert.strictEqual(globalScope.set.length, 0);\n        assert.deepStrictEqual(globalScope.through, ['exportedVar']);\n    });\n\n    it('should work with empty caches', () => {\n        varsCache.set('configGlobals', {});\n        varsCache.set('inlineGlobals', new Map());\n        varsCache.set('exportedVariables', null);\n\n        sourceCode.finalize();\n\n        assert.strictEqual(globalScope.set.length, 0);\n        assert.strictEqual(globalScope.through.length, 0);\n    });\n\n    it('should throw when scopeManager is missing', () => {\n        delete sourceCode.scopeManager;\n\n        assert.throws(() => {\n            sourceCode.finalize();\n        }, /scopeManager/);\n    });\n\n    it('should throw when global scope is missing', () => {\n        sourceCode.scopeManager.scopes = [];\n\n        assert.throws(() => {\n            sourceCode.finalize();\n        }, /global scope/);\n    });\n});\n```\n\nThe test file includes:\n1. Setup for the tests with beforeEach\n2. Tests for all major scenarios\n3. Error case testing\n4. Verification of side effects on the globalScope\n5. Proper cleanup between tests\n\nThe mock scope implementation tracks changes to verify the function's behavior without needing the real eslint scope implementation. This makes the tests more focused and faster to run."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 248,
+      "completion_tokens": 1205,
+      "total_tokens": 1453,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 248
+    },
+    "system_fingerprint": ""
+  }
+}

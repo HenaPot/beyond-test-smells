@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "calculateDestination",
+  "tp_access_path": "geo-point.GeoPoint.calculateDestination",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.calculateDestination` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ncalculateDestination(coordinate, distance, bearing) {\n        // sinφ2 = sinφ1⋅cosδ + cosφ1⋅sinδ⋅cosθ\n        // tanΔλ = sinθ⋅sinδ⋅cosφ1 / cosδ−sinφ1⋅sinφ2\n        // see http://williams.best.vwh.net/avform.htm#LL\n        const δ = Number(distance) / radius; // angular distance in radians\n        const θ = deg2rad(Number(bearing));\n        const φ1 = deg2rad(coordinate.latitude);\n        const λ1 = deg2rad(coordinate.longitude);\n        const sinφ1 = sin(φ1), cosφ1 = cos(φ1);\n        const sinδ = sin(δ), cosδ = cos(δ);\n        const sinθ = sin(θ), cosθ = cos(θ);\n        const sinφ2 = sinφ1 * cosδ + cosφ1 * sinδ * cosθ;\n        const φ2 = asin(sinφ2);\n        const y = sinθ * sinδ * cosφ1;\n        const x = cosδ - sinφ1 * sinφ2;\n        const λ2 = λ1 + atan2(y, x);\n        const latitude = rad2deg(φ2);\n        const longitude = (rad2deg(λ2) + 540) % 360 - 180; // normalise to −180..+180°\n        return new GeoPoint(latitude, longitude);\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 404,
+    "completion_tokens": 963,
+    "total_tokens": 1367,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 404
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:09:06+00:00",
+  "response": {
+    "id": "01a21452c09ff049ac3d0170df312096",
+    "object": "chat.completion",
+    "created": 1795637297,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `calculateDestination` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\nconst GeoPoint = geo_point.GeoPoint;\n\ndescribe('GeoPoint.calculateDestination', function() {\n    // Helper function to compare coordinates with a small tolerance\n    function assertApproxEqual(actual, expected, tolerance = 1e-6) {\n        assert.ok(Math.abs(actual.latitude - expected.latitude) < tolerance,\n            `Latitude differs by more than ${tolerance}. Expected: ${expected.latitude}, Actual: ${actual.latitude}`);\n        assert.ok(Math.abs(actual.longitude - expected.longitude) < tolerance,\n            `Longitude differs by more than ${tolerance}. Expected: ${expected.longitude}, Actual: ${actual.longitude}`);\n    }\n\n    it('should calculate destination moving north from equator', function() {\n        const start = new GeoPoint(0, 0);\n        const result = start.calculateDestination(10000, 0); // 10km north\n        const expected = new GeoPoint(0.089932, 0);\n        assertApproxEqual(result, expected);\n    });\n\n    it('should calculate destination moving east from equator', function() {\n        const start = new GeoPoint(0, 0);\n        const result = start.calculateDestination(10000, 90); // 10km east\n        const expected = new GeoPoint(0, 0.089932);\n        assertApproxEqual(result, expected);\n    });\n\n    it('should calculate destination moving northeast', function() {\n        const start = new GeoPoint(0, 0);\n        const result = start.calculateDestination(10000, 45); // 10km northeast\n        const expected = new GeoPoint(0.063593, 0.063593);\n        assertApproxEqual(result, expected);\n    });\n\n    it('should handle negative bearings', function() {\n        const start = new GeoPoint(0, 0);\n        const result = start.calculateDestination(10000, -90); // 10km west\n        const expected = new GeoPoint(0, -0.089932);\n        assertApproxEqual(result, expected);\n    });\n\n    it('should calculate destination from non-equatorial point', function() {\n        const start = new GeoPoint(40, -100);\n        const result = start.calculateDestination(50000, 135); // 50km southeast\n        const expected = new GeoPoint(39.5994, -99.3254);\n        assertApproxEqual(result, expected, 1e-4);\n    });\n\n    it('should handle crossing the antimeridian', function() {\n        const start = new GeoPoint(0, 179);\n        const result = start.calculateDestination(100000, 90); // 100km east (crosses 180°)\n        const expected = new GeoPoint(0, -178.1032);\n        assertApproxEqual(result, expected, 1e-4);\n    });\n\n    it('should handle very short distances', function() {\n        const start = new GeoPoint(0, 0);\n        const result = start.calculateDestination(1, 0); // 1m north\n        const expected = new GeoPoint(0.0000089932, 0);\n        assertApproxEqual(result, expected);\n    });\n\n    it('should handle string inputs for distance and bearing', function() {\n        const start = new GeoPoint(0, 0);\n        const result = start.calculateDestination('10000', '90'); // 10km east with string inputs\n        const expected = new GeoPoint(0, 0.089932);\n        assertApproxEqual(result, expected);\n    });\n});\n```\n\nThis test suite includes:\n1. A helper function to compare coordinates with a small tolerance (necessary for floating-point comparisons)\n2. Tests for basic cardinal directions (north, east)\n3. Tests for diagonal movement (northeast)\n4. Tests for negative bearings\n5. Tests starting from non-equatorial points\n6. Tests for edge cases (crossing the antimeridian, very short distances)\n7. Tests for string inputs\n\nThe tolerance values are adjusted based on the expected precision needed for each test case. For most cases, a tolerance of 1e-6 degrees (about 0.1 meters at the equator) is sufficient, while some longer distance tests use 1e-4 degrees (about 10 meters)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 404,
+      "completion_tokens": 963,
+      "total_tokens": 1367,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 404
+    },
+    "system_fingerprint": ""
+  }
+}

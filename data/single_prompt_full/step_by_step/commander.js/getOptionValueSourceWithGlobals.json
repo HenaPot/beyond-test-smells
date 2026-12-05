@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "getOptionValueSourceWithGlobals",
+  "tp_access_path": "commander.Command.prototype.getOptionValueSourceWithGlobals",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.getOptionValueSourceWithGlobals` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ngetOptionValueSourceWithGlobals(key) {\n    // global overwrites local, like optsWithGlobals\n    let source;\n    this._getCommandAndAncestors().forEach((cmd) => {\n      if (cmd.getOptionValueSource(key) !== undefined) {\n        source = cmd.getOptionValueSource(key);\n      }\n    });\n    return source;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 208,
+    "completion_tokens": 907,
+    "total_tokens": 1115,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 208
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:44:18+00:00",
+  "response": {
+    "id": "01a213977ae3c6e302f4e195bb3b67f0",
+    "object": "chat.completion",
+    "created": 1795625024,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me break down the analysis before writing the tests:\n\n1. **Function Purpose**: This method checks the source of an option value across a command and its ancestor commands, respecting that global options (from parent commands) overwrite local ones.\n\n2. **Key Behaviors**:\n   - Walks up the command chain from child to parent\n   - Returns the first (most local) source if found\n   - If multiple sources exist, parent commands overwrite child commands\n   - Returns undefined if option not found in any command\n\n3. **Test Cases Needed**:\n   - Option exists in current command only\n   - Option exists in parent command only\n   - Option exists in both current and parent commands (should return parent's source)\n   - Option doesn't exist in any command\n   - Edge case: empty key\n   - Edge case: non-existent key\n\n4. **Sources**: The source values come from commander's option processing and could be values like 'config', 'env', 'cli', etc.\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.getOptionValueSourceWithGlobals', () => {\n  let parentCommand, childCommand;\n\n  beforeEach(() => {\n    // Setup command hierarchy\n    parentCommand = new commander.Command('parent');\n    childCommand = new commander.Command('child');\n    parentCommand.addCommand(childCommand);\n\n    // Reset any option values\n    parentCommand._optionValues = {};\n    childCommand._optionValues = {};\n    parentCommand._optionValueSources = {};\n    childCommand._optionValueSources = {};\n  });\n\n  it('should return source when option exists in current command only', () => {\n    childCommand._optionValueSources.foo = 'config';\n    const result = childCommand.getOptionValueSourceWithGlobals('foo');\n    assert.strictEqual(result, 'config');\n  });\n\n  it('should return source when option exists in parent command only', () => {\n    parentCommand._optionValueSources.foo = 'env';\n    const result = childCommand.getOptionValueSourceWithGlobals('foo');\n    assert.strictEqual(result, 'env');\n  });\n\n  it('should return parent source when option exists in both commands', () => {\n    childCommand._optionValueSources.foo = 'config';\n    parentCommand._optionValueSources.foo = 'cli';\n    const result = childCommand.getOptionValueSourceWithGlobals('foo');\n    assert.strictEqual(result, 'cli');\n  });\n\n  it('should return undefined when option does not exist in any command', () => {\n    const result = childCommand.getOptionValueSourceWithGlobals('nonexistent');\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should return undefined for empty key', () => {\n    const result = childCommand.getOptionValueSourceWithGlobals('');\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should handle when source is falsy but defined', () => {\n    childCommand._optionValueSources.foo = '';\n    const result = childCommand.getOptionValueSourceWithGlobals('foo');\n    assert.strictEqual(result, '');\n  });\n\n  it('should check all ancestors in correct order', () => {\n    const grandparent = new commander.Command('grandparent');\n    parentCommand.parent = grandparent;\n    \n    grandparent._optionValueSources.foo = 'cli';\n    parentCommand._optionValueSources.foo = 'env';\n    childCommand._optionValueSources.foo = 'config';\n\n    // Should return grandparent's source as highest precedence\n    const result = childCommand.getOptionValueSourceWithGlobals('foo');\n    assert.strictEqual(result, 'cli');\n  });\n});\n```\n\nKey notes about the test implementation:\n1. Uses beforeEach to create a fresh command hierarchy for each test\n2. Directly manipulates internal properties (_optionValueSources) since commander doesn't expose public methods to set sources\n3. Tests the parent-child relationship behavior explicitly\n4. Includes edge cases like empty string and falsy but defined values\n5. Verifies the ancestor walking order is correct with a 3-level hierarchy test\n6. Uses Node's assert for simplicity as requested\n\nThe tests cover all the key behaviors while keeping the test file focused and maintainable."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 208,
+      "completion_tokens": 907,
+      "total_tokens": 1115,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 208
+    },
+    "system_fingerprint": ""
+  }
+}

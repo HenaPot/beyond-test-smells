@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "unknownCommand",
+  "tp_access_path": "commander.Command.prototype.unknownCommand",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.unknownCommand` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nunknownCommand() {\n    const unknownName = this.args[0];\n    let suggestion = '';\n\n    if (this._showSuggestionAfterError) {\n      const candidateNames = [];\n      this.createHelp()\n        .visibleCommands(this)\n        .forEach((command) => {\n          candidateNames.push(command.name());\n          // just visible alias\n          if (command.alias()) candidateNames.push(command.alias());\n        });\n      suggestion = suggestSimilar(unknownName, candidateNames);\n    }\n\n    const message = `error: unknown command '${unknownName}'${suggestion}`;\n    this.error(message, { code: 'commander.unknownCommand' });\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 216,
+    "completion_tokens": 768,
+    "total_tokens": 984,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 216
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:41:19+00:00",
+  "response": {
+    "id": "01a213cb9d5f7a1b9e4a0304276aa773",
+    "object": "chat.completion",
+    "created": 1795628441,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `unknownCommand` function:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst sinon = require('sinon');\n\n// Helper function to create a test command instance\nfunction createTestCommand() {\n  const cmd = new commander.Command();\n  cmd.command('known');\n  cmd.command('other').alias('o');\n  return cmd;\n}\n\ndescribe('Command.prototype.unknownCommand', () => {\n  let cmd;\n  let errorStub;\n\n  beforeEach(() => {\n    cmd = createTestCommand();\n    errorStub = sinon.stub(cmd, 'error');\n  });\n\n  afterEach(() => {\n    sinon.restore();\n  });\n\n  it('should report unknown command with no suggestion when disabled', () => {\n    cmd._showSuggestionAfterError = false;\n    cmd.args = ['unknown'];\n\n    cmd.unknownCommand();\n\n    assert.strictEqual(errorStub.calledOnce, true);\n    const [message, options] = errorStub.args[0];\n    assert.strictEqual(message, \"error: unknown command 'unknown'\");\n    assert.deepStrictEqual(options, { code: 'commander.unknownCommand' });\n  });\n\n  it('should report unknown command with suggestion when enabled', () => {\n    cmd._showSuggestionAfterError = true;\n    cmd.args = ['knwon']; // Intentional typo\n\n    cmd.unknownCommand();\n\n    assert.strictEqual(errorStub.calledOnce, true);\n    const [message, options] = errorStub.args[0];\n    assert.match(message, /error: unknown command 'knwon'/);\n    assert.match(message, /Did you mean known\\?/);\n    assert.deepStrictEqual(options, { code: 'commander.unknownCommand' });\n  });\n\n  it('should suggest alias when similar to unknown command', () => {\n    cmd._showSuggestionAfterError = true;\n    cmd.args = ['ohter']; // Intentional typo similar to 'o' alias\n\n    cmd.unknownCommand();\n\n    assert.strictEqual(errorStub.calledOnce, true);\n    const [message] = errorStub.args[0];\n    assert.match(message, /Did you mean o\\?/);\n  });\n\n  it('should handle empty args gracefully', () => {\n    cmd._showSuggestionAfterError = true;\n    cmd.args = [];\n\n    cmd.unknownCommand();\n\n    assert.strictEqual(errorStub.calledOnce, true);\n    const [message] = errorStub.args[0];\n    assert.match(message, /error: unknown command ''/);\n  });\n\n  it('should not suggest when no similar commands found', () => {\n    cmd._showSuggestionAfterError = true;\n    cmd.args = ['completelydifferent'];\n\n    cmd.unknownCommand();\n\n    assert.strictEqual(errorStub.calledOnce, true);\n    const [message] = errorStub.args[0];\n    assert.strictEqual(message, \"error: unknown command 'completelydifferent'\");\n  });\n});\n```\n\nThis test file includes:\n1. Setup for creating test command instances\n2. Tests for both suggestion enabled and disabled scenarios\n3. Tests for command name and alias suggestions\n4. Edge case tests for empty args and no matches\n5. Uses sinon for stubbing the error method\n6. Uses Node's assert for assertions\n7. Follows Mocha's describe/it structure\n\nNote that you'll need to have `mocha`, `sinon`, and `commander` installed as dev dependencies to run these tests. The tests mock the command environment and verify both the error message content and the suggestion behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 216,
+      "completion_tokens": 768,
+      "total_tokens": 984,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 216
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getLocFromIndex",
+  "tp_access_path": "eslint.SourceCode.prototype.getLocFromIndex",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getLocFromIndex` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetLocFromIndex(index) {\n\t\tif (typeof index !== \"number\") {\n\t\t\tthrow new TypeError(\"Expected `index` to be a number.\");\n\t\t}\n\n\t\tif (index < 0 || index > this.text.length) {\n\t\t\tthrow new RangeError(\n\t\t\t\t`Index out of range (requested index ${index}, but source text has length ${this.text.length}).`,\n\t\t\t);\n\t\t}\n\n\t\t/*\n\t\t * For an argument of this.text.length, return the location one \"spot\" past the last character\n\t\t * of the file. If the last character is a linebreak, the location will be column 0 of the next\n\t\t * line; otherwise, the location will be in the next column on the same line.\n\t\t *\n\t\t * See getIndexFromLoc for the motivation for this special case.\n\t\t */\n\t\tif (index === this.text.length) {\n\t\t\treturn {\n\t\t\t\tline: this.lines.length,\n\t\t\t\tcolumn: this.lines.at(-1).length,\n\t\t\t};\n\t\t}\n\n\t\t/*\n\t\t * To figure out which line index is on, determine the last place at which index could\n\t\t * be inserted into lineStartIndices to keep the list sorted.\n\t\t */\n\t\tconst lineNumber =\n\t\t\tindex >= this.lineStartIndices.at(-1)\n\t\t\t\t? this.lineStartIndices.length\n\t\t\t\t: findLineNumberBinarySearch(this.lineStartIndices, index);\n\n\t\treturn {\n\t\t\tline: lineNumber,\n\t\t\tcolumn: index - this.lineStartIndices[lineNumber - 1],\n\t\t};\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 415,
+    "completion_tokens": 862,
+    "total_tokens": 1277,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 415
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:24:33+00:00",
+  "response": {
+    "id": "01a213f344dba61e72504e8c0a3022f9",
+    "object": "chat.completion",
+    "created": 1795631039,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `getLocFromIndex` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\n\ndescribe('SourceCode.prototype.getLocFromIndex', () => {\n    let sourceCode;\n\n    beforeEach(() => {\n        // Create a SourceCode instance with sample text\n        const text = 'line 1\\nline 2\\nline 3';\n        const ast = {};\n        const parserServices = {};\n        const scopeManager = {};\n        const visitorKeys = {};\n\n        sourceCode = new SourceCode({\n            text,\n            ast,\n            parserServices,\n            scopeManager,\n            visitorKeys\n        });\n    });\n\n    it('should throw TypeError when index is not a number', () => {\n        assert.throws(() => {\n            sourceCode.getLocFromIndex('not a number');\n        }, TypeError);\n    });\n\n    it('should throw RangeError when index is negative', () => {\n        assert.throws(() => {\n            sourceCode.getLocFromIndex(-1);\n        }, RangeError);\n    });\n\n    it('should throw RangeError when index exceeds text length', () => {\n        assert.throws(() => {\n            sourceCode.getLocFromIndex(sourceCode.text.length + 1);\n        }, RangeError);\n    });\n\n    it('should return correct location for index 0', () => {\n        const loc = sourceCode.getLocFromIndex(0);\n        assert.deepStrictEqual(loc, { line: 1, column: 0 });\n    });\n\n    it('should return correct location for index within first line', () => {\n        const loc = sourceCode.getLocFromIndex(3);\n        assert.deepStrictEqual(loc, { line: 1, column: 3 });\n    });\n\n    it('should return correct location for index at line break', () => {\n        const loc = sourceCode.getLocFromIndex(6); // \\n character\n        assert.deepStrictEqual(loc, { line: 1, column: 6 });\n    });\n\n    it('should return correct location for index at start of second line', () => {\n        const loc = sourceCode.getLocFromIndex(7);\n        assert.deepStrictEqual(loc, { line: 2, column: 0 });\n    });\n\n    it('should return correct location for index within second line', () => {\n        const loc = sourceCode.getLocFromIndex(9);\n        assert.deepStrictEqual(loc, { line: 2, column: 2 });\n    });\n\n    it('should return correct location for index at end of text', () => {\n        const loc = sourceCode.getLocFromIndex(sourceCode.text.length);\n        assert.deepStrictEqual(loc, { line: 3, column: 6 });\n    });\n\n    it('should handle single line correctly', () => {\n        const singleLineSource = new SourceCode({\n            text: 'single line',\n            ast: {},\n            parserServices: {},\n            scopeManager: {},\n            visitorKeys: {}\n        });\n\n        const loc = singleLineSource.getLocFromIndex(5);\n        assert.deepStrictEqual(loc, { line: 1, column: 5 });\n    });\n\n    it('should handle empty string correctly', () => {\n        const emptySource = new SourceCode({\n            text: '',\n            ast: {},\n            parserServices: {},\n            scopeManager: {},\n            visitorKeys: {}\n        });\n\n        const loc = emptySource.getLocFromIndex(0);\n        assert.deepStrictEqual(loc, { line: 1, column: 0 });\n    });\n});\n```\n\nThis test file covers:\n1. Input validation (TypeError and RangeError cases)\n2. Basic functionality (positions within lines)\n3. Edge cases (line boundaries)\n4. Special cases (end of file, single line, empty string)\n5. Multi-line handling\n\nThe tests use a simple 3-line text as the primary test case, with additional tests for single-line and empty string scenarios. Each test verifies both the line and column values in the returned location object."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 415,
+      "completion_tokens": 862,
+      "total_tokens": 1277,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 415
+    },
+    "system_fingerprint": ""
+  }
+}

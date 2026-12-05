@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "flatten",
+  "tp_access_path": "pull-stream.flatten",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.flatten` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction flatten () {\n  return function (read) {\n    var _read\n    return function (abort, cb) {\n      if (abort) { //abort the current stream, and then stream of streams.\n        _read ? _read(abort, function(err) {\n          read(err || abort, cb)\n        }) : read(abort, cb)\n      }\n      else if(_read) nextChunk()\n      else nextStream()\n\n      function nextChunk () {\n        _read(null, function (err, data) {\n          if (err) {\n            if (err === true) nextStream()\n            else read(true, function(abortErr) {\n              // TODO: what do we do with the abortErr?\n              cb(err)\n            })\n          }\n          else cb(null, data)\n        })\n      }\n      function nextStream () {\n        _read = null\n        read(null, function (end, stream) {\n          if(end)\n            return cb(end)\n          if(stream && 'object' === typeof stream)\n            stream = values(stream)\n          else if ('function' !== typeof stream)\n            stream = once(stream)\n          _read = stream\n          nextChunk()\n        })\n      }\n    }\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 339,
+    "completion_tokens": 938,
+    "total_tokens": 1277,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 339
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:43:22+00:00",
+  "response": {
+    "id": "01a21472565013a31e6e80a2c5427e7f",
+    "object": "chat.completion",
+    "created": 1795639367,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.flatten` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { flatten } = pull_stream;\nconst { values, drain, collect, once } = pull_stream;\n\ndescribe('pull-stream.flatten', function() {\n  it('should flatten a stream of streams into a single stream', function(done) {\n    const source = values([\n      values([1, 2]),\n      values([3, 4]),\n      values([5, 6])\n    ]);\n    \n    pull_stream(\n      source,\n      flatten(),\n      collect(function(err, result) {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1, 2, 3, 4, 5, 6]);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty streams', function(done) {\n    const source = values([\n      values([]),\n      values([]),\n      values([])\n    ]);\n    \n    pull_stream(\n      source,\n      flatten(),\n      collect(function(err, result) {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, []);\n        done();\n      })\n    );\n  });\n\n  it('should handle mixed empty and non-empty streams', function(done) {\n    const source = values([\n      values([1, 2]),\n      values([]),\n      values([3, 4])\n    ]);\n    \n    pull_stream(\n      source,\n      flatten(),\n      collect(function(err, result) {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1, 2, 3, 4]);\n        done();\n      })\n    );\n  });\n\n  it('should handle single values as streams', function(done) {\n    const source = values([\n      once(1),\n      once(2),\n      values([3, 4])\n    ]);\n    \n    pull_stream(\n      source,\n      flatten(),\n      collect(function(err, result) {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1, 2, 3, 4]);\n        done();\n      })\n    );\n  });\n\n  it('should handle abort correctly', function(done) {\n    const source = values([\n      values([1, 2]),\n      values([3, 4]),\n      values([5, 6])\n    ]);\n    \n    const flattened = flatten()(source);\n    \n    // Read first two values\n    flattened(null, function(err, data1) {\n      assert.ifError(err);\n      assert.strictEqual(data1, 1);\n      \n      flattened(null, function(err, data2) {\n        assert.ifError(err);\n        assert.strictEqual(data2, 2);\n        \n        // Then abort\n        flattened(true, function(err) {\n          assert.ok(err);\n          done();\n        });\n      });\n    });\n  });\n\n  it('should propagate errors from inner streams', function(done) {\n    const error = new Error('test error');\n    const source = values([\n      values([1, 2]),\n      (function() {\n        return function(abort, cb) {\n          cb(error);\n        };\n      })(),\n      values([3, 4])\n    ]);\n    \n    pull_stream(\n      source,\n      flatten(),\n      drain(null, function(err) {\n        assert.strictEqual(err, error);\n        done();\n      })\n    );\n  });\n\n  it('should handle end of stream of streams', function(done) {\n    const source = values([\n      values([1, 2]),\n      values([3, 4])\n    ]);\n    \n    pull_stream(\n      source,\n      flatten(),\n      collect(function(err, result) {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1, 2, 3, 4]);\n        done();\n      })\n    );\n  });\n});\n```\n\nThis test file covers:\n1. Basic flattening of streams\n2. Empty streams handling\n3. Mixed empty and non-empty streams\n4. Single values as streams\n5. Abort functionality\n6. Error propagation from inner streams\n7. End of stream handling\n\nThe tests use different pull-stream utilities like `values`, `drain`, and `collect` to create test streams and verify the output. The `once` helper is also used to test single-value streams. Each test case verifies both the happy path and edge cases of the flatten operation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 339,
+      "completion_tokens": 938,
+      "total_tokens": 1277,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 339
+    },
+    "system_fingerprint": ""
+  }
+}

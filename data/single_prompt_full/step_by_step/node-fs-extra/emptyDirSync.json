@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "emptyDirSync",
+  "tp_access_path": "fs-extra.emptyDirSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.emptyDirSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction emptyDirSync (dir) {\n  let items\n  try {\n    items = fs.readdirSync(dir)\n  } catch {\n    return mkdir.mkdirsSync(dir)\n  }\n\n  items.forEach(item => {\n    item = path.join(dir, item)\n    remove.removeSync(item)\n  })\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 191,
+    "completion_tokens": 1006,
+    "total_tokens": 1197,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 191
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:46:48+00:00",
+  "response": {
+    "id": "01a2143e970953d076d68501ff6491e1",
+    "object": "chat.completion",
+    "created": 1795635976,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `fs_extra.emptyDirSync` function step by step:\n\n**Function Behavior Analysis:**\n1. The function takes a directory path as input and:\n   - If directory doesn't exist, creates it (via mkdirsSync) and returns\n   - If directory exists, removes all its contents recursively\n2. Main test cases:\n   - Directory doesn't exist (should create it)\n   - Empty directory (should leave it empty)\n   - Directory with files/subdirs (should remove all contents)\n   - Invalid input cases (non-string, null, etc.)\n\n**Edge Cases:**\n1. Permissions - no write access to parent dir\n2. Symbolic links in directory\n3. Concurrent operations (though sync function)\n4. Very long path names\n5. Special characters in path/filenames\n\n**Test Strategy:**\n1. Use a temp directory for isolation\n2. Test each scenario with before/after hooks\n3. Verify both directory state and return values\n4. Test error cases\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('fs_extra.emptyDirSync', () => {\n  const testDir = path.join(__dirname, 'test-temp');\n\n  beforeEach(() => {\n    // Ensure clean state before each test\n    if (fs.existsSync(testDir)) {\n      fs_extra.removeSync(testDir);\n    }\n  });\n\n  afterEach(() => {\n    // Clean up after each test\n    if (fs.existsSync(testDir)) {\n      fs_extra.removeSync(testDir);\n    }\n  });\n\n  it('should create directory if it does not exist', () => {\n    assert.strictEqual(fs.existsSync(testDir), false);\n    fs_extra.emptyDirSync(testDir);\n    assert.strictEqual(fs.existsSync(testDir), true);\n    assert.strictEqual(fs.readdirSync(testDir).length, 0);\n  });\n\n  it('should leave existing empty directory empty', () => {\n    fs.mkdirSync(testDir, { recursive: true });\n    assert.strictEqual(fs.readdirSync(testDir).length, 0);\n    fs_extra.emptyDirSync(testDir);\n    assert.strictEqual(fs.readdirSync(testDir).length, 0);\n  });\n\n  it('should remove all contents from non-empty directory', () => {\n    // Setup directory with files and subdirectories\n    fs.mkdirSync(testDir, { recursive: true });\n    fs.writeFileSync(path.join(testDir, 'file1.txt'), 'test');\n    fs.mkdirSync(path.join(testDir, 'subdir'));\n    fs.writeFileSync(path.join(testDir, 'subdir', 'file2.txt'), 'test');\n\n    fs_extra.emptyDirSync(testDir);\n    assert.strictEqual(fs.readdirSync(testDir).length, 0);\n  });\n\n  it('should handle directory with symbolic links', () => {\n    fs.mkdirSync(testDir, { recursive: true });\n    const targetFile = path.join(testDir, 'target.txt');\n    fs.writeFileSync(targetFile, 'test');\n    fs.symlinkSync(targetFile, path.join(testDir, 'link.txt'));\n\n    fs_extra.emptyDirSync(testDir);\n    assert.strictEqual(fs.readdirSync(testDir).length, 0);\n  });\n\n  it('should throw when no permissions to create directory', () => {\n    if (process.platform === 'win32') return this.skip(); // Permissions work differently on Windows\n    \n    const noAccessDir = '/no-access-dir';\n    assert.throws(\n      () => fs_extra.emptyDirSync(noAccessDir),\n      { code: 'EACCES' }\n    );\n  });\n\n  it('should throw when path is not a string', () => {\n    assert.throws(\n      () => fs_extra.emptyDirSync(null),\n      { message: /path must be a string/ }\n    );\n    assert.throws(\n      () => fs_extra.emptyDirSync(123),\n      { message: /path must be a string/ }\n    );\n  });\n});\n```\n\nKey notes about the test file:\n1. Uses a dedicated temp directory for isolation\n2. Tests both success and error cases\n3. Verifies directory state after operations\n4. Includes platform-specific test skipping where needed\n5. Covers main functionality and edge cases\n6. Cleans up after each test\n\nThe tests verify the function's behavior while being isolated and independent of each other. The error cases are particularly important as they ensure the function fails predictably."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 191,
+      "completion_tokens": 1006,
+      "total_tokens": 1197,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 191
+    },
+    "system_fingerprint": ""
+  }
+}

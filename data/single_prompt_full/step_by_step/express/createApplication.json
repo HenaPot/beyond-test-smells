@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "express",
+  "target": "createApplication",
+  "tp_access_path": "express",
+  "package": "express",
+  "prompt": "Write unit tests for the function `express` from the npm package `express`.\nLoad the package with: const express = require('express');\n\nHere is the function's code:\n```js\nfunction createApplication() {\n  var app = function(req, res, next) {\n    app.handle(req, res, next);\n  };\n\n  mixin(app, EventEmitter.prototype, false);\n  mixin(app, proto, false);\n\n  // expose the prototype that will get set on requests\n  app.request = Object.create(req, {\n    app: { configurable: true, enumerable: true, writable: true, value: app }\n  })\n\n  // expose the prototype that will get set on responses\n  app.response = Object.create(res, {\n    app: { configurable: true, enumerable: true, writable: true, value: app }\n  })\n\n  app.init();\n  return app;\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 264,
+    "completion_tokens": 709,
+    "total_tokens": 973,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 264
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:03:34+00:00",
+  "response": {
+    "id": "01a214171331af7a4d434ba4a7c6207e",
+    "object": "chat.completion",
+    "created": 1795633386,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `createApplication` function from Express.js step by step to design appropriate unit tests.\n\nAnalysis:\n1. Function Purpose:\n- Creates and returns an Express application instance\n- The instance is a function that can handle HTTP requests (req, res, next)\n- Mixes in EventEmitter and prototype properties\n- Sets up request/response prototypes with app reference\n- Initializes the app\n\n2. Key Behaviors to Test:\n- Return value should be a function (the app)\n- The returned function should have handle method (from mixin)\n- Should have EventEmitter capabilities (on/emit)\n- Should have request/response prototypes properly configured\n- Should have proper initialization state\n\n3. Important Edge Cases:\n- What happens if mixin fails?\n- Are request/response prototypes properly isolated?\n- Is the app property correctly set on prototypes?\n\n4. Test Strategy:\n- Test the basic function shape and properties\n- Test prototype chain setup\n- Test initialization state\n- Test EventEmitter capabilities\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst EventEmitter = require('events');\nconst express = require('express');\n\ndescribe('express()', function() {\n  it('should return a function', function() {\n    const app = express();\n    assert.strictEqual(typeof app, 'function');\n  });\n\n  it('should have handle method', function() {\n    const app = express();\n    assert.strictEqual(typeof app.handle, 'function');\n  });\n\n  it('should inherit from EventEmitter', function() {\n    const app = express();\n    assert.strictEqual(app instanceof EventEmitter, true);\n    assert.strictEqual(typeof app.on, 'function');\n    assert.strictEqual(typeof app.emit, 'function');\n  });\n\n  it('should have request and response prototypes', function() {\n    const app = express();\n    assert(app.request, 'should have request prototype');\n    assert(app.response, 'should have response prototype');\n    assert.strictEqual(app.request.app, app);\n    assert.strictEqual(app.response.app, app);\n  });\n\n  it('request and response prototypes should be separate instances', function() {\n    const app1 = express();\n    const app2 = express();\n    assert.notStrictEqual(app1.request, app2.request);\n    assert.notStrictEqual(app1.response, app2.response);\n  });\n\n  it('should be initialized properly', function() {\n    const app = express();\n    assert.strictEqual(app.enabled('x-powered-by'), true);\n    assert(Array.isArray(app.settings.etag.fn), 'should have etag functions');\n    assert.strictEqual(typeof app.settings.env, 'string');\n  });\n\n  it('should maintain separate settings per app', function() {\n    const app1 = express();\n    const app2 = express();\n    app1.disable('x-powered-by');\n    assert.strictEqual(app1.enabled('x-powered-by'), false);\n    assert.strictEqual(app2.enabled('x-powered-by'), true);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic function structure verification\n2. Prototype chain and inheritance checks\n3. Request/response isolation testing\n4. Initialization state validation\n5. Instance isolation verification\n\nThe tests use a combination of type checking, instance verification, and property existence checks to ensure the function behaves correctly. They also verify that different instances don't share state improperly."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 264,
+      "completion_tokens": 709,
+      "total_tokens": 973,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 264
+    },
+    "system_fingerprint": ""
+  }
+}

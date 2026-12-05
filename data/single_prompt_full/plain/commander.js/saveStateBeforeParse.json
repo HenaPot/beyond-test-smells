@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "saveStateBeforeParse",
+  "tp_access_path": "commander.Command.prototype.saveStateBeforeParse",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.saveStateBeforeParse` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nsaveStateBeforeParse() {\n    this._savedState = {\n      // name is stable if supplied by author, but may be unspecified for root command and deduced during parsing\n      _name: this._name,\n      // option values before parse have default values (including false for negated options)\n      // shallow clones\n      _optionValues: { ...this._optionValues },\n      _optionValueSources: { ...this._optionValueSources },\n    };\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 176,
+    "completion_tokens": 743,
+    "total_tokens": 919,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 176
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:18:50+00:00",
+  "response": {
+    "id": "01a213b732129f90c602689b2ade28d8",
+    "object": "chat.completion",
+    "created": 1795627103,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `saveStateBeforeParse` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.saveStateBeforeParse', function() {\n  it('should save the current command state including name', function() {\n    const cmd = new commander.Command();\n    cmd._name = 'test-command';\n    \n    cmd.saveStateBeforeParse();\n    \n    assert.strictEqual(cmd._savedState._name, 'test-command');\n  });\n\n  it('should save the current command state with undefined name when not set', function() {\n    const cmd = new commander.Command();\n    \n    cmd.saveStateBeforeParse();\n    \n    assert.strictEqual(cmd._savedState._name, undefined);\n  });\n\n  it('should save a shallow clone of optionValues', function() {\n    const cmd = new commander.Command();\n    cmd._optionValues = { foo: 'bar', baz: 42 };\n    \n    cmd.saveStateBeforeParse();\n    \n    assert.deepStrictEqual(cmd._savedState._optionValues, { foo: 'bar', baz: 42 });\n    assert.notStrictEqual(cmd._savedState._optionValues, cmd._optionValues);\n  });\n\n  it('should handle empty optionValues', function() {\n    const cmd = new commander.Command();\n    cmd._optionValues = {};\n    \n    cmd.saveStateBeforeParse();\n    \n    assert.deepStrictEqual(cmd._savedState._optionValues, {});\n  });\n\n  it('should save a shallow clone of optionValueSources', function() {\n    const cmd = new commander.Command();\n    cmd._optionValueSources = { foo: 'config', baz: 'default' };\n    \n    cmd.saveStateBeforeParse();\n    \n    assert.deepStrictEqual(cmd._savedState._optionValueSources, { foo: 'config', baz: 'default' });\n    assert.notStrictEqual(cmd._savedState._optionValueSources, cmd._optionValueSources);\n  });\n\n  it('should handle empty optionValueSources', function() {\n    const cmd = new commander.Command();\n    cmd._optionValueSources = {};\n    \n    cmd.saveStateBeforeParse();\n    \n    assert.deepStrictEqual(cmd._savedState._optionValueSources, {});\n  });\n\n  it('should save all state properties together', function() {\n    const cmd = new commander.Command();\n    cmd._name = 'test';\n    cmd._optionValues = { verbose: true };\n    cmd._optionValueSources = { verbose: 'default' };\n    \n    cmd.saveStateBeforeParse();\n    \n    const expectedState = {\n      _name: 'test',\n      _optionValues: { verbose: true },\n      _optionValueSources: { verbose: 'default' }\n    };\n    assert.deepStrictEqual(cmd._savedState, expectedState);\n  });\n});\n```\n\nThis test suite covers:\n1. Saving the command name (both when set and when undefined)\n2. Saving option values (shallow clone verification)\n3. Saving option value sources (shallow clone verification)\n4. Edge cases with empty objects\n5. Verification that all properties are saved together in the state object\n\nEach test follows the same pattern:\n1. Create a new Command instance\n2. Set up the initial state\n3. Call saveStateBeforeParse()\n4. Verify the saved state matches expectations\n\nThe tests use both strict equality checks (for primitives and object references) and deep equality checks (for object contents)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 176,
+      "completion_tokens": 743,
+      "total_tokens": 919,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 176
+    },
+    "system_fingerprint": ""
+  }
+}

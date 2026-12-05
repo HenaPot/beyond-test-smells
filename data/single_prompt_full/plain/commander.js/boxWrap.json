@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "boxWrap",
+  "tp_access_path": "commander.Help.prototype.boxWrap",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.boxWrap` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nboxWrap(str, width) {\n    if (width < this.minWidthToWrap) return str;\n\n    const rawLines = str.split(/\\r\\n|\\n/);\n    // split up text by whitespace\n    const chunkPattern = /[\\s]*[^\\s]+/g;\n    const wrappedLines = [];\n    rawLines.forEach((line) => {\n      const chunks = line.match(chunkPattern);\n      if (chunks === null) {\n        wrappedLines.push('');\n        return;\n      }\n\n      let sumChunks = [chunks.shift()];\n      let sumWidth = this.displayWidth(sumChunks[0]);\n      chunks.forEach((chunk) => {\n        const visibleWidth = this.displayWidth(chunk);\n        // Accumulate chunks while they fit into width.\n        if (sumWidth + visibleWidth <= width) {\n          sumChunks.push(chunk);\n          sumWidth += visibleWidth;\n          return;\n        }\n        wrappedLines.push(sumChunks.join(''));\n\n        const nextChunk = chunk.trimStart(); // trim space at line break\n        sumChunks = [nextChunk];\n        sumWidth = this.displayWidth(nextChunk);\n      });\n      wrappedLines.push(sumChunks.join(''));\n    });\n\n    return wrappedLines.join('\\n');\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 347,
+    "completion_tokens": 771,
+    "total_tokens": 1118,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 347
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:17:01+00:00",
+  "response": {
+    "id": "01a2137e98514d651c8298c43cf18c18",
+    "object": "chat.completion",
+    "created": 1795623393,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `boxWrap` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.boxWrap', function() {\n  let help;\n\n  beforeEach(function() {\n    help = new commander.Help();\n    // Mock displayWidth to simplify testing (assuming each character is 1 width unit)\n    help.displayWidth = (str) => str.length;\n    help.minWidthToWrap = 4; // Set a consistent minimum width for testing\n  });\n\n  it('should return original string when width < minWidthToWrap', function() {\n    const input = 'short text';\n    const result = help.boxWrap(input, 3);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle empty string', function() {\n    const input = '';\n    const result = help.boxWrap(input, 10);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle single line that fits in width', function() {\n    const input = 'short text';\n    const result = help.boxWrap(input, 20);\n    assert.strictEqual(result, input);\n  });\n\n  it('should wrap long lines at word boundaries', function() {\n    const input = 'this is a long line that needs wrapping';\n    const expected = 'this is a\\nlong line\\nthat needs\\nwrapping';\n    const result = help.boxWrap(input, 10);\n    assert.strictEqual(result, expected);\n  });\n\n  it('should preserve multiple input lines', function() {\n    const input = 'first line\\nsecond line';\n    const result = help.boxWrap(input, 10);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle lines with multiple spaces', function() {\n    const input = 'extra    spaces   here';\n    const expected = 'extra\\nspaces\\nhere';\n    const result = help.boxWrap(input, 6);\n    assert.strictEqual(result, expected);\n  });\n\n  it('should handle line breaks (CRLF and LF)', function() {\n    const input = 'first\\r\\nsecond\\nthird';\n    const result = help.boxWrap(input, 10);\n    assert.strictEqual(result, input);\n  });\n\n  it('should preserve empty lines', function() {\n    const input = 'first\\n\\nsecond';\n    const result = help.boxWrap(input, 10);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle words longer than width', function() {\n    const input = 'supercalifragilisticexpialidocious';\n    const result = help.boxWrap(input, 10);\n    assert.strictEqual(result, input); // Doesn't break long words\n  });\n\n  it('should trim leading whitespace when breaking lines', function() {\n    const input = 'first   second   third';\n    const expected = 'first\\nsecond\\nthird'; // Should trim spaces at line breaks\n    const result = help.boxWrap(input, 8);\n    assert.strictEqual(result, expected);\n  });\n});\n```\n\nThis test suite covers:\n1. The minimum width condition\n2. Empty string handling\n3. Single line handling\n4. Basic word wrapping\n5. Multiple input lines\n6. Whitespace handling\n7. Different line break formats\n8. Empty lines preservation\n9. Long word handling\n10. Whitespace trimming when breaking lines\n\nThe tests mock `displayWidth` to simplify testing by assuming each character contributes 1 to the width. In a real implementation, `displayWidth` might handle special characters differently (like full-width characters or ANSI escape codes)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 347,
+      "completion_tokens": 771,
+      "total_tokens": 1118,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 347
+    },
+    "system_fingerprint": ""
+  }
+}

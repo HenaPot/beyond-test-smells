@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "name",
+  "tp_access_path": "commander.Command.prototype.name",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.name` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nname(str) {\n    if (str === undefined) return this._name;\n    this._name = str;\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 150,
+    "completion_tokens": 723,
+    "total_tokens": 873,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 150
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:00:35+00:00",
+  "response": {
+    "id": "01a213a67f2378aff1392baf3f9c1f60",
+    "object": "chat.completion",
+    "created": 1795626008,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `name()` function step by step before writing the tests:\n\n1. **Function Behavior**:\n   - The function serves as both a getter and setter for the command's name\n   - When called without arguments (undefined), it returns the current name (`this._name`)\n   - When called with a string argument, it sets the name and returns the command object for chaining\n\n2. **Input Cases to Test**:\n   - Getter case: no arguments → should return current name\n   - Setter case: string argument → should set name and return `this`\n   - Edge cases:\n     - Empty string (should be allowed as valid name)\n     - Non-string values (should likely be accepted due to loose JS typing)\n     - null/undefined as argument (might behave differently than no argument)\n\n3. **Expected Outputs**:\n   - Getter should return current name (initially undefined)\n   - Setter should return the command instance\n   - Should maintain state between set and get operations\n\nHere's the complete test file:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.name', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should return undefined name when no name set', function() {\n    assert.strictEqual(command.name(), undefined);\n  });\n\n  it('should return set name when called without argument', function() {\n    const testName = 'test-command';\n    command._name = testName;\n    assert.strictEqual(command.name(), testName);\n  });\n\n  it('should set name and return command instance', function() {\n    const testName = 'test-command';\n    const result = command.name(testName);\n    assert.strictEqual(command._name, testName);\n    assert.strictEqual(result, command);\n  });\n\n  it('should handle empty string as name', function() {\n    const result = command.name('');\n    assert.strictEqual(command._name, '');\n    assert.strictEqual(result, command);\n  });\n\n  it('should allow non-string values as name', function() {\n    const testValue = 123;\n    const result = command.name(testValue);\n    assert.strictEqual(command._name, testValue);\n    assert.strictEqual(result, command);\n  });\n\n  it('should treat null/undefined argument differently than no argument', function() {\n    // null/undefined argument should still be set as the name (not trigger getter)\n    let result = command.name(null);\n    assert.strictEqual(command._name, null);\n    assert.strictEqual(result, command);\n\n    result = command.name(undefined);\n    assert.strictEqual(command._name, undefined);\n    assert.strictEqual(result, command);\n  });\n\n  it('should maintain state between set and get operations', function() {\n    const testName = 'test-command';\n    command.name(testName);\n    assert.strictEqual(command.name(), testName);\n  });\n});\n```\n\nThe tests cover:\n- Initial state (undefined name)\n- Getter functionality\n- Setter functionality with return value\n- Edge cases (empty string, non-strings, null/undefined)\n- State persistence\n- Method chaining capability\n\nThe tests use Node's assert module for simplicity and Mocha's describe/it structure for organization. Each test case is isolated thanks to the beforeEach hook that creates a fresh command instance for each test."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 150,
+      "completion_tokens": 723,
+      "total_tokens": 873,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 150
+    },
+    "system_fingerprint": ""
+  }
+}

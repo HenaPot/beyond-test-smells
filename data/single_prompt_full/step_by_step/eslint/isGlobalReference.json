@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "isGlobalReference",
+  "tp_access_path": "eslint.SourceCode.prototype.isGlobalReference",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.isGlobalReference` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nisGlobalReference(node) {\n\t\tif (!node) {\n\t\t\tthrow new TypeError(\"Missing required argument: node.\");\n\t\t}\n\n\t\tconst cache = this[caches].get(\"isGlobalReference\");\n\n\t\tif (cache.has(node)) {\n\t\t\treturn cache.get(node);\n\t\t}\n\n\t\tif (node.type !== \"Identifier\") {\n\t\t\tcache.set(node, false);\n\t\t\treturn false;\n\t\t}\n\n\t\tconst variable = this.scopeManager.scopes[0].set.get(node.name);\n\n\t\tif (!variable || variable.defs.length > 0) {\n\t\t\tcache.set(node, false);\n\t\t\treturn false;\n\t\t}\n\n\t\tconst result = variable.references.some(\n\t\t\t({ identifier }) => identifier === node,\n\t\t);\n\t\tcache.set(node, result);\n\t\treturn result;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 292,
+    "completion_tokens": 1038,
+    "total_tokens": 1330,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 292
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:38:24+00:00",
+  "response": {
+    "id": "01a213ffe19d14b4a54a504212e802b3",
+    "object": "chat.completion",
+    "created": 1795631866,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `isGlobalReference` function step by step:\n\n1. **Function Purpose**: Determines if a given AST node is a reference to a global variable.\n\n2. **Input/Behavior Analysis**:\n   - Throws TypeError if node is missing/null/undefined\n   - Returns false if node is not an Identifier\n   - Returns false if the variable is not found in global scope or has definitions\n   - Returns true if the variable is found in global scope without definitions and has matching references\n   - Caches results for performance\n\n3. **Key Test Cases**:\n   - Missing node (should throw)\n   - Non-Identifier node (should return false)\n   - Local variable identifier (should return false)\n   - Global variable identifier (should return true)\n   - Cached results (should return cached value)\n\n4. **Edge Cases**:\n   - Undefined node\n   - Different node types (Literal, MemberExpression, etc.)\n   - Variables with definitions in global scope\n   - Multiple calls with same node (cache test)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { AST_NODE_TYPES } = require('@typescript-eslint/types');\n\ndescribe('isGlobalReference', function() {\n    let sourceCode;\n\n    before(function() {\n        // Create a basic SourceCode instance with a scope manager\n        const linter = new eslint.Linter();\n        const code = \"const local = 1; globalVar;\";\n        const config = { rules: {}, parserOptions: { ecmaVersion: 2020 } };\n        const messages = linter.verify(code, config);\n        \n        // Get the SourceCode instance created during linting\n        sourceCode = linter.getSourceCode();\n    });\n\n    it('should throw TypeError when node is missing', function() {\n        assert.throws(\n            () => sourceCode.isGlobalReference(),\n            TypeError,\n            \"Missing required argument: node.\"\n        );\n    });\n\n    it('should return false for non-Identifier nodes', function() {\n        const literalNode = { type: AST_NODE_TYPES.Literal, value: 42 };\n        assert.strictEqual(sourceCode.isGlobalReference(literalNode), false);\n\n        const memberExprNode = { \n            type: AST_NODE_TYPES.MemberExpression,\n            object: { type: AST_NODE_TYPES.Identifier, name: 'foo' },\n            property: { type: AST_NODE_TYPES.Identifier, name: 'bar' }\n        };\n        assert.strictEqual(sourceCode.isGlobalReference(memberExprNode), false);\n    });\n\n    it('should return false for local variable identifiers', function() {\n        const localVarNode = { type: AST_NODE_TYPES.Identifier, name: 'local' };\n        assert.strictEqual(sourceCode.isGlobalReference(localVarNode), false);\n    });\n\n    it('should return true for global variable identifiers', function() {\n        const globalVarNode = { type: AST_NODE_TYPES.Identifier, name: 'globalVar' };\n        assert.strictEqual(sourceCode.isGlobalReference(globalVarNode), true);\n    });\n\n    it('should cache results for subsequent calls', function() {\n        const globalVarNode = { type: AST_NODE_TYPES.Identifier, name: 'globalVar' };\n        \n        // First call (not cached)\n        const firstResult = sourceCode.isGlobalReference(globalVarNode);\n        assert.strictEqual(firstResult, true);\n        \n        // Second call (should be cached)\n        const secondResult = sourceCode.isGlobalReference(globalVarNode);\n        assert.strictEqual(secondResult, true);\n        \n        // Verify it's actually using cache by modifying the scope manager\n        sourceCode.scopeManager.scopes[0].set.delete('globalVar');\n        const cachedResult = sourceCode.isGlobalReference(globalVarNode);\n        assert.strictEqual(cachedResult, true); // Still true because cached\n    });\n\n    it('should return false for undefined variables', function() {\n        const unknownVarNode = { type: AST_NODE_TYPES.Identifier, name: 'unknownVar' };\n        assert.strictEqual(sourceCode.isGlobalReference(unknownVarNode), false);\n    });\n});\n```\n\nThe test file:\n1. Sets up a basic ESLint environment with a simple code snippet containing both local and global variables\n2. Tests error cases (missing node)\n3. Tests different node types\n4. Tests local vs global variable identification\n5. Verifies caching behavior\n6. Tests edge cases like undefined variables\n\nNote: The actual implementation might need adjustments based on:\n- The exact AST node structure produced by the parser\n- The specific way ESLint's scope manager works\n- The cache implementation details\n\nYou might need to adjust node objects or the test setup based on the actual AST structure from your parser (ESLint's default parser vs @typescript-eslint/parser, etc.)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 292,
+      "completion_tokens": 1038,
+      "total_tokens": 1330,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 292
+    },
+    "system_fingerprint": ""
+  }
+}

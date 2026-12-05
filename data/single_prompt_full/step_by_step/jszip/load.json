@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "jszip",
+  "target": "load",
+  "tp_access_path": "jszip.prototype.load",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.load` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction() {\n        throw new Error(\"This method has been removed in JSZip 3.0, please check the upgrade guide.\");\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 151,
+    "completion_tokens": 621,
+    "total_tokens": 772,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 151
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:14:56+00:00",
+  "response": {
+    "id": "01a2142189cc9c4961e2b2717c38a45c",
+    "object": "chat.completion",
+    "created": 1795634072,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the function step by step before writing the tests:\n\n1. **Function Behavior**: \n   - The `load` function was removed in JSZip 3.0 and now simply throws an error with a message pointing to the upgrade guide\n   - It's a clear breaking change from previous versions\n   - The function takes no arguments (though in practice someone might still try to pass some)\n\n2. **Test Cases to Consider**:\n   - Basic case: Calling the function should throw an error\n   - Error message should be specific and helpful\n   - Edge case: Calling with arguments (should still throw - arguments shouldn't matter)\n   - Edge case: Calling from different contexts (e.g., bound `this`)\n\n3. **Expected Outcomes**:\n   - Every call should throw an Error\n   - Error message should match exactly\n   - The function shouldn't do anything with arguments\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\n\ndescribe('JSZip.prototype.load', function() {\n    it('should throw an error indicating the method was removed', function() {\n        const zip = new JSZip();\n        \n        assert.throws(\n            () => zip.load(),\n            {\n                name: 'Error',\n                message: 'This method has been removed in JSZip 3.0, please check the upgrade guide.'\n            }\n        );\n    });\n\n    it('should throw the same error even when called with arguments', function() {\n        const zip = new JSZip();\n        \n        assert.throws(\n            () => zip.load('some data', { option: true }),\n            {\n                name: 'Error',\n                message: 'This method has been removed in JSZip 3.0, please check the upgrade guide.'\n            }\n        );\n    });\n\n    it('should throw the error when called with different this context', function() {\n        const zip = new JSZip();\n        const boundLoad = zip.load.bind({ not: 'a jszip instance' });\n        \n        assert.throws(\n            boundLoad,\n            {\n                name: 'Error',\n                message: 'This method has been removed in JSZip 3.0, please check the upgrade guide.'\n            }\n        );\n    });\n\n    it('should have the error message exactly match the expected text', function() {\n        const zip = new JSZip();\n        \n        try {\n            zip.load();\n            assert.fail('Should have thrown an error');\n        } catch (error) {\n            assert.strictEqual(\n                error.message,\n                'This method has been removed in JSZip 3.0, please check the upgrade guide.'\n            );\n        }\n    });\n});\n```\n\nThe tests cover:\n1. Basic functionality (throws with correct message)\n2. Argument handling (still throws with arguments)\n3. Context independence (throws regardless of `this`)\n4. Precise error message verification\n\nAll tests use Node's built-in assert module and follow Mocha's describe/it structure as requested."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 151,
+      "completion_tokens": 621,
+      "total_tokens": 772,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 151
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getInlineConfigNodes",
+  "tp_access_path": "eslint.SourceCode.prototype.getInlineConfigNodes",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getInlineConfigNodes` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetInlineConfigNodes() {\n\t\t// check the cache first\n\t\tlet configNodes = this[caches].get(\"configNodes\");\n\n\t\tif (configNodes) {\n\t\t\treturn configNodes;\n\t\t}\n\n\t\t// calculate fresh config nodes\n\t\tconfigNodes = this.ast.comments.filter(comment => {\n\t\t\t// shebang comments are never directives\n\t\t\tif (comment.type === \"Shebang\") {\n\t\t\t\treturn false;\n\t\t\t}\n\n\t\t\tconst directive = commentParser.parseDirective(comment.value);\n\n\t\t\tif (!directive) {\n\t\t\t\treturn false;\n\t\t\t}\n\n\t\t\tif (!directivesPattern.test(directive.label)) {\n\t\t\t\treturn false;\n\t\t\t}\n\n\t\t\t// only certain comment types are supported as line comments\n\t\t\treturn (\n\t\t\t\tcomment.type !== \"Line\" ||\n\t\t\t\t!!/^eslint-disable-(next-)?line$/u.test(directive.label)\n\t\t\t);\n\t\t});\n\n\t\tthis[caches].set(\"configNodes\", configNodes);\n\n\t\treturn configNodes;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 339,
+    "completion_tokens": 1372,
+    "total_tokens": 1711,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 339
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:20:53+00:00",
+  "response": {
+    "id": "01a213ef99cc878c22ff4214621a0ca5",
+    "object": "chat.completion",
+    "created": 1795630799,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's break down the function's behavior and testing strategy first:\n\n1. **Function Purpose**:\n   - Extracts inline configuration nodes (comments with ESLint directives) from the source code\n   - Caches results for subsequent calls\n   - Filters comments to find valid ESLint directives\n\n2. **Key Behaviors to Test**:\n   - Caching: subsequent calls should return cached results\n   - Comment filtering:\n     - Shebang comments should be ignored\n     - Only comments with valid ESLint directives should be included\n     - Line comments should only be included if they match specific patterns\n   - Directive patterns:\n     - Should match `eslint-*` patterns\n     - Special handling for `eslint-disable-line` and `eslint-disable-next-line`\n\n3. **Edge Cases**:\n   - Empty source code (no comments)\n   - Source with only non-directive comments\n   - Mixed directive and non-directive comments\n   - Different comment types (Line/Block/Shebang)\n   - Malformed directives\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\n\ndescribe('SourceCode.prototype.getInlineConfigNodes', () => {\n    // Helper function to create a SourceCode instance with given text\n    function createSourceCode(text) {\n        return new SourceCode(text, {\n            type: 'Script',\n            loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 0 } },\n            range: [0, 0],\n            body: [],\n            comments: [],\n            tokens: []\n        });\n    }\n\n    // Helper to add comments to a SourceCode instance\n    function addComments(sourceCode, comments) {\n        sourceCode.ast.comments = comments.map(comment => ({\n            type: comment.type,\n            value: comment.value,\n            loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 0 } },\n            range: [0, 0]\n        }));\n    }\n\n    it('should return empty array when no comments exist', () => {\n        const sourceCode = createSourceCode('');\n        const result = sourceCode.getInlineConfigNodes();\n        assert.deepStrictEqual(result, []);\n    });\n\n    it('should ignore shebang comments', () => {\n        const sourceCode = createSourceCode('');\n        addComments(sourceCode, [\n            { type: 'Shebang', value: '#!/usr/bin/env node' }\n        ]);\n        const result = sourceCode.getInlineConfigNodes();\n        assert.deepStrictEqual(result, []);\n    });\n\n    it('should ignore non-directive comments', () => {\n        const sourceCode = createSourceCode('');\n        addComments(sourceCode, [\n            { type: 'Line', value: ' just a regular comment' },\n            { type: 'Block', value: ' another normal comment ' }\n        ]);\n        const result = sourceCode.getInlineConfigNodes();\n        assert.deepStrictEqual(result, []);\n    });\n\n    it('should include valid block-style eslint directives', () => {\n        const sourceCode = createSourceCode('');\n        addComments(sourceCode, [\n            { type: 'Block', value: 'eslint-disable no-console' }\n        ]);\n        const result = sourceCode.getInlineConfigNodes();\n        assert.strictEqual(result.length, 1);\n        assert.strictEqual(result[0].value, 'eslint-disable no-console');\n    });\n\n    it('should include valid line-style eslint-disable-line directives', () => {\n        const sourceCode = createSourceCode('');\n        addComments(sourceCode, [\n            { type: 'Line', value: ' eslint-disable-line no-console' }\n        ]);\n        const result = sourceCode.getInlineConfigNodes();\n        assert.strictEqual(result.length, 1);\n        assert.strictEqual(result[0].value, ' eslint-disable-line no-console');\n    });\n\n    it('should include valid line-style eslint-disable-next-line directives', () => {\n        const sourceCode = createSourceCode('');\n        addComments(sourceCode, [\n            { type: 'Line', value: ' eslint-disable-next-line no-console' }\n        ]);\n        const result = sourceCode.getInlineConfigNodes();\n        assert.strictEqual(result.length, 1);\n        assert.strictEqual(result[0].value, ' eslint-disable-next-line no-console');\n    });\n\n    it('should ignore invalid line-style directives', () => {\n        const sourceCode = createSourceCode('');\n        addComments(sourceCode, [\n            { type: 'Line', value: ' eslint-enable no-console' }\n        ]);\n        const result = sourceCode.getInlineConfigNodes();\n        assert.deepStrictEqual(result, []);\n    });\n\n    it('should cache results for subsequent calls', () => {\n        const sourceCode = createSourceCode('');\n        addComments(sourceCode, [\n            { type: 'Block', value: 'eslint-disable no-console' }\n        ]);\n        \n        const firstResult = sourceCode.getInlineConfigNodes();\n        const secondResult = sourceCode.getInlineConfigNodes();\n        \n        assert.strictEqual(firstResult.length, 1);\n        assert.strictEqual(firstResult, secondResult); // Same reference means cached\n    });\n\n    it('should handle mixed valid and invalid comments', () => {\n        const sourceCode = createSourceCode('');\n        addComments(sourceCode, [\n            { type: 'Shebang', value: '#!/usr/bin/env node' },\n            { type: 'Block', value: 'eslint-disable no-console' },\n            { type: 'Line', value: ' just a comment' },\n            { type: 'Line', value: ' eslint-disable-line no-alert' }\n        ]);\n        const result = sourceCode.getInlineConfigNodes();\n        assert.strictEqual(result.length, 2);\n        assert.strictEqual(result[0].value, 'eslint-disable no-console');\n        assert.strictEqual(result[1].value, ' eslint-disable-line no-alert');\n    });\n});\n```\n\nThis test suite covers:\n1. Basic functionality (empty input, valid directives)\n2. Different comment types (Shebang, Line, Block)\n3. Directive validation (matching patterns)\n4. Caching behavior\n5. Mixed cases\n6. Edge cases for line comments\n\nThe tests use helper functions to create SourceCode instances with specific comments since the actual parsing is handled by ESLint internally. The assertions verify both the presence/absence of expected nodes and their properties."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 339,
+      "completion_tokens": 1372,
+      "total_tokens": 1711,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 339
+    },
+    "system_fingerprint": ""
+  }
+}

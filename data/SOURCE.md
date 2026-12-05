@@ -5,8 +5,8 @@ This folder holds everything the pipeline reads. Every file is listed in `SHA256
 this file can be updated without breaking the check. **Do not edit any other file here.** If an input has
 to change, take a new snapshot and record it below.
 
-One folder is added later, once: `single_prompt/`, written by pilot step 2
-(`scripts/generate_single_prompt.py`). The script refuses to overwrite it and adds its own checksums to
+Two folders are added later, once each, by `scripts/generate_single_prompt.py`: `single_prompt/` (pilot step 2)
+and `single_prompt_full/` (full study). The script refuses to overwrite them and adds their checksums to
 `SHA256SUMS`, because paid API answers can't be regenerated.
 
 ## Origin
@@ -36,6 +36,20 @@ One folder is added later, once: `single_prompt/`, written by pilot step 2
   Same script and settings throughout.
 - Checksums added to `SHA256SUMS` by the script (225 files); `sha256sum -c` passed 2026-10-31.
 
+## Single-prompt answers, full study (`single_prompt_full/`)
+- Same script, model and settings as `single_prompt/`, for all 279 targets of the full study (16 of the 17 shared
+  projects; node-graceful-fs has none): 2 prompts × 279 = 558 answers. Prompts and settings are stored in `run.json`.
+- Every answer has a code block and ended normally (`stop`); the API reported `deepseek-ai/DeepSeek-V3` for all.
+  249,064 input + 471,393 output tokens. 5 answers hold more than one code block (listed in `run.json`; the first
+  block is the test file).
+- All answers came on 2026-11-25, from 15:23 to 20:59 UTC; the run was restarted once, after 56 answers
+  (`resumed_calls` in `run.json`). Same script and settings throughout.
+- `run.json` counts 556 calls, and the tokens of those: when it was written, the script left out every file named
+  `run.json`, which also dropped eslint's two answers for the target `run` (`plain/eslint/run.json`,
+  `step_by_step/eslint/run.json`). Both are there, with a code block and the same model; the counts above include
+  them. `run.json` is left as written.
+- Checksums added to `SHA256SUMS` by the script (1,117 files); `sha256sum -c` passed 2026-12-05.
+
 ## Checks
 - 2026-10-26: compared the copies in `data/` with the package (where each folder came from, and that
   TestPilot's `tests/` and the generated tests are where this file says).
@@ -45,7 +59,8 @@ One folder is added later, once: `single_prompt/`, written by pilot step 2
   - the 5 suites first copied from the package (commander.js, github-readme-stats, crawler-url-parser,
     image-downloader, node-dir) are kept, and checked against the downloads;
   - node-geo-point and mindjs: use what is inside the package (no matching tag exists);
-  - eslint: downloaded; whether its suite is included is decided for the full study.
+  - eslint: downloaded; whether its suite is included is decided for the full study (2026-11-15: left out,
+    `excluded_human` in `scripts/config.py`).
 - 2026-10-27: `sha256sum -c SHA256SUMS` passed.
 - 2026-10-29: pilot step 1: 6 target functions checked by hand against `testpilot/out-<p>/api.json`,
   `jstestcraft/<proj>/functions.json` and the test files, plus the unmatched list.
@@ -58,9 +73,10 @@ One folder is added later, once: `single_prompt/`, written by pilot step 2
 | `testpilot/out-<p>/{prompts,report,api}.json` | `baseline/baseline/testpilot/output/out-<p>/` | 17 projects |
 | `testpilot/out-<p>/snippetMap.json` | same folders; added 2026-10-31 (pilot step 3b; checksums pass): the usage snippets TestPilot could put into each function's prompt (its `prompt_N.js` files are 0 bytes, so this is the only record of prompt content) | 17 |
 | `testpilot/<p>.txt` | TestPilot run logs, same folder | 18 (incl. `yo.txt`, a failed run) |
-| `run_env/<proj>/{package.json,package-lock.json}`, `run_env/node-geo-point/{src/geo-point.ts,src/index.ts,tsconfig.json}` | same project folders in `dataset/dataset/dataset/`, copied by pilot step 7 (`scripts/run_tests.py freeze`), which adds their checksums: the environment the tests run in. crawler-url-parser has no lockfile | 14 |
+| `run_env/<proj>/{package.json,package-lock.json}`, `run_env/node-geo-point/{src/geo-point.ts,src/index.ts,tsconfig.json}` | same project folders in `dataset/dataset/dataset/`, copied by `scripts/run_tests.py freeze` (pilot step 7 for the 6 pilot projects; the other 11 shared projects on 2026-11-25, for the full study), which adds their checksums: the environment the tests run in. crawler-url-parser, eslint, express and node-fs-extra have no lockfile there. q's lockfile has 16 entries without a version; `scripts/run_image/setup.sh` drops them inside the image when `npm ci` and `npm install` fail (the copy here is unchanged) | 33 (17 projects) |
 | `human/<proj>/` | the projects' own (developer-written) test suites, see below | 19 projects (none exist for mindjs) |
-| `single_prompt/<variant>/<proj>/<target>.{json,test.js}`, `run.json` | written by pilot step 2 (siliconflow.com `deepseek-ai/DeepSeek-V3` = V3-0324, 2 prompts × 56 targets), see below | 112 answers + `run.json` (225 files) |
+| `single_prompt/<variant>/<proj>/<target>.{json,test.js}`, `run.json` | written by pilot step 2 (siliconflow.com `deepseek-ai/DeepSeek-V3` = V3-0324, 2 prompts × 56 targets), see above | 112 answers + `run.json` (225 files) |
+| `single_prompt_full/<variant>/<proj>/<target>.{json,test.js}`, `run.json` | written for the full study (same model and settings, 2 prompts × 279 targets), see above | 558 answers + `run.json` (1,117 files) |
 
 ## Human test suites
 In the package, JSTestCraft overwrote each project's `test/` folder with its own generated tests, so the

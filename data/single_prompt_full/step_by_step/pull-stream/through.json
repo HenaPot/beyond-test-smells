@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "through",
+  "tp_access_path": "pull-stream.through",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.through` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction through (op, onEnd) {\n  var a = false\n\n  function once (abort) {\n    if(a || !onEnd) return\n    a = true\n    onEnd(abort === true ? null : abort)\n  }\n\n  return function (read) {\n    return function (end, cb) {\n      if(end) once(end)\n      return read(end, function (end, data) {\n        if(!end) op && op(data)\n        else once(end)\n        cb(end, data)\n      })\n    }\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 237,
+    "completion_tokens": 1072,
+    "total_tokens": 1309,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 237
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:55:56+00:00",
+  "response": {
+    "id": "01a2147dcc523fddcc61965b6cda60d3",
+    "object": "chat.completion",
+    "created": 1795640118,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `pull_stream.through` function first:\n\n1. **Function Purpose**:\n   - Creates a through stream (both readable and writable) that can transform data\n   - Takes an operation function (`op`) that processes each data chunk\n   - Takes an optional `onEnd` callback that gets called when the stream ends\n   - Handles stream termination properly with error propagation\n\n2. **Key Behaviors to Test**:\n   - Normal operation: Data passes through and gets processed by `op`\n   - End cases: `onEnd` gets called exactly once on stream end\n   - Error cases: Proper error propagation when stream aborts\n   - Edge cases: No-op when `op` isn't provided, empty streams\n\n3. **Test Cases Needed**:\n   - Data transformation with `op`\n   - Stream end without error triggers `onEnd`\n   - Stream abort with error triggers `onEnd`\n   - `onEnd` only called once\n   - No-op behavior when `op` is missing\n   - Proper callback chaining\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst through = pull_stream.through;\n\ndescribe('pull-stream.through', () => {\n  it('should process each data chunk with the op function', (done) => {\n    const processed = [];\n    const op = (data) => processed.push(data * 2);\n    \n    const stream = through(op);\n    const source = (end, cb) => {\n      if (end) return cb(end);\n      process.nextTick(() => cb(null, 1));\n    };\n    \n    const read = stream(source);\n    \n    read(null, (end, data) => {\n      assert.equal(end, null);\n      assert.equal(data, 1);\n      assert.deepEqual(processed, [2]);\n      done();\n    });\n  });\n\n  it('should call onEnd exactly once when stream ends', (done) => {\n    let endCalled = 0;\n    const onEnd = () => endCalled++;\n    \n    const stream = through(null, onEnd);\n    const source = (end, cb) => {\n      if (end) return cb(end);\n      process.nextTick(() => cb(true)); // end stream\n    };\n    \n    const read = stream(source);\n    \n    read(null, (end, data) => {\n      assert.equal(end, true);\n      assert.equal(data, undefined);\n      assert.equal(endCalled, 1);\n      \n      // Verify it's not called again\n      read(true, () => {\n        assert.equal(endCalled, 1);\n        done();\n      });\n    });\n  });\n\n  it('should propagate errors and call onEnd with the error', (done) => {\n    const testError = new Error('test error');\n    let receivedError = null;\n    \n    const onEnd = (err) => receivedError = err;\n    const stream = through(null, onEnd);\n    \n    const source = (end, cb) => {\n      if (end) return cb(end);\n      process.nextTick(() => cb(testError));\n    };\n    \n    const read = stream(source);\n    \n    read(null, (end, data) => {\n      assert.equal(end, testError);\n      assert.equal(data, undefined);\n      assert.equal(receivedError, testError);\n      done();\n    });\n  });\n\n  it('should work without op or onEnd functions', (done) => {\n    const stream = through();\n    const source = (end, cb) => {\n      if (end) return cb(end);\n      process.nextTick(() => cb(null, 'data'));\n    };\n    \n    const read = stream(source);\n    \n    read(null, (end, data) => {\n      assert.equal(end, null);\n      assert.equal(data, 'data');\n      done();\n    });\n  });\n\n  it('should handle multiple data chunks correctly', (done) => {\n    const processed = [];\n    const op = (data) => processed.push(data);\n    \n    const stream = through(op);\n    let count = 0;\n    const source = (end, cb) => {\n      if (end) return cb(end);\n      process.nextTick(() => cb(null, ++count > 3 ? true : count));\n    };\n    \n    const read = stream(source);\n    const results = [];\n    \n    (function next() {\n      read(null, (end, data) => {\n        if (end === true) {\n          assert.deepEqual(processed, [1, 2, 3]);\n          assert.deepEqual(results, [1, 2, 3]);\n          done();\n        } else {\n          results.push(data);\n          next();\n        }\n      });\n    })();\n  });\n});\n```\n\nThis test suite covers:\n1. Basic data processing\n2. Proper end handling with and without errors\n3. Single invocation of onEnd\n4. Graceful handling of missing functions\n5. Multi-chunk stream processing\n\nThe tests use Mocha's describe/it structure and Node's assert module as requested. Each test case verifies a specific aspect of the through stream's behavior while maintaining isolation between tests."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 237,
+      "completion_tokens": 1072,
+      "total_tokens": 1309,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 237
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "setOptionValue",
+  "tp_access_path": "commander.Command.prototype.setOptionValue",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.setOptionValue` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nsetOptionValue(key, value) {\n    return this.setOptionValueWithSource(key, value, undefined);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 103,
+    "completion_tokens": 566,
+    "total_tokens": 669,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 103
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:19:51+00:00",
+  "response": {
+    "id": "01a213b814c9868c622bfae11deae612",
+    "object": "chat.completion",
+    "created": 1795627160,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.setOptionValue` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.setOptionValue', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should set option value with undefined source', function() {\n    const key = 'testOption';\n    const value = 'testValue';\n\n    const result = command.setOptionValue(key, value);\n\n    // Verify the option was set correctly\n    assert.strictEqual(command.getOptionValue(key), value);\n    // Verify it returns the command instance for chaining\n    assert.strictEqual(result, command);\n  });\n\n  it('should overwrite existing option value', function() {\n    const key = 'existingOption';\n    const initialValue = 'oldValue';\n    const newValue = 'newValue';\n\n    // Set initial value\n    command.setOptionValue(key, initialValue);\n    assert.strictEqual(command.getOptionValue(key), initialValue);\n\n    // Overwrite with new value\n    command.setOptionValue(key, newValue);\n    assert.strictEqual(command.getOptionValue(key), newValue);\n  });\n\n  it('should handle different value types', function() {\n    const testCases = [\n      { key: 'string', value: 'text' },\n      { key: 'number', value: 42 },\n      { key: 'boolean', value: true },\n      { key: 'object', value: { prop: 'value' } },\n      { key: 'array', value: [1, 2, 3] },\n      { key: 'null', value: null },\n      { key: 'undefined', value: undefined }\n    ];\n\n    testCases.forEach(({ key, value }) => {\n      command.setOptionValue(key, value);\n      assert.deepStrictEqual(command.getOptionValue(key), value);\n    });\n  });\n\n  it('should handle empty string as key', function() {\n    const value = 'testValue';\n    command.setOptionValue('', value);\n    assert.strictEqual(command.getOptionValue(''), value);\n  });\n});\n```\n\nThis test file includes:\n1. Basic functionality test to verify the option is set and the method returns the command instance\n2. Test for overwriting existing values\n3. Test for different value types to ensure the function handles them correctly\n4. Edge case test for empty string as key\n\nThe tests use beforeEach to create a fresh command instance for each test, ensuring isolation between test cases. The assert module is used with both strictEqual and deepStrictEqual for proper value comparisons."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 103,
+      "completion_tokens": 566,
+      "total_tokens": 669,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 103
+    },
+    "system_fingerprint": ""
+  }
+}

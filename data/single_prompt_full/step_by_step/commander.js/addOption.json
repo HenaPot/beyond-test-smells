@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "addOption",
+  "tp_access_path": "commander.Command.prototype.addOption",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.addOption` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\naddOption(option) {\n    this._registerOption(option);\n\n    const oname = option.name();\n    const name = option.attributeName();\n\n    // store default value\n    if (option.negate) {\n      // --no-foo is special and defaults foo to true, unless a --foo option is already defined\n      const positiveLongFlag = option.long.replace(/^--no-/, '--');\n      if (!this._findOption(positiveLongFlag)) {\n        this.setOptionValueWithSource(\n          name,\n          option.defaultValue === undefined ? true : option.defaultValue,\n          'default',\n        );\n      }\n    } else if (option.defaultValue !== undefined) {\n      this.setOptionValueWithSource(name, option.defaultValue, 'default');\n    }\n\n    // handler for cli and env supplied values\n    const handleOptionValue = (val, invalidValueMessage, valueSource) => {\n      // val is null for optional option used without an optional-argument.\n      // val is undefined for boolean and negated option.\n      if (val == null && option.presetArg !== undefined) {\n        val = option.presetArg;\n      }\n\n      // custom processing\n      const oldValue = this.getOptionValue(name);\n      if (val !== null && option.parseArg) {\n        val = this._callParseArg(option, val, oldValue, invalidValueMessage);\n      } else if (val !== null && option.variadic) {\n        val = option._concatValue(val, oldValue);\n      }\n\n      // Fill-in appropriate missing values. Long winded but easy to follow.\n      if (val == null) {\n        if (option.negate) {\n          val = false;\n        } else if (option.isBoolean() || option.optional) {\n          val = true;\n        } else {\n          val = ''; // not normal, parseArg might have failed or be a mock function for testing\n        }\n      }\n      this.setOptionValueWithSource(name, val, valueSource);\n    };\n\n    this.on('option:' + oname, (val) => {\n      const invalidValueMessage = `error: option '${option.flags}' argument '${val}' is invalid.`;\n      handleOptionValue(val, invalidValueMessage, 'cli');\n    });\n\n    if (option.envVar) {\n      this.on('optionEnv:' + oname, (val) => {\n        const invalidValueMessage = `error: option '${option.flags}' value '${val}' from env '${option.envVar}' is invalid.`;\n        handleOptionValue(val, invalidValueMessage, 'env');\n      });\n    }\n\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 682,
+    "completion_tokens": 1128,
+    "total_tokens": 1810,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 682
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:06:56+00:00",
+  "response": {
+    "id": "01a213750b0c3054b56c25ac0095662e",
+    "object": "chat.completion",
+    "created": 1795622767,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `addOption` function first to determine what needs testing:\n\nKey behaviors to test:\n1. Option registration:\n   - Should register the option internally\n2. Default value handling:\n   - For negated options (--no-foo) with/without matching positive option\n   - For regular options with default values\n3. Value processing:\n   - CLI argument handling (triggered via 'option:' event)\n   - Environment variable handling (triggered via 'optionEnv:' event)\n   - Preset argument handling\n   - Custom argument parsing\n   - Variadic option handling\n4. Edge cases:\n   - Null/undefined values\n   - Optional arguments\n   - Boolean flags\n   - Invalid values\n\nImportant test scenarios:\n1. Adding a simple option with default value\n2. Adding a negated option (--no-foo)\n3. Option with custom parser\n4. Variadic option\n5. Boolean flag option\n6. Optional argument option\n7. Environment variable option\n8. Invalid value cases\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.addOption', () => {\n  let cmd;\n\n  beforeEach(() => {\n    cmd = new commander.Command();\n  });\n\n  it('should add a simple option with default value', () => {\n    const option = new commander.Option('-f, --foo <value>').default('bar');\n    cmd.addOption(option);\n    assert.strictEqual(cmd.getOptionValue('foo'), 'bar');\n  });\n\n  it('should handle negated option (--no-foo) default value', () => {\n    const option = new commander.Option('--no-foo');\n    cmd.addOption(option);\n    assert.strictEqual(cmd.getOptionValue('foo'), true);\n  });\n\n  it('should not set default for --no-foo if --foo exists', () => {\n    const positiveOption = new commander.Option('--foo');\n    const negatedOption = new commander.Option('--no-foo');\n    cmd.addOption(positiveOption);\n    cmd.addOption(negatedOption);\n    assert.strictEqual(cmd.getOptionValue('foo'), undefined);\n  });\n\n  it('should process CLI argument via option event', () => {\n    const option = new commander.Option('-f, --foo <value>');\n    cmd.addOption(option);\n    cmd.emit('option:foo', 'cli-value');\n    assert.strictEqual(cmd.getOptionValue('foo'), 'cli-value');\n  });\n\n  it('should process env var via optionEnv event', () => {\n    const option = new commander.Option('--foo <value>').env('FOO_VAR');\n    cmd.addOption(option);\n    cmd.emit('optionEnv:foo', 'env-value');\n    assert.strictEqual(cmd.getOptionValue('foo'), 'env-value');\n  });\n\n  it('should use custom parser for values', () => {\n    const option = new commander.Option('--port <number>')\n      .argParser((value) => parseInt(value, 10));\n    cmd.addOption(option);\n    cmd.emit('option:port', '8080');\n    assert.strictEqual(cmd.getOptionValue('port'), 8080);\n  });\n\n  it('should handle variadic option values', () => {\n    const option = new commander.Option('--file <files...>');\n    cmd.addOption(option);\n    cmd.emit('option:file', 'file1');\n    cmd.emit('option:file', 'file2');\n    assert.deepStrictEqual(cmd.getOptionValue('file'), ['file1', 'file2']);\n  });\n\n  it('should handle boolean flag without value', () => {\n    const option = new commander.Option('--verbose');\n    cmd.addOption(option);\n    cmd.emit('option:verbose');\n    assert.strictEqual(cmd.getOptionValue('verbose'), true);\n  });\n\n  it('should handle optional argument with preset', () => {\n    const option = new commander.Option('--optional [value]').preset('default');\n    cmd.addOption(option);\n    cmd.emit('option:optional');\n    assert.strictEqual(cmd.getOptionValue('optional'), 'default');\n  });\n\n  it('should return command instance for chaining', () => {\n    const option = new commander.Option('--foo');\n    const result = cmd.addOption(option);\n    assert.strictEqual(result, cmd);\n  });\n\n  it('should handle negated option with explicit false default', () => {\n    const option = new commander.Option('--no-foo').default(false);\n    cmd.addOption(option);\n    assert.strictEqual(cmd.getOptionValue('foo'), false);\n  });\n});\n```\n\nThis test suite:\n1. Uses Mocha's describe/it structure\n2. Creates a fresh command instance before each test\n3. Tests all the major functionality and edge cases\n4. Uses Node's assert module for assertions\n5. Verifies both value processing and side effects\n6. Tests chaining behavior\n7. Covers both CLI and environment variable paths\n\nThe tests use Commander's public API where possible, and emit events where needed to simulate how Commander would trigger the handlers in real usage. Each test focuses on a specific behavior or edge case."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 682,
+      "completion_tokens": 1128,
+      "total_tokens": 1810,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 682
+    },
+    "system_fingerprint": ""
+  }
+}

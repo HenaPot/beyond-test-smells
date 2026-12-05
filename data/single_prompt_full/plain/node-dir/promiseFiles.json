@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dir",
+  "target": "promiseFiles",
+  "tp_access_path": "node-dir.promiseFiles",
+  "package": "node-dir",
+  "prompt": "Write unit tests for the function `node_dir.promiseFiles` from the npm package `node-dir`.\nLoad the package with: const node_dir = require('node-dir');\n\nHere is the function's code:\n```js\nfunction promiseFiles(dir, type, options){\n  type = type || 'file'\n\n  var processor = function(res,rej){\n    var cb = function(err,data){\n      if(err)return rej(err)\n      res(data)\n    }\n    exports.files(dir,type,cb,options)\n  }\n  return new Promise(processor)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 153,
+    "completion_tokens": 889,
+    "total_tokens": 1042,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 153
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:21:43+00:00",
+  "response": {
+    "id": "01a2142781617a59b8858927b550ba28",
+    "object": "chat.completion",
+    "created": 1795634463,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `node_dir.promiseFiles` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst node_dir = require('node-dir');\nconst fs = require('fs');\nconst path = require('path');\nconst { promisify } = require('util');\n\nconst mkdir = promisify(fs.mkdir);\nconst writeFile = promisify(fs.writeFile);\nconst rmdir = promisify(fs.rm);\n\ndescribe('node_dir.promiseFiles', function() {\n  let testDir;\n  \n  before(async function() {\n    // Create a temporary test directory with files and subdirectories\n    testDir = path.join(__dirname, 'test-temp-dir');\n    await mkdir(testDir);\n    \n    await Promise.all([\n      writeFile(path.join(testDir, 'file1.txt'), 'test content'),\n      writeFile(path.join(testDir, 'file2.js'), 'test content'),\n      mkdir(path.join(testDir, 'subdir')),\n      writeFile(path.join(testDir, 'subdir', 'file3.txt'), 'test content')\n    ]);\n  });\n  \n  after(async function() {\n    // Clean up the test directory\n    await rmdir(testDir, { recursive: true });\n  });\n  \n  it('should resolve with file list when no type specified', async function() {\n    const files = await node_dir.promiseFiles(testDir);\n    assert(Array.isArray(files), 'Should return an array');\n    assert(files.length >= 3, 'Should contain all test files');\n    assert(files.some(f => f.endsWith('file1.txt')), 'Should contain file1.txt');\n  });\n  \n  it('should filter files by type when specified', async function() {\n    const txtFiles = await node_dir.promiseFiles(testDir, '.txt');\n    assert(Array.isArray(txtFiles), 'Should return an array');\n    assert(txtFiles.length >= 2, 'Should contain txt files');\n    txtFiles.forEach(file => {\n      assert(file.endsWith('.txt'), `File ${file} should be a .txt file`);\n    });\n  });\n  \n  it('should reject when directory does not exist', async function() {\n    const nonExistentDir = path.join(__dirname, 'nonexistent-dir');\n    try {\n      await node_dir.promiseFiles(nonExistentDir);\n      assert.fail('Should have rejected for non-existent directory');\n    } catch (err) {\n      assert(err, 'Should reject with an error');\n    }\n  });\n  \n  it('should respect options parameter', async function() {\n    const filesWithOptions = await node_dir.promiseFiles(testDir, null, {\n      recursive: false\n    });\n    assert(Array.isArray(filesWithOptions), 'Should return an array');\n    // With recursive: false, it shouldn't include subdirectory files\n    assert(!filesWithOptions.some(f => f.includes('subdir')), \n      'Should not include files from subdirectories when recursive is false');\n  });\n  \n  it('should return empty array for empty directory', async function() {\n    const emptyDir = path.join(testDir, 'empty-subdir');\n    await mkdir(emptyDir);\n    \n    const files = await node_dir.promiseFiles(emptyDir);\n    assert(Array.isArray(files), 'Should return an array');\n    assert.strictEqual(files.length, 0, 'Should return empty array for empty directory');\n  });\n});\n```\n\nThis test file:\n\n1. Sets up a temporary test directory with files before running tests\n2. Cleans up after tests are complete\n3. Tests the basic functionality with no type specified\n4. Tests file type filtering\n5. Tests error handling for non-existent directories\n6. Tests that options (like recursive) are respected\n7. Tests behavior with empty directories\n\nNote that you might need to adjust the test directory paths or add/remove test cases based on your specific needs. Also, make sure your Node.js version supports the `fs.rm` function (available from Node 14.14.0) or replace it with `fs.rmdir` with recursive option if using an older version."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 153,
+      "completion_tokens": 889,
+      "total_tokens": 1042,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 153
+    },
+    "system_fingerprint": ""
+  }
+}

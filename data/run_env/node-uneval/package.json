@@ -1,0 +1,35 @@
+{
+  "name": "uneval",
+  "version": "0.1.2",
+  "description": "uneval approximation for node.js/v8. convert objects to code. don't use if you don't know all the things that could go wrong with this.",
+  "main": "index.js",
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "c8": "^10.1.3",
+    "chai": "^6.2.0",
+    "mocha": "^11.7.4",
+    "sinon": "^21.0.0",
+    "tap": "~0.4.1",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test": "tap test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/chakrit/node-uneval.git"
+  },
+  "keywords": [
+    "uneval"
+  ],
+  "author": "Chakrit Wichian <service@chakrit.net> (http://chakrit.net)",
+  "contributors": [
+    "Chakrit Wichian <service@chakrit.net> (http://chakrit.net)",
+    "Thomas Aylott <oblivious@subtlegradient.com> (http://subtlegradient.com)"
+  ],
+  "license": "Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)",
+  "readmeFilename": "README.md",
+  "gitHead": "a8f5de72790976b8a2d5be55938abf6c784741e8"
+}

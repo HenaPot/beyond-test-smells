@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "showSuggestionAfterError",
+  "tp_access_path": "commander.Command.prototype.showSuggestionAfterError",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.showSuggestionAfterError` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nshowSuggestionAfterError(displaySuggestion = true) {\n    this._showSuggestionAfterError = !!displaySuggestion;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 114,
+    "completion_tokens": 445,
+    "total_tokens": 559,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 114
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:22:27+00:00",
+  "response": {
+    "id": "01a213baa526664a5a560d1ab7108a99",
+    "object": "chat.completion",
+    "created": 1795627329,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `showSuggestionAfterError` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.showSuggestionAfterError', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should set _showSuggestionAfterError to true when called with true', function() {\n    command.showSuggestionAfterError(true);\n    assert.strictEqual(command._showSuggestionAfterError, true);\n  });\n\n  it('should set _showSuggestionAfterError to true when called with no argument', function() {\n    command.showSuggestionAfterError();\n    assert.strictEqual(command._showSuggestionAfterError, true);\n  });\n\n  it('should set _showSuggestionAfterError to true when called with truthy value', function() {\n    command.showSuggestionAfterError('anything');\n    assert.strictEqual(command._showSuggestionAfterError, true);\n  });\n\n  it('should set _showSuggestionAfterError to false when called with false', function() {\n    command.showSuggestionAfterError(false);\n    assert.strictEqual(command._showSuggestionAfterError, false);\n  });\n\n  it('should set _showSuggestionAfterError to false when called with falsy value', function() {\n    command.showSuggestionAfterError(0);\n    assert.strictEqual(command._showSuggestionAfterError, false);\n  });\n\n  it('should return the command instance for chaining', function() {\n    const returnValue = command.showSuggestionAfterError();\n    assert.strictEqual(returnValue, command);\n  });\n});\n```\n\nThis test suite covers:\n1. The default case (no argument)\n2. Explicit true/false cases\n3. Truthy/falsy values\n4. The return value (chaining)\n5. The effect on the internal `_showSuggestionAfterError` property\n\nEach test is isolated and tests one specific behavior, and we use a beforeEach hook to ensure we have a fresh Command instance for each test."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 114,
+      "completion_tokens": 445,
+      "total_tokens": 559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 114
+    },
+    "system_fingerprint": ""
+  }
+}

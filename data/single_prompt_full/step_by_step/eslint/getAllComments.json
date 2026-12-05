@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getAllComments",
+  "tp_access_path": "eslint.SourceCode.prototype.getAllComments",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getAllComments` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetAllComments() {\n\t\treturn this.ast.comments;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 139,
+    "completion_tokens": 657,
+    "total_tokens": 796,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 139
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:10:45+00:00",
+  "response": {
+    "id": "01a213e6c6c964887cabada2e64a477b",
+    "object": "chat.completion",
+    "created": 1795630221,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's break down the analysis before writing the tests:\n\n1. **Function Behavior Analysis**:\n   - `getAllComments()` simply returns the `comments` property from the AST (Abstract Syntax Tree) object\n   - It's a straightforward getter function with no parameters\n   - It assumes `this.ast` exists and has a `comments` property\n\n2. **Key Test Cases**:\n   - Happy path: AST with comments should return the comments array\n   - Empty case: AST with empty comments array should return empty array\n   - No comments: AST with no comments property should return undefined\n   - Missing AST: When `this.ast` is undefined (should probably throw, but current implementation would throw naturally)\n\n3. **Edge Cases**:\n   - Malformed AST object\n   - Non-array comments property\n   - AST with null/undefined comments\n\n4. **Test Approach**:\n   - We'll need to mock the SourceCode instance with different AST configurations\n   - We'll test both valid and invalid scenarios\n   - Since it's a simple getter, we don't need complex setups\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('SourceCode.prototype.getAllComments', function() {\n    it('should return comments array when AST has comments', function() {\n        const mockComments = [{ type: 'Line', value: ' test' }];\n        const sourceCode = new eslint.SourceCode({\n            text: '// test\\nvar x;',\n            ast: {\n                comments: mockComments,\n                tokens: []\n            }\n        });\n\n        const result = sourceCode.getAllComments();\n        assert.deepStrictEqual(result, mockComments);\n    });\n\n    it('should return empty array when AST has empty comments', function() {\n        const sourceCode = new eslint.SourceCode({\n            text: 'var x;',\n            ast: {\n                comments: [],\n                tokens: []\n            }\n        });\n\n        const result = sourceCode.getAllComments();\n        assert.deepStrictEqual(result, []);\n    });\n\n    it('should return undefined when AST has no comments property', function() {\n        const sourceCode = new eslint.SourceCode({\n            text: 'var x;',\n            ast: {\n                tokens: []\n            }\n        });\n\n        const result = sourceCode.getAllComments();\n        assert.strictEqual(result, undefined);\n    });\n\n    it('should throw when AST is missing', function() {\n        const sourceCode = new eslint.SourceCode({\n            text: 'var x;'\n        });\n        // Remove the ast property\n        sourceCode.ast = undefined;\n\n        assert.throws(() => {\n            sourceCode.getAllComments();\n        }, TypeError);\n    });\n\n    it('should return non-array comments property as-is', function() {\n        const sourceCode = new eslint.SourceCode({\n            text: 'var x;',\n            ast: {\n                comments: 'not an array', // malformed but possible\n                tokens: []\n            }\n        });\n\n        const result = sourceCode.getAllComments();\n        assert.strictEqual(result, 'not an array');\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 139,
+      "completion_tokens": 657,
+      "total_tokens": 796,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 139
+    },
+    "system_fingerprint": ""
+  }
+}

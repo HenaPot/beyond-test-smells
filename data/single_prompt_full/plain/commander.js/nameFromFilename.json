@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "nameFromFilename",
+  "tp_access_path": "commander.Command.prototype.nameFromFilename",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.nameFromFilename` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nnameFromFilename(filename) {\n    this._name = path.basename(filename, path.extname(filename));\n\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 107,
+    "completion_tokens": 533,
+    "total_tokens": 640,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 107
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:00:56+00:00",
+  "response": {
+    "id": "01a213a6ec4155d31f67b6679dcd96ac",
+    "object": "chat.completion",
+    "created": 1795626036,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `nameFromFilename` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst path = require('path');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.nameFromFilename', function() {\n  it('should set the command name from filename without extension', function() {\n    const cmd = new commander.Command();\n    const testFilename = '/path/to/my-command.js';\n    const expectedName = 'my-command';\n\n    const result = cmd.nameFromFilename(testFilename);\n\n    // Verify the name was set correctly\n    assert.strictEqual(cmd._name, expectedName);\n    // Verify method returns the command instance for chaining\n    assert.strictEqual(result, cmd);\n  });\n\n  it('should handle filenames with multiple dots', function() {\n    const cmd = new commander.Command();\n    const testFilename = '/path/to/complex.name.with.dots.js';\n    const expectedName = 'complex.name.with.dots';\n\n    cmd.nameFromFilename(testFilename);\n\n    assert.strictEqual(cmd._name, expectedName);\n  });\n\n  it('should handle filenames without path', function() {\n    const cmd = new commander.Command();\n    const testFilename = 'simple.js';\n    const expectedName = 'simple';\n\n    cmd.nameFromFilename(testFilename);\n\n    assert.strictEqual(cmd._name, expectedName);\n  });\n\n  it('should handle filenames without extension', function() {\n    const cmd = new commander.Command();\n    const testFilename = '/path/to/binary';\n    const expectedName = 'binary';\n\n    cmd.nameFromFilename(testFilename);\n\n    assert.strictEqual(cmd._name, expectedName);\n  });\n\n  it('should handle empty filename', function() {\n    const cmd = new commander.Command();\n    const testFilename = '';\n    const expectedName = '';\n\n    cmd.nameFromFilename(testFilename);\n\n    assert.strictEqual(cmd._name, expectedName);\n  });\n});\n```\n\nThis test file includes:\n1. A basic test that verifies the core functionality\n2. A test for filenames with multiple dots\n3. A test for filenames without a path\n4. A test for filenames without an extension\n5. A test for edge case with empty filename\n6. Verification that the method returns the command instance for chaining\n\nAll tests use Node's built-in assert module and follow Mocha's describe/it structure. The tests cover both typical usage scenarios and edge cases to ensure robust behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 107,
+      "completion_tokens": 533,
+      "total_tokens": 640,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 107
+    },
+    "system_fingerprint": ""
+  }
+}

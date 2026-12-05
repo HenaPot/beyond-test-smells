@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "passThroughOptions",
+  "tp_access_path": "commander.Command.prototype.passThroughOptions",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.passThroughOptions` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\npassThroughOptions(passThrough = true) {\n    this._passThroughOptions = !!passThrough;\n    this._checkForBrokenPassThrough();\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 161,
+    "completion_tokens": 771,
+    "total_tokens": 932,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 161
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:14:30+00:00",
+  "response": {
+    "id": "01a213b30608e8aeff82a02ef09c3abd",
+    "object": "chat.completion",
+    "created": 1795626829,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and plan the tests step by step.\n\nAnalysis:\n1. Function purpose:\n   - Controls whether options should be passed through to subcommands\n   - Sets `_passThroughOptions` flag (converted to boolean)\n   - Calls internal validation check\n   - Returns `this` for chaining\n\n2. Inputs to test:\n   - No argument (default case)\n   - Explicit `true`/`false`\n   - Truthy/falsy values (1, 0, 'string', null, etc.)\n   - Invalid values that might break chaining\n\n3. Edge cases:\n   - Undefined input (should use default)\n   - Null input\n   - Non-boolean values\n   - Chaining behavior\n\n4. Expected behavior:\n   - Should always return `this` (for chaining)\n   - Should convert input to boolean\n   - Should maintain internal state correctly\n   - Should call validation check\n\n5. What to verify:\n   - `_passThroughOptions` value after call\n   - Return value is the command instance\n   - Validation check is called (might need to mock)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.passThroughOptions', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command('test');\n    // Mock the internal validation check\n    command._checkForBrokenPassThrough = function() {\n      this._validationCalled = true;\n    };\n  });\n\n  it('should set passThrough to true by default', function() {\n    const result = command.passThroughOptions();\n    assert.strictEqual(command._passThroughOptions, true);\n    assert.strictEqual(command._validationCalled, true);\n    assert.strictEqual(result, command);\n  });\n\n  it('should set passThrough to true when called with true', function() {\n    const result = command.passThroughOptions(true);\n    assert.strictEqual(command._passThroughOptions, true);\n    assert.strictEqual(command._validationCalled, true);\n    assert.strictEqual(result, command);\n  });\n\n  it('should set passThrough to false when called with false', function() {\n    const result = command.passThroughOptions(false);\n    assert.strictEqual(command._passThroughOptions, false);\n    assert.strictEqual(command._validationCalled, true);\n    assert.strictEqual(result, command);\n  });\n\n  it('should convert truthy values to true', function() {\n    command.passThroughOptions('hello');\n    assert.strictEqual(command._passThroughOptions, true);\n\n    command.passThroughOptions(1);\n    assert.strictEqual(command._passThroughOptions, true);\n\n    command.passThroughOptions({});\n    assert.strictEqual(command._passThroughOptions, true);\n  });\n\n  it('should convert falsy values to false', function() {\n    command.passThroughOptions('');\n    assert.strictEqual(command._passThroughOptions, false);\n\n    command.passThroughOptions(0);\n    assert.strictEqual(command._passThroughOptions, false);\n\n    command.passThroughOptions(null);\n    assert.strictEqual(command._passThroughOptions, false);\n\n    command.passThroughOptions(undefined);\n    assert.strictEqual(command._passThroughOptions, false);\n  });\n\n  it('should return the command instance for chaining', function() {\n    const result = command.passThroughOptions(false);\n    assert.strictEqual(result, command);\n  });\n\n  it('should call _checkForBrokenPassThrough', function() {\n    command.passThroughOptions();\n    assert.strictEqual(command._validationCalled, true);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 161,
+      "completion_tokens": 771,
+      "total_tokens": 932,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 161
+    },
+    "system_fingerprint": ""
+  }
+}

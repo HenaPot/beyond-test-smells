@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "toString",
+  "tp_access_path": "geo-point.GeoPoint.prototype.toString",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.prototype.toString` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ntoString() {\n        return `${this.latitude},${this.longitude}`;\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 143,
+    "completion_tokens": 593,
+    "total_tokens": 736,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 143
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:19:55+00:00",
+  "response": {
+    "id": "01a2145d03a9b306723ca0c0ca3db7c5",
+    "object": "chat.completion",
+    "created": 1795637970,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `toString()` function first:\n\n1. **Function Purpose**: Converts a GeoPoint object into a string representation in \"latitude,longitude\" format.\n\n2. **Inputs/Edge Cases**:\n   - Normal case: Valid latitude and longitude numbers\n   - Edge cases:\n     - Latitude at boundaries (-90, 90)\n     - Longitude at boundaries (-180, 180)\n     - Float values (decimal coordinates)\n     - Zero values (0, 0)\n   - Doesn't need to test invalid values since they should be validated in the constructor\n\n3. **Expected Output**:\n   - Always returns a string in \"lat,lon\" format\n   - Numbers should maintain their precision\n\n4. **Error Cases**:\n   - The function itself doesn't throw errors - any validation would happen during object creation\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toString', function() {\n    it('should return correct string for positive coordinates', function() {\n        const point = new geo_point.GeoPoint(34.0522, 118.2437);\n        assert.strictEqual(point.toString(), '34.0522,118.2437');\n    });\n\n    it('should return correct string for negative coordinates', function() {\n        const point = new geo_point.GeoPoint(-33.8688, -70.2963);\n        assert.strictEqual(point.toString(), '-33.8688,-70.2963');\n    });\n\n    it('should handle latitude boundary values', function() {\n        const northPole = new geo_point.GeoPoint(90, 0);\n        const southPole = new geo_point.GeoPoint(-90, 0);\n        assert.strictEqual(northPole.toString(), '90,0');\n        assert.strictEqual(southPole.toString(), '-90,0');\n    });\n\n    it('should handle longitude boundary values', function() {\n        const maxEast = new geo_point.GeoPoint(0, 180);\n        const maxWest = new geo_point.GeoPoint(0, -180);\n        assert.strictEqual(maxEast.toString(), '0,180');\n        assert.strictEqual(maxWest.toString(), '0,-180');\n    });\n\n    it('should handle zero coordinates', function() {\n        const zeroPoint = new geo_point.GeoPoint(0, 0);\n        assert.strictEqual(zeroPoint.toString(), '0,0');\n    });\n\n    it('should maintain decimal precision', function() {\n        const precisePoint = new geo_point.GeoPoint(12.3456789, 98.7654321);\n        assert.strictEqual(precisePoint.toString(), '12.3456789,98.7654321');\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 143,
+      "completion_tokens": 593,
+      "total_tokens": 736,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 143
+    },
+    "system_fingerprint": ""
+  }
+}

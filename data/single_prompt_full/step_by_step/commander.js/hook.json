@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "hook",
+  "tp_access_path": "commander.Command.prototype.hook",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.hook` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nhook(event, listener) {\n    const allowedValues = ['preSubcommand', 'preAction', 'postAction'];\n    if (!allowedValues.includes(event)) {\n      throw new Error(`Unexpected value for event passed to hook : '${event}'.\nExpecting one of '${allowedValues.join(\"', '\")}'`);\n    }\n    if (this._lifeCycleHooks[event]) {\n      this._lifeCycleHooks[event].push(listener);\n    } else {\n      this._lifeCycleHooks[event] = [listener];\n    }\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 245,
+    "completion_tokens": 709,
+    "total_tokens": 954,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 245
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:49:56+00:00",
+  "response": {
+    "id": "01a2139cbceec5797c374128cd45cbe3",
+    "object": "chat.completion",
+    "created": 1795625368,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `hook` function step by step:\n\n1. **Function Purpose**:\n   - Adds lifecycle hook listeners for command events\n   - Validates the event name is one of allowed values\n   - Stores listeners in an internal object (`_lifeCycleHooks`)\n   - Returns `this` for chaining\n\n2. **Inputs to Test**:\n   - Valid events: 'preSubcommand', 'preAction', 'postAction'\n   - Invalid events (should throw)\n   - Valid listener functions\n   - Multiple listeners for same event\n\n3. **Edge Cases**:\n   - Empty/undefined event\n   - Non-string event\n   - Undefined listener\n   - Multiple calls with same event\n   - Method chaining\n\n4. **Expected Behavior**:\n   - Throws Error for invalid events\n   - Adds listeners to correct event array\n   - Initializes array on first listener for an event\n   - Returns command instance for chaining\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.hook', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n    // Reset internal state for each test\n    command._lifeCycleHooks = {};\n  });\n\n  it('should add listener for valid event', function() {\n    const listener = () => {};\n    command.hook('preAction', listener);\n    assert.deepStrictEqual(command._lifeCycleHooks.preAction, [listener]);\n  });\n\n  it('should initialize array on first listener for event', function() {\n    const listener1 = () => {};\n    command.hook('postAction', listener1);\n    assert.strictEqual(command._lifeCycleHooks.postAction.length, 1);\n  });\n\n  it('should append listener to existing array for event', function() {\n    const listener1 = () => {};\n    const listener2 = () => {};\n    command.hook('preSubcommand', listener1);\n    command.hook('preSubcommand', listener2);\n    assert.strictEqual(command._lifeCycleHooks.preSubcommand.length, 2);\n    assert.strictEqual(command._lifeCycleHooks.preSubcommand[1], listener2);\n  });\n\n  it('should throw for invalid event', function() {\n    assert.throws(() => {\n      command.hook('invalidEvent', () => {});\n    }, /Unexpected value for event passed to hook/);\n  });\n\n  it('should throw for empty event', function() {\n    assert.throws(() => {\n      command.hook('', () => {});\n    }, /Unexpected value for event passed to hook/);\n  });\n\n  it('should throw for non-string event', function() {\n    assert.throws(() => {\n      command.hook(123, () => {});\n    }, /Unexpected value for event passed to hook/);\n  });\n\n  it('should return command instance for chaining', function() {\n    const result = command.hook('preAction', () => {});\n    assert.strictEqual(result, command);\n  });\n\n  it('should handle undefined listener without error', function() {\n    // Not ideal behavior, but testing current implementation\n    command.hook('postAction', undefined);\n    assert.strictEqual(command._lifeCycleHooks.postAction[0], undefined);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 245,
+      "completion_tokens": 709,
+      "total_tokens": 954,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 245
+    },
+    "system_fingerprint": ""
+  }
+}

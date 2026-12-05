@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "isSpaceBetweenTokens",
+  "tp_access_path": "eslint.SourceCode.prototype.isSpaceBetweenTokens",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.isSpaceBetweenTokens` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nisSpaceBetweenTokens(first, second) {\n\t\treturn isSpaceBetween(this, first, second, true);\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 776,
+    "total_tokens": 882,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 106
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:41:27+00:00",
+  "response": {
+    "id": "01a21402c70fd3868d9f92f19dd99677",
+    "object": "chat.completion",
+    "created": 1795632056,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `isSpaceBetweenTokens` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\nconst { isSpaceBetweenTokens } = SourceCode.prototype;\n\ndescribe('isSpaceBetweenTokens', () => {\n  let sourceCode;\n\n  before(() => {\n    // Create a SourceCode instance with sample text for testing\n    const text = 'var x = 1; // comment\\nlet y = 2;';\n    const ast = new eslint.Linter().verify(text, {\n      parserOptions: { ecmaVersion: 2020 }\n    });\n    sourceCode = new SourceCode(text, ast);\n  });\n\n  it('should return true when there is whitespace between tokens', () => {\n    const tokens = sourceCode.ast.tokens;\n    const varToken = tokens.find(t => t.value === 'var');\n    const xToken = tokens.find(t => t.value === 'x');\n    \n    assert.strictEqual(\n      sourceCode.isSpaceBetweenTokens(varToken, xToken),\n      true\n    );\n  });\n\n  it('should return false when there is no whitespace between tokens', () => {\n    const tokens = sourceCode.ast.tokens;\n    const xToken = tokens.find(t => t.value === 'x');\n    const equalsToken = tokens.find(t => t.value === '=');\n    \n    assert.strictEqual(\n      sourceCode.isSpaceBetweenTokens(xToken, equalsToken),\n      false\n    );\n  });\n\n  it('should return false for consecutive tokens', () => {\n    const tokens = sourceCode.ast.tokens;\n    const oneToken = tokens.find(t => t.value === '1');\n    const semiToken = tokens.find(t => t.value === ';');\n    \n    assert.strictEqual(\n      sourceCode.isSpaceBetweenTokens(oneToken, semiToken),\n      false\n    );\n  });\n\n  it('should handle comments between tokens', () => {\n    const tokens = sourceCode.ast.tokens;\n    const semiToken1 = tokens.find(t => t.value === ';' && t.loc.start.line === 1);\n    const letToken = tokens.find(t => t.value === 'let');\n    \n    assert.strictEqual(\n      sourceCode.isSpaceBetweenTokens(semiToken1, letToken),\n      true\n    );\n  });\n\n  it('should throw error when first token is not provided', () => {\n    const tokens = sourceCode.ast.tokens;\n    const xToken = tokens.find(t => t.value === 'x');\n    \n    assert.throws(\n      () => sourceCode.isSpaceBetweenTokens(null, xToken),\n      Error\n    );\n  });\n\n  it('should throw error when second token is not provided', () => {\n    const tokens = sourceCode.ast.tokens;\n    const varToken = tokens.find(t => t.value === 'var');\n    \n    assert.throws(\n      () => sourceCode.isSpaceBetweenTokens(varToken, null),\n      Error\n    );\n  });\n});\n```\n\nThis test file includes:\n\n1. Setup of a SourceCode instance with sample code\n2. Tests for:\n   - Detecting whitespace between tokens\n   - No whitespace between tokens\n   - Consecutive tokens\n   - Handling comments between tokens\n   - Error cases with missing tokens\n\nThe tests use the actual ESLint tokens from the parsed source code to ensure realistic scenarios. The before() hook creates a SourceCode instance that's used across all tests.\n\nNote that you'll need to have mocha and eslint installed as devDependencies to run these tests. You can install them with:\n```\nnpm install --save-dev mocha eslint\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 106,
+      "completion_tokens": 776,
+      "total_tokens": 882,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 106
+    },
+    "system_fingerprint": ""
+  }
+}

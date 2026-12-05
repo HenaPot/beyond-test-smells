@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "isError",
+  "tp_access_path": "bluebird.CancellationError.prototype.constructor$.isError",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.CancellationError.prototype.constructor$.isError` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction isError() { [native code] }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 139,
+    "completion_tokens": 582,
+    "total_tokens": 721,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 139
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:30:41+00:00",
+  "response": {
+    "id": "01a2135442e1e1e741b0a83adf30e2fb",
+    "object": "chat.completion",
+    "created": 1795620619,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function step by step:\n\n1. **Function Purpose**: The function appears to be checking if something is an error, specifically related to Bluebird's CancellationError. Since it shows `[native code]`, it's likely a built-in method from the Bluebird library.\n\n2. **Key Considerations**:\n   - Should verify it correctly identifies Bluebird's CancellationError\n   - Should return false for non-error objects\n   - Should handle edge cases like null/undefined inputs\n   - Should return true for actual Error objects (since CancellationError inherits from Error)\n   - Should work with custom error types that extend Error\n\n3. **Test Cases**:\n   - A real CancellationError instance\n   - Regular Error objects\n   - Non-error values (null, undefined, strings, objects)\n   - Custom error types\n\n4. **Expected Behavior**:\n   - Should return true for CancellationError and Error instances\n   - Should return false for everything else\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.CancellationError.prototype.constructor$.isError', function() {\n  it('should return true for CancellationError instance', function() {\n    const err = new bluebird.CancellationError();\n    assert.strictEqual(\n      bluebird.CancellationError.prototype.constructor$.isError(err),\n      true\n    );\n  });\n\n  it('should return true for regular Error instance', function() {\n    const err = new Error('test');\n    assert.strictEqual(\n      bluebird.CancellationError.prototype.constructor$.isError(err),\n      true\n    );\n  });\n\n  it('should return false for non-error objects', function() {\n    assert.strictEqual(\n      bluebird.CancellationError.prototype.constructor$.isError({}),\n      false\n    );\n    assert.strictEqual(\n      bluebird.CancellationError.prototype.constructor$.isError('error'),\n      false\n    );\n    assert.strictEqual(\n      bluebird.CancellationError.prototype.constructor$.isError(123),\n      false\n    );\n  });\n\n  it('should return false for null and undefined', function() {\n    assert.strictEqual(\n      bluebird.CancellationError.prototype.constructor$.isError(null),\n      false\n    );\n    assert.strictEqual(\n      bluebird.CancellationError.prototype.constructor$.isError(undefined),\n      false\n    );\n  });\n\n  it('should return true for custom error types extending Error', function() {\n    class CustomError extends Error {}\n    const err = new CustomError();\n    assert.strictEqual(\n      bluebird.CancellationError.prototype.constructor$.isError(err),\n      true\n    );\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 139,
+      "completion_tokens": 582,
+      "total_tokens": 721,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 139
+    },
+    "system_fingerprint": ""
+  }
+}

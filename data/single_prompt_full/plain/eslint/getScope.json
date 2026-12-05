@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getScope",
+  "tp_access_path": "eslint.SourceCode.prototype.getScope",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getScope` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetScope(currentNode) {\n\t\tif (!currentNode) {\n\t\t\tthrow new TypeError(\"Missing required argument: node.\");\n\t\t}\n\n\t\t// check cache first\n\t\tconst cache = this[caches].get(\"scopes\");\n\t\tconst cachedScope = cache.get(currentNode);\n\n\t\tif (cachedScope) {\n\t\t\treturn cachedScope;\n\t\t}\n\n\t\t// On Program node, get the outermost scope to avoid return Node.js special function scope or ES modules scope.\n\t\tconst inner = currentNode.type !== \"Program\";\n\n\t\tfor (let node = currentNode; node; node = node.parent) {\n\t\t\tconst scope = this.scopeManager.acquire(node, inner);\n\n\t\t\tif (scope) {\n\t\t\t\tif (scope.type === \"function-expression-name\") {\n\t\t\t\t\tcache.set(currentNode, scope.childScopes[0]);\n\t\t\t\t\treturn scope.childScopes[0];\n\t\t\t\t}\n\n\t\t\t\tcache.set(currentNode, scope);\n\t\t\t\treturn scope;\n\t\t\t}\n\t\t}\n\n\t\tcache.set(currentNode, this.scopeManager.scopes[0]);\n\t\treturn this.scopeManager.scopes[0];\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 309,
+    "completion_tokens": 830,
+    "total_tokens": 1139,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 309
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:31:20+00:00",
+  "response": {
+    "id": "01a213f988cb7fbd8485ee370500bc12",
+    "object": "chat.completion",
+    "created": 1795631450,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `getScope` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { ESLint } = eslint;\n\ndescribe('SourceCode.prototype.getScope', function() {\n    let sourceCode;\n    let scopeManager;\n    const text = 'const x = 1; function foo() { const y = 2; }';\n    \n    before(async function() {\n        // Initialize ESLint and parse test code\n        const linter = new ESLint();\n        const results = await linter.lintText(text);\n        sourceCode = results[0].sourceCode;\n        scopeManager = sourceCode.scopeManager;\n    });\n\n    it('should throw TypeError when called without a node', function() {\n        assert.throws(\n            () => sourceCode.getScope(),\n            {\n                name: 'TypeError',\n                message: 'Missing required argument: node.'\n            }\n        );\n    });\n\n    it('should return same scope for same node (caching)', function() {\n        const node = sourceCode.ast.body[0]; // First statement (const x = 1)\n        const scope1 = sourceCode.getScope(node);\n        const scope2 = sourceCode.getScope(node);\n        \n        assert.strictEqual(scope1, scope2);\n    });\n\n    it('should return correct scope for Program node', function() {\n        const programScope = sourceCode.getScope(sourceCode.ast);\n        assert.strictEqual(programScope.type, 'global');\n        assert.strictEqual(programScope.block.type, 'Program');\n    });\n\n    it('should return correct scope for variable declaration', function() {\n        const node = sourceCode.ast.body[0]; // const x = 1\n        const scope = sourceCode.getScope(node);\n        \n        assert.strictEqual(scope.type, 'global');\n        assert.strictEqual(scope.block.type, 'Program');\n    });\n\n    it('should return correct scope for function declaration body', function() {\n        const functionNode = sourceCode.ast.body[1]; // function foo\n        const bodyNode = functionNode.body;\n        const scope = sourceCode.getScope(bodyNode.body[0]); // const y = 2\n        \n        assert.strictEqual(scope.type, 'function');\n        assert.strictEqual(scope.block.type, 'BlockStatement');\n    });\n\n    it('should return the global scope when no specific scope found', function() {\n        // Create a mock node with no scope\n        const mockNode = { type: 'MockNode', parent: sourceCode.ast };\n        const scope = sourceCode.getScope(mockNode);\n        \n        assert.strictEqual(scope, scopeManager.scopes[0]);\n        assert.strictEqual(scope.type, 'global');\n    });\n\n    it('should handle function-expression-name scope correctly', function() {\n        // Setup requires more complex code with function expression\n        const text = 'const foo = function bar() {};';\n        const linter = new ESLint();\n        \n        return linter.lintText(text).then(results => {\n            const sc = results[0].sourceCode;\n            const funcExpr = sc.ast.body[0].declarations[0].init;\n            const scope = sc.getScope(funcExpr);\n            \n            assert.strictEqual(scope.type, 'function');\n            assert.notStrictEqual(scope.block, funcExpr);\n        });\n    });\n});\n```\n\nThis test file covers:\n1. The error case when no node is provided\n2. The caching behavior of the function\n3. Different node types (Program, variable declaration, function body)\n4. The fallback case when no specific scope is found\n5. The special handling of function-expression-name scopes\n\nThe tests use both simple cases and more complex scenarios to verify the function's behavior. Note that the function-expression-name test requires a bit more setup since we need to create code that would produce such a scope."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 309,
+      "completion_tokens": 830,
+      "total_tokens": 1139,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 309
+    },
+    "system_fingerprint": ""
+  }
+}

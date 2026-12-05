@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "jszip",
+  "target": "resolve",
+  "tp_access_path": "jszip.external.Promise.resolve",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.external.Promise.resolve` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction resolve() { [native code] }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 90,
+    "completion_tokens": 616,
+    "total_tokens": 706,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 90
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:17:50+00:00",
+  "response": {
+    "id": "01a2142424844f803ce20437d4b17ea9",
+    "object": "chat.completion",
+    "created": 1795634242,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for testing `jszip.external.Promise.resolve`:\n\n```js\nconst assert = require('assert');\nconst jszip = require('jszip');\n\ndescribe('jszip.external.Promise.resolve', function() {\n  // Test basic resolution with a primitive value\n  it('should resolve with a primitive value', function(done) {\n    const value = 42;\n    jszip.external.Promise.resolve(value)\n      .then((result) => {\n        assert.strictEqual(result, value);\n        done();\n      })\n      .catch(done);\n  });\n\n  // Test resolution with an object\n  it('should resolve with an object', function(done) {\n    const obj = { key: 'value' };\n    jszip.external.Promise.resolve(obj)\n      .then((result) => {\n        assert.deepStrictEqual(result, obj);\n        done();\n      })\n      .catch(done);\n  });\n\n  // Test resolution with another promise\n  it('should resolve with another promise', function(done) {\n    const innerPromise = Promise.resolve('nested');\n    jszip.external.Promise.resolve(innerPromise)\n      .then((result) => {\n        assert.strictEqual(result, 'nested');\n        done();\n      })\n      .catch(done);\n  });\n\n  // Test that resolution happens asynchronously\n  it('should resolve asynchronously', function(done) {\n    let asyncCheck = false;\n    jszip.external.Promise.resolve('async')\n      .then(() => {\n        assert.strictEqual(asyncCheck, true);\n        done();\n      });\n    \n    // This should run before the promise resolves\n    asyncCheck = true;\n  });\n\n  // Test error case (though resolve shouldn't reject)\n  it('should not reject when given a rejected promise', function(done) {\n    const rejectedPromise = Promise.reject(new Error('test error'));\n    jszip.external.Promise.resolve(rejectedPromise)\n      .then(() => {\n        // This should actually be caught in the catch handler below\n        done(new Error('Should not have resolved'));\n      })\n      .catch(() => {\n        // This is expected behavior - the rejected promise gets wrapped\n        done();\n      });\n  });\n});\n```\n\nThis test suite covers:\n1. Basic resolution with primitive values\n2. Resolution with objects\n3. Resolution with other promises\n4. Asynchronous behavior verification\n5. Edge case with rejected promises\n\nThe tests use Mocha's `describe`/`it` structure and Node's built-in `assert` module. Each test properly handles the asynchronous nature of promises by using `done()` callbacks.\n\nNote that the last test might seem counterintuitive - `Promise.resolve` with a rejected promise will actually create a new promise that follows the rejected promise, so the rejection will be caught in the `catch` handler. This is the expected behavior of the Promise/A+ specification."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 90,
+      "completion_tokens": 616,
+      "total_tokens": 706,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 90
+    },
+    "system_fingerprint": ""
+  }
+}

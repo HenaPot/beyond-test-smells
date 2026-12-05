@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "argParser",
+  "tp_access_path": "commander.Option.prototype.argParser",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Option.prototype.argParser` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nargParser(fn) {\n    this.parseArg = fn;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 99,
+    "completion_tokens": 760,
+    "total_tokens": 859,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 99
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:11:55+00:00",
+  "response": {
+    "id": "01a21379f45a18afbb32c651fafea04d",
+    "object": "chat.completion",
+    "created": 1795623089,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Option.prototype.argParser` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Option } = commander;\n\ndescribe('Option.prototype.argParser', function() {\n  it('should set the parseArg function and return the option instance', function() {\n    const option = new Option('-f, --file <path>', 'file path');\n    const parserFn = (value) => value.toUpperCase();\n\n    // Test that the function returns the option instance (chaining)\n    const returned = option.argParser(parserFn);\n    assert.strictEqual(returned, option);\n\n    // Test that the parser function was set correctly\n    assert.strictEqual(option.parseArg, parserFn);\n  });\n\n  it('should use the custom parser when processing arguments', function() {\n    const option = new Option('-c, --color <color>', 'color value');\n    const colors = ['red', 'green', 'blue'];\n    let parseCalled = false;\n\n    option.argParser((value) => {\n      parseCalled = true;\n      if (!colors.includes(value)) {\n        throw new Error('Invalid color');\n      }\n      return value;\n    });\n\n    // Test valid input\n    assert.strictEqual(option.parseArg('red'), 'red');\n    assert(parseCalled);\n\n    // Test invalid input\n    parseCalled = false;\n    assert.throws(\n      () => option.parseArg('yellow'),\n      /Invalid color/\n    );\n    assert(parseCalled);\n  });\n\n  it('should overwrite previous parser when called multiple times', function() {\n    const option = new Option('-n, --number <num>', 'a number');\n    \n    const firstParser = (value) => parseInt(value, 10);\n    option.argParser(firstParser);\n    assert.strictEqual(option.parseArg, firstParser);\n\n    const secondParser = (value) => parseFloat(value);\n    option.argParser(secondParser);\n    assert.strictEqual(option.parseArg, secondParser);\n    assert.notStrictEqual(option.parseArg, firstParser);\n  });\n\n  it('should handle complex parsing logic', function() {\n    const option = new Option('-d, --date <date>', 'date value');\n    \n    option.argParser((value) => {\n      const date = new Date(value);\n      if (isNaN(date.getTime())) {\n        throw new Error('Invalid date');\n      }\n      return date;\n    });\n\n    const testDate = new Date('2023-01-01');\n    const parsed = option.parseArg('2023-01-01');\n    assert(parsed instanceof Date);\n    assert.strictEqual(parsed.getTime(), testDate.getTime());\n\n    assert.throws(\n      () => option.parseArg('invalid-date'),\n      /Invalid date/\n    );\n  });\n});\n```\n\nThis test file includes:\n1. A test for basic functionality (setting the parser and chaining)\n2. A test for actual parser usage with valid/invalid input\n3. A test for overwriting previous parsers\n4. A test for more complex parsing logic (date parsing)\n\nEach test case verifies different aspects of the `argParser` method:\n- That it returns the option instance for chaining\n- That it correctly sets the parse function\n- That the parse function is actually used when processing arguments\n- That the parser can be replaced\n- That complex parsing scenarios work as expected\n\nThe tests use both synchronous assertion checks and error throwing verification to cover different aspects of the functionality."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 99,
+      "completion_tokens": 760,
+      "total_tokens": 859,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 99
+    },
+    "system_fingerprint": ""
+  }
+}

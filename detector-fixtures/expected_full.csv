@@ -1,0 +1,21 @@
+file,expected_tests,snuts_should_fire,aromadr_should_fire,note
+chai/anonymous-test.test.js,1,AnonymousTest,none,
+chai/identical-test-description.test.js,2,IdenticalTestDescription,none,
+chai/overcommented-test.test.js,1,OvercommentedTest,none,
+chai/redundant-print.test.js,1,TranscriptingTest,RedundantPrint,SNUTS calls a console call in a test Transcripting Test
+chai/verbose-statement.test.js,1,VerboseStatement,none,
+jest/anonymous-test.test.js,1,AnonymousTest,none,
+jest/identical-test-description.test.js,2,IdenticalTestDescription,none,
+jest/overcommented-test.test.js,1,OvercommentedTest,none,
+jest/redundant-print.test.js,1,TranscriptingTest,RedundantPrint,SNUTS calls a console call in a test Transcripting Test
+jest/verbose-statement.test.js,1,VerboseStatement,none,
+mocha-assert/anonymous-test.test.js,1,AnonymousTest,none,
+mocha-assert/identical-test-description.test.js,2,IdenticalTestDescription,none,
+mocha-assert/overcommented-test.test.js,1,OvercommentedTest,none,
+mocha-assert/redundant-print.test.js,1,TranscriptingTest,RedundantPrint,SNUTS calls a console call in a test Transcripting Test
+mocha-assert/verbose-statement.test.js,1,VerboseStatement,none,
+tape/anonymous-test.test.js,1,AnonymousTest,none,
+tape/identical-test-description.test.js,2,IdenticalTestDescription,none,
+tape/overcommented-test.test.js,1,OvercommentedTest,none,
+tape/redundant-print.test.js,1,TranscriptingTest,RedundantPrint,SNUTS calls a console call in a test Transcripting Test
+tape/verbose-statement.test.js,1,VerboseStatement,none,

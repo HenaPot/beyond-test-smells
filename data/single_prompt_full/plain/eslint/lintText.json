@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "lintText",
+  "tp_access_path": "eslint.ESLint.prototype.lintText",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.ESLint.prototype.lintText` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nasync lintText(code, options = {}) {\n\t\t// Parameter validation\n\n\t\tif (typeof code !== \"string\") {\n\t\t\tthrow new Error(\"'code' must be a string\");\n\t\t}\n\n\t\tif (typeof options !== \"object\") {\n\t\t\tthrow new Error(\"'options' must be an object, null, or undefined\");\n\t\t}\n\n\t\t// Options validation\n\n\t\tconst { filePath, warnIgnored, ...unknownOptions } = options || {};\n\n\t\tconst unknownOptionKeys = Object.keys(unknownOptions);\n\n\t\tif (unknownOptionKeys.length > 0) {\n\t\t\tthrow new Error(\n\t\t\t\t`'options' must not include the unknown option(s): ${unknownOptionKeys.join(\", \")}`,\n\t\t\t);\n\t\t}\n\n\t\tif (filePath !== void 0 && !isNonEmptyString(filePath)) {\n\t\t\tthrow new Error(\n\t\t\t\t\"'options.filePath' must be a non-empty string or undefined\",\n\t\t\t);\n\t\t}\n\n\t\tif (\n\t\t\ttypeof warnIgnored !== \"boolean\" &&\n\t\t\ttypeof warnIgnored !== \"undefined\"\n\t\t) {\n\t\t\tthrow new Error(\n\t\t\t\t\"'options.warnIgnored' must be a boolean or undefined\",\n\t\t\t);\n\t\t}\n\n\t\t// Now we can get down to linting\n\n\t\tconst { linter, options: eslintOptions } = privateMembers.get(this);\n\t\tconst {\n\t\t\tallowInlineConfig,\n\t\t\tcwd,\n\t\t\tfix,\n\t\t\tfixTypes,\n\t\t\twarnIgnored: constructorWarnIgnored,\n\t\t\truleFilter,\n\t\t\tstats,\n\t\t} = eslintOptions;\n\t\tconst results = [];\n\t\tconst startTime = Date.now();\n\t\tconst fixTypesSet = fixTypes ? new Set(fixTypes) : null;\n\t\tconst resolvedFilename = path.resolve(\n\t\t\tcwd,\n\t\t\tfilePath || \"__placeholder__.js\",\n\t\t);\n\t\tconst configs =\n\t\t\tawait this.#configLoader.loadConfigArrayForFile(resolvedFilename);\n\t\tconst configStatus =\n\t\t\tconfigs?.getConfigStatus(resolvedFilename) ?? \"unconfigured\";\n\n\t\t// Clear the last used config arrays.\n\t\tif (resolvedFilename && configStatus !== \"matched\") {\n\t\t\tconst shouldWarnIgnored =\n\t\t\t\ttypeof warnIgnored === \"boolean\"\n\t\t\t\t\t? warnIgnored\n\t\t\t\t\t: constructorWarnIgnored;\n\n\t\t\tif (shouldWarnIgnored) {\n\t\t\t\tresults.push(\n\t\t\t\t\tcreateIgnoreResult(resolvedFilename, cwd, configStatus),\n\t\t\t\t);\n\t\t\t}\n\t\t} else {\n\t\t\tconst config = configs.getConfig(resolvedFilename);\n\t\t\tconst fixer = getFixerForFixTypes(fix, fixTypesSet, config);\n\n\t\t\t// Do lint.\n\t\t\tresults.push(\n\t\t\t\tverifyText({\n\t\t\t\t\ttext: code,\n\t\t\t\t\tfilePath: resolvedFilename.endsWith(\"__placeholder__.js\")\n\t\t\t\t\t\t? \"<text>\"\n\t\t\t\t\t\t: resolvedFilename,\n\t\t\t\t\tconfigs,\n\t\t\t\t\tcwd,\n\t\t\t\t\tfix: fixer,\n\t\t\t\t\tallowInlineConfig,\n\t\t\t\t\truleFilter,\n\t\t\t\t\tstats,\n\t\t\t\t\tlinter,\n\t\t\t\t}),\n\t\t\t);\n\t\t}\n\n\t\tdebug(`Linting complete in: ${Date.now() - startTime}ms`);\n\n\t\treturn processLintReport(this, {\n\t\t\tresults,\n\t\t});\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 783,
+    "completion_tokens": 929,
+    "total_tokens": 1712,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 783
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:44:12+00:00",
+  "response": {
+    "id": "01a214054997fb25adfd27d02a9a2cf1",
+    "object": "chat.completion",
+    "created": 1795632220,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `eslint.ESLint.prototype.lintText` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst { describe, it } = require('mocha');\nconst eslint = require('eslint');\nconst path = require('path');\n\ndescribe('ESLint.prototype.lintText', () => {\n  const eslintInstance = new eslint.ESLint();\n\n  it('should throw error when code is not a string', async () => {\n    try {\n      await eslintInstance.lintText(123);\n      assert.fail('Expected error to be thrown');\n    } catch (err) {\n      assert.strictEqual(err.message, \"'code' must be a string\");\n    }\n  });\n\n  it('should throw error when options is not an object', async () => {\n    try {\n      await eslintInstance.lintText('const x = 1;', 'invalid');\n      assert.fail('Expected error to be thrown');\n    } catch (err) {\n      assert.strictEqual(err.message, \"'options' must be an object, null, or undefined\");\n    }\n  });\n\n  it('should throw error when unknown options are provided', async () => {\n    try {\n      await eslintInstance.lintText('const x = 1;', { unknownOption: true });\n      assert.fail('Expected error to be thrown');\n    } catch (err) {\n      assert.match(err.message, /'options' must not include the unknown option/);\n    }\n  });\n\n  it('should throw error when filePath is not a non-empty string', async () => {\n    try {\n      await eslintInstance.lintText('const x = 1;', { filePath: '' });\n      assert.fail('Expected error to be thrown');\n    } catch (err) {\n      assert.strictEqual(err.message, \"'options.filePath' must be a non-empty string or undefined\");\n    }\n  });\n\n  it('should throw error when warnIgnored is not a boolean', async () => {\n    try {\n      await eslintInstance.lintText('const x = 1;', { warnIgnored: 'true' });\n      assert.fail('Expected error to be thrown');\n    } catch (err) {\n      assert.strictEqual(err.message, \"'options.warnIgnored' must be a boolean or undefined\");\n    }\n  });\n\n  it('should successfully lint valid code with no options', async () => {\n    const results = await eslintInstance.lintText('const x = 1;');\n    assert(Array.isArray(results));\n    assert(results.length > 0);\n  });\n\n  it('should successfully lint with filePath option', async () => {\n    const results = await eslintInstance.lintText('const x = 1;', { \n      filePath: 'test.js' \n    });\n    assert(Array.isArray(results));\n    assert(results.length > 0);\n  });\n\n  it('should successfully lint with absolute filePath', async () => {\n    const results = await eslintInstance.lintText('const x = 1;', { \n      filePath: path.resolve(process.cwd(), 'test.js') \n    });\n    assert(Array.isArray(results));\n    assert(results.length > 0);\n  });\n\n  it('should handle warnIgnored option', async () => {\n    const results = await eslintInstance.lintText('const x = 1;', { \n      warnIgnored: true \n    });\n    assert(Array.isArray(results));\n  });\n\n  it('should return lint results for invalid code', async () => {\n    const results = await eslintInstance.lintText('var x = 1;');\n    assert(Array.isArray(results));\n    assert(results[0].messages.some(msg => msg.ruleId === 'no-var'));\n  });\n});\n```\n\nThis test file covers:\n1. Parameter validation for both `code` and `options`\n2. Options validation including unknown options, filePath, and warnIgnored\n3. Happy path tests for valid input with various option combinations\n4. Verification that lint results are returned in the expected format\n5. A test case that verifies actual linting works by checking for a known rule violation\n\nThe tests use both positive and negative test cases to verify the function behaves as expected in various scenarios. The test file follows common Mocha/Node.js testing patterns and uses appropriate assertion methods from Node's assert module."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 783,
+      "completion_tokens": 929,
+      "total_tokens": 1712,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 783
+    },
+    "system_fingerprint": ""
+  }
+}

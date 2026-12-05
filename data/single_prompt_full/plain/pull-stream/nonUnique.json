@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "nonUnique",
+  "tp_access_path": "pull-stream.nonUnique",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.nonUnique` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction nonUnique (field) {\n  return unique(field, true)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 94,
+    "completion_tokens": 663,
+    "total_tokens": 757,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 94
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:48:47+00:00",
+  "response": {
+    "id": "01a214776786ab5f4d90e7d2c11da5f2",
+    "object": "chat.completion",
+    "created": 1795639699,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.nonUnique` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst pull = require('pull-stream/pull');\nconst values = require('pull-stream/sources/values');\nconst collect = require('pull-stream/sinks/collect');\n\ndescribe('pull_stream.nonUnique', () => {\n  it('should return non-unique values from simple array', (done) => {\n    const source = values([1, 2, 2, 3, 4, 4, 5]);\n    const nonUnique = pull_stream.nonUnique();\n    \n    pull(\n      source,\n      nonUnique,\n      collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [2, 4]);\n        done();\n      })\n    );\n  });\n\n  it('should return non-unique objects by field', (done) => {\n    const source = values([\n      { id: 1, name: 'Alice' },\n      { id: 2, name: 'Bob' },\n      { id: 2, name: 'Charlie' },\n      { id: 3, name: 'David' },\n      { id: 4, name: 'Eve' },\n      { id: 4, name: 'Frank' }\n    ]);\n    const nonUnique = pull_stream.nonUnique('id');\n    \n    pull(\n      source,\n      nonUnique,\n      collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [\n          { id: 2, name: 'Charlie' },\n          { id: 4, name: 'Frank' }\n        ]);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty stream', (done) => {\n    const source = values([]);\n    const nonUnique = pull_stream.nonUnique();\n    \n    pull(\n      source,\n      nonUnique,\n      collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, []);\n        done();\n      })\n    );\n  });\n\n  it('should handle stream with all unique values', (done) => {\n    const source = values([1, 2, 3, 4, 5]);\n    const nonUnique = pull_stream.nonUnique();\n    \n    pull(\n      source,\n      nonUnique,\n      collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, []);\n        done();\n      })\n    );\n  });\n});\n```\n\nThis test file includes four test cases:\n\n1. Tests basic functionality with a simple array of numbers\n2. Tests object handling with a specified field to check for uniqueness\n3. Tests behavior with an empty input stream\n4. Tests behavior when all values are unique\n\nThe tests use pull-stream's utilities to create a source stream (`values`), process it through `nonUnique`, and collect the results (`collect`). Each test verifies both the error case (should be null) and the expected output of the function."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 94,
+      "completion_tokens": 663,
+      "total_tokens": 757,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 94
+    },
+    "system_fingerprint": ""
+  }
+}

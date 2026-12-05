@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "compareOptions",
+  "tp_access_path": "commander.Help.prototype.compareOptions",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.compareOptions` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ncompareOptions(a, b) {\n    const getSortKey = (option) => {\n      // WYSIWYG for order displayed in help. Short used for comparison if present. No special handling for negated.\n      return option.short\n        ? option.short.replace(/^-/, '')\n        : option.long.replace(/^--/, '');\n    };\n    return getSortKey(a).localeCompare(getSortKey(b));\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 168,
+    "completion_tokens": 839,
+    "total_tokens": 1007,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 168
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:23:37+00:00",
+  "response": {
+    "id": "01a21384993819d89ece22b9e0767ab1",
+    "object": "chat.completion",
+    "created": 1795623786,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Help.prototype.compareOptions` function using Mocha and Node's assert module:\n\n```js\nconst commander = require('commander');\nconst assert = require('assert');\nconst Help = commander.Help;\n\ndescribe('Help.prototype.compareOptions', function() {\n  let help;\n\n  beforeEach(function() {\n    help = new Help();\n  });\n\n  it('should sort options by short flag when present', function() {\n    const optionA = { short: '-a', long: '--alpha' };\n    const optionB = { short: '-b', long: '--beta' };\n    const result = help.compareOptions(optionA, optionB);\n    assert.strictEqual(result, -1); // 'a' comes before 'b'\n  });\n\n  it('should sort options by long flag when short is missing', function() {\n    const optionA = { long: '--alpha' };\n    const optionB = { long: '--beta' };\n    const result = help.compareOptions(optionA, optionB);\n    assert.strictEqual(result, -1); // 'alpha' comes before 'beta'\n  });\n\n  it('should handle mixed cases (short and long flags)', function() {\n    const optionA = { short: '-a', long: '--alpha' };\n    const optionB = { long: '--beta' };\n    const optionC = { short: '-c', long: '--gamma' };\n    \n    // 'a' comes before 'beta' (b)\n    assert.strictEqual(help.compareOptions(optionA, optionB), -1);\n    // 'beta' comes after 'a' but before 'c'\n    assert.strictEqual(help.compareOptions(optionB, optionC), -1);\n  });\n\n  it('should strip dashes when comparing', function() {\n    const optionA = { short: '-x', long: '--xray' };\n    const optionB = { short: '-y', long: '--yankee' };\n    const optionC = { short: '-z', long: '--zulu' };\n    \n    assert.strictEqual(help.compareOptions(optionA, optionB), -1);\n    assert.strictEqual(help.compareOptions(optionB, optionC), -1);\n    assert.strictEqual(help.compareOptions(optionA, optionC), -1);\n  });\n\n  it('should return 0 when comparing identical options', function() {\n    const optionA = { short: '-a', long: '--alpha' };\n    const optionB = { short: '-a', long: '--alpha' };\n    const result = help.compareOptions(optionA, optionB);\n    assert.strictEqual(result, 0);\n  });\n\n  it('should handle empty options', function() {\n    const optionA = { long: '' };\n    const optionB = { long: '--beta' };\n    const result = help.compareOptions(optionA, optionB);\n    assert.strictEqual(result, -1); // empty string comes before 'beta'\n  });\n\n  it('should handle negated options correctly', function() {\n    const optionA = { short: '-n', long: '--no-foo' };\n    const optionB = { short: '-y', long: '--yes' };\n    const result = help.compareOptions(optionA, optionB);\n    assert.strictEqual(result, -1); // 'n' comes before 'y'\n  });\n});\n```\n\nThis test suite covers:\n1. Basic sorting by short flags\n2. Sorting by long flags when short flags are missing\n3. Mixed cases with both short and long flags\n4. Proper stripping of dashes\n5. Equality comparison\n6. Edge cases with empty strings\n7. Special handling of negated options (which the function explicitly doesn't handle specially)\n\nThe tests verify that the comparison function works as expected for the primary use case of sorting options in help output."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 168,
+      "completion_tokens": 839,
+      "total_tokens": 1007,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 168
+    },
+    "system_fingerprint": ""
+  }
+}

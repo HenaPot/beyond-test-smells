@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getAncestors",
+  "tp_access_path": "eslint.SourceCode.prototype.getAncestors",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getAncestors` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetAncestors(node) {\n\t\tif (!node) {\n\t\t\tthrow new TypeError(\"Missing required argument: node.\");\n\t\t}\n\n\t\tconst ancestorsStartingAtParent = [];\n\n\t\tfor (let ancestor = node.parent; ancestor; ancestor = ancestor.parent) {\n\t\t\tancestorsStartingAtParent.push(ancestor);\n\t\t}\n\n\t\treturn ancestorsStartingAtParent.reverse();\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 162,
+    "completion_tokens": 740,
+    "total_tokens": 902,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 162
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:11:11+00:00",
+  "response": {
+    "id": "01a213e72852c480b59ceafb97ec2020",
+    "object": "chat.completion",
+    "created": 1795630246,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `getAncestors` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('eslint.SourceCode.prototype.getAncestors', function() {\n    // Helper function to create a simple AST node structure\n    function createNodeStructure() {\n        const grandParent = { type: 'Program', parent: null };\n        const parent = { type: 'FunctionDeclaration', parent: grandParent };\n        const node = { type: 'Identifier', parent: parent };\n        \n        return { grandParent, parent, node };\n    }\n\n    it('should throw TypeError when node is not provided', function() {\n        assert.throws(\n            () => eslint.SourceCode.prototype.getAncestors(),\n            {\n                name: 'TypeError',\n                message: 'Missing required argument: node.'\n            }\n        );\n    });\n\n    it('should return an empty array for root node (no ancestors)', function() {\n        const rootNode = { type: 'Program', parent: null };\n        const result = eslint.SourceCode.prototype.getAncestors(rootNode);\n        \n        assert.deepStrictEqual(result, []);\n    });\n\n    it('should return direct parent for node with one ancestor', function() {\n        const parent = { type: 'Program', parent: null };\n        const node = { type: 'Identifier', parent: parent };\n        \n        const result = eslint.SourceCode.prototype.getAncestors(node);\n        \n        assert.deepStrictEqual(result, [parent]);\n    });\n\n    it('should return all ancestors in order from parent to root', function() {\n        const { grandParent, parent, node } = createNodeStructure();\n        \n        const result = eslint.SourceCode.prototype.getAncestors(node);\n        \n        assert.deepStrictEqual(result, [parent, grandParent]);\n    });\n\n    it('should return correct ancestors for deeper node structures', function() {\n        const greatGrandParent = { type: 'Program', parent: null };\n        const grandParent = { type: 'FunctionDeclaration', parent: greatGrandParent };\n        const parent = { type: 'BlockStatement', parent: grandParent };\n        const node = { type: 'Identifier', parent: parent };\n        \n        const result = eslint.SourceCode.prototype.getAncestors(node);\n        \n        assert.deepStrictEqual(result, [parent, grandParent, greatGrandParent]);\n    });\n\n    it('should not modify the original node structure', function() {\n        const { grandParent, parent, node } = createNodeStructure();\n        const originalParent = node.parent;\n        const originalGrandParent = parent.parent;\n        \n        eslint.SourceCode.prototype.getAncestors(node);\n        \n        assert.strictEqual(node.parent, originalParent);\n        assert.strictEqual(parent.parent, originalGrandParent);\n    });\n});\n```\n\nThis test file includes:\n1. A test for the error case when node is not provided\n2. Tests for different AST structures (no ancestors, one ancestor, multiple ancestors)\n3. A test to verify the function doesn't modify the original node structure\n4. Uses assert.deepStrictEqual for array comparisons and assert.throws for error testing\n5. Includes a helper function to create a simple AST structure for testing\n\nThe tests cover the main functionality of the getAncestors method:\n- Proper error handling\n- Correct ordering of ancestors (parent to root)\n- Handling of different depths of node structures\n- Immutability of the original node structure"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 162,
+      "completion_tokens": 740,
+      "total_tokens": 902,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 162
+    },
+    "system_fingerprint": ""
+  }
+}

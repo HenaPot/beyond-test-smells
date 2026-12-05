@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "parseAsync",
+  "tp_access_path": "commander.Command.prototype.parseAsync",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.parseAsync` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nasync parseAsync(argv, parseOptions) {\n    this._prepareForParse();\n    const userArgs = this._prepareUserArgs(argv, parseOptions);\n    await this._parseCommand([], userArgs);\n\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 170,
+    "completion_tokens": 805,
+    "total_tokens": 975,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 170
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:11:36+00:00",
+  "response": {
+    "id": "01a213b07309fa2adc997e947efa18c7",
+    "object": "chat.completion",
+    "created": 1795626660,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze `parseAsync` step by step before writing tests:\n\nKey Functionality:\n1. Prepares for parsing (`_prepareForParse`)\n2. Processes input arguments (`_prepareUserArgs`)\n3. Asynchronously parses commands (`_parseCommand`)\n4. Returns the command instance (for chaining)\n\nImportant Inputs/Edge Cases:\n1. Normal cases:\n   - With argv array (empty/non-empty)\n   - With parseOptions (undefined/various options)\n2. Error cases:\n   - Invalid argv (non-array)\n   - Parsing errors during `_parseCommand`\n3. Async behavior:\n   - Verify it properly awaits parsing\n4. Return value:\n   - Should always return command instance\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Command } = commander;\n\ndescribe('Command.prototype.parseAsync', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new Command();\n  });\n\n  it('should return the command instance', async function() {\n    const result = await command.parseAsync([]);\n    assert.strictEqual(result, command);\n  });\n\n  it('should handle empty argv array', async function() {\n    await command.parseAsync([]);\n    // Verify no errors and command is in expected state\n    assert.deepStrictEqual(command.args, []);\n  });\n\n  it('should handle non-empty argv array', async function() {\n    command.argument('<file>');\n    await command.parseAsync(['test.txt']);\n    assert.strictEqual(command.args[0], 'test.txt');\n  });\n\n  it('should handle undefined parseOptions', async function() {\n    await command.parseAsync([], undefined);\n    assert.deepStrictEqual(command.args, []);\n  });\n\n  it('should handle parseOptions', async function() {\n    // This test depends on what options commander actually supports\n    await command.parseAsync([], { from: 'user' });\n    assert.deepStrictEqual(command.args, []);\n  });\n\n  it('should reject with error for invalid argv (non-array)', async function() {\n    try {\n      await command.parseAsync('not-an-array');\n      assert.fail('Should have thrown error');\n    } catch (err) {\n      assert(err instanceof Error);\n    }\n  });\n\n  it('should propagate errors from _parseCommand', async function() {\n    // Setup a command that will fail during parsing\n    command.action(() => {\n      throw new Error('Test error');\n    });\n\n    try {\n      await command.parseAsync(['fail']);\n      assert.fail('Should have thrown error');\n    } catch (err) {\n      assert.strictEqual(err.message, 'Test error');\n    }\n  });\n\n  it('should properly await async command handlers', async function() {\n    let handlerCompleted = false;\n    \n    command.action(async () => {\n      await new Promise(resolve => setTimeout(resolve, 50));\n      handlerCompleted = true;\n    });\n\n    await command.parseAsync(['async-test']);\n    assert.strictEqual(handlerCompleted, true);\n  });\n\n  it('should maintain command chainability', async function() {\n    const result = await command\n      .option('--test')\n      .parseAsync(['--test']);\n    assert.strictEqual(result, command);\n    assert(command.opts().test);\n  });\n});\n```\n\nKey points about the tests:\n1. Tests cover all identified cases - normal, error, and async behavior\n2. Each test focuses on one specific aspect\n3. Tests verify both successful and error cases\n4. The async nature is properly tested with delayed operations\n5. Chainability is explicitly verified\n6. Tests use Node's assert for simplicity (as requested)\n\nThe tests assume standard commander behavior and might need adjustment if the internal implementation changes significantly. More complex command setups could be added for more thorough testing of specific parsing scenarios."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 170,
+      "completion_tokens": 805,
+      "total_tokens": 975,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 170
+    },
+    "system_fingerprint": ""
+  }
+}

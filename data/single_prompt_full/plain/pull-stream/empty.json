@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "empty",
+  "tp_access_path": "pull-stream.empty",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.empty` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction empty () {\n  return function (abort, cb) {\n    cb(true)\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 97,
+    "completion_tokens": 429,
+    "total_tokens": 526,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 97
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:38:19+00:00",
+  "response": {
+    "id": "01a2146dfab19b8691478b0aa1a2b319",
+    "object": "chat.completion",
+    "created": 1795639081,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.empty` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.empty', () => {\n  it('should be a function', () => {\n    assert.strictEqual(typeof pull_stream.empty, 'function');\n  });\n\n  it('should return a function (source)', () => {\n    const source = pull_stream.empty();\n    assert.strictEqual(typeof source, 'function');\n  });\n\n  it('should immediately call callback with end signal (true)', (done) => {\n    const source = pull_stream.empty();\n    \n    source(null, (end, data) => {\n      assert.strictEqual(end, true);\n      assert.strictEqual(data, undefined);\n      done();\n    });\n  });\n\n  it('should handle abort signal by still ending the stream', (done) => {\n    const source = pull_stream.empty();\n    \n    source(true, (end, data) => {\n      assert.strictEqual(end, true);\n      assert.strictEqual(data, undefined);\n      done();\n    });\n  });\n\n  it('should not provide any data', (done) => {\n    const source = pull_stream.empty();\n    let count = 0;\n    \n    source(null, (end, data) => {\n      count++;\n      assert.strictEqual(end, true);\n      assert.strictEqual(data, undefined);\n      \n      // Verify callback is only called once\n      setTimeout(() => {\n        assert.strictEqual(count, 1);\n        done();\n      }, 10);\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. Basic function existence check\n2. Verification that it returns a source function\n3. Testing normal operation (immediate end signal)\n4. Testing behavior with abort signal\n5. Verification that no data is ever provided and callback is only called once\n\nThe tests follow the expected behavior of an empty pull-stream source, which should immediately end the stream when read, regardless of whether it receives an abort signal or not."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 97,
+      "completion_tokens": 429,
+      "total_tokens": 526,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 97
+    },
+    "system_fingerprint": ""
+  }
+}

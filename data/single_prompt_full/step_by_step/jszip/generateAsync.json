@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "jszip",
+  "target": "generateAsync",
+  "tp_access_path": "jszip.prototype.generateAsync",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.generateAsync` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction(options, onUpdate) {\n        return this.generateInternalStream(options).accumulate(onUpdate);\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 145,
+    "completion_tokens": 1031,
+    "total_tokens": 1176,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 145
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:11:37+00:00",
+  "response": {
+    "id": "01a2141e57bfa66271541295014d28cf",
+    "object": "chat.completion",
+    "created": 1795633862,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `jszip.prototype.generateAsync` function step by step:\n\n1. **Function Purpose**:\n   - It generates a zip file asynchronously\n   - Returns a Promise that resolves with the generated zip content\n   - Accepts two parameters: `options` and `onUpdate` callback\n   - Internally uses `generateInternalStream` and accumulates the result\n\n2. **Inputs to Test**:\n   - Basic case: Generate zip with no options\n   - With options: Test different compression options (type, compression, etc.)\n   - With onUpdate callback: Verify callback is called during generation\n   - Empty zip: When no files are added\n   - Error cases: Invalid options should throw/reject\n\n3. **Edge Cases**:\n   - Null/undefined options\n   - Invalid option values\n   - Multiple calls to same instance\n   - onUpdate callback throwing errors\n\n4. **Output Verification**:\n   - Should return a Promise\n   - Resolved value should be a Buffer/Uint8Array\n   - onUpdate should receive progress updates\n   - Should reject for invalid options\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\n\ndescribe('JSZip.prototype.generateAsync', function() {\n  let zip;\n\n  beforeEach(function() {\n    zip = new JSZip();\n    // Add a test file to most test cases\n    zip.file('test.txt', 'Hello World');\n  });\n\n  it('should return a Promise', function() {\n    const result = zip.generateAsync();\n    assert.ok(result instanceof Promise, 'Should return a Promise');\n  });\n\n  it('should resolve with Uint8Array by default', async function() {\n    const result = await zip.generateAsync();\n    assert.ok(result instanceof Uint8Array, 'Should resolve with Uint8Array');\n  });\n\n  it('should support different output types via options', async function() {\n    const tests = [\n      { type: 'uint8array', expected: Uint8Array },\n      { type: 'arraybuffer', expected: ArrayBuffer },\n      { type: 'blob', expected: typeof Blob !== 'undefined' ? Blob : Object },\n      { type: 'nodebuffer', expected: Buffer }\n    ];\n\n    for (const test of tests) {\n      const result = await zip.generateAsync({ type: test.type });\n      assert.ok(result instanceof test.expected, `Should support ${test.type}`);\n    }\n  });\n\n  it('should call onUpdate callback with progress updates', async function() {\n    let updateCalled = false;\n    const onUpdate = (metadata) => {\n      updateCalled = true;\n      assert.ok(typeof metadata.percent === 'number', 'Should include percent');\n      assert.ok(metadata.currentFile, 'Should include currentFile');\n    };\n\n    await zip.generateAsync({ onUpdate });\n    assert.ok(updateCalled, 'onUpdate should be called');\n  });\n\n  it('should handle empty zip files', async function() {\n    const emptyZip = new JSZip();\n    const result = await emptyZip.generateAsync();\n    assert.ok(result instanceof Uint8Array, 'Should handle empty zip');\n    assert.ok(result.length > 0, 'Empty zip should still have content');\n  });\n\n  it('should reject for invalid options', async function() {\n    try {\n      await zip.generateAsync({ type: 'invalid-type' });\n      assert.fail('Should have thrown for invalid type');\n    } catch (err) {\n      assert.ok(err instanceof Error, 'Should reject with error');\n    }\n  });\n\n  it('should handle multiple generation calls', async function() {\n    const result1 = await zip.generateAsync();\n    const result2 = await zip.generateAsync();\n    assert.ok(result1 instanceof Uint8Array, 'First call should work');\n    assert.ok(result2 instanceof Uint8Array, 'Second call should work');\n    assert.notStrictEqual(result1, result2, 'Should return new buffer each time');\n  });\n\n  it('should handle onUpdate throwing error', async function() {\n    const onUpdate = () => {\n      throw new Error('Test error');\n    };\n\n    try {\n      await zip.generateAsync({ onUpdate });\n      assert.fail('Should have thrown');\n    } catch (err) {\n      assert.strictEqual(err.message, 'Test error', 'Should propagate error');\n    }\n  });\n});\n```\n\nThis test suite:\n1. Sets up a fresh JSZip instance before each test\n2. Tests basic functionality and type outputs\n3. Verifies callback behavior\n4. Checks edge cases (empty zip, multiple calls)\n5. Tests error conditions\n6. Uses async/await for clean Promise handling\n7. Works in both Node.js and browser environments (handles Blob check)\n\nThe tests cover the main functionality while being maintainable and readable. The beforeEach ensures tests are isolated, and each test focuses on one aspect of the functionality."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 145,
+      "completion_tokens": 1031,
+      "total_tokens": 1176,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 145
+    },
+    "system_fingerprint": ""
+  }
+}

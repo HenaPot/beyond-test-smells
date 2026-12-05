@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "argOptional",
+  "tp_access_path": "commander.Argument.prototype.argOptional",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Argument.prototype.argOptional` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nargOptional() {\n    this.required = false;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 97,
+    "completion_tokens": 434,
+    "total_tokens": 531,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 97
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:11:07+00:00",
+  "response": {
+    "id": "01a213794a2206af0aabed3e3ba3ebd4",
+    "object": "chat.completion",
+    "created": 1795623045,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Argument.prototype.argOptional` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Argument.prototype.argOptional', function() {\n  it('should set required to false', function() {\n    // Create a new Argument instance\n    const argument = new commander.Argument('[test]');\n    \n    // Verify initial state (should be undefined or true depending on implementation)\n    assert.strictEqual(argument.required, undefined);\n    \n    // Call the method\n    const returnedValue = argument.argOptional();\n    \n    // Verify the required property was set to false\n    assert.strictEqual(argument.required, false);\n    \n    // Verify it returns the instance for chaining\n    assert.strictEqual(returnedValue, argument);\n  });\n\n  it('should be chainable', function() {\n    const argument = new commander.Argument('[test]');\n    \n    // Test that multiple calls can be chained\n    argument\n      .argOptional()\n      .argOptional();\n    \n    assert.strictEqual(argument.required, false);\n  });\n\n  it('should override previous required setting', function() {\n    const argument = new commander.Argument('[test]');\n    \n    // Manually set required to true first\n    argument.required = true;\n    assert.strictEqual(argument.required, true);\n    \n    // Call argOptional and verify it overrides the setting\n    argument.argOptional();\n    assert.strictEqual(argument.required, false);\n  });\n});\n```\n\nThis test suite covers:\n1. The basic functionality of setting `required` to false\n2. The chainable nature of the method (returning `this`)\n3. The behavior when called multiple times\n4. The behavior when overriding a previously set `required` value\n\nNote that the initial state check for `required` assumes it's undefined, but if the commander package initializes it differently in the Argument constructor, you may need to adjust that assertion accordingly."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 97,
+      "completion_tokens": 434,
+      "total_tokens": 531,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 97
+    },
+    "system_fingerprint": ""
+  }
+}

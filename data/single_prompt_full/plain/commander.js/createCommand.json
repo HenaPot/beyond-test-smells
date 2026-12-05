@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "createCommand",
+  "tp_access_path": "commander.createCommand",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.createCommand` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\n(name) => new Command(name)\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 83,
+    "completion_tokens": 507,
+    "total_tokens": 590,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 83
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:30:46+00:00",
+  "response": {
+    "id": "01a2138b441e09b79248b85dd512ac0a",
+    "object": "chat.completion",
+    "created": 1795624224,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `commander.createCommand` function using Node's built-in assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Command } = commander;\n\ndescribe('commander.createCommand', function() {\n  it('should return a new Command instance', function() {\n    const cmd = commander.createCommand('test');\n    assert(cmd instanceof Command, 'Should return an instance of Command');\n  });\n\n  it('should set the command name correctly', function() {\n    const cmdName = 'my-command';\n    const cmd = commander.createCommand(cmdName);\n    assert.strictEqual(cmd.name(), cmdName, 'Command name should match input');\n  });\n\n  it('should handle empty string as command name', function() {\n    const cmd = commander.createCommand('');\n    assert.strictEqual(cmd.name(), '', 'Empty command name should be preserved');\n  });\n\n  it('should handle undefined as command name', function() {\n    const cmd = commander.createCommand();\n    assert.strictEqual(cmd.name(), '', 'Undefined command name should default to empty string');\n  });\n\n  it('should create distinct command instances', function() {\n    const cmd1 = commander.createCommand('cmd1');\n    const cmd2 = commander.createCommand('cmd2');\n    assert.notStrictEqual(cmd1, cmd2, 'Each call should create a new Command instance');\n  });\n\n  it('should have all expected Command methods', function() {\n    const cmd = commander.createCommand('test');\n    assert.strictEqual(typeof cmd.description, 'function', 'Should have description method');\n    assert.strictEqual(typeof cmd.action, 'function', 'Should have action method');\n    assert.strictEqual(typeof cmd.option, 'function', 'Should have option method');\n    assert.strictEqual(typeof cmd.parse, 'function', 'Should have parse method');\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality (returns a Command instance)\n2. Name handling (including edge cases)\n3. Instance uniqueness\n4. Method presence verification\n5. Input validation (empty string and undefined)\n\nThe tests use different assert methods to verify:\n- Instance types (`instanceof`)\n- Strict equality (`strictEqual`)\n- Inequality (`notStrictEqual`)\n- Method existence (`typeof` checks)\n\nYou can run these tests with Mocha to verify the behavior of the `createCommand` function."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 83,
+      "completion_tokens": 507,
+      "total_tokens": 590,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 83
+    },
+    "system_fingerprint": ""
+  }
+}

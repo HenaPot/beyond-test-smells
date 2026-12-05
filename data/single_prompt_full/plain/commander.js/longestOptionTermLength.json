@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "longestOptionTermLength",
+  "tp_access_path": "commander.Help.prototype.longestOptionTermLength",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.longestOptionTermLength` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nlongestOptionTermLength(cmd, helper) {\n    return helper.visibleOptions(cmd).reduce((max, option) => {\n      return Math.max(\n        max,\n        this.displayWidth(helper.styleOptionTerm(helper.optionTerm(option))),\n      );\n    }, 0);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 146,
+    "completion_tokens": 683,
+    "total_tokens": 829,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 146
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:55:02+00:00",
+  "response": {
+    "id": "01a213a16459532917693820e77c7559",
+    "object": "chat.completion",
+    "created": 1795625673,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Help.prototype.longestOptionTermLength` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Help } = commander;\n\ndescribe('commander.Help.prototype.longestOptionTermLength', function() {\n  let help;\n  let cmd;\n\n  beforeEach(function() {\n    help = new Help();\n    cmd = new commander.Command('test');\n  });\n\n  it('should return 0 when no options are present', function() {\n    const result = help.longestOptionTermLength(cmd, help);\n    assert.strictEqual(result, 0);\n  });\n\n  it('should return length of single short option', function() {\n    cmd.option('-a, --alpha', 'alpha description');\n    const result = help.longestOptionTermLength(cmd, help);\n    // '-a, --alpha' is 11 characters (including spaces and comma)\n    assert.strictEqual(result, 11);\n  });\n\n  it('should return length of single long option', function() {\n    cmd.option('--alpha', 'alpha description');\n    const result = help.longestOptionTermLength(cmd, help);\n    assert.strictEqual(result, 7); // '--alpha' is 7 characters\n  });\n\n  it('should return length of longest option when multiple options present', function() {\n    cmd.option('-a, --alpha', 'alpha description')\n      .option('-b, --beta', 'beta description')\n      .option('--gamma-delta', 'gamma delta description');\n    const result = help.longestOptionTermLength(cmd, help);\n    // '--gamma-delta' is 13 characters (longest among the options)\n    assert.strictEqual(result, 13);\n  });\n\n  it('should ignore hidden options', function() {\n    cmd.option('-a, --alpha', 'alpha description')\n      .option('-b, --beta', 'beta description', null, true) // hidden option\n      .option('--gamma-delta', 'gamma delta description');\n    const result = help.longestOptionTermLength(cmd, help);\n    // Shouldn't consider the hidden --beta option\n    assert.strictEqual(result, 13);\n  });\n\n  it('should handle options with optional values', function() {\n    cmd.option('-a, --alpha [value]', 'alpha with optional value')\n      .option('--beta <value>', 'beta with required value');\n    const result = help.longestOptionTermLength(cmd, help);\n    // '-a, --alpha [value]' is 19 characters (longest)\n    assert.strictEqual(result, 19);\n  });\n});\n```\n\nThis test suite covers:\n1. The base case with no options\n2. A single short option\n3. A single long option\n4. Multiple options where one is longest\n5. Hidden options (should be ignored)\n6. Options with values (both optional and required)\n\nThe tests verify that the function correctly calculates the longest visible option term length, which is used for formatting help output. The length includes any formatting like commas and spaces between short and long options."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 146,
+      "completion_tokens": 683,
+      "total_tokens": 829,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 146
+    },
+    "system_fingerprint": ""
+  }
+}

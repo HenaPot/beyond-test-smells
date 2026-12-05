@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "choices",
+  "tp_access_path": "commander.Option.prototype.choices",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Option.prototype.choices` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nchoices(values) {\n    this.argChoices = values.slice();\n    this.parseArg = (arg, previous) => {\n      if (!this.argChoices.includes(arg)) {\n        throw new InvalidArgumentError(\n          `Allowed choices are ${this.argChoices.join(', ')}.`,\n        );\n      }\n      if (this.variadic) {\n        return this._concatValue(arg, previous);\n      }\n      return arg;\n    };\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 178,
+    "completion_tokens": 565,
+    "total_tokens": 743,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 178
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:18:51+00:00",
+  "response": {
+    "id": "01a213805da3734cbc50b858d66a99a4",
+    "object": "chat.completion",
+    "created": 1795623509,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Option.prototype.choices` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { InvalidArgumentError } = commander;\n\ndescribe('Option.prototype.choices', function() {\n  let option;\n\n  beforeEach(function() {\n    option = new commander.Option('-f, --fruit <type>');\n  });\n\n  it('should store the choices when provided', function() {\n    const choices = ['apple', 'banana', 'orange'];\n    option.choices(choices);\n    assert.deepStrictEqual(option.argChoices, choices);\n  });\n\n  it('should make a copy of the choices array', function() {\n    const choices = ['apple', 'banana'];\n    option.choices(choices);\n    choices.push('orange');\n    assert.deepStrictEqual(option.argChoices, ['apple', 'banana']);\n  });\n\n  it('should accept valid choice', function() {\n    option.choices(['apple', 'banana']);\n    const result = option.parseArg('apple', undefined);\n    assert.strictEqual(result, 'apple');\n  });\n\n  it('should throw InvalidArgumentError for invalid choice', function() {\n    option.choices(['apple', 'banana']);\n    assert.throws(\n      () => option.parseArg('pear', undefined),\n      InvalidArgumentError,\n      'Allowed choices are apple, banana.'\n    );\n  });\n\n  it('should work with variadic option', function() {\n    option.variadic = true;\n    option.choices(['apple', 'banana']);\n    const previous = [];\n    const result = option.parseArg('apple', previous);\n    assert.deepStrictEqual(result, ['apple']);\n  });\n\n  it('should allow chaining', function() {\n    const returnValue = option.choices(['apple', 'banana']);\n    assert.strictEqual(returnValue, option);\n  });\n\n  it('should handle empty choices array', function() {\n    option.choices([]);\n    assert.throws(\n      () => option.parseArg('apple', undefined),\n      InvalidArgumentError,\n      'Allowed choices are .'\n    );\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality of storing choices\n2. Proper array copying behavior\n3. Validation of allowed choices\n4. Error handling for invalid choices\n5. Integration with variadic options\n6. Method chaining behavior\n7. Edge case with empty choices array\n\nEach test is isolated with a fresh `Option` instance created in the `beforeEach` hook. The tests use Node's built-in `assert` module for assertions and verify both happy paths and error cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 178,
+      "completion_tokens": 565,
+      "total_tokens": 743,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 178
+    },
+    "system_fingerprint": ""
+  }
+}

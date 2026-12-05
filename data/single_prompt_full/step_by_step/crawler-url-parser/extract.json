@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "crawler-url-parser",
+  "target": "extract",
+  "tp_access_path": "crawler-url-parser.extract",
+  "package": "crawler-url-parser",
+  "prompt": "Write unit tests for the function `crawler_url_parser.extract` from the npm package `crawler-url-parser`.\nLoad the package with: const crawler_url_parser = require('crawler-url-parser');\n\nHere is the function's code:\n```js\nfunction extract(data, sourceUrl) {\n\tlet urlMap = new Map();\n\tvar baseUrl = parse(sourceUrl);\n\n\tlet $ = typeof data === \"string\" ? cheerio.load(data) : data;\n\tlet embedBaseUrlStr = $('base').attr('href');\n\tlet embedBaseUrl = parse(embedBaseUrlStr);\n\tbaseUrl = embedBaseUrl ? embedBaseUrl : baseUrl;\n\tlet baseUrlStr = baseUrl ? baseUrl.url : null;\n\n\t$('a').each(function (i, el) {\n\t\tlet href = $(this).attr('href');\n\t\tlet text = $(this).text().trim();\n\t\t//href = href.replace(/;.*$/g,\"\");\n\t\tif (typeof href == \"undefined\" || href.length < 3 || /^(javascript|mailto:|ftp:)/ig.test(href)) return;\n\n\t\tlet currentUrl = parse(href, baseUrlStr);\n\n\t\tif (currentUrl && currentUrl.url) {\n\t\t\tif (urlMap.has(currentUrl.url)) {\n\t\t\t\tlet tmpUrl = urlMap.get(currentUrl.url);\n\t\t\t\tif (!tmpUrl.text.includes(text)) {\n\t\t\t\t\ttmpUrl.text = `${tmpUrl.text} ${text}`;\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tcurrentUrl.text = text == null ? \"\" : text;\n\t\t\t\tcurrentUrl.baseurl = baseUrlStr;\n\t\t\t\turlMap.set(currentUrl.url, currentUrl);\n\t\t\t}\n\t\t}\n\t});\n\n\t//remove base url\n\turlMap.delete(baseUrlStr);\n\n\tfor (let currentUrl of urlMap.values()) {\n\t\tcurrentUrl.type = gettype(currentUrl, baseUrl);\n\t}\n\n\tlet retArr = Array.from(urlMap.values());\n\n\tretArr = retArr.map(function (el) {\n\t\treturn {\n\t\t\turl: el.url,\n\t\t\ttext: el.text,\n\t\t\ttype: el.type\n\t\t}\n\t});\n\n\treturn retArr;\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 530,
+    "completion_tokens": 1305,
+    "total_tokens": 1835,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 530
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:49:45+00:00",
+  "response": {
+    "id": "01a213d350faa66ff2a14dfd4694fae5",
+    "object": "chat.completion",
+    "created": 1795628945,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `extract` function and determine what tests we need:\n\nWhat the function does:\n1. Takes HTML data (as string or cheerio object) and a source URL\n2. Parses all anchor tags (`<a>`) and extracts hrefs and text content\n3. Processes URLs:\n   - Resolves relative URLs against base URL (from `<base>` tag or sourceUrl)\n   - Filters out invalid URLs (javascript:, mailto:, etc.)\n   - Deduplicates URLs while concatenating their text contents\n   - Removes the base URL from results\n   - Classifies URL types (internal/external/etc.)\n4. Returns array of objects with {url, text, type}\n\nKey test cases:\n1. Basic functionality with absolute/relative URLs\n2. Handling of base URL (both from parameter and <base> tag)\n3. URL filtering (should ignore invalid schemes)\n4. Text concatenation for duplicate URLs\n5. Type classification\n6. Edge cases: empty input, missing hrefs, etc.\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst crawler_url_parser = require('crawler-url-parser');\nconst cheerio = require('cheerio');\n\ndescribe('crawler_url_parser.extract', function() {\n  it('should extract absolute URLs with their text', function() {\n    const html = '<a href=\"https://example.com/page1\">Page 1</a>';\n    const result = crawler_url_parser.extract(html, 'https://example.com');\n    \n    assert.strictEqual(result.length, 1);\n    assert.strictEqual(result[0].url, 'https://example.com/page1');\n    assert.strictEqual(result[0].text, 'Page 1');\n    assert.strictEqual(result[0].type, 'internal');\n  });\n\n  it('should resolve relative URLs against base URL', function() {\n    const html = '<a href=\"/about\">About</a>';\n    const result = crawler_url_parser.extract(html, 'https://example.com');\n    \n    assert.strictEqual(result.length, 1);\n    assert.strictEqual(result[0].url, 'https://example.com/about');\n    assert.strictEqual(result[0].text, 'About');\n  });\n\n  it('should use <base> tag URL when present', function() {\n    const html = `\n      <base href=\"https://sub.example.com/\">\n      <a href=\"contact\">Contact</a>\n    `;\n    const result = crawler_url_parser.extract(html, 'https://example.com');\n    \n    assert.strictEqual(result.length, 1);\n    assert.strictEqual(result[0].url, 'https://sub.example.com/contact');\n  });\n\n  it('should filter out invalid URLs', function() {\n    const html = `\n      <a href=\"mailto:test@example.com\">Email</a>\n      <a href=\"javascript:void(0)\">JS Link</a>\n      <a href=\"#\">Empty</a>\n    `;\n    const result = crawler_url_parser.extract(html, 'https://example.com');\n    \n    assert.strictEqual(result.length, 0);\n  });\n\n  it('should concatenate text for duplicate URLs', function() {\n    const html = `\n      <a href=\"/same\">First</a>\n      <a href=\"/same\">Second</a>\n    `;\n    const result = crawler_url_parser.extract(html, 'https://example.com');\n    \n    assert.strictEqual(result.length, 1);\n    assert.strictEqual(result[0].text, 'First Second');\n  });\n\n  it('should classify URL types correctly', function() {\n    const html = `\n      <a href=\"/internal\">Internal</a>\n      <a href=\"https://external.com\">External</a>\n      <a href=\"//example.com/protocol-relative\">Protocol Relative</a>\n    `;\n    const result = crawler_url_parser.extract(html, 'https://example.com');\n    \n    const internal = result.find(l => l.url.includes('/internal'));\n    const external = result.find(l => l.url.includes('external.com'));\n    const protocolRelative = result.find(l => l.url.includes('//example.com'));\n    \n    assert.strictEqual(internal.type, 'internal');\n    assert.strictEqual(external.type, 'external');\n    assert.strictEqual(protocolRelative.type, 'internal');\n  });\n\n  it('should work with cheerio object input', function() {\n    const $ = cheerio.load('<a href=\"/cheerio\">Cheerio</a>');\n    const result = crawler_url_parser.extract($, 'https://example.com');\n    \n    assert.strictEqual(result.length, 1);\n    assert.strictEqual(result[0].url, 'https://example.com/cheerio');\n  });\n\n  it('should return empty array for empty input', function() {\n    const result1 = crawler_url_parser.extract('', 'https://example.com');\n    const result2 = crawler_url_parser.extract('<div>No links</div>', 'https://example.com');\n    \n    assert.strictEqual(result1.length, 0);\n    assert.strictEqual(result2.length, 0);\n  });\n\n  it('should remove base URL from results', function() {\n    const html = `\n      <a href=\"https://example.com\">Home</a>\n      <a href=\"/about\">About</a>\n    `;\n    const result = crawler_url_parser.extract(html, 'https://example.com');\n    \n    assert.strictEqual(result.length, 1);\n    assert.strictEqual(result[0].url, 'https://example.com/about');\n  });\n});\n```\n\nThis test suite covers:\n- Basic URL extraction\n- Relative URL resolution\n- Base tag handling\n- URL filtering\n- Text concatenation\n- URL type classification\n- Different input types (string and cheerio)\n- Edge cases\n- Base URL removal\n\nThe tests use Node's assert module and follow Mocha's describe/it structure. Each test verifies a specific aspect of the function's behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 530,
+      "completion_tokens": 1305,
+      "total_tokens": 1835,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 530
+    },
+    "system_fingerprint": ""
+  }
+}

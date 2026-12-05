@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "hideHelp",
+  "tp_access_path": "commander.Option.prototype.hideHelp",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Option.prototype.hideHelp` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nhideHelp(hide = true) {\n    this.hidden = !!hide;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 102,
+    "completion_tokens": 464,
+    "total_tokens": 566,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 102
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:48:20+00:00",
+  "response": {
+    "id": "01a2139b7048e7927298fc34ecc19eae",
+    "object": "chat.completion",
+    "created": 1795625283,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `hideHelp` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Option.prototype.hideHelp', function() {\n  it('should set hidden to true when called with no arguments', function() {\n    const option = new commander.Option('-f, --foo');\n    option.hideHelp();\n    assert.strictEqual(option.hidden, true);\n  });\n\n  it('should set hidden to true when called with true', function() {\n    const option = new commander.Option('-f, --foo');\n    option.hideHelp(true);\n    assert.strictEqual(option.hidden, true);\n  });\n\n  it('should set hidden to false when called with false', function() {\n    const option = new commander.Option('-f, --foo');\n    option.hideHelp(false);\n    assert.strictEqual(option.hidden, false);\n  });\n\n  it('should set hidden to true when called with truthy values', function() {\n    const option = new commander.Option('-f, --foo');\n    option.hideHelp(1);\n    assert.strictEqual(option.hidden, true);\n  });\n\n  it('should set hidden to false when called with falsy values', function() {\n    const option = new commander.Option('-f, --foo');\n    option.hideHelp(0);\n    assert.strictEqual(option.hidden, false);\n  });\n\n  it('should return the option instance for chaining', function() {\n    const option = new commander.Option('-f, --foo');\n    const returnValue = option.hideHelp();\n    assert.strictEqual(returnValue, option);\n  });\n});\n```\n\nThis test file covers:\n1. The default behavior when no argument is passed\n2. Explicit true/false cases\n3. Truthy/falsy value handling\n4. The chaining behavior (returning `this`)\n5. Multiple test cases to ensure the `!!hide` coercion works as expected\n\nAll tests use Node's built-in assert module and follow Mocha's describe/it structure. Each test creates a new Option instance to ensure isolation between tests."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 102,
+      "completion_tokens": 464,
+      "total_tokens": 566,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 102
+    },
+    "system_fingerprint": ""
+  }
+}

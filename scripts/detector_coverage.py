@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Steps 4b/4e: both detectors on detector-fixtures/, compared with expected.csv -> output/pilot/detector_coverage[_patched].csv.
+Steps 4b/4e: both detectors on detector-fixtures/, compared with expected.csv -> output/<study>/detector_coverage[_patched].csv.
 Usage: python scripts/detector_coverage.py [--patched] [--base-url URL]
 """
 import argparse, csv, json, subprocess, sys
 from collections import Counter, defaultdict
 
-from config import BASE, PILOT, WORK
+from config import BASE, RESULTS, STUDY, WORK
 from detect_aromadr import AROMADR_SMELLS, run as run_aromadr
 
 FIXTURES = BASE / "detector-fixtures"
@@ -18,7 +18,8 @@ DETECTORS = {"snuts": SNUTS_SMELLS, "aromadr": AROMADR_SMELLS}
 
 
 def read_expected():
-    rows = list(csv.DictReader((FIXTURES / "expected.csv").open(encoding="utf-8")))
+    sheets = ["expected.csv"] + (["expected_full.csv"] if STUDY == "full" else [])
+    rows = [r for name in sheets for r in csv.DictReader((FIXTURES / name).open(encoding="utf-8"))]
     expected, problems = {}, []
     for r in rows:
         if not r["expected_tests"].strip():
@@ -34,7 +35,7 @@ def read_expected():
             should[det] = names
         expected[r["file"]] = (r["expected_tests"].strip(), should)
     if problems:
-        sys.exit("Fill in detector-fixtures/expected.csv first:\n  " + "\n  ".join(problems))
+        sys.exit(f"Fill in detector-fixtures/{' and '.join(sheets)} first:\n  " + "\n  ".join(problems))
     return expected
 
 
@@ -89,7 +90,7 @@ def main():
                     verdict = "works" if exp and got else "misses" if exp else "false alarm"
                     rows.append([m["project"], f, det, smell, "y" if exp else "n", smells[smell], verdict])
 
-    out = PILOT / f"detector_coverage{sfx}.csv"
+    out = RESULTS / f"detector_coverage{sfx}.csv"
     with out.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["style", "file", "detector", "check", "expected", "found", "verdict"])
@@ -109,7 +110,7 @@ def main():
 def compare(rows):
     """Print how each check changed from the original run (a check that is neither expected nor found = ok)."""
     before = {(r["file"], r["detector"], r["check"]): r["verdict"]
-              for r in csv.DictReader((PILOT / "detector_coverage.csv").open(encoding="utf-8"))}
+              for r in csv.DictReader((RESULTS / "detector_coverage.csv").open(encoding="utf-8"))}
     after = {(f, det, check): verdict for _, f, det, check, _, _, verdict in rows}
     changes = Counter((before.get(k, "ok"), after.get(k, "ok")) for k in before.keys() | after.keys())
     print("\nChanged against the original run (before -> after: checks):")

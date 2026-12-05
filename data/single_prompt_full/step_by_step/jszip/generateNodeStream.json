@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "jszip",
+  "target": "generateNodeStream",
+  "tp_access_path": "jszip.prototype.generateNodeStream",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.generateNodeStream` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction(options, onUpdate) {\n        options = options || {};\n        if (!options.type) {\n            options.type = \"nodebuffer\";\n        }\n        return this.generateInternalStream(options).toNodejsStream(onUpdate);\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 171,
+    "completion_tokens": 894,
+    "total_tokens": 1065,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 171
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:14:11+00:00",
+  "response": {
+    "id": "01a21420a2f5649143e808ccc6cb2c67",
+    "object": "chat.completion",
+    "created": 1795634013,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's my step-by-step reasoning before writing the tests:\n\n1. **Function Purpose**: \n   - The function generates a Node.js stream from a JSZip instance\n   - It allows optional configuration and progress updates\n\n2. **Inputs/Parameters**:\n   - `options` (optional): Configuration object\n     - `type`: Specifies output type (defaults to \"nodebuffer\")\n   - `onUpdate` (optional): Callback for progress updates\n\n3. **Key Test Cases**:\n   - Default behavior (no options provided)\n   - With options (different types)\n   - With onUpdate callback\n   - Edge cases:\n     - Invalid option types\n     - Empty zip file\n     - Large zip file to test streaming\n\n4. **Expected Outputs**:\n   - Should return a Node.js stream\n   - Should handle progress updates if callback provided\n   - Should default to \"nodebuffer\" type\n   - Should throw for invalid options\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\nconst { PassThrough } = require('stream');\n\ndescribe('JSZip.prototype.generateNodeStream', function() {\n    let zip;\n\n    beforeEach(function() {\n        zip = new JSZip();\n        // Add some test content\n        zip.file(\"test.txt\", \"Hello World\");\n    });\n\n    it('should return a Node.js stream with default options', function() {\n        const stream = zip.generateNodeStream();\n        assert(stream instanceof PassThrough, 'Should return a Node.js stream');\n    });\n\n    it('should use \"nodebuffer\" as default type', function() {\n        const stream = zip.generateNodeStream();\n        // The actual type is used internally by JSZip, we can't directly test it\n        // but we can verify the stream works\n        assert.doesNotThrow(() => stream.read());\n    });\n\n    it('should accept different output types', function() {\n        const types = ['nodebuffer', 'uint8array', 'arraybuffer'];\n        types.forEach(type => {\n            const stream = zip.generateNodeStream({ type });\n            assert.doesNotThrow(() => stream.read());\n        });\n    });\n\n    it('should call onUpdate callback during generation', function(done) {\n        let callbackCalled = false;\n        const stream = zip.generateNodeStream({}, () => {\n            callbackCalled = true;\n        });\n\n        stream.on('end', () => {\n            assert(callbackCalled, 'onUpdate callback should be called');\n            done();\n        });\n\n        // Consume the stream\n        stream.resume();\n    });\n\n    it('should handle empty zip files', function() {\n        const emptyZip = new JSZip();\n        const stream = emptyZip.generateNodeStream();\n        assert.doesNotThrow(() => stream.read());\n    });\n\n    it('should throw for invalid option types', function() {\n        assert.throws(() => {\n            zip.generateNodeStream({ type: 'invalid' });\n        }, /type must be/);\n    });\n\n    it('should handle large files with streaming', function(done) {\n        // Create a large file\n        const largeContent = Buffer.alloc(1024 * 1024); // 1MB\n        zip.file(\"large.txt\", largeContent);\n\n        let updateCount = 0;\n        const stream = zip.generateNodeStream({}, (metadata) => {\n            updateCount++;\n            assert(metadata.percent > 0, 'Percent should be greater than 0');\n        });\n\n        stream.on('end', () => {\n            assert(updateCount > 0, 'Should receive multiple updates for large file');\n            done();\n        });\n\n        // Consume the stream\n        stream.resume();\n    });\n});\n```\n\nKey points about the tests:\n1. Tests cover all main functionality and edge cases\n2. Uses beforeEach to set up a consistent test environment\n3. Tests both happy paths and error cases\n4. Includes async tests for streaming behavior\n5. Verifies callback functionality\n6. Includes a performance-ish test with large files\n7. Uses Node's assert for simplicity (as requested)\n\nThe tests should run with Mocha and provide good coverage of the function's behavior. Note that some aspects (like exact type validation) might need adjustment based on the actual JSZip implementation details."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 171,
+      "completion_tokens": 894,
+      "total_tokens": 1065,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 171
+    },
+    "system_fingerprint": ""
+  }
+}

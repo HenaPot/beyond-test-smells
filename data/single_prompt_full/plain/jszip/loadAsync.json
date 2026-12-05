@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "jszip",
+  "target": "loadAsync",
+  "tp_access_path": "jszip.loadAsync",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.loadAsync` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction (content, options) {\n    return new JSZip().loadAsync(content, options);\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 98,
+    "completion_tokens": 740,
+    "total_tokens": 838,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 98
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:15:25+00:00",
+  "response": {
+    "id": "01a21421ec682503500978fa369a7750",
+    "object": "chat.completion",
+    "created": 1795634097,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for `jszip.loadAsync` using Mocha and Node's built-in assert module. The tests cover different scenarios including valid ZIP content, invalid content, and options handling:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\nconst jszip = new JSZip();\n\ndescribe('jszip.loadAsync', function() {\n    // Test with valid ZIP content (Buffer)\n    it('should resolve with a JSZip instance for valid ZIP buffer', async function() {\n        // Create a sample ZIP file in memory\n        const zip = new JSZip();\n        zip.file('test.txt', 'Hello World');\n        const zipContent = await zip.generateAsync({ type: 'nodebuffer' });\n\n        const result = await jszip.loadAsync(zipContent);\n        assert.ok(result instanceof JSZip, 'Should return a JSZip instance');\n        assert.ok(result.files['test.txt'], 'Should contain the test file');\n    });\n\n    // Test with valid ZIP content (Uint8Array)\n    it('should resolve with a JSZip instance for valid Uint8Array', async function() {\n        const zip = new JSZip();\n        zip.file('test.txt', 'Hello World');\n        const zipContent = await zip.generateAsync({ type: 'uint8array' });\n\n        const result = await jszip.loadAsync(zipContent);\n        assert.ok(result instanceof JSZip, 'Should return a JSZip instance');\n    });\n\n    // Test with invalid content\n    it('should reject with an error for invalid ZIP content', async function() {\n        const invalidContent = Buffer.from('This is not a ZIP file');\n\n        try {\n            await jszip.loadAsync(invalidContent);\n            assert.fail('Should have thrown an error');\n        } catch (error) {\n            assert.ok(error instanceof Error, 'Should throw an Error');\n        }\n    });\n\n    // Test with options (check CRC32)\n    it('should respect the checkCRC32 option', async function() {\n        const zip = new JSZip();\n        zip.file('test.txt', 'Hello World');\n        const zipContent = await zip.generateAsync({ type: 'nodebuffer' });\n\n        // This should pass with correct CRC\n        await jszip.loadAsync(zipContent, { checkCRC32: true });\n\n        // Corrupt the CRC by modifying the content\n        zipContent[10] = (zipContent[10] + 1) % 256;\n        \n        try {\n            await jszip.loadAsync(zipContent, { checkCRC32: true });\n            assert.fail('Should have thrown a CRC error');\n        } catch (error) {\n            assert.ok(error instanceof Error, 'Should throw an Error');\n            assert.match(error.message, /CRC32/, 'Error should mention CRC32');\n        }\n    });\n\n    // Test with empty content\n    it('should reject with empty content', async function() {\n        try {\n            await jszip.loadAsync(Buffer.alloc(0));\n            assert.fail('Should have thrown an error');\n        } catch (error) {\n            assert.ok(error instanceof Error, 'Should throw an Error');\n        }\n    });\n});\n```\n\nThis test suite covers:\n1. Loading valid ZIP content (both Buffer and Uint8Array)\n2. Handling invalid ZIP content\n3. Verifying options (specifically checkCRC32)\n4. Edge case with empty content\n\nEach test includes proper assertions to verify both success and error cases. The tests use async/await syntax since `loadAsync` returns a Promise."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 98,
+      "completion_tokens": 740,
+      "total_tokens": 838,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 98
+    },
+    "system_fingerprint": ""
+  }
+}

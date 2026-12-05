@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "optionTerm",
+  "tp_access_path": "commander.Help.prototype.optionTerm",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.optionTerm` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\noptionTerm(option) {\n    return option.flags;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 138,
+    "completion_tokens": 602,
+    "total_tokens": 740,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 138
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:05:09+00:00",
+  "response": {
+    "id": "01a213aab403938fdd4985f51f6cefe0",
+    "object": "chat.completion",
+    "created": 1795626284,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `optionTerm` function first:\n\n1. **Function Purpose**: The `optionTerm` method simply returns the `flags` property of the passed `option` object. This appears to be a basic accessor method.\n\n2. **Inputs and Edge Cases**:\n   - Normal case: An option object with a `flags` property\n   - Edge case: Missing `flags` property (should return undefined)\n   - Edge case: Non-object input (should throw or return undefined)\n   - Edge case: Null/undefined input (should throw or return undefined)\n\n3. **Expected Behavior**:\n   - Should return exactly what's in `option.flags`\n   - Should handle missing properties gracefully (return undefined)\n   - Should throw or return undefined for invalid inputs (implementation dependent)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.optionTerm', function() {\n  let help;\n\n  beforeEach(function() {\n    help = new commander.Help();\n  });\n\n  it('should return flags property from option object', function() {\n    const option = { flags: '--verbose' };\n    const result = help.optionTerm(option);\n    assert.strictEqual(result, '--verbose');\n  });\n\n  it('should return undefined when option has no flags property', function() {\n    const option = {};\n    const result = help.optionTerm(option);\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should return undefined when flags property is null', function() {\n    const option = { flags: null };\n    const result = help.optionTerm(option);\n    assert.strictEqual(result, null);\n  });\n\n  it('should return undefined when option is null', function() {\n    const result = help.optionTerm(null);\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should return undefined when option is undefined', function() {\n    const result = help.optionTerm(undefined);\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should return undefined when option is a primitive', function() {\n    const result = help.optionTerm(42);\n    assert.strictEqual(result, undefined);\n  });\n});\n```\n\nNotes about the test implementation:\n1. We create a new `Help` instance before each test to ensure clean state\n2. We test both the happy path and various edge cases\n3. We use `strictEqual` for precise comparisons\n4. The tests assume the function returns undefined for invalid inputs rather than throwing - if the actual implementation throws, these tests would need adjustment\n5. We test with null flags property since it's different from undefined/missing property\n\nThe tests cover the basic functionality and likely edge cases while being simple and maintainable. You might want to add more test cases if the actual implementation handles certain edge cases differently."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 138,
+      "completion_tokens": 602,
+      "total_tokens": 740,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 138
+    },
+    "system_fingerprint": ""
+  }
+}

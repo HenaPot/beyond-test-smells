@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "createSymlinkSync",
+  "tp_access_path": "fs-extra.createSymlinkSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.createSymlinkSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction createSymlinkSync (srcpath, dstpath, type) {\n  let stats\n  try {\n    stats = fs.lstatSync(dstpath)\n  } catch { }\n  if (stats && stats.isSymbolicLink()) {\n    const srcStat = fs.statSync(srcpath)\n    const dstStat = fs.statSync(dstpath)\n    if (areIdentical(srcStat, dstStat)) return\n  }\n\n  const relative = symlinkPathsSync(srcpath, dstpath)\n  srcpath = relative.toDst\n  type = symlinkTypeSync(relative.toCwd, type)\n  const dir = path.dirname(dstpath)\n  const exists = fs.existsSync(dir)\n  if (exists) return fs.symlinkSync(srcpath, dstpath, type)\n  mkdirsSync(dir)\n  return fs.symlinkSync(srcpath, dstpath, type)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 316,
+    "completion_tokens": 1042,
+    "total_tokens": 1358,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 316
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:45:46+00:00",
+  "response": {
+    "id": "01a2143d98b71d9040fdf885c87dd5ef",
+    "object": "chat.completion",
+    "created": 1795635911,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze `createSymlinkSync` and plan our tests:\n\n1. **Function Purpose**: Creates a symlink from `dstpath` to `srcpath`, with optional `type`, handling various edge cases.\n\n2. **Key Behaviors**:\n   - Creates parent directories if needed\n   - Doesn't recreate if identical symlink exists\n   - Converts paths to relative when appropriate\n   - Handles different symlink types (file/dir)\n\n3. **Test Cases Needed**:\n   - Happy path: creates new symlink\n   - Existing identical symlink: should do nothing\n   - Non-existent parent dir: should create parents\n   - Different types (file/dir/junction)\n   - Error cases: invalid paths, wrong types\n   - Relative path handling\n\n4. **Edge Cases**:\n   - Source doesn't exist\n   - Destination exists but isn't symlink\n   - Invalid symlink type\n   - Paths with special chars\n\nHere's the complete test file:\n\n```js\nconst fs_extra = require('fs-extra');\nconst fs = require('fs');\nconst path = require('path');\nconst assert = require('assert');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('createSymlinkSync', () => {\n  const testDir = path.join(__dirname, 'test-temp');\n  const srcFile = path.join(testDir, 'source.txt');\n  const dstFile = path.join(testDir, 'symlink.txt');\n  const srcDir = path.join(testDir, 'source-dir');\n  const dstDir = path.join(testDir, 'symlink-dir');\n\n  beforeEach(() => {\n    fs_extra.ensureDirSync(testDir);\n    fs.writeFileSync(srcFile, 'test content');\n    fs_extra.ensureDirSync(srcDir);\n  });\n\n  afterEach(() => {\n    fs_extra.removeSync(testDir);\n  });\n\n  it('should create a new file symlink', () => {\n    fs_extra.createSymlinkSync(srcFile, dstFile, 'file');\n    assert(fs.existsSync(dstFile));\n    assert(fs.lstatSync(dstFile).isSymbolicLink());\n  });\n\n  it('should create a new directory symlink', () => {\n    fs_extra.createSymlinkSync(srcDir, dstDir, 'dir');\n    assert(fs.existsSync(dstDir));\n    assert(fs.lstatSync(dstDir).isSymbolicLink());\n  });\n\n  it('should not recreate identical symlink', () => {\n    fs_extra.createSymlinkSync(srcFile, dstFile, 'file');\n    const firstStats = fs.lstatSync(dstFile);\n    fs_extra.createSymlinkSync(srcFile, dstFile, 'file');\n    const secondStats = fs.lstatSync(dstFile);\n    assert.strictEqual(firstStats.ino, secondStats.ino);\n  });\n\n  it('should create parent directories if needed', () => {\n    const nestedDst = path.join(testDir, 'nested', 'symlink.txt');\n    fs_extra.createSymlinkSync(srcFile, nestedDst);\n    assert(fs.existsSync(nestedDst));\n    assert(fs.lstatSync(nestedDst).isSymbolicLink());\n  });\n\n  it('should use relative paths when appropriate', () => {\n    const relativeDst = path.join(testDir, 'relative-symlink.txt');\n    fs_extra.createSymlinkSync(srcFile, relativeDst);\n    const linkContent = fs.readlinkSync(relativeDst);\n    assert(!path.isAbsolute(linkContent), 'Symlink should be relative');\n  });\n\n  it('should throw when source does not exist', () => {\n    const badSrc = path.join(testDir, 'nonexistent.txt');\n    assert.throws(() => {\n      fs_extra.createSymlinkSync(badSrc, dstFile);\n    }, /ENOENT/);\n  });\n\n  it('should throw when type is invalid', () => {\n    assert.throws(() => {\n      fs_extra.createSymlinkSync(srcFile, dstFile, 'invalid-type');\n    }, /Invalid symlink type/);\n  });\n\n  it('should overwrite existing non-symlink file', () => {\n    fs.writeFileSync(dstFile, 'existing content');\n    fs_extra.createSymlinkSync(srcFile, dstFile);\n    assert(fs.lstatSync(dstFile).isSymbolicLink());\n  });\n});\n```\n\nKey notes about the tests:\n1. Uses a temp directory that's cleaned up after each test\n2. Tests both file and directory symlinks\n3. Verifies symlink reuse behavior\n4. Tests parent directory creation\n5. Verifies relative path handling\n6. Includes error case testing\n7. Tests overwrite behavior for existing files\n\nThe tests use Mocha's BDD-style structure and Node's assert module as requested. Each test focuses on one specific behavior of the function."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 316,
+      "completion_tokens": 1042,
+      "total_tokens": 1358,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 316
+    },
+    "system_fingerprint": ""
+  }
+}

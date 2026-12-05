@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "readv",
+  "tp_access_path": "fs-extra.readv",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.readv` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (fd, buffers, ...args) {\n  if (typeof args[args.length - 1] === 'function') {\n    return fs.readv(fd, buffers, ...args)\n  }\n\n  return new Promise((resolve, reject) => {\n    fs.readv(fd, buffers, ...args, (err, bytesRead, buffers) => {\n      if (err) return reject(err)\n      resolve({ bytesRead, buffers })\n    })\n  })\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 222,
+    "completion_tokens": 920,
+    "total_tokens": 1142,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 222
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:58:27+00:00",
+  "response": {
+    "id": "01a21448e689e9c9e1fa080695b826b9",
+    "object": "chat.completion",
+    "created": 1795636651,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function `fs_extra.readv` and plan the tests:\n\nAnalysis:\n1. The function wraps Node's `fs.readv` with both callback and Promise support\n2. Key behaviors:\n   - Takes a file descriptor (fd), buffers array, and optional args\n   - If last arg is a function, uses callback style\n   - Otherwise returns a Promise\n   - Resolves with {bytesRead, buffers} or rejects with error\n3. Important test cases:\n   - Successful Promise resolution\n   - Error case (should reject)\n   - Callback style usage\n   - Invalid inputs (invalid fd, non-array buffers)\n4. Edge cases:\n   - Empty buffers array\n   - Invalid position/offset args\n   - Mixed callback/Promise usage\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst fs_extra = require('fs-extra');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\nconst { tmpdir } = require('os');\nconst { join } = require('path');\n\ndescribe('fs_extra.readv', () => {\n  let testFile;\n  let fd;\n  const testContent = 'test content for readv';\n\n  beforeEach(async () => {\n    testFile = join(tmpdir(), `fs-extra-readv-test-${Date.now()}`);\n    await fs_extra.writeFile(testFile, testContent);\n    fd = await fs_extra.open(testFile, 'r');\n  });\n\n  afterEach(async () => {\n    if (fd) await fs_extra.close(fd);\n    if (testFile) await fs_extra.remove(testFile).catch(() => {});\n  });\n\n  it('should read into buffers (Promise)', async () => {\n    const buffers = [Buffer.alloc(5), Buffer.alloc(10)];\n    const result = await fs_extra.readv(fd, buffers);\n\n    assert.strictEqual(typeof result.bytesRead, 'number');\n    assert.strictEqual(result.bytesRead, buffers.reduce((sum, b) => sum + b.length, 0));\n    assert.deepStrictEqual(result.buffers, buffers);\n    assert.strictEqual(Buffer.concat(buffers).toString('utf8', 0, testContent.length), testContent);\n  });\n\n  it('should handle callback style', (done) => {\n    const buffers = [Buffer.alloc(5)];\n    fs_extra.readv(fd, buffers, (err, bytesRead, buffers) => {\n      assert.ifError(err);\n      assert.strictEqual(bytesRead, 5);\n      assert.strictEqual(buffers[0].length, 5);\n      done();\n    });\n  });\n\n  it('should reject on error', async () => {\n    const badFd = -1;\n    const buffers = [Buffer.alloc(1)];\n    await assert.rejects(\n      fs_extra.readv(badFd, buffers),\n      { code: 'EBADF' }\n    );\n  });\n\n  it('should work with position argument', async () => {\n    const buffers = [Buffer.alloc(5)];\n    const position = 5;\n    const result = await fs_extra.readv(fd, buffers, position);\n    assert.strictEqual(result.bytesRead, 5);\n    assert.strictEqual(\n      buffers[0].toString('utf8'),\n      testContent.slice(position, position + 5)\n    );\n  });\n\n  it('should reject with invalid buffers argument', async () => {\n    await assert.rejects(\n      fs_extra.readv(fd, 'not-an-array'),\n      { message: /buffers.*Array/ }\n    );\n  });\n\n  it('should handle empty buffers array', async () => {\n    const result = await fs_extra.readv(fd, []);\n    assert.strictEqual(result.bytesRead, 0);\n    assert.deepStrictEqual(result.buffers, []);\n  });\n\n  it('should maintain proper callback behavior with extra args', (done) => {\n    const buffers = [Buffer.alloc(5)];\n    fs_extra.readv(fd, buffers, 0, (err, bytesRead, buffers) => {\n      assert.ifError(err);\n      assert.strictEqual(bytesRead, 5);\n      done();\n    });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 222,
+      "completion_tokens": 920,
+      "total_tokens": 1142,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 222
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-jsonfile",
+  "target": "readFile",
+  "tp_access_path": "jsonfile.readFile",
+  "package": "jsonfile",
+  "prompt": "Write unit tests for the function `jsonfile.readFile` from the npm package `jsonfile`.\nLoad the package with: const jsonfile = require('jsonfile');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 182,
+    "completion_tokens": 1006,
+    "total_tokens": 1188,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 182
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:22:36+00:00",
+  "response": {
+    "id": "01a2145f37a95f51e384f9ee3f415f09",
+    "object": "chat.completion",
+    "created": 1795638114,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function first:\n\n1. **Function Purpose**: This appears to be a promisified version of `jsonfile.readFile` that also maintains callback support. It can:\n   - Be called with promises (returns promise)\n   - Be called with traditional callback (last argument)\n   - Handle both success and error cases\n\n2. **Key Behaviors to Test**:\n   - When called without callback: returns a promise\n   - When called with callback: invokes callback properly\n   - Handles successful file reads (both promise and callback)\n   - Handles read errors (both promise and callback)\n   - Validates callback is actually a function if provided\n\n3. **Edge Cases**:\n   - No arguments provided\n   - Non-function provided as last argument\n   - File doesn't exist (error case)\n   - Invalid JSON file (error case)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst jsonfile = require('jsonfile');\nconst { describe, it, before, after } = require('mocha');\n\ndescribe('jsonfile.readFile', () => {\n  const testFile = path.join(__dirname, 'test.json');\n  const invalidFile = path.join(__dirname, 'invalid.json');\n  const nonExistentFile = path.join(__dirname, 'nonexistent.json');\n\n  before(() => {\n    // Setup test files\n    fs.writeFileSync(testFile, JSON.stringify({ foo: 'bar' }));\n    fs.writeFileSync(invalidFile, '{invalid: json}');\n  });\n\n  after(() => {\n    // Cleanup test files\n    fs.unlinkSync(testFile);\n    fs.unlinkSync(invalidFile);\n  });\n\n  describe('promise mode', () => {\n    it('should return a promise when no callback provided', () => {\n      const result = jsonfile.readFile(testFile);\n      assert.ok(result instanceof Promise, 'Should return a promise');\n    });\n\n    it('should resolve with parsed JSON for valid file', async () => {\n      const data = await jsonfile.readFile(testFile);\n      assert.deepStrictEqual(data, { foo: 'bar' });\n    });\n\n    it('should reject for non-existent file', async () => {\n      try {\n        await jsonfile.readFile(nonExistentFile);\n        assert.fail('Should have thrown an error');\n      } catch (err) {\n        assert.ok(err instanceof Error);\n      }\n    });\n\n    it('should reject for invalid JSON file', async () => {\n      try {\n        await jsonfile.readFile(invalidFile);\n        assert.fail('Should have thrown an error');\n      } catch (err) {\n        assert.ok(err instanceof Error);\n      }\n    });\n  });\n\n  describe('callback mode', () => {\n    it('should invoke callback with error for non-existent file', (done) => {\n      jsonfile.readFile(nonExistentFile, (err, data) => {\n        assert.ok(err instanceof Error);\n        assert.strictEqual(data, undefined);\n        done();\n      });\n    });\n\n    it('should invoke callback with parsed JSON for valid file', (done) => {\n      jsonfile.readFile(testFile, (err, data) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(data, { foo: 'bar' });\n        done();\n      });\n    });\n\n    it('should ignore non-function last argument', () => {\n      const result = jsonfile.readFile(testFile, 'not-a-function');\n      assert.ok(result instanceof Promise, 'Should return promise when last arg is not a function');\n    });\n\n    it('should handle empty arguments', () => {\n      assert.throws(() => {\n        jsonfile.readFile();\n      }, /path must be a string or Buffer/);\n    });\n  });\n\n  describe('edge cases', () => {\n    it('should handle being called with only callback', (done) => {\n      jsonfile.readFile((err) => {\n        assert.ok(err instanceof Error);\n        done();\n      });\n    });\n\n    it('should handle options object with callback', (done) => {\n      jsonfile.readFile(testFile, { encoding: 'utf8' }, (err, data) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(data, { foo: 'bar' });\n        done();\n      });\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. Promise-based usage\n2. Callback-based usage\n3. Error cases\n4. Edge cases\n5. Proper cleanup of test files\n6. Both successful and failed scenarios\n\nThe tests use Mocha's BDD style with `describe`/`it` and Node's built-in `assert` module. The test files are created before all tests run and cleaned up afterward."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 182,
+      "completion_tokens": 1006,
+      "total_tokens": 1188,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 182
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "argRequired",
+  "tp_access_path": "commander.Argument.prototype.argRequired",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Argument.prototype.argRequired` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nargRequired() {\n    this.required = true;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 97,
+    "completion_tokens": 396,
+    "total_tokens": 493,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 97
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:12:44+00:00",
+  "response": {
+    "id": "01a2137ad14a4601794d89ccd8ea98b2",
+    "object": "chat.completion",
+    "created": 1795623146,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Argument.prototype.argRequired` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Argument.prototype.argRequired', function() {\n  it('should set the required property to true', function() {\n    const argument = new commander.Argument('[test]');\n    assert.strictEqual(argument.required, undefined, 'required should be undefined initially');\n    \n    const returnedValue = argument.argRequired();\n    \n    assert.strictEqual(argument.required, true, 'required should be true after calling argRequired');\n    assert.strictEqual(returnedValue, argument, 'should return the argument instance for chaining');\n  });\n\n  it('should be chainable with other methods', function() {\n    const argument = new commander.Argument('[test]');\n    argument\n      .argRequired()\n      .default('default');\n    \n    assert.strictEqual(argument.required, true, 'required should be true');\n    assert.strictEqual(argument.defaultValue, 'default', 'default should be set');\n  });\n\n  it('should overwrite previous required setting', function() {\n    const argument = new commander.Argument('[test]');\n    argument.required = false;\n    \n    argument.argRequired();\n    \n    assert.strictEqual(argument.required, true, 'required should be true even if previously set to false');\n  });\n});\n```\n\nThis test file includes three test cases:\n1. Verifies that `argRequired()` sets the `required` property to true and returns the instance for chaining\n2. Demonstrates that the method can be chained with other methods (like `default`)\n3. Shows that the method will overwrite any previous `required` setting\n\nThe tests cover the basic functionality, return value, and usage patterns of the method."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 97,
+      "completion_tokens": 396,
+      "total_tokens": 493,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 97
+    },
+    "system_fingerprint": ""
+  }
+}

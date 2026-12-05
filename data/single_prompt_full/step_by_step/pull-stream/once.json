@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "once",
+  "tp_access_path": "pull-stream.once",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.once` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction once (value, onAbort) {\n  return function (abort, cb) {\n    if(abort)\n      return abortCb(cb, abort, onAbort)\n    if(value != null) {\n      var _value = value; value = null\n      cb(null, _value)\n    } else\n      cb(true)\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 197,
+    "completion_tokens": 821,
+    "total_tokens": 1018,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 197
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:50:55+00:00",
+  "response": {
+    "id": "01a214795e10a2905c7ad657396b4373",
+    "object": "chat.completion",
+    "created": 1795639828,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `pull_stream.once` function step by step:\n\n1. **Function Purpose**:\n   - Creates a pull-stream source that emits a single value and then ends\n   - If called again, it ends the stream (cb(true))\n   - Handles abort scenarios through the onAbort callback\n\n2. **Key Behaviors to Test**:\n   - Happy path: emits the provided value exactly once\n   - Subsequent calls: should end the stream (cb(true))\n   - Abort handling: should call onAbort if aborted\n   - Null/undefined value handling: should still work correctly\n   - Edge cases: what happens with no onAbort callback?\n\n3. **Test Cases**:\n   - Should provide the value on first call\n   - Should end stream on second call\n   - Should handle abort with callback\n   - Should handle abort without callback\n   - Should work with falsy values (0, false, null, undefined)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.once', () => {\n  it('should provide the value on first call', (done) => {\n    const source = pull_stream.once('test');\n    \n    source(null, (err, value) => {\n      assert.ifError(err);\n      assert.equal(value, 'test');\n      done();\n    });\n  });\n\n  it('should end stream on second call', (done) => {\n    const source = pull_stream.once('test');\n    \n    // First call gets value\n    source(null, (err, value) => {\n      assert.ifError(err);\n      assert.equal(value, 'test');\n      \n      // Second call should end\n      source(null, (err, value) => {\n        assert.equal(err, true);\n        assert.equal(value, undefined);\n        done();\n      });\n    });\n  });\n\n  it('should handle abort with callback', (done) => {\n    let abortCalled = false;\n    const onAbort = (err) => {\n      abortCalled = true;\n      assert.equal(err, 'abort error');\n    };\n    \n    const source = pull_stream.once('test', onAbort);\n    source('abort error', (err) => {\n      assert.equal(err, 'abort error');\n      assert(abortCalled, 'onAbort should be called');\n      done();\n    });\n  });\n\n  it('should handle abort without callback', (done) => {\n    const source = pull_stream.once('test');\n    source('abort error', (err) => {\n      assert.equal(err, 'abort error');\n      done();\n    });\n  });\n\n  it('should work with falsy values', () => {\n    const testCases = [0, false, null, undefined, ''];\n    \n    testCases.forEach((testValue) => {\n      const source = pull_stream.once(testValue);\n      source(null, (err, value) => {\n        assert.ifError(err);\n        assert.strictEqual(value, testValue);\n      });\n    });\n  });\n\n  it('should handle undefined value case', (done) => {\n    const source = pull_stream.once(undefined);\n    \n    // First call gets undefined\n    source(null, (err, value) => {\n      assert.ifError(err);\n      assert.strictEqual(value, undefined);\n      \n      // Second call should end\n      source(null, (err) => {\n        assert.equal(err, true);\n        done();\n      });\n    });\n  });\n});\n```\n\nThis test suite covers:\n- Normal operation with a value\n- Stream ending behavior\n- Abort scenarios (with and without callback)\n- Edge cases with falsy values\n- Proper handling of undefined values\n\nThe tests use Mocha's describe/it structure and Node's assert module as requested. Each test case verifies a specific aspect of the function's behavior while maintaining isolation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 197,
+      "completion_tokens": 821,
+      "total_tokens": 1018,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 197
+    },
+    "system_fingerprint": ""
+  }
+}

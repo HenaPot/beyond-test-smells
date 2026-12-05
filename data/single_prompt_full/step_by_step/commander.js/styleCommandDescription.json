@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "styleCommandDescription",
+  "tp_access_path": "commander.Help.prototype.styleCommandDescription",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleCommandDescription` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleCommandDescription(str) {\n    return this.styleDescriptionText(str);\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 140,
+    "completion_tokens": 757,
+    "total_tokens": 897,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 140
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:27:49+00:00",
+  "response": {
+    "id": "01a213bf64d075b9b23920410c4a329f",
+    "object": "chat.completion",
+    "created": 1795627640,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `styleCommandDescription` function step by step:\n\n1. **Function Purpose**: The function appears to be a simple passthrough that applies styling to command descriptions. It takes a string input and returns the styled version by calling `styleDescriptionText()`.\n\n2. **Key Considerations**:\n   - Input Types: Only string inputs should be accepted\n   - Edge Cases: Empty string, null/undefined, non-string values\n   - Styling: Should maintain whatever styling `styleDescriptionText()` applies\n   - Return Value: Always returns a string (or throws for invalid inputs)\n\n3. **Test Cases Needed**:\n   - Normal string input\n   - Empty string input\n   - Null/undefined input (should throw)\n   - Non-string input (should throw)\n   - Verify it calls `styleDescriptionText` properly\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { describe, it } = require('mocha');\n\ndescribe('Help.prototype.styleCommandDescription', () => {\n  // Create a mock Help instance for testing\n  const createMockHelp = () => {\n    const mock = new commander.Help();\n    // Mock styleDescriptionText to test the pass-through behavior\n    mock.styleDescriptionText = (str) => `styled:${str}`;\n    return mock;\n  };\n\n  it('should style a normal command description', () => {\n    const help = createMockHelp();\n    const input = 'Test command description';\n    const result = help.styleCommandDescription(input);\n    assert.strictEqual(result, `styled:${input}`);\n  });\n\n  it('should handle empty string input', () => {\n    const help = createMockHelp();\n    const input = '';\n    const result = help.styleCommandDescription(input);\n    assert.strictEqual(result, 'styled:');\n  });\n\n  it('should throw for null input', () => {\n    const help = createMockHelp();\n    assert.throws(\n      () => help.styleCommandDescription(null),\n      /^TypeError: (Cannot read property 'replace' of null|str.replace is not a function)$/\n    );\n  });\n\n  it('should throw for undefined input', () => {\n    const help = createMockHelp();\n    assert.throws(\n      () => help.styleCommandDescription(undefined),\n      /^TypeError: (Cannot read property 'replace' of undefined|str.replace is not a function)$/\n    );\n  });\n\n  it('should throw for non-string input', () => {\n    const help = createMockHelp();\n    assert.throws(\n      () => help.styleCommandDescription(123),\n      /^TypeError: str.replace is not a function$/\n    );\n  });\n\n  it('should properly pass through to styleDescriptionText', () => {\n    const help = createMockHelp();\n    const spy = assert.spy(help, 'styleDescriptionText');\n    const input = 'test';\n    help.styleCommandDescription(input);\n    assert.strictEqual(spy.callCount, 1);\n    assert.strictEqual(spy.firstCall.args[0], input);\n    spy.restore();\n  });\n});\n```\n\nNotes about the implementation:\n1. I created a mock Help instance with a controlled `styleDescriptionText` implementation to make the tests predictable.\n2. The error messages in the throw tests use regex patterns since different Node versions might throw slightly different error messages.\n3. The spy test verifies the passthrough behavior to ensure the function is properly delegating to `styleDescriptionText`.\n4. The tests cover all the key cases we identified including normal operation, edge cases, and error conditions."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 140,
+      "completion_tokens": 757,
+      "total_tokens": 897,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 140
+    },
+    "system_fingerprint": ""
+  }
+}

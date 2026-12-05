@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "styleDescriptionText",
+  "tp_access_path": "commander.Help.prototype.styleDescriptionText",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleDescriptionText` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleDescriptionText(str) {\n    return str;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 92,
+    "completion_tokens": 379,
+    "total_tokens": 471,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 92
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:28:52+00:00",
+  "response": {
+    "id": "01a213c09b9095f0340097f3f0c4c57f",
+    "object": "chat.completion",
+    "created": 1795627719,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `styleDescriptionText` function from the `commander` package:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.styleDescriptionText', function() {\n  let helpInstance;\n\n  beforeEach(function() {\n    // Create a new Help instance for each test\n    helpInstance = new commander.Help();\n  });\n\n  it('should return the input string unchanged', function() {\n    const input = 'This is a test description';\n    const result = helpInstance.styleDescriptionText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle empty string', function() {\n    const input = '';\n    const result = helpInstance.styleDescriptionText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle special characters', function() {\n    const input = 'Description with !@#$%^&*()_+-=[]{};:\\'\"\\\\|,.<>?/~`';\n    const result = helpInstance.styleDescriptionText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle multi-line strings', function() {\n    const input = 'Line 1\\nLine 2\\nLine 3';\n    const result = helpInstance.styleDescriptionText(input);\n    assert.strictEqual(result, input);\n  });\n});\n```\n\nThis test file includes:\n1. Tests for basic string functionality\n2. Edge case with empty string\n3. Test for special characters\n4. Test for multi-line strings\n\nSince the function currently just returns the input string unchanged, all tests verify that the output matches the input exactly. If the implementation changes in future versions to actually style the text, these tests would need to be updated to match the expected styling behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 92,
+      "completion_tokens": 379,
+      "total_tokens": 471,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 92
+    },
+    "system_fingerprint": ""
+  }
+}

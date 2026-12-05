@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "missingArgument",
+  "tp_access_path": "commander.Command.prototype.missingArgument",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.missingArgument` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nmissingArgument(name) {\n    const message = `error: missing required argument '${name}'`;\n    this.error(message, { code: 'commander.missingArgument' });\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 117,
+    "completion_tokens": 498,
+    "total_tokens": 615,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 117
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:58:18+00:00",
+  "response": {
+    "id": "01a213a487720a461aaf137302fa7ff2",
+    "object": "chat.completion",
+    "created": 1795625879,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `missingArgument` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst sinon = require('sinon');\n\ndescribe('Command.prototype.missingArgument', () => {\n  let command;\n  let errorStub;\n\n  beforeEach(() => {\n    command = new commander.Command();\n    errorStub = sinon.stub(command, 'error');\n  });\n\n  afterEach(() => {\n    sinon.restore();\n  });\n\n  it('should call error with correct message and code for missing argument', () => {\n    const argName = 'filename';\n    command.missingArgument(argName);\n\n    assert.strictEqual(errorStub.callCount, 1);\n    assert.deepStrictEqual(errorStub.firstCall.args, [\n      `error: missing required argument '${argName}'`,\n      { code: 'commander.missingArgument' }\n    ]);\n  });\n\n  it('should handle different argument names correctly', () => {\n    const argName = 'port';\n    command.missingArgument(argName);\n\n    assert.strictEqual(errorStub.callCount, 1);\n    assert.deepStrictEqual(errorStub.firstCall.args, [\n      `error: missing required argument '${argName}'`,\n      { code: 'commander.missingArgument' }\n    ]);\n  });\n\n  it('should pass the correct error code in options', () => {\n    command.missingArgument('test');\n    \n    const options = errorStub.firstCall.args[1];\n    assert.strictEqual(options.code, 'commander.missingArgument');\n  });\n});\n```\n\nThis test file includes:\n1. Setup with Sinon for spying on the `error` method\n2. Test cases for:\n   - Basic functionality with a sample argument name\n   - Different argument names to ensure proper message formatting\n   - Verification of the error code in the options object\n3. Cleanup after each test\n\nNote that this test requires the `sinon` package for spying/stubbing. You'll need to install it as a dev dependency:\n```bash\nnpm install --save-dev sinon\n```\n\nThe tests verify that:\n- The function calls `this.error` exactly once\n- The error message is correctly formatted with the argument name\n- The error code is properly set in the options object\n- The function works with different argument names"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 117,
+      "completion_tokens": 498,
+      "total_tokens": 615,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 117
+    },
+    "system_fingerprint": ""
+  }
+}

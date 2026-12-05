@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-jsonfile",
+  "target": "writeFile",
+  "tp_access_path": "jsonfile.writeFile",
+  "package": "jsonfile",
+  "prompt": "Write unit tests for the function `jsonfile.writeFile` from the npm package `jsonfile`.\nLoad the package with: const jsonfile = require('jsonfile');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 182,
+    "completion_tokens": 872,
+    "total_tokens": 1054,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 182
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:25:00+00:00",
+  "response": {
+    "id": "01a214617f86cf7c15cd7db9052dc72d",
+    "object": "chat.completion",
+    "created": 1795638263,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and plan the tests before writing them:\n\nAnalysis:\n1. This is a wrapper function that handles both callback and promise-style usage of `jsonfile.writeFile`.\n2. Behavior:\n   - Takes variable arguments (...args)\n   - Checks if last argument is a function (callback)\n   - If no callback: calls the original function (fn) directly with all args (promise style)\n   - If callback: \n     * Removes the callback from args\n     * Calls original function with remaining args\n     * Wraps the promise result to call callback with node-style (err, result) convention\n3. Important test cases:\n   - Callback style usage (should call callback properly)\n   - Promise style usage (should return a promise)\n   - Error cases (should reject promise or call callback with error)\n   - Edge cases: \n     * No callback provided\n     * Invalid arguments\n     * Empty arguments\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst sinon = require('sinon');\nconst jsonfile = require('jsonfile');\n\ndescribe('jsonfile.writeFile', function() {\n  let originalWriteFile;\n  let writeFileStub;\n\n  before(function() {\n    // Store original implementation\n    originalWriteFile = jsonfile.writeFile;\n    // Stub the underlying function to control its behavior\n    writeFileStub = sinon.stub(jsonfile, 'writeFile').callsFake(function(...args) {\n      // Our stub implementation that will be wrapped by the actual function\n      return new Promise((resolve, reject) => {\n        if (args[0] === 'error.json') {\n          reject(new Error('Write error'));\n        } else {\n          resolve('success');\n        }\n      });\n    });\n  });\n\n  after(function() {\n    // Restore original implementation\n    writeFileStub.restore();\n  });\n\n  it('should work with callback style and succeed', function(done) {\n    jsonfile.writeFile('test.json', {data: 'test'}, function(err, result) {\n      assert.ifError(err);\n      assert.strictEqual(result, 'success');\n      done();\n    });\n  });\n\n  it('should work with callback style and handle errors', function(done) {\n    jsonfile.writeFile('error.json', {data: 'test'}, function(err, result) {\n      assert(err instanceof Error);\n      assert.strictEqual(err.message, 'Write error');\n      assert.strictEqual(result, undefined);\n      done();\n    });\n  });\n\n  it('should work with promise style and succeed', function() {\n    return jsonfile.writeFile('test.json', {data: 'test'})\n      .then(result => {\n        assert.strictEqual(result, 'success');\n      });\n  });\n\n  it('should work with promise style and reject on error', function() {\n    return jsonfile.writeFile('error.json', {data: 'test'})\n      .then(() => {\n        assert.fail('Should not resolve');\n      }, err => {\n        assert(err instanceof Error);\n        assert.strictEqual(err.message, 'Write error');\n      });\n  });\n\n  it('should handle missing callback (promise style)', function() {\n    const result = jsonfile.writeFile('test.json', {data: 'test'});\n    assert(result instanceof Promise);\n    return result.then(res => assert.strictEqual(res, 'success'));\n  });\n\n  it('should throw if no arguments provided', function() {\n    assert.throws(() => {\n      jsonfile.writeFile();\n    }, /Cannot read properties of undefined/);\n  });\n});\n```\n\nNotes about the test file:\n1. Uses sinon to stub the underlying function to control success/error cases\n2. Tests both callback and promise styles\n3. Tests success and error paths\n4. Includes edge cases (no callback, no arguments)\n5. Uses Node's assert module for assertions\n6. Follows Mocha's describe/it structure\n7. Properly cleans up stubs after tests\n\nThe tests cover all the major functionality points while keeping the test cases focused and independent. The stub allows us to test the wrapper's behavior without actually writing to the filesystem."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 182,
+      "completion_tokens": 872,
+      "total_tokens": 1054,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 182
+    },
+    "system_fingerprint": ""
+  }
+}

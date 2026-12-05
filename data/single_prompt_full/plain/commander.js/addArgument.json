@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "addArgument",
+  "tp_access_path": "commander.Command.prototype.addArgument",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.addArgument` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\naddArgument(argument) {\n    const previousArgument = this.registeredArguments.slice(-1)[0];\n    if (previousArgument && previousArgument.variadic) {\n      throw new Error(\n        `only the last argument can be variadic '${previousArgument.name()}'`,\n      );\n    }\n    if (\n      argument.required &&\n      argument.defaultValue !== undefined &&\n      argument.parseArg === undefined\n    ) {\n      throw new Error(\n        `a default value for a required argument is never used: '${argument.name()}'`,\n      );\n    }\n    this.registeredArguments.push(argument);\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 208,
+    "completion_tokens": 753,
+    "total_tokens": 961,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 208
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:56:55+00:00",
+  "response": {
+    "id": "01a2136c2f8bec49370948c3107a8c0b",
+    "object": "chat.completion",
+    "created": 1795622187,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `addArgument` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.addArgument', () => {\n  let command;\n\n  beforeEach(() => {\n    command = new commander.Command();\n  });\n\n  it('should add a non-variadic argument successfully', () => {\n    const argument = { name: () => 'testArg' };\n    const result = command.addArgument(argument);\n\n    assert.strictEqual(result, command);\n    assert.strictEqual(command.registeredArguments.length, 1);\n    assert.strictEqual(command.registeredArguments[0], argument);\n  });\n\n  it('should throw when adding argument after variadic argument', () => {\n    const variadicArg = { name: () => 'variadicArg', variadic: true };\n    command.addArgument(variadicArg);\n\n    assert.throws(\n      () => command.addArgument({ name: () => 'nextArg' }),\n      {\n        name: 'Error',\n        message: \"only the last argument can be variadic 'variadicArg'\"\n      }\n    );\n  });\n\n  it('should allow adding variadic argument as last argument', () => {\n    const normalArg = { name: () => 'normalArg' };\n    const variadicArg = { name: () => 'variadicArg', variadic: true };\n\n    command.addArgument(normalArg);\n    const result = command.addArgument(variadicArg);\n\n    assert.strictEqual(result, command);\n    assert.strictEqual(command.registeredArguments.length, 2);\n    assert.strictEqual(command.registeredArguments[1], variadicArg);\n  });\n\n  it('should throw when required argument has defaultValue but no parseArg', () => {\n    const arg = {\n      name: () => 'testArg',\n      required: true,\n      defaultValue: 'default'\n    };\n\n    assert.throws(\n      () => command.addArgument(arg),\n      {\n        name: 'Error',\n        message: \"a default value for a required argument is never used: 'testArg'\"\n      }\n    );\n  });\n\n  it('should allow required argument with defaultValue when parseArg exists', () => {\n    const arg = {\n      name: () => 'testArg',\n      required: true,\n      defaultValue: 'default',\n      parseArg: () => {}\n    };\n\n    const result = command.addArgument(arg);\n\n    assert.strictEqual(result, command);\n    assert.strictEqual(command.registeredArguments.length, 1);\n    assert.strictEqual(command.registeredArguments[0], arg);\n  });\n\n  it('should allow non-required argument with defaultValue', () => {\n    const arg = {\n      name: () => 'testArg',\n      required: false,\n      defaultValue: 'default'\n    };\n\n    const result = command.addArgument(arg);\n\n    assert.strictEqual(result, command);\n    assert.strictEqual(command.registeredArguments.length, 1);\n    assert.strictEqual(command.registeredArguments[0], arg);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic successful argument addition\n2. Error case when adding after a variadic argument\n3. Successful variadic argument addition\n4. Error case for required arguments with defaultValue but no parseArg\n5. Successful case for required arguments with both defaultValue and parseArg\n6. Successful case for non-required arguments with defaultValue\n\nEach test follows the Arrange-Act-Assert pattern and verifies both the behavior and return value of the method. The beforeEach hook ensures each test starts with a fresh Command instance."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 208,
+      "completion_tokens": 753,
+      "total_tokens": 961,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 208
+    },
+    "system_fingerprint": ""
+  }
+}

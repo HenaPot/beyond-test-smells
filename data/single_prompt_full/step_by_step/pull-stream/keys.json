@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "keys",
+  "tp_access_path": "pull-stream.keys",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.keys` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction (object) {\n  return values(Object.keys(object))\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 133,
+    "completion_tokens": 788,
+    "total_tokens": 921,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 133
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:45:38+00:00",
+  "response": {
+    "id": "01a21474713426aca9526bb53f21f0fb",
+    "object": "chat.completion",
+    "created": 1795639505,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `pull_stream.keys` function step by step:\n\n1. **Function Purpose**: The function takes an object and returns a pull-stream of its keys. Internally, it:\n   - Gets the keys using `Object.keys()`\n   - Wraps them in a `values` stream (which is presumably another pull-stream function that creates a source stream from an array)\n\n2. **Inputs to Test**:\n   - Regular objects with keys\n   - Empty objects\n   - Non-object inputs (should probably throw)\n   - Null/undefined inputs (should probably throw)\n   - Objects with inherited properties (should only return own properties)\n\n3. **Edge Cases**:\n   - Objects with symbol keys (won't be included since Object.keys doesn't return symbols)\n   - Objects with non-enumerable properties (won't be included)\n   - Objects with prototype chain properties (shouldn't be included)\n\n4. **Expected Behavior**:\n   - Should return a stream that emits all own enumerable string keys\n   - Should throw for invalid inputs (non-objects)\n   - Should work with empty objects (emit no values then end)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { keys } = pull_stream;\n\ndescribe('pull-stream.keys', () => {\n  it('should return a stream of object keys', (done) => {\n    const obj = { a: 1, b: 2, c: 3 };\n    const expected = ['a', 'b', 'c'];\n    const result = [];\n\n    pull_stream(\n      keys(obj),\n      pull_stream.collect((err, arr) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, expected);\n        done();\n      })\n    );\n  });\n\n  it('should return empty stream for empty object', (done) => {\n    pull_stream(\n      keys({}),\n      pull_stream.collect((err, arr) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, []);\n        done();\n      })\n    );\n  });\n\n  it('should only return own properties', (done) => {\n    function Test() {\n      this.own = 1;\n    }\n    Test.prototype.inherited = 2;\n\n    const obj = new Test();\n    pull_stream(\n      keys(obj),\n      pull_stream.collect((err, arr) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, ['own']);\n        done();\n      })\n    );\n  });\n\n  it('should throw for non-object input', () => {\n    assert.throws(() => keys(123), TypeError);\n    assert.throws(() => keys('string'), TypeError);\n    assert.throws(() => keys(null), TypeError);\n    assert.throws(() => keys(undefined), TypeError);\n  });\n\n  it('should not include symbol keys', (done) => {\n    const sym = Symbol('test');\n    const obj = { [sym]: 1, a: 2 };\n    pull_stream(\n      keys(obj),\n      pull_stream.collect((err, arr) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, ['a']);\n        done();\n      })\n    );\n  });\n});\n```\n\nNote: This test assumes that:\n1. `pull-stream.collect` is available (which it is in the standard pull-stream package)\n2. The `values` function referenced in the implementation behaves like the standard pull-stream `values` source\n3. The function throws TypeErrors for invalid inputs (if the actual implementation doesn't throw, those tests would need to be adjusted)\n\nThe tests verify both happy paths and error cases, checking the function's behavior with different types of input objects and edge cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 133,
+      "completion_tokens": 788,
+      "total_tokens": 921,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 133
+    },
+    "system_fingerprint": ""
+  }
+}

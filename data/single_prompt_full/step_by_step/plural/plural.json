@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "plural",
+  "target": "plural",
+  "tp_access_path": "plural",
+  "package": "plural",
+  "prompt": "Write unit tests for the function `plural` from the npm package `plural`.\nLoad the package with: const plural = require('plural');\n\nHere is the function's code:\n```js\nfunction plural(word, num) {\n  var i\n    , rule\n\n  if (num !== 1 || num === undefined) {\n    for (i = 0; i < rules.length; i++) {\n      rule = rules[i]\n\n      if (type(rule[0]) === 'RegExp' && rule[0].test(word)) {\n        return type(rule[1]) === 'Function' ? rule[1](word, rule[0]) : rule[1]\n      }\n      if (type(rule[0]) === 'String' && rule[0] === word) {\n        return type(rule[1]) === 'Function' ? rule[1](word) : rule[1]\n      }\n\n    }\n\n    return word + 's'\n  }\n  return word\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 282,
+    "completion_tokens": 927,
+    "total_tokens": 1209,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 282
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:30:32+00:00",
+  "response": {
+    "id": "01a21466918536a66e54e0e5a7297053",
+    "object": "chat.completion",
+    "created": 1795638596,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `plural` function and plan the tests before writing them:\n\nAnalysis:\n1. Purpose: The function pluralizes a word based on English pluralization rules and a count (num)\n2. Key behaviors:\n   - Returns singular form when num=1\n   - Returns plural form when num≠1 or undefined\n   - Uses special rules from `rules` array (regex/string matching + transformations)\n   - Defaults to adding 's' if no rule matches\n3. Important test cases:\n   - Singular cases (num=1)\n   - Regular plural cases (num≠1)\n   - Undefined num (should pluralize)\n   - Words with special pluralization rules (e.g., \"child\"→\"children\")\n   - Words matching regex rules\n   - Edge cases: empty string, non-string inputs\n   - Function rule transformations\n   - Words not in rules (default 's' behavior)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst plural = require('plural');\n\ndescribe('plural', function() {\n  describe('singular cases (num=1)', function() {\n    it('should return same word when num=1', function() {\n      assert.strictEqual(plural('apple', 1), 'apple');\n    });\n\n    it('should handle irregular singulars', function() {\n      assert.strictEqual(plural('child', 1), 'child');\n    });\n  });\n\n  describe('regular plural cases', function() {\n    it('should add \"s\" by default', function() {\n      assert.strictEqual(plural('apple', 2), 'apples');\n    });\n\n    it('should pluralize when num=0', function() {\n      assert.strictEqual(plural('apple', 0), 'apples');\n    });\n\n    it('should pluralize with undefined num', function() {\n      assert.strictEqual(plural('apple'), 'apples');\n    });\n  });\n\n  describe('irregular plural rules', function() {\n    it('should handle \"child\"→\"children\"', function() {\n      assert.strictEqual(plural('child', 2), 'children');\n    });\n\n    it('should handle \"person\"→\"people\"', function() {\n      assert.strictEqual(plural('person', 2), 'people');\n    });\n  });\n\n  describe('regex pattern rules', function() {\n    it('should handle words ending with \"y\"', function() {\n      assert.strictEqual(plural('berry', 2), 'berries');\n      assert.strictEqual(plural('toy', 2), 'toys'); // vowel before y\n    });\n\n    it('should handle words ending with \"s\", \"x\", \"z\", \"ch\", \"sh\"', function() {\n      assert.strictEqual(plural('box', 2), 'boxes');\n      assert.strictEqual(plural('bus', 2), 'buses');\n    });\n  });\n\n  describe('function transformation rules', function() {\n    it('should apply function transformations', function() {\n      // Assuming there's a rule that handles \"ox\" → \"oxen\"\n      assert.strictEqual(plural('ox', 2), 'oxen');\n    });\n  });\n\n  describe('edge cases', function() {\n    it('should handle empty string', function() {\n      assert.strictEqual(plural('', 1), '');\n      assert.strictEqual(plural('', 2), 's'); // default behavior\n    });\n\n    it('should throw on non-string word input', function() {\n      assert.throws(() => plural(123, 1), TypeError);\n    });\n\n    it('should handle words not in rules (default \"s\")', function() {\n      assert.strictEqual(plural('unknownword', 2), 'unknownwords');\n    });\n  });\n});\n```\n\nNote: Some test cases assume common English pluralization rules. The exact behavior might vary slightly depending on the actual rules defined in the `plural` package's rules array. You may need to adjust the test cases if the package's rules differ significantly from standard English pluralization patterns.\n\nThe tests cover:\n1. Basic singular/plural behavior\n2. Special cases from rules array\n3. Default behavior\n4. Edge cases\n5. Error cases\n6. Function transformations\n\nEach test group focuses on a specific aspect of the function's behavior, making it easy to identify which parts work/fail."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 282,
+      "completion_tokens": 927,
+      "total_tokens": 1209,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 282
+    },
+    "system_fingerprint": ""
+  }
+}

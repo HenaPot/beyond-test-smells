@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "description",
+  "tp_access_path": "commander.Command.prototype.description",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.description` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ndescription(str, argsDescription) {\n    if (str === undefined && argsDescription === undefined)\n      return this._description;\n    this._description = str;\n    if (argsDescription) {\n      this._argsDescription = argsDescription;\n    }\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 133,
+    "completion_tokens": 496,
+    "total_tokens": 629,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 133
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:33:11+00:00",
+  "response": {
+    "id": "01a2138d7954ce4becd5c3c270b47f0f",
+    "object": "chat.completion",
+    "created": 1795624368,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `description` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Command } = commander;\n\ndescribe('Command.prototype.description', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new Command('test');\n  });\n\n  it('should return the current description when no arguments are provided', function() {\n    const testDescription = 'test description';\n    command._description = testDescription;\n    assert.strictEqual(command.description(), testDescription);\n  });\n\n  it('should set the description when a string is provided', function() {\n    const testDescription = 'new description';\n    const result = command.description(testDescription);\n    assert.strictEqual(command._description, testDescription);\n    assert.strictEqual(result, command); // should return the command for chaining\n  });\n\n  it('should set argsDescription when provided as second argument', function() {\n    const testDescription = 'new description';\n    const testArgsDescription = { arg1: 'first argument' };\n    const result = command.description(testDescription, testArgsDescription);\n    assert.strictEqual(command._description, testDescription);\n    assert.deepStrictEqual(command._argsDescription, testArgsDescription);\n    assert.strictEqual(result, command);\n  });\n\n  it('should not modify argsDescription when only description is provided', function() {\n    const originalArgsDescription = { arg1: 'original' };\n    command._argsDescription = originalArgsDescription;\n    command.description('new description');\n    assert.deepStrictEqual(command._argsDescription, originalArgsDescription);\n  });\n\n  it('should handle undefined for both arguments', function() {\n    const testDescription = 'existing description';\n    command._description = testDescription;\n    assert.strictEqual(command.description(undefined, undefined), testDescription);\n  });\n});\n```\n\nThis test suite:\n1. Creates a fresh Command instance before each test\n2. Tests the getter behavior when no arguments are provided\n3. Tests the setter behavior for just the description\n4. Tests setting both description and argsDescription\n5. Verifies argsDescription isn't modified when only setting description\n6. Tests the edge case of explicitly passing undefined for both arguments\n\nThe tests cover all branches and behaviors of the `description` function, including method chaining and maintaining existing values when appropriate."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 133,
+      "completion_tokens": 496,
+      "total_tokens": 629,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 133
+    },
+    "system_fingerprint": ""
+  }
+}

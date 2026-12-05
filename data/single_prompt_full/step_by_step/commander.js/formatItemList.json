@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "formatItemList",
+  "tp_access_path": "commander.Help.prototype.formatItemList",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.formatItemList` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nformatItemList(heading, items, helper) {\n    if (items.length === 0) return [];\n\n    return [helper.styleTitle(heading), ...items, ''];\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 162,
+    "completion_tokens": 715,
+    "total_tokens": 877,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 162
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:41:14+00:00",
+  "response": {
+    "id": "01a21394cd5e7f0189093bbd0a825c0d",
+    "object": "chat.completion",
+    "created": 1795624848,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `formatItemList` function step by step before writing the tests:\n\n1. **Function Purpose**:\n   - Takes a heading string, an array of items, and a helper object with styling\n   - Returns an array with styled heading, items, and an empty string\n   - Returns empty array if items array is empty\n\n2. **Inputs to Test**:\n   - Normal case: heading + non-empty items array\n   - Empty items array (edge case)\n   - Different item types (strings, objects)\n   - Missing/undefined inputs\n\n3. **Expected Outputs**:\n   - Non-empty items: [styledHeading, ...items, '']\n   - Empty items: []\n   - Should handle helper.styleTitle being called with heading\n\n4. **Edge Cases**:\n   - Empty items array\n   - Undefined/null inputs\n   - Helper missing styleTitle method\n\n5. **Behavior**:\n   - Doesn't modify input arrays\n   - Always returns new array\n   - Doesn't throw on valid inputs\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help.prototype;\n\ndescribe('formatItemList', function() {\n  // Mock helper object\n  const mockHelper = {\n    styleTitle: (text) => `styled:${text}`\n  };\n\n  it('should return empty array when items is empty', function() {\n    const result = Help.formatItemList('heading', [], mockHelper);\n    assert.deepStrictEqual(result, []);\n  });\n\n  it('should format non-empty items with heading and trailing empty string', function() {\n    const items = ['item1', 'item2'];\n    const result = Help.formatItemList('My Heading', items, mockHelper);\n    assert.deepStrictEqual(result, ['styled:My Heading', 'item1', 'item2', '']);\n  });\n\n  it('should handle single item array', function() {\n    const items = ['single'];\n    const result = Help.formatItemList('Title', items, mockHelper);\n    assert.deepStrictEqual(result, ['styled:Title', 'single', '']);\n  });\n\n  it('should call styleTitle with the heading', function() {\n    let calledWith;\n    const testHelper = {\n      styleTitle: (text) => { calledWith = text; return text; }\n    };\n    Help.formatItemList('test heading', ['item'], testHelper);\n    assert.strictEqual(calledWith, 'test heading');\n  });\n\n  it('should not modify input items array', function() {\n    const items = ['a', 'b'];\n    const itemsCopy = [...items];\n    Help.formatItemList('heading', items, mockHelper);\n    assert.deepStrictEqual(items, itemsCopy);\n  });\n\n  it('should handle non-string items', function() {\n    const items = [1, {key: 'value'}, null];\n    const result = Help.formatItemList('Types', items, mockHelper);\n    assert.deepStrictEqual(result, ['styled:Types', 1, {key: 'value'}, null, '']);\n  });\n\n  it('should throw when helper is missing styleTitle', function() {\n    assert.throws(() => {\n      Help.formatItemList('heading', ['item'], {});\n    }, /helper.styleTitle is not a function/);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 162,
+      "completion_tokens": 715,
+      "total_tokens": 877,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 162
+    },
+    "system_fingerprint": ""
+  }
+}

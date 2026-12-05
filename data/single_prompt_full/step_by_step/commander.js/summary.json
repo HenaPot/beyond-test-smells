@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "summary",
+  "tp_access_path": "commander.Command.prototype.summary",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.summary` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nsummary(str) {\n    if (str === undefined) return this._summary;\n    this._summary = str;\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 151,
+    "completion_tokens": 549,
+    "total_tokens": 700,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 151
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:40:40+00:00",
+  "response": {
+    "id": "01a213cb47f4aa134d1f33e979f9a7e4",
+    "object": "chat.completion",
+    "created": 1795628419,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `summary` function step by step before writing the tests:\n\n1. **Function Behavior**:\n   - The function serves as both a getter and setter for the `_summary` property\n   - When called with no arguments (undefined), it returns the current summary\n   - When called with a string argument, it sets the summary and returns the command instance for chaining\n\n2. **Input Cases to Test**:\n   - Getter case: call with undefined/empty arguments\n   - Setter case: call with a string argument\n   - Chaining behavior: verify it returns the command instance after setting\n   - Edge cases: empty string, non-string values (though not explicitly handled)\n\n3. **Expected Outputs**:\n   - Getter should return current summary (undefined if never set)\n   - Setter should store the value and return command instance\n   - Should not throw on any input (but we'll verify behavior)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.summary', () => {\n  let command;\n\n  beforeEach(() => {\n    command = new commander.Command();\n  });\n\n  it('should return undefined when summary is not set', () => {\n    assert.strictEqual(command.summary(), undefined);\n  });\n\n  it('should return the set summary when called with no arguments', () => {\n    const testSummary = 'test summary';\n    command._summary = testSummary;\n    assert.strictEqual(command.summary(), testSummary);\n  });\n\n  it('should set the summary when called with a string argument', () => {\n    const testSummary = 'new summary';\n    command.summary(testSummary);\n    assert.strictEqual(command._summary, testSummary);\n  });\n\n  it('should return the command instance when setting summary', () => {\n    const testSummary = 'chainable';\n    const returnValue = command.summary(testSummary);\n    assert.strictEqual(returnValue, command);\n  });\n\n  it('should handle empty string as summary', () => {\n    command.summary('');\n    assert.strictEqual(command._summary, '');\n    assert.strictEqual(command.summary(), '');\n  });\n\n  it('should not throw when called with non-string values', () => {\n    assert.doesNotThrow(() => {\n      command.summary(null);\n      command.summary(123);\n      command.summary({});\n    });\n    // Note: While it doesn't throw, the behavior of these cases isn't specified\n    // This test just verifies it doesn't crash\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 151,
+      "completion_tokens": 549,
+      "total_tokens": 700,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 151
+    },
+    "system_fingerprint": ""
+  }
+}

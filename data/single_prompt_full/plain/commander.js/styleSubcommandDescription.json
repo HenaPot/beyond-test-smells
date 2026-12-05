@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "styleSubcommandDescription",
+  "tp_access_path": "commander.Help.prototype.styleSubcommandDescription",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleSubcommandDescription` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleSubcommandDescription(str) {\n    return this.styleDescriptionText(str);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 98,
+    "completion_tokens": 570,
+    "total_tokens": 668,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 98
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:33:17+00:00",
+  "response": {
+    "id": "01a213c48b27bfb29cb9f18dce02e49c",
+    "object": "chat.completion",
+    "created": 1795627977,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Help.prototype.styleSubcommandDescription` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.styleSubcommandDescription', function() {\n  let helpInstance;\n\n  beforeEach(function() {\n    // Create a new instance of Help before each test\n    const command = new commander.Command();\n    helpInstance = new commander.Help();\n  });\n\n  it('should call styleDescriptionText with the input string', function() {\n    const input = 'test description';\n    let calledWith = null;\n    \n    // Stub styleDescriptionText to track calls\n    helpInstance.styleDescriptionText = (str) => {\n      calledWith = str;\n      return str;\n    };\n\n    const result = helpInstance.styleSubcommandDescription(input);\n    \n    assert.strictEqual(calledWith, input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should return the styled description text', function() {\n    const input = 'another description';\n    const expected = 'styled: another description';\n    \n    // Stub styleDescriptionText to return modified string\n    helpInstance.styleDescriptionText = (str) => `styled: ${str}`;\n\n    const result = helpInstance.styleSubcommandDescription(input);\n    \n    assert.strictEqual(result, expected);\n  });\n\n  it('should handle empty string input', function() {\n    const input = '';\n    const expected = '';\n    \n    helpInstance.styleDescriptionText = (str) => str;\n\n    const result = helpInstance.styleSubcommandDescription(input);\n    \n    assert.strictEqual(result, expected);\n  });\n\n  it('should preserve the return value from styleDescriptionText', function() {\n    const input = 'special description';\n    const expected = { formatted: true, text: 'special description' };\n    \n    // Stub styleDescriptionText to return an object\n    helpInstance.styleDescriptionText = (str) => ({ formatted: true, text: str });\n\n    const result = helpInstance.styleSubcommandDescription(input);\n    \n    assert.deepStrictEqual(result, expected);\n  });\n});\n```\n\nThis test file includes:\n1. Setup of the test environment with beforeEach\n2. A test to verify it calls the correct method\n3. A test to verify it returns the styled text\n4. A test for edge case with empty string\n5. A test to verify it preserves the return type from styleDescriptionText\n\nThe tests use stubbing to isolate the function under test from its dependency on `styleDescriptionText`, allowing us to test the behavior independently.\n\nYou can run these tests with `mocha` after installing the required dependencies (`mocha` and `commander`)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 98,
+      "completion_tokens": 570,
+      "total_tokens": 668,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 98
+    },
+    "system_fingerprint": ""
+  }
+}

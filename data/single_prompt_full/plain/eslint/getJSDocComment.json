@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getJSDocComment",
+  "tp_access_path": "eslint.SourceCode.prototype.getJSDocComment",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getJSDocComment` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetJSDocComment(node) {\n\t\t/**\n\t\t * Checks for the presence of a JSDoc comment for the given node and returns it.\n\t\t * @param {ASTNode} astNode The AST node to get the comment for.\n\t\t * @returns {Token|null} The Block comment token containing the JSDoc comment\n\t\t *      for the given node or null if not found.\n\t\t * @private\n\t\t */\n\t\tconst findJSDocComment = astNode => {\n\t\t\tconst tokenBefore = this.getTokenBefore(astNode, {\n\t\t\t\tincludeComments: true,\n\t\t\t});\n\n\t\t\tif (\n\t\t\t\ttokenBefore &&\n\t\t\t\tisCommentToken(tokenBefore) &&\n\t\t\t\ttokenBefore.type === \"Block\" &&\n\t\t\t\ttokenBefore.value.charAt(0) === \"*\" &&\n\t\t\t\tastNode.loc.start.line - tokenBefore.loc.end.line <= 1\n\t\t\t) {\n\t\t\t\treturn tokenBefore;\n\t\t\t}\n\n\t\t\treturn null;\n\t\t};\n\t\tlet parent = node.parent;\n\n\t\tswitch (node.type) {\n\t\t\tcase \"ClassDeclaration\":\n\t\t\tcase \"FunctionDeclaration\":\n\t\t\t\treturn findJSDocComment(\n\t\t\t\t\tlooksLikeExport(parent) ? parent : node,\n\t\t\t\t);\n\n\t\t\tcase \"ClassExpression\":\n\t\t\t\treturn findJSDocComment(parent.parent);\n\n\t\t\tcase \"ArrowFunctionExpression\":\n\t\t\tcase \"FunctionExpression\":\n\t\t\t\tif (\n\t\t\t\t\tparent.type !== \"CallExpression\" &&\n\t\t\t\t\tparent.type !== \"NewExpression\"\n\t\t\t\t) {\n\t\t\t\t\twhile (\n\t\t\t\t\t\t!this.getCommentsBefore(parent).length &&\n\t\t\t\t\t\t!/Function/u.test(parent.type) &&\n\t\t\t\t\t\tparent.type !== \"MethodDefinition\" &&\n\t\t\t\t\t\tparent.type !== \"Property\"\n\t\t\t\t\t) {\n\t\t\t\t\t\tparent = parent.parent;\n\n\t\t\t\t\t\tif (!parent) {\n\t\t\t\t\t\t\tbreak;\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\n\t\t\t\t\tif (\n\t\t\t\t\t\tparent &&\n\t\t\t\t\t\tparent.type !== \"FunctionDeclaration\" &&\n\t\t\t\t\t\tparent.type !== \"Program\"\n\t\t\t\t\t) {\n\t\t\t\t\t\treturn findJSDocComment(parent);\n\t\t\t\t\t}\n\t\t\t\t}\n\n\t\t\t\treturn findJSDocComment(node);\n\n\t\t\t// falls through\n\t\t\tdefault:\n\t\t\t\treturn null;\n\t\t}\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 527,
+    "completion_tokens": 1192,
+    "total_tokens": 1719,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 527
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:21:41+00:00",
+  "response": {
+    "id": "01a213f06f5951b464b02ea69acb4c88",
+    "object": "chat.completion",
+    "created": 1795630854,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `getJSDocComment` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\nconst linter = new Linter();\n\ndescribe('eslint.SourceCode.prototype.getJSDocComment', function() {\n    // Helper function to create AST from code\n    function parseCode(code) {\n        return linter.verify(code, {\n            parserOptions: { ecmaVersion: 2020 }\n        });\n    }\n\n    function createSourceCode(code) {\n        return new eslint.SourceCode({\n            text: code,\n            ast: parseCode(code)\n        });\n    }\n\n    it('should return null for nodes without JSDoc comments', function() {\n        const code = 'const x = 42;';\n        const sourceCode = createSourceCode(code);\n        const variableDeclarator = sourceCode.ast.body[0].declarations[0];\n        \n        const result = sourceCode.getJSDocComment(variableDeclarator);\n        assert.strictEqual(result, null);\n    });\n\n    it('should find JSDoc for FunctionDeclaration', function() {\n        const code = `\n            /**\n             * Adds two numbers\n             * @param {number} a\n             * @param {number} b\n             * @returns {number}\n             */\n            function add(a, b) {\n                return a + b;\n            }\n        `;\n        const sourceCode = createSourceCode(code);\n        const functionNode = sourceCode.ast.body[0];\n        \n        const result = sourceCode.getJSDocComment(functionNode);\n        assert.ok(result);\n        assert.strictEqual(result.type, 'Block');\n        assert.ok(result.value.startsWith('*'));\n    });\n\n    it('should find JSDoc for exported FunctionDeclaration', function() {\n        const code = `\n            /**\n             * Adds two numbers\n             * @param {number} a\n             * @param {number} b\n             * @returns {number}\n             */\n            export function add(a, b) {\n                return a + b;\n            }\n        `;\n        const sourceCode = createSourceCode(code);\n        const exportNode = sourceCode.ast.body[0];\n        const functionNode = exportNode.declaration;\n        \n        const result = sourceCode.getJSDocComment(functionNode);\n        assert.ok(result);\n        assert.strictEqual(result.type, 'Block');\n        assert.ok(result.value.startsWith('*'));\n    });\n\n    it('should find JSDoc for ClassDeclaration', function() {\n        const code = `\n            /**\n             * Represents a person\n             */\n            class Person {\n                constructor() {}\n            }\n        `;\n        const sourceCode = createSourceCode(code);\n        const classNode = sourceCode.ast.body[0];\n        \n        const result = sourceCode.getJSDocComment(classNode);\n        assert.ok(result);\n        assert.strictEqual(result.type, 'Block');\n        assert.ok(result.value.startsWith('*'));\n    });\n\n    it('should find JSDoc for ClassExpression', function() {\n        const code = `\n            const Person = class {\n                /**\n                 * Creates a person\n                 */\n                constructor() {}\n            };\n        `;\n        const sourceCode = createSourceCode(code);\n        const classNode = sourceCode.ast.body[0].declarations[0].init;\n        \n        const result = sourceCode.getJSDocComment(classNode);\n        assert.ok(result);\n        assert.strictEqual(result.type, 'Block');\n        assert.ok(result.value.startsWith('*'));\n    });\n\n    it('should find JSDoc for FunctionExpression assigned to variable', function() {\n        const code = `\n            /**\n             * Multiplies two numbers\n             */\n            const multiply = function(a, b) {\n                return a * b;\n            };\n        `;\n        const sourceCode = createSourceCode(code);\n        const functionNode = sourceCode.ast.body[0].declarations[0].init;\n        \n        const result = sourceCode.getJSDocComment(functionNode);\n        assert.ok(result);\n        assert.strictEqual(result.type, 'Block');\n        assert.ok(result.value.startsWith('*'));\n    });\n\n    it('should not find JSDoc if comment is too far away', function() {\n        const code = `\n            /**\n             * This comment is too far from the function\n             */\n\n            // Some other code\n\n            function foo() {}\n        `;\n        const sourceCode = createSourceCode(code);\n        const functionNode = sourceCode.ast.body[1];\n        \n        const result = sourceCode.getJSDocComment(functionNode);\n        assert.strictEqual(result, null);\n    });\n\n    it('should return null for unsupported node types', function() {\n        const code = 'const x = 42;';\n        const sourceCode = createSourceCode(code);\n        const literalNode = sourceCode.ast.body[0].declarations[0].init;\n        \n        const result = sourceCode.getJSDocComment(literalNode);\n        assert.strictEqual(result, null);\n    });\n});\n```\n\nThis test file covers:\n1. Basic cases with no JSDoc comments\n2. Function declarations with JSDoc\n3. Exported functions with JSDoc\n4. Class declarations with JSDoc\n5. Class expressions with JSDoc\n6. Function expressions assigned to variables\n7. Cases where comments are too far from the node\n8. Unsupported node types\n\nThe tests create actual ASTs using ESLint's parser and verify the behavior of `getJSDocComment` against different node types and comment positions."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 527,
+      "completion_tokens": 1192,
+      "total_tokens": 1719,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 527
+    },
+    "system_fingerprint": ""
+  }
+}

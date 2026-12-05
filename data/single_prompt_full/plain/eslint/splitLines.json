@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "splitLines",
+  "tp_access_path": "eslint.SourceCode.splitLines",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.splitLines` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nsplitLines(text) {\n\t\treturn text.split(astUtils.createGlobalLinebreakMatcher());\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 100,
+    "completion_tokens": 638,
+    "total_tokens": 738,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 100
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:52:44+00:00",
+  "response": {
+    "id": "01a2140d3fb231bb40229420c63a7e2d",
+    "object": "chat.completion",
+    "created": 1795632742,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `eslint.SourceCode.splitLines` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('eslint.SourceCode.splitLines', function() {\n    it('should split text with LF line endings', function() {\n        const text = 'line1\\nline2\\nline3';\n        const result = eslint.SourceCode.splitLines(text);\n        assert.deepStrictEqual(result, ['line1', 'line2', 'line3']);\n    });\n\n    it('should split text with CRLF line endings', function() {\n        const text = 'line1\\r\\nline2\\r\\nline3';\n        const result = eslint.SourceCode.splitLines(text);\n        assert.deepStrictEqual(result, ['line1', 'line2', 'line3']);\n    });\n\n    it('should split text with CR line endings', function() {\n        const text = 'line1\\rline2\\rline3';\n        const result = eslint.SourceCode.splitLines(text);\n        assert.deepStrictEqual(result, ['line1', 'line2', 'line3']);\n    });\n\n    it('should split text with mixed line endings', function() {\n        const text = 'line1\\nline2\\rline3\\r\\nline4';\n        const result = eslint.SourceCode.splitLines(text);\n        assert.deepStrictEqual(result, ['line1', 'line2', 'line3', 'line4']);\n    });\n\n    it('should handle empty string', function() {\n        const text = '';\n        const result = eslint.SourceCode.splitLines(text);\n        assert.deepStrictEqual(result, ['']);\n    });\n\n    it('should handle text without line breaks', function() {\n        const text = 'single line';\n        const result = eslint.SourceCode.splitLines(text);\n        assert.deepStrictEqual(result, ['single line']);\n    });\n\n    it('should preserve empty lines', function() {\n        const text = 'line1\\n\\nline3\\n\\n\\nline6';\n        const result = eslint.SourceCode.splitLines(text);\n        assert.deepStrictEqual(result, ['line1', '', 'line3', '', '', 'line6']);\n    });\n\n    it('should handle text with only line breaks', function() {\n        const text = '\\n\\r\\n\\r';\n        const result = eslint.SourceCode.splitLines(text);\n        assert.deepStrictEqual(result, ['', '', '', '']);\n    });\n});\n```\n\nThis test suite covers:\n1. Basic LF line endings\n2. Windows-style CRLF line endings\n3. Old Mac-style CR line endings\n4. Mixed line endings\n5. Empty string input\n6. Input with no line breaks\n7. Input with empty lines\n8. Input with only line breaks\n\nEach test verifies that the function correctly splits the input text into an array of lines while properly handling different line break styles. The tests use `deepStrictEqual` to ensure both the content and structure of the output array match expectations."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 638,
+      "total_tokens": 738,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 100
+    },
+    "system_fingerprint": ""
+  }
+}

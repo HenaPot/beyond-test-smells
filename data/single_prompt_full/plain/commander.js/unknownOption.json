@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "unknownOption",
+  "tp_access_path": "commander.Command.prototype.unknownOption",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.unknownOption` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nunknownOption(flag) {\n    if (this._allowUnknownOption) return;\n    let suggestion = '';\n\n    if (flag.startsWith('--') && this._showSuggestionAfterError) {\n      // Looping to pick up the global options too\n      let candidateFlags = [];\n      // eslint-disable-next-line @typescript-eslint/no-this-alias\n      let command = this;\n      do {\n        const moreFlags = command\n          .createHelp()\n          .visibleOptions(command)\n          .filter((option) => option.long)\n          .map((option) => option.long);\n        candidateFlags = candidateFlags.concat(moreFlags);\n        command = command.parent;\n      } while (command && !command._enablePositionalOptions);\n      suggestion = suggestSimilar(flag, candidateFlags);\n    }\n\n    const message = `error: unknown option '${flag}'${suggestion}`;\n    this.error(message, { code: 'commander.unknownOption' });\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 285,
+    "completion_tokens": 843,
+    "total_tokens": 1128,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 285
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:42:34+00:00",
+  "response": {
+    "id": "01a213ccda55d0edbfa43a276d247f2d",
+    "object": "chat.completion",
+    "created": 1795628522,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `unknownOption` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst sinon = require('sinon');\n\ndescribe('commander.Command.prototype.unknownOption', function() {\n  let command;\n  let errorStub;\n\n  beforeEach(function() {\n    command = new commander.Command();\n    errorStub = sinon.stub(command, 'error');\n  });\n\n  afterEach(function() {\n    sinon.restore();\n  });\n\n  it('should do nothing when _allowUnknownOption is true', function() {\n    command._allowUnknownOption = true;\n    command.unknownOption('--unknown');\n    assert.strictEqual(errorStub.called, false);\n  });\n\n  it('should show error for unknown option', function() {\n    command._allowUnknownOption = false;\n    command.unknownOption('--unknown');\n    assert.strictEqual(errorStub.calledOnce, true);\n    assert.match(errorStub.firstCall.args[0], /error: unknown option '--unknown'/);\n    assert.deepStrictEqual(errorStub.firstCall.args[1], { code: 'commander.unknownOption' });\n  });\n\n  it('should include suggestion when flag starts with -- and _showSuggestionAfterError is true', function() {\n    command._allowUnknownOption = false;\n    command._showSuggestionAfterError = true;\n    command.option('--known', 'known option');\n    \n    command.unknownOption('--knonw');\n    \n    assert.strictEqual(errorStub.calledOnce, true);\n    assert.match(errorStub.firstCall.args[0], /error: unknown option '--knonw'/);\n    assert.match(errorStub.firstCall.args[0], /Did you mean --known/);\n  });\n\n  it('should check parent commands for suggestions', function() {\n    const parentCommand = new commander.Command();\n    parentCommand._showSuggestionAfterError = true;\n    parentCommand.option('--parent-option', 'parent option');\n    \n    command._allowUnknownOption = false;\n    command._showSuggestionAfterError = true;\n    command.parent = parentCommand;\n    \n    command.unknownOption('--parent-optin');\n    \n    assert.strictEqual(errorStub.calledOnce, true);\n    assert.match(errorStub.firstCall.args[0], /Did you mean --parent-option/);\n  });\n\n  it('should not show suggestion for non-double-dash flags', function() {\n    command._allowUnknownOption = false;\n    command._showSuggestionAfterError = true;\n    command.option('-k, --known', 'known option');\n    \n    command.unknownOption('-u');\n    \n    assert.strictEqual(errorStub.calledOnce, true);\n    assert.strictEqual(errorStub.firstCall.args[0], \"error: unknown option '-u'\");\n  });\n\n  it('should not show suggestion when _showSuggestionAfterError is false', function() {\n    command._allowUnknownOption = false;\n    command._showSuggestionAfterError = false;\n    command.option('--known', 'known option');\n    \n    command.unknownOption('--knonw');\n    \n    assert.strictEqual(errorStub.calledOnce, true);\n    assert.strictEqual(errorStub.firstCall.args[0], \"error: unknown option '--knonw'\");\n  });\n});\n```\n\nNote that this test file uses Sinon for stubbing the `error` method, which is a common testing practice. Make sure to install Sinon if you haven't already:\n\n```bash\nnpm install --save-dev sinon\n```\n\nThe tests cover:\n1. The bypass when `_allowUnknownOption` is true\n2. Basic error reporting for unknown options\n3. Suggestion functionality for similar options\n4. Checking parent commands for suggestions\n5. Not showing suggestions for non-double-dash flags\n6. Respecting the `_showSuggestionAfterError` flag"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 285,
+      "completion_tokens": 843,
+      "total_tokens": 1128,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 285
+    },
+    "system_fingerprint": ""
+  }
+}

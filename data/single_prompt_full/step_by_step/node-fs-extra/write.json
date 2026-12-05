@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "write",
+  "tp_access_path": "fs-extra.write",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.write` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (fd, buffer, ...args) {\n  if (typeof args[args.length - 1] === 'function') {\n    return fs.write(fd, buffer, ...args)\n  }\n\n  return new Promise((resolve, reject) => {\n    fs.write(fd, buffer, ...args, (err, bytesWritten, buffer) => {\n      if (err) return reject(err)\n      resolve({ bytesWritten, buffer })\n    })\n  })\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 219,
+    "completion_tokens": 1003,
+    "total_tokens": 1222,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 219
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:02:25+00:00",
+  "response": {
+    "id": "01a2144c54506c85ee223a389540a1f0",
+    "object": "chat.completion",
+    "created": 1795636876,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `fs_extra.write` function first:\n\n1. **Function Purpose**: This function wraps Node's `fs.write` with Promise support. It can handle both callback-style and Promise-style usage.\n\n2. **Parameters**:\n   - `fd`: File descriptor (number)\n   - `buffer`: Data to write (Buffer/Uint8Array)\n   - `...args`: Variable args including optional offset, length, position, and callback\n\n3. **Behavior**:\n   - If last argument is a function: uses callback style and returns the `fs.write` result directly\n   - Otherwise: returns a Promise that resolves with {bytesWritten, buffer} or rejects on error\n\n4. **Test Cases Needed**:\n   - Promise style:\n     - Successful write\n     - Error case (invalid fd)\n   - Callback style:\n     - Successful write\n     - Error case\n   - Edge cases:\n     - Invalid buffer\n     - Missing required args\n     - Different arg combinations (offset/length/position)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst fs = require('fs');\nconst { describe, it, before, after } = require('mocha');\nconst path = require('path');\nconst tempy = require('tempy'); // For temp files\n\ndescribe('fs_extra.write', () => {\n  let tempFile;\n  let fd;\n\n  before(async () => {\n    tempFile = tempy.file();\n    fd = await fs_extra.open(tempFile, 'w+');\n  });\n\n  after(async () => {\n    if (fd) await fs_extra.close(fd);\n    if (tempFile) await fs_extra.remove(tempFile);\n  });\n\n  describe('Promise style', () => {\n    it('should successfully write buffer and return stats', async () => {\n      const buffer = Buffer.from('test data');\n      const result = await fs_extra.write(fd, buffer);\n      \n      assert.strictEqual(typeof result.bytesWritten, 'number');\n      assert.ok(result.bytesWritten > 0);\n      assert.ok(Buffer.isBuffer(result.buffer));\n    });\n\n    it('should reject with error for invalid fd', async () => {\n      const buffer = Buffer.from('test');\n      try {\n        await fs_extra.write(999999, buffer);\n        assert.fail('Should have thrown error');\n      } catch (err) {\n        assert.ok(err instanceof Error);\n      }\n    });\n\n    it('should handle position parameter', async () => {\n      const buffer = Buffer.from('position test');\n      const position = 5;\n      const result = await fs_extra.write(fd, buffer, 0, buffer.length, position);\n      assert.ok(result.bytesWritten > 0);\n    });\n  });\n\n  describe('Callback style', () => {\n    it('should call callback with bytes written', (done) => {\n      const buffer = Buffer.from('callback test');\n      fs_extra.write(fd, buffer, (err, bytesWritten, buffer) => {\n        assert.ifError(err);\n        assert.strictEqual(typeof bytesWritten, 'number');\n        assert.ok(Buffer.isBuffer(buffer));\n        done();\n      });\n    });\n\n    it('should call callback with error for invalid buffer', (done) => {\n      fs_extra.write(fd, 'not a buffer', (err) => {\n        assert.ok(err instanceof Error);\n        done();\n      });\n    });\n  });\n\n  describe('Edge cases', () => {\n    it('should throw for missing buffer', async () => {\n      try {\n        await fs_extra.write(fd);\n        assert.fail('Should have thrown error');\n      } catch (err) {\n        assert.ok(err instanceof Error);\n      }\n    });\n\n    it('should handle empty buffer', async () => {\n      const result = await fs_extra.write(fd, Buffer.alloc(0));\n      assert.strictEqual(result.bytesWritten, 0);\n    });\n\n    it('should handle partial writes with offset/length', async () => {\n      const buffer = Buffer.from('partial write');\n      const offset = 2;\n      const length = 5;\n      const result = await fs_extra.write(fd, buffer, offset, length);\n      assert.strictEqual(result.bytesWritten, length);\n    });\n  });\n});\n```\n\nNotes:\n1. Uses `tempy` for temporary file handling (cleanup is automatic)\n2. Tests both Promise and callback styles\n3. Covers success and error cases\n4. Tests different parameter combinations\n5. Includes edge cases like empty buffer and partial writes\n6. Properly cleans up resources in after hooks\n\nYou'll need to install the test dependencies:\n```bash\nnpm install mocha tempy --save-dev\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 219,
+      "completion_tokens": 1003,
+      "total_tokens": 1222,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 219
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -70,8 +70,10 @@ def detect_file(base_url, meta, code):
 
 def run(manifest_path, out_path, base_url, flags_path=None, tool="aromadr"):
     items = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
-    all_rows, flag_rows, ok, fail = [], [], 0, 0
-    for meta in items:
+    all_rows, flag_rows, ok, fail, down = [], [], 0, 0, 0
+    for n, meta in enumerate(items, 1):
+        if len(items) > 100 and n % 100 == 0:
+            print(f"\r  {n} of {len(items)} files", end="", flush=True)
         code = Path(meta["path"]).read_text(encoding="utf-8", errors="ignore")
         try:
             resp = detect_file(base_url, meta, code)
@@ -79,10 +81,15 @@ def run(manifest_path, out_path, base_url, flags_path=None, tool="aromadr"):
             all_rows += rows_for_file(meta, counts, nm, ns)
             flag_rows += [[meta["file_id"], tool, *f] for f in flags_of(resp)]
             ok += 1
+            down = 0
         except urllib.error.URLError as e:
             all_rows += rows_for_file(meta, {}, 0, 0, parse_ok=False,
                                       note=f"conn_error:{getattr(e,'reason',e)}")
             fail += 1
+            down += 1
+            if down == 20 and ok:
+                sys.exit(f"\nAromaDr stopped answering after file {n} of {len(items)} (20 connection errors in a row). "
+                         "Nothing was written; restart the step.")
         except Exception as e:
             all_rows += rows_for_file(meta, {}, 0, 0, parse_ok=False,
                                       note=f"{type(e).__name__}:{e}")
@@ -96,7 +103,7 @@ def run(manifest_path, out_path, base_url, flags_path=None, tool="aromadr"):
             w = csv.writer(f)
             w.writerow(FLAG_FIELDS)
             w.writerows(flag_rows)
-    print(f"AromaDr: {ok} files OK, {fail} failed -> {out_path}")
+    print(f"{chr(13) if len(items) > 100 else ''}AromaDr: {ok} files OK, {fail} failed -> {out_path}")
     if fail and ok == 0:
         print("  (Is the AromaDr container running and reachable at", base_url, "?)")
 

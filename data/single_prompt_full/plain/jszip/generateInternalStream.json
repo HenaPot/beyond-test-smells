@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "jszip",
+  "target": "generateInternalStream",
+  "tp_access_path": "jszip.prototype.generateInternalStream",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.generateInternalStream` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction(options) {\n        var worker, opts = {};\n        try {\n            opts = utils.extend(options || {}, {\n                streamFiles: false,\n                compression: \"STORE\",\n                compressionOptions : null,\n                type: \"\",\n                platform: \"DOS\",\n                comment: null,\n                mimeType: \"application/zip\",\n                encodeFileName: utf8.utf8encode\n            });\n\n            opts.type = opts.type.toLowerCase();\n            opts.compression = opts.compression.toUpperCase();\n\n            // \"binarystring\" is preferred but the internals use \"string\".\n            if(opts.type === \"binarystring\") {\n                opts.type = \"string\";\n            }\n\n            if (!opts.type) {\n                throw new Error(\"No output type specified.\");\n            }\n\n            utils.checkSupport(opts.type);\n\n            // accept nodejs `process.platform`\n            if(\n                opts.platform === \"darwin\" ||\n                opts.platform === \"freebsd\" ||\n                opts.platform === \"linux\" ||\n                opts.platform === \"sunos\"\n            ) {\n                opts.platform = \"UNIX\";\n            }\n            if (opts.platform === \"win32\") {\n                opts.platform = \"DOS\";\n            }\n\n            var comment = opts.comment || this.comment || \"\";\n            worker = generate.generateWorker(this, opts, comment);\n        } catch (e) {\n            worker = new GenericWorker(\"error\");\n            worker.error(e);\n        }\n        return new StreamHelper(worker, opts.type || \"string\", opts.mimeType);\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 401,
+    "completion_tokens": 819,
+    "total_tokens": 1220,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 401
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:12:13+00:00",
+  "response": {
+    "id": "01a2141ee01cddad01ba2987b4d9bcf9",
+    "object": "chat.completion",
+    "created": 1795633897,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `jszip.prototype.generateInternalStream` function:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\nconst jszip = new JSZip();\n\ndescribe('jszip.prototype.generateInternalStream', function() {\n    it('should return a StreamHelper with default options', function() {\n        const stream = jszip.generateInternalStream();\n        assert.strictEqual(stream._outputType, 'string');\n        assert.strictEqual(stream._mimeType, 'application/zip');\n    });\n\n    it('should handle binarystring type by converting to string', function() {\n        const stream = jszip.generateInternalStream({ type: 'binarystring' });\n        assert.strictEqual(stream._outputType, 'string');\n    });\n\n    it('should throw error for unsupported output types', function() {\n        assert.throws(() => {\n            jszip.generateInternalStream({ type: 'invalidtype' });\n        }, /No output type specified/);\n    });\n\n    it('should handle platform conversion correctly', function() {\n        const unixStream = jszip.generateInternalStream({ platform: 'linux' });\n        assert.strictEqual(unixStream._worker.options.platform, 'UNIX');\n        \n        const dosStream = jszip.generateInternalStream({ platform: 'win32' });\n        assert.strictEqual(dosStream._worker.options.platform, 'DOS');\n        \n        const defaultStream = jszip.generateInternalStream();\n        assert.strictEqual(defaultStream._worker.options.platform, 'DOS');\n    });\n\n    it('should handle compression options', function() {\n        const stream = jszip.generateInternalStream({\n            compression: 'DEFLATE',\n            compressionOptions: { level: 9 }\n        });\n        assert.strictEqual(stream._worker.options.compression, 'DEFLATE');\n        assert.deepStrictEqual(stream._worker.options.compressionOptions, { level: 9 });\n    });\n\n    it('should handle comments', function() {\n        const customComment = 'test comment';\n        const stream = jszip.generateInternalStream({ comment: customComment });\n        assert.strictEqual(stream._worker.options.comment, customComment);\n    });\n\n    it('should handle error cases', function() {\n        // Force an error by passing invalid options\n        const stream = jszip.generateInternalStream({ \n            type: '', // This should trigger the \"No output type specified\" error\n            compression: 'INVALID' // This will be caught by the try-catch\n        });\n        \n        // The stream should still be returned but in error state\n        assert(stream instanceof JSZip.StreamHelper);\n        assert(stream._worker instanceof JSZip.GenericWorker);\n        assert(stream._worker.isError);\n    });\n\n    it('should handle mimeType override', function() {\n        const customMime = 'application/x-zip';\n        const stream = jszip.generateInternalStream({ mimeType: customMime });\n        assert.strictEqual(stream._mimeType, customMime);\n    });\n\n    it('should use utf8 encoding for file names by default', function() {\n        const stream = jszip.generateInternalStream();\n        assert.strictEqual(stream._worker.options.encodeFileName, JSZip.utf8.utf8encode);\n    });\n});\n```\n\nThis test suite covers:\n1. Default options behavior\n2. Type conversion (binarystring → string)\n3. Error cases (unsupported types)\n4. Platform conversion (from Node's platform names to ZIP standard)\n5. Compression options\n6. Comment handling\n7. Error recovery\n8. MIME type customization\n9. Default filename encoding\n\nThe tests use Node's built-in assert module and follow Mocha's describe/it pattern. They verify both the happy path and error cases, checking the returned StreamHelper's properties and the internal worker configuration."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 401,
+      "completion_tokens": 819,
+      "total_tokens": 1220,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 401
+    },
+    "system_fingerprint": ""
+  }
+}

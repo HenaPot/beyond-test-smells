@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "styleOptionDescription",
+  "tp_access_path": "commander.Help.prototype.styleOptionDescription",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleOptionDescription` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleOptionDescription(str) {\n    return this.styleDescriptionText(str);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 96,
+    "completion_tokens": 555,
+    "total_tokens": 651,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 96
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:30:24+00:00",
+  "response": {
+    "id": "01a213c1c4fcf1db4252102f52cff96c",
+    "object": "chat.completion",
+    "created": 1795627795,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Help.prototype.styleOptionDescription` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Help } = commander;\n\ndescribe('Help.prototype.styleOptionDescription', () => {\n  let helpInstance;\n\n  beforeEach(() => {\n    helpInstance = new Help();\n  });\n\n  it('should delegate to styleDescriptionText with same input', () => {\n    // Mock styleDescriptionText to verify it's called correctly\n    const originalStyleDescriptionText = helpInstance.styleDescriptionText;\n    let calledWith = null;\n    \n    helpInstance.styleDescriptionText = (str) => {\n      calledWith = str;\n      return 'styled ' + str;\n    };\n\n    const input = 'test description';\n    const result = helpInstance.styleOptionDescription(input);\n\n    assert.strictEqual(calledWith, input);\n    assert.strictEqual(result, 'styled ' + input);\n\n    // Restore original method\n    helpInstance.styleDescriptionText = originalStyleDescriptionText;\n  });\n\n  it('should handle empty string', () => {\n    const result = helpInstance.styleOptionDescription('');\n    assert.strictEqual(result, helpInstance.styleDescriptionText(''));\n  });\n\n  it('should handle non-string inputs by converting to string', () => {\n    const testCases = [\n      { input: 123, expected: '123' },\n      { input: true, expected: 'true' },\n      { input: null, expected: 'null' },\n      { input: undefined, expected: 'undefined' },\n      { input: {}, expected: '[object Object]' }\n    ];\n\n    testCases.forEach(({ input, expected }) => {\n      const result = helpInstance.styleOptionDescription(input);\n      assert.strictEqual(\n        result,\n        helpInstance.styleDescriptionText(expected),\n        `Failed for input type: ${typeof input}`\n      );\n    });\n  });\n\n  it('should preserve the original behavior when styleDescriptionText is not modified', () => {\n    const input = 'standard description';\n    const result = helpInstance.styleOptionDescription(input);\n    assert.strictEqual(result, helpInstance.styleDescriptionText(input));\n  });\n});\n```\n\nThis test file covers:\n1. The basic delegation behavior to `styleDescriptionText`\n2. Empty string handling\n3. Non-string input handling (conversion to string)\n4. Preservation of original behavior\n\nThe tests use a mock to verify the delegation pattern and ensure the function behaves correctly with different input types. Note that the actual styling behavior depends on `styleDescriptionText` which isn't mocked in all tests to verify the real implementation works as expected."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 96,
+      "completion_tokens": 555,
+      "total_tokens": 651,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 96
+    },
+    "system_fingerprint": ""
+  }
+}

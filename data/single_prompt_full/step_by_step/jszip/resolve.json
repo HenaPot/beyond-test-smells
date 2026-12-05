@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "jszip",
+  "target": "resolve",
+  "tp_access_path": "jszip.external.Promise.resolve",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.external.Promise.resolve` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction resolve() { [native code] }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 134,
+    "completion_tokens": 738,
+    "total_tokens": 872,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 134
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:18:17+00:00",
+  "response": {
+    "id": "01a21424922feee598e60c23c6f50b64",
+    "object": "chat.completion",
+    "created": 1795634270,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function `jszip.external.Promise.resolve` step by step:\n\n1. **Understanding the Function**:\n   - This appears to be a reference to JavaScript's native `Promise.resolve()` method\n   - It's exposed through jszip's external Promise interface\n   - `Promise.resolve()` creates a resolved promise with the given value\n\n2. **Key Behaviors to Test**:\n   - Basic resolution with various value types (primitives, objects, promises)\n   - Edge cases: undefined/null, thenable objects, nested promises\n   - Verifying it returns a Promise instance\n   - Chaining behavior with .then()\n\n3. **Input Cases to Consider**:\n   - Simple values (string, number, boolean)\n   - Objects and arrays\n   - Already resolved promises\n   - Thenable objects\n   - No argument (undefined)\n\n4. **Expected Outputs**:\n   - Should always return a Promise object\n   - Promise should resolve with the given value\n   - For promise inputs, should return the same promise\n   - For thenables, should follow the thenable protocol\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst jszip = require('jszip');\n\ndescribe('jszip.external.Promise.resolve', function() {\n  it('should resolve with a simple value', function(done) {\n    const value = 'test';\n    const promise = jszip.external.Promise.resolve(value);\n    \n    assert(promise instanceof Promise);\n    promise.then((resolvedValue) => {\n      assert.strictEqual(resolvedValue, value);\n      done();\n    }).catch(done);\n  });\n\n  it('should resolve with an object', function(done) {\n    const obj = { key: 'value' };\n    jszip.external.Promise.resolve(obj).then((resolved) => {\n      assert.deepStrictEqual(resolved, obj);\n      done();\n    }).catch(done);\n  });\n\n  it('should resolve with undefined when no value given', function(done) {\n    jszip.external.Promise.resolve().then((resolved) => {\n      assert.strictEqual(resolved, undefined);\n      done();\n    }).catch(done);\n  });\n\n  it('should return the same promise when given a promise', function(done) {\n    const originalPromise = Promise.resolve('original');\n    const wrappedPromise = jszip.external.Promise.resolve(originalPromise);\n    \n    assert.strictEqual(originalPromise, wrappedPromise);\n    done();\n  });\n\n  it('should handle thenable objects', function(done) {\n    const thenable = {\n      then: function(resolve) {\n        resolve('thenable result');\n      }\n    };\n    \n    jszip.external.Promise.resolve(thenable).then((resolved) => {\n      assert.strictEqual(resolved, 'thenable result');\n      done();\n    }).catch(done);\n  });\n\n  it('should properly chain with .then()', function(done) {\n    jszip.external.Promise.resolve('first')\n      .then(val => val + ' second')\n      .then(val => {\n        assert.strictEqual(val, 'first second');\n        done();\n      })\n      .catch(done);\n  });\n\n  it('should handle null value', function(done) {\n    jszip.external.Promise.resolve(null).then((resolved) => {\n      assert.strictEqual(resolved, null);\n      done();\n    }).catch(done);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 134,
+      "completion_tokens": 738,
+      "total_tokens": 872,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 134
+    },
+    "system_fingerprint": ""
+  }
+}

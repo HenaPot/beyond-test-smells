@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "isPathIgnored",
+  "tp_access_path": "eslint.ESLint.prototype.isPathIgnored",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.ESLint.prototype.isPathIgnored` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nasync isPathIgnored(filePath) {\n\t\tconst config = await this.calculateConfigForFile(filePath);\n\n\t\treturn config === void 0;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 160,
+    "completion_tokens": 742,
+    "total_tokens": 902,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 160
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:39:25+00:00",
+  "response": {
+    "id": "01a21400e7c4bb4a8a9804e8e2a5c6d0",
+    "object": "chat.completion",
+    "created": 1795631933,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `isPathIgnored` function and plan the tests:\n\nAnalysis:\n1. Function purpose: Checks if a given file path is ignored by ESLint config\n2. Behavior:\n   - Takes a file path as input\n   - Calls `calculateConfigForFile` internally\n   - Returns true if config is undefined (path is ignored)\n   - Returns false if config exists (path is not ignored)\n3. Key test cases:\n   - Path that should be ignored (returns true)\n   - Path that shouldn't be ignored (returns false)\n   - Edge cases:\n     - Empty path\n     - Non-string input\n     - Non-existent path\n     - Path with special characters\n     - Relative vs absolute paths\n\nThe function is async, so tests need to handle promises.\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst path = require('path');\nconst { ESLint } = eslint;\n\ndescribe('ESLint.prototype.isPathIgnored', function() {\n  let eslintInstance;\n\n  before(function() {\n    // Create ESLint instance with default configuration\n    eslintInstance = new ESLint();\n  });\n\n  it('should return true for ignored file paths', async function() {\n    // Assuming node_modules is ignored by default\n    const result = await eslintInstance.isPathIgnored(path.join('node_modules', 'some-package', 'file.js'));\n    assert.strictEqual(result, true);\n  });\n\n  it('should return false for non-ignored file paths', async function() {\n    // Create a test file that shouldn't be ignored\n    const testFile = path.join(__dirname, 'test-file.js');\n    const result = await eslintInstance.isPathIgnored(testFile);\n    assert.strictEqual(result, false);\n  });\n\n  it('should handle empty path string', async function() {\n    const result = await eslintInstance.isPathIgnored('');\n    assert.strictEqual(typeof result, 'boolean');\n  });\n\n  it('should handle non-string input', async function() {\n    try {\n      await eslintInstance.isPathIgnored(null);\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert(err instanceof TypeError);\n    }\n  });\n\n  it('should handle relative paths correctly', async function() {\n    const relativePath = './test-file.js';\n    const result = await eslintInstance.isPathIgnored(relativePath);\n    assert.strictEqual(typeof result, 'boolean');\n  });\n\n  it('should handle absolute paths correctly', async function() {\n    const absolutePath = path.resolve('test-file.js');\n    const result = await eslintInstance.isPathIgnored(absolutePath);\n    assert.strictEqual(typeof result, 'boolean');\n  });\n\n  it('should handle paths with special characters', async function() {\n    const specialPath = 'file with spaces.js';\n    const result = await eslintInstance.isPathIgnored(specialPath);\n    assert.strictEqual(typeof result, 'boolean');\n  });\n});\n```\n\nNotes:\n1. The tests assume default ESLint configuration where node_modules is ignored\n2. Real-world usage would benefit from setting up specific ignore patterns in ESLint config\n3. The test creates a real ESLint instance instead of mocking\n4. Some tests check for type safety rather than specific values since the exact ignore behavior depends on configuration\n5. Error handling is tested for invalid inputs\n\nYou might want to add more specific tests with custom ignore patterns by creating ESLint instances with specific configurations, but this covers the core functionality and edge cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 160,
+      "completion_tokens": 742,
+      "total_tokens": 902,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 160
+    },
+    "system_fingerprint": ""
+  }
+}

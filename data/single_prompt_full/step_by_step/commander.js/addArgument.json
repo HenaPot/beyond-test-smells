@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "addArgument",
+  "tp_access_path": "commander.Command.prototype.addArgument",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.addArgument` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\naddArgument(argument) {\n    const previousArgument = this.registeredArguments.slice(-1)[0];\n    if (previousArgument && previousArgument.variadic) {\n      throw new Error(\n        `only the last argument can be variadic '${previousArgument.name()}'`,\n      );\n    }\n    if (\n      argument.required &&\n      argument.defaultValue !== undefined &&\n      argument.parseArg === undefined\n    ) {\n      throw new Error(\n        `a default value for a required argument is never used: '${argument.name()}'`,\n      );\n    }\n    this.registeredArguments.push(argument);\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 252,
+    "completion_tokens": 733,
+    "total_tokens": 985,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 252
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:57:19+00:00",
+  "response": {
+    "id": "01a2136ca08b133c216aa6cb55969826",
+    "object": "chat.completion",
+    "created": 1795622215,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `addArgument` function step by step before writing the tests:\n\n1. **Function Purpose**: Adds an argument to a commander.Command instance, with validation checks.\n\n2. **Key Behaviors to Test**:\n   - Adds arguments successfully to `registeredArguments`\n   - Returns `this` for chaining\n   - Validates argument order (variadic arguments must be last)\n   - Validates required arguments with default values\n\n3. **Edge Cases**:\n   - Adding a variadic argument when one already exists (should throw)\n   - Adding a required argument with default value but no parser (should throw)\n   - Adding valid arguments in different orders\n   - Chaining multiple addArgument calls\n\n4. **Test Structure**:\n   - Happy path: valid arguments can be added\n   - Error cases: \n     - Variadic argument position validation\n     - Required argument with default value validation\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.addArgument', () => {\n  let command;\n\n  beforeEach(() => {\n    command = new commander.Command();\n  });\n\n  it('should add argument to registeredArguments', () => {\n    const arg = new commander.Argument('[test]');\n    command.addArgument(arg);\n    assert.strictEqual(command.registeredArguments[0], arg);\n  });\n\n  it('should return this for chaining', () => {\n    const arg = new commander.Argument('[test]');\n    const result = command.addArgument(arg);\n    assert.strictEqual(result, command);\n  });\n\n  it('should allow adding multiple arguments', () => {\n    const arg1 = new commander.Argument('<arg1>');\n    const arg2 = new commander.Argument('[arg2]');\n    command.addArgument(arg1).addArgument(arg2);\n    assert.strictEqual(command.registeredArguments.length, 2);\n    assert.strictEqual(command.registeredArguments[0], arg1);\n    assert.strictEqual(command.registeredArguments[1], arg2);\n  });\n\n  it('should throw when adding argument after variadic argument', () => {\n    const variadicArg = new commander.Argument('[args...]');\n    command.addArgument(variadicArg);\n    \n    assert.throws(\n      () => command.addArgument(new commander.Argument('[arg]')),\n      /only the last argument can be variadic/\n    );\n  });\n\n  it('should throw when required argument has default value without parser', () => {\n    const requiredArg = new commander.Argument('<arg>');\n    requiredArg.default('default');\n    \n    assert.throws(\n      () => command.addArgument(requiredArg),\n      /a default value for a required argument is never used/\n    );\n  });\n\n  it('should allow required argument with default value if has parser', () => {\n    const requiredArg = new commander.Argument('<arg>');\n    requiredArg.default('default').argParser(() => {});\n    \n    assert.doesNotThrow(() => command.addArgument(requiredArg));\n  });\n\n  it('should allow variadic argument as last argument', () => {\n    const arg1 = new commander.Argument('<arg1>');\n    const variadicArg = new commander.Argument('[args...]');\n    command.addArgument(arg1).addArgument(variadicArg);\n    \n    assert.strictEqual(command.registeredArguments.length, 2);\n    assert.strictEqual(command.registeredArguments[1], variadicArg);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 252,
+      "completion_tokens": 733,
+      "total_tokens": 985,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 252
+    },
+    "system_fingerprint": ""
+  }
+}

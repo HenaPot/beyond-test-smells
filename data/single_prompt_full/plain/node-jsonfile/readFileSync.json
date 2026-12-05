@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-jsonfile",
+  "target": "readFileSync",
+  "tp_access_path": "jsonfile.readFileSync",
+  "package": "jsonfile",
+  "prompt": "Write unit tests for the function `jsonfile.readFileSync` from the npm package `jsonfile`.\nLoad the package with: const jsonfile = require('jsonfile');\n\nHere is the function's code:\n```js\nfunction readFileSync (file, options = {}) {\n  if (typeof options === 'string') {\n    options = { encoding: options }\n  }\n\n  const fs = options.fs || _fs\n\n  const shouldThrow = 'throws' in options ? options.throws : true\n\n  try {\n    let content = fs.readFileSync(file, options)\n    content = stripBom(content)\n    return JSON.parse(content, options.reviver)\n  } catch (err) {\n    if (shouldThrow) {\n      err.message = `${file}: ${err.message}`\n      throw err\n    } else {\n      return null\n    }\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 215,
+    "completion_tokens": 810,
+    "total_tokens": 1025,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 215
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:23:05+00:00",
+  "response": {
+    "id": "01a2145fdd76207a2f9c047727dd6737",
+    "object": "chat.completion",
+    "created": 1795638156,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for `jsonfile.readFileSync` using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst jsonfile = require('jsonfile');\nconst fs = require('fs');\nconst path = require('path');\nconst { stub, restore } = require('sinon');\n\ndescribe('jsonfile.readFileSync', function() {\n  const testFilePath = path.join(__dirname, 'test.json');\n  const testData = { name: 'Test', value: 42 };\n\n  beforeEach(function() {\n    // Create a test file before each test\n    fs.writeFileSync(testFilePath, JSON.stringify(testData));\n  });\n\n  afterEach(function() {\n    // Clean up test file after each test\n    try { fs.unlinkSync(testFilePath); } catch {}\n    restore(); // Restore any stubbed methods\n  });\n\n  it('should read and parse JSON file successfully', function() {\n    const result = jsonfile.readFileSync(testFilePath);\n    assert.deepStrictEqual(result, testData);\n  });\n\n  it('should accept options object', function() {\n    const result = jsonfile.readFileSync(testFilePath, { encoding: 'utf8' });\n    assert.deepStrictEqual(result, testData);\n  });\n\n  it('should accept encoding string as options', function() {\n    const result = jsonfile.readFileSync(testFilePath, 'utf8');\n    assert.deepStrictEqual(result, testData);\n  });\n\n  it('should use custom fs implementation when provided', function() {\n    const customFs = {\n      readFileSync: (file, options) => JSON.stringify({ custom: 'data' })\n    };\n    const result = jsonfile.readFileSync(testFilePath, { fs: customFs });\n    assert.deepStrictEqual(result, { custom: 'data' });\n  });\n\n  it('should throw error when file does not exist and throws=true', function() {\n    assert.throws(() => {\n      jsonfile.readFileSync('nonexistent.json');\n    }, /nonexistent\\.json/);\n  });\n\n  it('should return null when file does not exist and throws=false', function() {\n    const result = jsonfile.readFileSync('nonexistent.json', { throws: false });\n    assert.strictEqual(result, null);\n  });\n\n  it('should throw error with modified message when JSON parsing fails', function() {\n    fs.writeFileSync(testFilePath, 'invalid json');\n    assert.throws(() => {\n      jsonfile.readFileSync(testFilePath);\n    }, new RegExp(`${testFilePath}`));\n  });\n\n  it('should apply reviver function when provided', function() {\n    const reviver = (key, value) => key === 'value' ? value * 2 : value;\n    const result = jsonfile.readFileSync(testFilePath, { reviver });\n    assert.deepStrictEqual(result, { name: 'Test', value: 84 });\n  });\n\n  it('should handle BOM in files', function() {\n    const contentWithBom = '\\uFEFF' + JSON.stringify(testData);\n    fs.writeFileSync(testFilePath, contentWithBom);\n    const result = jsonfile.readFileSync(testFilePath);\n    assert.deepStrictEqual(result, testData);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic file reading functionality\n2. Different ways to pass options (object vs string)\n3. Custom filesystem implementation\n4. Error handling cases (both throwing and not throwing)\n5. JSON parsing errors\n6. Reviver function functionality\n7. BOM (Byte Order Mark) handling\n8. Clean test isolation with proper setup/teardown\n\nThe tests use Mocha's `describe`/`it` structure and Node's built-in `assert` module. Each test is independent and cleans up after itself, and the suite includes both positive and negative test cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 215,
+      "completion_tokens": 810,
+      "total_tokens": 1025,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 215
+    },
+    "system_fingerprint": ""
+  }
+}

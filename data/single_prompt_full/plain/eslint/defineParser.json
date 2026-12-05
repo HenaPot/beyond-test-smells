@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "defineParser",
+  "tp_access_path": "eslint.Linter.prototype.defineParser",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.defineParser` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ndefineParser(parserId, parserModule) {\n\t\tassertEslintrcConfig(this);\n\t\tinternalSlotsMap.get(this).parserMap.set(parserId, parserModule);\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 120,
+    "completion_tokens": 596,
+    "total_tokens": 716,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 120
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:04:22+00:00",
+  "response": {
+    "id": "01a213e0f37b14748a528bda55a156ad",
+    "object": "chat.completion",
+    "created": 1795629839,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `eslint.Linter.prototype.defineParser` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\n\ndescribe('eslint.Linter.prototype.defineParser', () => {\n  let linter;\n\n  beforeEach(() => {\n    linter = new Linter();\n  });\n\n  it('should add a parser to the internal parser map', () => {\n    const parserId = 'test-parser';\n    const parserModule = { parse: () => {} };\n\n    linter.defineParser(parserId, parserModule);\n\n    // Verify the parser was added to the internal map\n    const internalSlots = internalSlotsMap.get(linter);\n    assert.strictEqual(internalSlots.parserMap.get(parserId), parserModule);\n  });\n\n  it('should throw when called on a flat config Linter', () => {\n    // Create a Linter instance with flat config (not eslintrc)\n    const flatConfigLinter = new Linter({ configType: 'flat' });\n\n    assert.throws(\n      () => flatConfigLinter.defineParser('test', {}),\n      /This method can't be used with flat config/\n    );\n  });\n\n  it('should overwrite existing parser with same id', () => {\n    const parserId = 'duplicate-parser';\n    const firstParser = { parse: () => {} };\n    const secondParser = { parse: () => {} };\n\n    linter.defineParser(parserId, firstParser);\n    linter.defineParser(parserId, secondParser);\n\n    const internalSlots = internalSlotsMap.get(linter);\n    assert.strictEqual(internalSlots.parserMap.get(parserId), secondParser);\n  });\n\n  // Helper to access internal slots (this is normally private)\n  const internalSlotsMap = new WeakMap();\n  const originalLinter = new Linter();\n  internalSlotsMap.set(originalLinter, { parserMap: new Map() });\n});\n```\n\nNote about the implementation:\n1. The test uses a WeakMap to access ESLint's internal state for verification, which mimics ESLint's actual implementation pattern.\n2. The test for flat config assumes ESLint v8.23.0+ behavior where `configType` can be passed to the Linter constructor.\n3. You might need to adjust the error message check in the flat config test based on the exact version of ESLint you're testing against.\n4. In a real project, you might want to extract the internalSlotsMap access into a test helper if you need to use it in multiple test files.\n\nThe tests cover:\n- Basic functionality of adding a parser\n- Error case when used with flat config\n- Behavior when overwriting an existing parser"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 120,
+      "completion_tokens": 596,
+      "total_tokens": 716,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 120
+    },
+    "system_fingerprint": ""
+  }
+}

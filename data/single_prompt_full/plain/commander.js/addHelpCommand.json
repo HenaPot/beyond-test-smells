@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "addHelpCommand",
+  "tp_access_path": "commander.Command.prototype.addHelpCommand",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.addHelpCommand` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\naddHelpCommand(helpCommand, deprecatedDescription) {\n    // If not passed an object, call through to helpCommand for backwards compatibility,\n    // as addHelpCommand was originally used like helpCommand is now.\n    if (typeof helpCommand !== 'object') {\n      this.helpCommand(helpCommand, deprecatedDescription);\n      return this;\n    }\n\n    this._addImplicitHelpCommand = true;\n    this._helpCommand = helpCommand;\n    this._initCommandGroup(helpCommand);\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 187,
+    "completion_tokens": 590,
+    "total_tokens": 777,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 187
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:58:37+00:00",
+  "response": {
+    "id": "01a2136dcc3a7d2ac7e28b99d3bef19a",
+    "object": "chat.completion",
+    "created": 1795622292,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `addHelpCommand` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.addHelpCommand', () => {\n  let cmd;\n\n  beforeEach(() => {\n    // Create a fresh command instance for each test\n    cmd = new commander.Command();\n  });\n\n  it('should set _addImplicitHelpCommand and _helpCommand when passed an object', () => {\n    const helpConfig = { name: 'help', description: 'Display help' };\n    \n    const result = cmd.addHelpCommand(helpConfig);\n    \n    assert.strictEqual(cmd._addImplicitHelpCommand, true);\n    assert.deepStrictEqual(cmd._helpCommand, helpConfig);\n    assert.strictEqual(result, cmd); // should return command for chaining\n  });\n\n  it('should delegate to helpCommand when passed a non-object (backwards compatibility)', () => {\n    const spy = cmd.helpCommand = (...args) => {\n      // Verify the arguments passed through\n      assert.strictEqual(args[0], 'help');\n      assert.strictEqual(args[1], 'old description');\n      return cmd; // mimic the actual implementation\n    };\n\n    const result = cmd.addHelpCommand('help', 'old description');\n    \n    assert.strictEqual(result, cmd); // should return command for chaining\n  });\n\n  it('should initialize command group when passed an object', () => {\n    const helpConfig = { name: 'help', description: 'Display help' };\n    let initCalled = false;\n    \n    // Monkey-patch _initCommandGroup to verify it's called\n    cmd._initCommandGroup = (config) => {\n      initCalled = true;\n      assert.deepStrictEqual(config, helpConfig);\n    };\n\n    cmd.addHelpCommand(helpConfig);\n    \n    assert(initCalled, '_initCommandGroup should have been called');\n  });\n\n  it('should handle empty object parameter', () => {\n    const result = cmd.addHelpCommand({});\n    \n    assert.strictEqual(cmd._addImplicitHelpCommand, true);\n    assert.deepStrictEqual(cmd._helpCommand, {});\n    assert.strictEqual(result, cmd);\n  });\n});\n```\n\nThis test file:\n1. Tests the primary use case of passing an object configuration\n2. Tests the backwards compatibility path when passing non-object parameters\n3. Verifies that the command group initialization is called\n4. Tests edge case with an empty object\n5. Verifies the chainable return value\n6. Uses beforeEach to ensure clean state for each test\n\nThe tests use a combination of direct property checks, spies/monkey-patching for internal method calls, and assert.deepStrictEqual for object comparisons."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 187,
+      "completion_tokens": 590,
+      "total_tokens": 777,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 187
+    },
+    "system_fingerprint": ""
+  }
+}

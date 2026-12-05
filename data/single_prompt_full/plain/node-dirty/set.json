@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dirty",
+  "target": "set",
+  "tp_access_path": "dirty.Dirty.prototype.set",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.set` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nset(key, val, cb) {\n    if (val === undefined) {\n      this._data.delete(key);\n    } else {\n      this._data.set(key, val);\n    }\n    if (this.path) {\n      const cbs = this._queue.get(key) || [];\n      if (cb) cbs.push(cb);\n      this._queue.set(key, cbs);\n      this._flush();\n    } else {\n      setImmediate(() => { if (cb) cb(); this.emit('drain'); });\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 191,
+    "completion_tokens": 718,
+    "total_tokens": 909,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 191
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:33:27+00:00",
+  "response": {
+    "id": "01a2143272f3b1e37af4d5caaf7325ef",
+    "object": "chat.completion",
+    "created": 1795635180,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `dirty.Dirty.prototype.set` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\nconst { EventEmitter } = require('events');\n\ndescribe('Dirty.prototype.set', function() {\n  let db;\n\n  beforeEach(function() {\n    db = new dirty.Dirty();\n    // Mock _data as a Map since the actual implementation might be different\n    db._data = new Map();\n    db._queue = new Map();\n  });\n\n  it('should set a key-value pair when val is defined', function() {\n    db.set('key1', 'value1');\n    assert.strictEqual(db._data.get('key1'), 'value1');\n  });\n\n  it('should delete the key when val is undefined', function() {\n    db._data.set('key2', 'value2');\n    db.set('key2', undefined);\n    assert.strictEqual(db._data.has('key2'), false);\n  });\n\n  it('should call the callback immediately when path is not set', function(done) {\n    let callbackCalled = false;\n    db.set('key3', 'value3', function() {\n      callbackCalled = true;\n    });\n    \n    setImmediate(() => {\n      assert.strictEqual(callbackCalled, true);\n      done();\n    });\n  });\n\n  it('should emit \"drain\" event when path is not set', function(done) {\n    db.once('drain', function() {\n      done();\n    });\n    db.set('key4', 'value4');\n  });\n\n  it('should queue the callback when path is set and call _flush', function() {\n    db.path = '/test/path';\n    const mockFlush = db._flush = function() {};\n    let flushCalled = false;\n    \n    db._flush = function() {\n      flushCalled = true;\n      mockFlush.apply(this, arguments);\n    };\n\n    const callback = function() {};\n    db.set('key5', 'value5', callback);\n    \n    assert.strictEqual(flushCalled, true);\n    const callbacks = db._queue.get('key5');\n    assert.strictEqual(callbacks.length, 1);\n    assert.strictEqual(callbacks[0], callback);\n  });\n\n  it('should not add undefined callback to queue when path is set', function() {\n    db.path = '/test/path';\n    db.set('key6', 'value6');\n    assert.strictEqual(db._queue.has('key6'), false);\n  });\n\n  it('should inherit from EventEmitter', function() {\n    assert(db instanceof EventEmitter);\n  });\n});\n```\n\nThis test file covers:\n1. Basic functionality of setting key-value pairs\n2. Deleting keys when undefined is passed as value\n3. Callback behavior when no path is set\n4. Event emission when no path is set\n5. Queueing behavior when path is set\n6. Proper handling of undefined callbacks\n7. Inheritance verification\n\nThe tests use beforeEach to create a fresh instance for each test and mock some internal properties. They also verify both synchronous and asynchronous behavior of the function.\n\nNote that since we don't have access to the actual Dirty constructor's implementation details, we're making some assumptions about its structure (like using Map for _data and _queue). You might need to adjust these mocks based on the actual implementation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 191,
+      "completion_tokens": 718,
+      "total_tokens": 909,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 191
+    },
+    "system_fingerprint": ""
+  }
+}

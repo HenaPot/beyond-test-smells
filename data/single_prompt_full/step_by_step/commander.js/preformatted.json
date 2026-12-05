@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "preformatted",
+  "tp_access_path": "commander.Help.prototype.preformatted",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.preformatted` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\npreformatted(str) {\n    return /\\n[^\\S\\r\\n]/.test(str);\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 146,
+    "completion_tokens": 653,
+    "total_tokens": 799,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 146
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:15:19+00:00",
+  "response": {
+    "id": "01a213b3fe1e1dc5f24a7c1414ebdddf",
+    "object": "chat.completion",
+    "created": 1795626893,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `preformatted` function step by step before writing the tests:\n\n1. **Function Purpose**: The function checks if a string contains a newline followed by whitespace (but not carriage returns or newlines) immediately after it. This likely detects preformatted text blocks where lines are indented.\n\n2. **Key Input Scenarios**:\n   - Strings with newline followed by spaces (should return true)\n   - Strings with newline followed by tabs (should return true)\n   - Strings with newline but no following whitespace (should return false)\n   - Strings with newline followed by \\r or \\n (should return false)\n   - Empty string (should return false)\n   - No newlines at all (should return false)\n   - Multi-line strings with mixed whitespace patterns\n   - Edge cases like only whitespace, only newlines, etc.\n\n3. **Expected Behavior**:\n   - Returns true when newline is followed by non-newline whitespace\n   - Returns false in all other cases\n   - Should handle all string types safely (no exceptions thrown)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.preformatted', function() {\n  const help = new commander.Help();\n\n  it('should return true for newline followed by spaces', function() {\n    assert.strictEqual(help.preformatted('abc\\n  def'), true);\n  });\n\n  it('should return true for newline followed by tabs', function() {\n    assert.strictEqual(help.preformatted('abc\\n\\tdef'), true);\n  });\n\n  it('should return false for newline followed by no whitespace', function() {\n    assert.strictEqual(help.preformatted('abc\\ndef'), false);\n  });\n\n  it('should return false for newline followed by carriage return', function() {\n    assert.strictEqual(help.preformatted('abc\\n\\rdef'), false);\n  });\n\n  it('should return false for newline followed by another newline', function() {\n    assert.strictEqual(help.preformatted('abc\\n\\ndef'), false);\n  });\n\n  it('should return false for empty string', function() {\n    assert.strictEqual(help.preformatted(''), false);\n  });\n\n  it('should return false for string with no newlines', function() {\n    assert.strictEqual(help.preformatted('abc def'), false);\n  });\n\n  it('should return true only for lines with indentation in multi-line string', function() {\n    const text = 'line1\\n  line2\\nline3\\n\\tline4\\nline5';\n    assert.strictEqual(help.preformatted(text), true);\n  });\n\n  it('should return false for string with only whitespace', function() {\n    assert.strictEqual(help.preformatted('   '), false);\n  });\n\n  it('should return false for string with only newlines', function() {\n    assert.strictEqual(help.preformatted('\\n\\n\\n'), false);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 146,
+      "completion_tokens": 653,
+      "total_tokens": 799,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 146
+    },
+    "system_fingerprint": ""
+  }
+}

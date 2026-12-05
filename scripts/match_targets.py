@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Step 1: the target functions both TestPilot and JSTestCraft tested -> output/pilot/targets.csv.
+Step 1: the target functions both TestPilot and JSTestCraft tested -> output/<study>/targets.csv.
 Usage: python scripts/match_targets.py
 """
 import csv, json, re
 from collections import Counter, defaultdict
 
-from config import MANIFEST, PILOT, PILOT_PROJECTS, RAW_JSTESTCRAFT, RAW_TESTPILOT, WORK
+from config import MANIFEST, RESULTS, PILOT_PROJECTS, RAW_JSTESTCRAFT, RAW_TESTPILOT, WORK
 from import_external import TEST_EXTS, TP_PROJECTS, testpilot_report
 
 COVERAGE = re.compile(r"^(_?)(.+)_coverage$")
@@ -103,8 +103,8 @@ def main():
     for short, proj in sorted(TP_PROJECTS.items(), key=lambda kv: kv[1]):
         counts[proj] = match_project(short, proj, strict, rows, unmatched)
 
-    PILOT.mkdir(parents=True, exist_ok=True)
-    with (PILOT / "targets.csv").open("w", newline="", encoding="utf-8") as fh:
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    with (RESULTS / "targets.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
@@ -119,7 +119,7 @@ def main():
     pilot = sum(counts[p] for p in PILOT_PROJECTS)
     check = sum(r["pilot"] and r["n_tp_impls"] > 1 for r in rows)
     print(f"total {len(rows)} targets; pilot (*) {pilot}, of which {check} with n_tp_impls > 1")
-    print(f"-> {PILOT / 'targets.csv'}, {len(unmatched)} unmatched -> {WORK / 'targets_unmatched.csv'}")
+    print(f"-> {RESULTS / 'targets.csv'}, {len(unmatched)} unmatched -> {WORK / 'targets_unmatched.csv'}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "getOptionValue",
+  "tp_access_path": "commander.Command.prototype.getOptionValue",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.getOptionValue` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ngetOptionValue(key) {\n    if (this._storeOptionsAsProperties) {\n      return this[key];\n    }\n    return this._optionValues[key];\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 157,
+    "completion_tokens": 1020,
+    "total_tokens": 1177,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 157
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:42:15+00:00",
+  "response": {
+    "id": "01a2139592716d59197337441e218e8f",
+    "object": "chat.completion",
+    "created": 1795624899,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `getOptionValue` function and plan the tests:\n\n1. **Function Purpose**: Gets the value of a specified option from a commander Command instance. Behavior depends on `_storeOptionsAsProperties` flag:\n   - When true: looks up the property directly on the command object\n   - When false: looks up in the `_optionValues` object\n\n2. **Important Test Cases**:\n   - Both storage modes (_storeOptionsAsProperties true/false)\n   - Existing and non-existing keys\n   - Different value types (string, number, boolean, etc.)\n   - Should work with falsy values (0, false, '', null, undefined)\n\n3. **Edge Cases**:\n   - Empty string as key\n   - Symbol as key (though unlikely in practice)\n   - Undefined/null key\n   - Non-string keys (should they work?)\n\n4. **Expected Behavior**:\n   - Return correct value when key exists\n   - Return undefined when key doesn't exist\n   - No errors should be thrown for non-existent keys\n\nHere's the complete test file:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\nconst { describe, it } = require('mocha');\n\ndescribe('commander.Command.prototype.getOptionValue', () => {\n  it('should get value from property when _storeOptionsAsProperties is true', () => {\n    const cmd = new commander.Command();\n    cmd._storeOptionsAsProperties = true;\n    cmd.testOption = 'value1';\n    \n    assert.strictEqual(cmd.getOptionValue('testOption'), 'value1');\n  });\n\n  it('should get value from _optionValues when _storeOptionsAsProperties is false', () => {\n    const cmd = new commander.Command();\n    cmd._storeOptionsAsProperties = false;\n    cmd._optionValues = { testOption: 'value2' };\n    \n    assert.strictEqual(cmd.getOptionValue('testOption'), 'value2');\n  });\n\n  it('should return undefined for non-existent key in property mode', () => {\n    const cmd = new commander.Command();\n    cmd._storeOptionsAsProperties = true;\n    \n    assert.strictEqual(cmd.getOptionValue('nonExistent'), undefined);\n  });\n\n  it('should return undefined for non-existent key in _optionValues mode', () => {\n    const cmd = new commander.Command();\n    cmd._storeOptionsAsProperties = false;\n    cmd._optionValues = {};\n    \n    assert.strictEqual(cmd.getOptionValue('nonExistent'), undefined);\n  });\n\n  it('should handle falsy values correctly in property mode', () => {\n    const cmd = new commander.Command();\n    cmd._storeOptionsAsProperties = true;\n    cmd.falseVal = false;\n    cmd.zeroVal = 0;\n    cmd.emptyStr = '';\n    cmd.nullVal = null;\n    cmd.undefinedVal = undefined;\n    \n    assert.strictEqual(cmd.getOptionValue('falseVal'), false);\n    assert.strictEqual(cmd.getOptionValue('zeroVal'), 0);\n    assert.strictEqual(cmd.getOptionValue('emptyStr'), '');\n    assert.strictEqual(cmd.getOptionValue('nullVal'), null);\n    assert.strictEqual(cmd.getOptionValue('undefinedVal'), undefined);\n  });\n\n  it('should handle falsy values correctly in _optionValues mode', () => {\n    const cmd = new commander.Command();\n    cmd._storeOptionsAsProperties = false;\n    cmd._optionValues = {\n      falseVal: false,\n      zeroVal: 0,\n      emptyStr: '',\n      nullVal: null,\n      undefinedVal: undefined\n    };\n    \n    assert.strictEqual(cmd.getOptionValue('falseVal'), false);\n    assert.strictEqual(cmd.getOptionValue('zeroVal'), 0);\n    assert.strictEqual(cmd.getOptionValue('emptyStr'), '');\n    assert.strictEqual(cmd.getOptionValue('nullVal'), null);\n    assert.strictEqual(cmd.getOptionValue('undefinedVal'), undefined);\n  });\n\n  it('should handle empty string as key', () => {\n    const cmd = new commander.Command();\n    cmd._storeOptionsAsProperties = true;\n    cmd[''] = 'emptyKeyValue';\n    \n    assert.strictEqual(cmd.getOptionValue(''), 'emptyKeyValue');\n  });\n\n  it('should return undefined for undefined key', () => {\n    const cmd = new commander.Command();\n    cmd._storeOptionsAsProperties = true;\n    \n    assert.strictEqual(cmd.getOptionValue(undefined), undefined);\n  });\n});\n```\n\nThis test suite covers:\n- Both storage modes\n- Existing and non-existent keys\n- Falsy values\n- Edge cases with empty string and undefined keys\n- Different value types\n\nThe tests verify that the function behaves correctly in all these scenarios without throwing exceptions for missing keys."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 157,
+      "completion_tokens": 1020,
+      "total_tokens": 1177,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 157
+    },
+    "system_fingerprint": ""
+  }
+}

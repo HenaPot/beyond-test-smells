@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "removeSync",
+  "tp_access_path": "fs-extra.removeSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.removeSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction removeSync (path) {\n  fs.rmSync(path, { recursive: true, force: true })\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 104,
+    "completion_tokens": 636,
+    "total_tokens": 740,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 104
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:00:09+00:00",
+  "response": {
+    "id": "01a2144ae6957454834ff75cc930aaf8",
+    "object": "chat.completion",
+    "created": 1795636782,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.removeSync` function using Mocha and Node's built-in assert module:\n\n```js\nconst fs_extra = require('fs-extra');\nconst fs = require('fs');\nconst path = require('path');\nconst assert = require('assert');\n\ndescribe('fs_extra.removeSync', function() {\n  const testDir = path.join(__dirname, 'test-remove');\n  const testFile = path.join(testDir, 'test.txt');\n  const nonExistentPath = path.join(__dirname, 'non-existent-path');\n\n  beforeEach(function() {\n    // Create test directory and file before each test\n    fs.mkdirSync(testDir, { recursive: true });\n    fs.writeFileSync(testFile, 'test content');\n  });\n\n  afterEach(function() {\n    // Clean up after tests (in case any tests fail to clean up)\n    try {\n      fs.rmSync(testDir, { recursive: true, force: true });\n    } catch (err) {\n      // Ignore errors if directory doesn't exist\n    }\n  });\n\n  it('should remove a file', function() {\n    // Verify file exists before removal\n    assert.ok(fs.existsSync(testFile), 'Test file should exist before removal');\n    \n    fs_extra.removeSync(testFile);\n    \n    // Verify file no longer exists\n    assert.ok(!fs.existsSync(testFile), 'Test file should be removed');\n  });\n\n  it('should remove a directory and its contents', function() {\n    // Verify directory exists before removal\n    assert.ok(fs.existsSync(testDir), 'Test directory should exist before removal');\n    \n    fs_extra.removeSync(testDir);\n    \n    // Verify directory no longer exists\n    assert.ok(!fs.existsSync(testDir), 'Test directory should be removed');\n  });\n\n  it('should not throw when removing non-existent path', function() {\n    // Verify path doesn't exist\n    assert.ok(!fs.existsSync(nonExistentPath), 'Path should not exist');\n    \n    // Should not throw error\n    assert.doesNotThrow(() => fs_extra.removeSync(nonExistentPath));\n  });\n\n  it('should successfully remove path when parent directory does not exist', function() {\n    const nestedPath = path.join(nonExistentPath, 'nested-file.txt');\n    \n    // Should not throw error\n    assert.doesNotThrow(() => fs_extra.removeSync(nestedPath));\n  });\n});\n```\n\nThis test file includes:\n\n1. Setup and teardown with `beforeEach` and `afterEach` to create and clean up test files/directories\n2. Tests for:\n   - Removing a single file\n   - Removing a directory and its contents\n   - Handling non-existent paths (should not throw)\n   - Handling paths with non-existent parent directories (should not throw)\n3. All tests use Node's built-in assert module for assertions\n\nThe tests verify both the positive cases (successful removal) and edge cases (non-existent paths) while ensuring proper cleanup between tests."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 104,
+      "completion_tokens": 636,
+      "total_tokens": 740,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 104
+    },
+    "system_fingerprint": ""
+  }
+}

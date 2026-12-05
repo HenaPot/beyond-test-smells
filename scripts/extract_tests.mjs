@@ -1,4 +1,4 @@
-// Step 3: one row per test block in the pilot projects -> output/pilot/tests_index.csv; one per file -> files_index.csv.
+// Step 3: one row per test block in the study's files -> output/<study>/tests_index.csv; one per file -> files_index.csv.
 // Usage: node scripts/extract_tests.mjs
 
 import fs from "node:fs";
@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 import parser from "../snuts/node_modules/@babel/parser/lib/index.js";
 
 const BASE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const MANIFEST = path.join(BASE, "output", "corpus", "manifest.json");
-const PILOT = path.join(BASE, "output", "pilot");
+const RESULTS = path.join(BASE, "output", process.env.STUDY || "pilot");
+const FRAME = path.join(RESULTS, "work", "frame_manifest.json");
 
 export const TEST_FNS = new Set(["it", "test", "specify", "xit", "xtest", "xspecify", "tape"]);
 export const SUITE_FNS = new Set(["describe", "context", "suite", "xdescribe", "xcontext"]);
@@ -41,9 +41,9 @@ function csvCell(v) {
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-// file_id / module -> target, built from the pilot rows of targets.csv
-function targetMaps() {
-  const targets = readCsv(path.join(PILOT, "targets.csv")).filter((r) => r.pilot === "1");
+// file_id / module -> target, built from the rows of targets.csv in the study's projects
+function targetMaps(projects) {
+  const targets = readCsv(path.join(RESULTS, "targets.csv")).filter((r) => projects.has(r.project));
   const tp = new Map(), jt = new Map(), named = new Map();
   for (const r of targets) {
     for (const p of r.tp_access_paths.split(";")) tp.set(`${r.project}|${p}`, r.target);
@@ -52,8 +52,7 @@ function targetMaps() {
     }
     named.set(`${r.project}|${r.target}`, r.target);
   }
-  const projects = new Set(targets.map((r) => r.project));
-  return { projects, targetOf(it) {
+  return { targetOf(it) {
     if (it.source === "testpilot") return tp.get(`${it.project}|${it.module}`) ?? "";
     if (it.source === "jstestcraft") return jt.get(it.file_id) ?? "";
     if (it.source.startsWith("single_")) return named.get(`${it.project}|${it.module}`) ?? "";
@@ -159,8 +158,9 @@ export function parse(code, file) {
 if (path.resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) main();
 
 function main() {
-const { projects, targetOf } = targetMaps();
-const items = JSON.parse(fs.readFileSync(MANIFEST, "utf8")).filter((it) => projects.has(it.project));
+if (!fs.existsSync(FRAME)) throw new Error(`${FRAME} is missing: run python scripts/run_all.py --study <study> --from tests`);
+const items = JSON.parse(fs.readFileSync(FRAME, "utf8"));
+const { targetOf } = targetMaps(new Set(items.map((it) => it.project)));
 
 const header = ["test_id", "file_id", "source", "project", "framework", "target", "test_name",
   "describe_path", "kind", "start_line", "end_line", "skipped", "dynamic", "pending"];
@@ -195,9 +195,9 @@ for (const it of items) {
   });
 }
 
-fs.mkdirSync(PILOT, { recursive: true });
-fs.writeFileSync(path.join(PILOT, "tests_index.csv"), lines.join("\n") + "\n");
-fs.writeFileSync(path.join(PILOT, "files_index.csv"), fileLines.join("\n") + "\n");
+fs.mkdirSync(RESULTS, { recursive: true });
+fs.writeFileSync(path.join(RESULTS, "tests_index.csv"), lines.join("\n") + "\n");
+fs.writeFileSync(path.join(RESULTS, "files_index.csv"), fileLines.join("\n") + "\n");
 
 console.log("source        project               files  tests  no-test  unparsed");
 for (const [key, [files, tests, empty, bad]] of [...counts].sort()) {
@@ -206,5 +206,5 @@ for (const [key, [files, tests, empty, bad]] of [...counts].sort()) {
 }
 const unparsed = [...counts.values()].reduce((n, c) => n + c[3], 0);
 console.log(`total: ${lines.length - 1} tests in ${items.length} files, ${unparsed} unparsed`);
-console.log(`-> ${path.join(PILOT, "tests_index.csv")}, ${path.join(PILOT, "files_index.csv")}`);
+console.log(`-> ${path.join(RESULTS, "tests_index.csv")}, ${path.join(RESULTS, "files_index.csv")}`);
 }

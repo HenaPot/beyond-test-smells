@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "pathExists",
+  "tp_access_path": "fs-extra.pathExists",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.pathExists` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 142,
+    "completion_tokens": 802,
+    "total_tokens": 944,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 142
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:55:07+00:00",
+  "response": {
+    "id": "01a21446355377aa095077fc7bf19d6b",
+    "object": "chat.completion",
+    "created": 1795636475,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.pathExists` function using Mocha and Node's assert module. I'll test both the promise-based and callback-based usage patterns:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst path = require('path');\nconst { promisify } = require('util');\n\ndescribe('fs_extra.pathExists', function() {\n  const testDir = path.join(__dirname, 'test-temp');\n  const existingFile = path.join(testDir, 'exists.txt');\n  const nonExistingFile = path.join(testDir, 'nonexistent.txt');\n\n  // Setup and teardown\n  before(async function() {\n    await fs_extra.ensureDir(testDir);\n    await fs_extra.writeFile(existingFile, 'test content');\n  });\n\n  after(async function() {\n    await fs_extra.remove(testDir);\n  });\n\n  describe('Promise-based usage', function() {\n    it('should return true for existing path', async function() {\n      const exists = await fs_extra.pathExists(existingFile);\n      assert.strictEqual(exists, true);\n    });\n\n    it('should return false for non-existing path', async function() {\n      const exists = await fs_extra.pathExists(nonExistingFile);\n      assert.strictEqual(exists, false);\n    });\n\n    it('should reject when path is invalid', async function() {\n      const invalidPath = null;\n      try {\n        await fs_extra.pathExists(invalidPath);\n        assert.fail('Should have thrown an error');\n      } catch (err) {\n        assert.ok(err instanceof Error);\n      }\n    });\n  });\n\n  describe('Callback-based usage', function() {\n    it('should callback with true for existing path', function(done) {\n      fs_extra.pathExists(existingFile, (err, exists) => {\n        assert.ifError(err);\n        assert.strictEqual(exists, true);\n        done();\n      });\n    });\n\n    it('should callback with false for non-existing path', function(done) {\n      fs_extra.pathExists(nonExistingFile, (err, exists) => {\n        assert.ifError(err);\n        assert.strictEqual(exists, false);\n        done();\n      });\n    });\n\n    it('should callback with error for invalid path', function(done) {\n      const invalidPath = null;\n      fs_extra.pathExists(invalidPath, (err, exists) => {\n        assert.ok(err instanceof Error);\n        assert.strictEqual(exists, undefined);\n        done();\n      });\n    });\n  });\n\n  describe('Edge cases', function() {\n    it('should work with directory paths', async function() {\n      const exists = await fs_extra.pathExists(testDir);\n      assert.strictEqual(exists, true);\n    });\n\n    it('should return false for empty string path', async function() {\n      const exists = await fs_extra.pathExists('');\n      assert.strictEqual(exists, false);\n    });\n  });\n});\n```\n\nThis test file covers:\n\n1. Both promise-based and callback-based usage patterns\n2. Positive cases (existing paths)\n3. Negative cases (non-existing paths)\n4. Error cases (invalid input)\n5. Edge cases (directory paths, empty strings)\n6. Proper setup and cleanup with temporary test files\n7. Both async/await and callback styles\n\nThe tests create a temporary directory with one file before running the tests, and clean it up afterward. They verify that the function correctly identifies:\n- When a path exists (returns true)\n- When a path doesn't exist (returns false)\n- When invalid input is provided (throws/reports error)\n- Works with both files and directories\n\nYou can run these tests with `mocha test-file.js` assuming you have mocha installed (`npm install mocha -D`)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 802,
+      "total_tokens": 944,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 142
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "createLink",
+  "tp_access_path": "fs-extra.createLink",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.createLink` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 186,
+    "completion_tokens": 994,
+    "total_tokens": 1180,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 186
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:42:22+00:00",
+  "response": {
+    "id": "01a2143a971369083eac43b9c82f24a5",
+    "object": "chat.completion",
+    "created": 1795635714,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `fs_extra.createLink` function and its behavior step by step before writing tests:\n\n1. **Function Analysis**:\n   - It's a wrapper function that handles both promise and callback styles\n   - Takes variable arguments (...args)\n   - Checks if last argument is a function (callback)\n     - If no callback: calls `fn` directly with all args (promise style)\n     - If callback: \n       - Removes the callback from args\n       - Calls `fn` with remaining args\n       - Handles promise resolution/rejection by calling callback with (null, result) or (error)\n\n2. **Key Test Cases**:\n   - Callback style usage (happy path)\n   - Promise style usage (happy path)\n   - Error cases (both promise and callback)\n   - Invalid inputs (non-function callback, no args)\n   - Type checking for args\n\n3. **Edge Cases**:\n   - Empty arguments\n   - Non-function as last argument\n   - fn rejection cases\n   - fn resolution cases\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst sinon = require('sinon');\n\ndescribe('fs_extra.createLink', () => {\n  let mockFn;\n  \n  beforeEach(() => {\n    // Create a mock function that our wrapper will call\n    mockFn = sinon.stub();\n  });\n\n  context('with callback', () => {\n    it('should call callback with result when fn resolves', (done) => {\n      const expectedResult = 'success';\n      mockFn.resolves(expectedResult);\n      const wrapper = fs_extra.createLink(mockFn);\n      const callback = (err, result) => {\n        assert.strictEqual(err, null);\n        assert.strictEqual(result, expectedResult);\n        done();\n      };\n      \n      wrapper('arg1', 'arg2', callback);\n      sinon.assert.calledWith(mockFn, 'arg1', 'arg2');\n    });\n\n    it('should call callback with error when fn rejects', (done) => {\n      const expectedError = new Error('failed');\n      mockFn.rejects(expectedError);\n      const wrapper = fs_extra.createLink(mockFn);\n      const callback = (err) => {\n        assert.strictEqual(err, expectedError);\n        done();\n      };\n      \n      wrapper('arg1', callback);\n    });\n\n    it('should throw if last arg is not a function', () => {\n      const wrapper = fs_extra.createLink(mockFn);\n      assert.throws(() => wrapper('arg1', 'not-a-function'), {\n        message: 'Callback must be a function'\n      });\n    });\n  });\n\n  context('without callback (promise)', () => {\n    it('should return promise that resolves with fn result', async () => {\n      const expectedResult = 'promise success';\n      mockFn.resolves(expectedResult);\n      const wrapper = fs_extra.createLink(mockFn);\n      \n      const result = await wrapper('arg1', 'arg2');\n      assert.strictEqual(result, expectedResult);\n      sinon.assert.calledWith(mockFn, 'arg1', 'arg2');\n    });\n\n    it('should return promise that rejects with fn error', async () => {\n      const expectedError = new Error('promise failed');\n      mockFn.rejects(expectedError);\n      const wrapper = fs_extra.createLink(mockFn);\n      \n      await assert.rejects(async () => {\n        await wrapper('arg1');\n      }, expectedError);\n    });\n  });\n\n  context('edge cases', () => {\n    it('should handle empty arguments', () => {\n      const wrapper = fs_extra.createLink(mockFn);\n      assert.throws(() => wrapper(), {\n        message: 'fn is not a function'\n      });\n    });\n\n    it('should handle non-function callback', () => {\n      const wrapper = fs_extra.createLink(mockFn);\n      assert.throws(() => wrapper('arg1', 'not-a-function'), {\n        message: 'Callback must be a function'\n      });\n    });\n  });\n});\n```\n\nNotes about the implementation:\n1. Uses sinon for mocking/stubbing since we need to control fn's behavior\n2. Tests both promise and callback styles\n3. Verifies proper argument passing\n4. Handles both success and error cases\n5. Tests edge cases like empty args and invalid callbacks\n6. Uses async/await for promise tests\n7. Uses done() callback for callback-style tests\n8. Verifies both the wrapper behavior and proper fn calling\n\nThe tests assume the actual implementation is bound to a function (fn) as shown in the provided code snippet. The mockFn stands in for this underlying function that does the actual work."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 186,
+      "completion_tokens": 994,
+      "total_tokens": 1180,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 186
+    },
+    "system_fingerprint": ""
+  }
+}

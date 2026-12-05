@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-jsonfile",
+  "target": "writeFileSync",
+  "tp_access_path": "jsonfile.writeFileSync",
+  "package": "jsonfile",
+  "prompt": "Write unit tests for the function `jsonfile.writeFileSync` from the npm package `jsonfile`.\nLoad the package with: const jsonfile = require('jsonfile');\n\nHere is the function's code:\n```js\nfunction writeFileSync (file, obj, options = {}) {\n  const fs = options.fs || _fs\n\n  const str = stringify(obj, options)\n  // not sure if fs.writeFileSync returns anything, but just in case\n  return fs.writeFileSync(file, str, options)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 187,
+    "completion_tokens": 1237,
+    "total_tokens": 1424,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 187
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:26:22+00:00",
+  "response": {
+    "id": "01a2146299b5fb8e1a95928324d1e3d9",
+    "object": "chat.completion",
+    "created": 1795638336,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me break down the testing approach before writing the actual tests:\n\n**Function Analysis:**\n1. Purpose: Synchronously writes a JavaScript object to a file as JSON\n2. Key behaviors:\n   - Converts object to JSON string using options\n   - Writes to file using either provided fs module or default fs\n   - Returns whatever fs.writeFileSync returns (typically undefined)\n\n**Inputs/Edge Cases to Test:**\n1. Basic functionality:\n   - Normal object writing\n   - With formatting options\n2. Filesystem interactions:\n   - Using custom fs module\n   - Error cases (permission issues, etc.)\n3. Parameter variations:\n   - Empty objects\n   - Special values (null, undefined, Date objects)\n   - Invalid file paths\n4. Options handling:\n   - Default options\n   - Custom replacer functions\n   - Custom spaces formatting\n   - Invalid options\n\n**Mocking Strategy:**\n- Need to mock fs.writeFileSync to avoid actual file I/O\n- Should test both default and custom fs modules\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst jsonfile = require('jsonfile');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\nconst sinon = require('sinon');\n\ndescribe('jsonfile.writeFileSync', () => {\n  let mockFs;\n  let originalFs;\n\n  beforeEach(() => {\n    // Create a mock fs implementation\n    mockFs = {\n      writeFileSync: sinon.stub().returns(undefined)\n    };\n    originalFs = jsonfile.__get__('_fs'); // Save original fs for restoration\n  });\n\n  afterEach(() => {\n    jsonfile.__set__('_fs', originalFs); // Restore original fs\n    sinon.restore();\n  });\n\n  it('should write object to file as JSON string', () => {\n    const testFile = 'test.json';\n    const testObj = { name: 'Test', value: 42 };\n\n    jsonfile.writeFileSync(testFile, testObj);\n\n    assert.ok(mockFs.writeFileSync.notCalled, 'should use default fs');\n    // Check that default fs was called with proper stringified JSON\n    const fs = jsonfile.__get__('_fs');\n    const writeStub = sinon.stub(fs, 'writeFileSync');\n    jsonfile.writeFileSync(testFile, testObj);\n    assert.ok(writeStub.calledOnce);\n    assert.deepStrictEqual(JSON.parse(writeStub.firstCall.args[1]), testObj);\n  });\n\n  it('should accept custom fs implementation', () => {\n    const testFile = 'test.json';\n    const testObj = { key: 'value' };\n\n    const result = jsonfile.writeFileSync(testFile, testObj, { fs: mockFs });\n\n    assert.ok(mockFs.writeFileSync.calledOnce);\n    assert.strictEqual(result, undefined);\n    assert.strictEqual(mockFs.writeFileSync.firstCall.args[0], testFile);\n    assert.deepStrictEqual(JSON.parse(mockFs.writeFileSync.firstCall.args[1]), testObj);\n  });\n\n  it('should handle formatting options', () => {\n    const testFile = 'test.json';\n    const testObj = { a: 1, b: 2 };\n    const spaces = 4;\n\n    jsonfile.writeFileSync(testFile, testObj, { spaces, fs: mockFs });\n\n    const writtenContent = mockFs.writeFileSync.firstCall.args[1];\n    assert.ok(writtenContent.includes('\\n    '), 'should have 4-space indentation');\n    assert.deepStrictEqual(JSON.parse(writtenContent), testObj);\n  });\n\n  it('should handle circular references when option is set', () => {\n    const testFile = 'test.json';\n    const testObj = { a: 1 };\n    testObj.self = testObj; // Create circular reference\n\n    assert.throws(() => {\n      jsonfile.writeFileSync(testFile, testObj, { fs: mockFs });\n    }, TypeError);\n\n    assert.doesNotThrow(() => {\n      jsonfile.writeFileSync(testFile, testObj, { \n        fs: mockFs,\n        replacer: (k, v) => k === 'self' ? '[Circular]' : v\n      });\n    });\n  });\n\n  it('should pass through fs.writeFileSync errors', () => {\n    const testFile = 'test.json';\n    const testObj = { valid: true };\n    const expectedError = new Error('Permission denied');\n    \n    mockFs.writeFileSync.throws(expectedError);\n\n    assert.throws(() => {\n      jsonfile.writeFileSync(testFile, testObj, { fs: mockFs });\n    }, expectedError);\n  });\n\n  it('should handle null and undefined values', () => {\n    const testFile = 'test.json';\n\n    jsonfile.writeFileSync(testFile, null, { fs: mockFs });\n    assert.strictEqual(mockFs.writeFileSync.firstCall.args[1], 'null');\n\n    mockFs.writeFileSync.resetHistory();\n    jsonfile.writeFileSync(testFile, undefined, { fs: mockFs });\n    assert.strictEqual(mockFs.writeFileSync.firstCall.args[1], undefined);\n  });\n});\n```\n\nNote: This test file uses `sinon` for mocking (a common testing utility). The tests:\n1. Verify basic JSON serialization and file writing\n2. Test custom fs module handling\n3. Check formatting options\n4. Verify error handling\n5. Test edge cases with circular references and null/undefined values\n\nYou'll need to install sinon (`npm install sinon`) and possibly a package like `rewire` or `proxyquire` to properly mock the internal `_fs` dependency (the test shows the concept but may need adjustment based on how you access the internal `_fs` in your actual implementation)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 187,
+      "completion_tokens": 1237,
+      "total_tokens": 1424,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 187
+    },
+    "system_fingerprint": ""
+  }
+}

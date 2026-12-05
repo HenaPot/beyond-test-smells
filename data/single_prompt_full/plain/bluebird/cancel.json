@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "cancel",
+  "tp_access_path": "bluebird.prototype.cancel",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.prototype.cancel` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction() {\n    if (!debug.cancellation()) return this._warn(\"cancellation is disabled\");\n\n    var promise = this;\n    var child = promise;\n    while (promise._isCancellable()) {\n        if (!promise._cancelBy(child)) {\n            if (child._isFollowing()) {\n                child._followee().cancel();\n            } else {\n                child._cancelBranched();\n            }\n            break;\n        }\n\n        var parent = promise._cancellationParent;\n        if (parent == null || !parent._isCancellable()) {\n            if (promise._isFollowing()) {\n                promise._followee().cancel();\n            } else {\n                promise._cancelBranched();\n            }\n            break;\n        } else {\n            if (promise._isFollowing()) promise._followee().cancel();\n            promise._setWillBeCancelled();\n            child = promise;\n            promise = parent;\n        }\n    }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 278,
+    "completion_tokens": 931,
+    "total_tokens": 1209,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 278
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:26:55+00:00",
+  "response": {
+    "id": "01a21350a78195a1803a4a6cf88910fb",
+    "object": "chat.completion",
+    "created": 1795620382,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `bluebird.prototype.cancel` function using Mocha and Node's assert module:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.prototype.cancel', function() {\n    beforeEach(function() {\n        // Enable cancellation for all tests\n        bluebird.config({ cancellation: true });\n    });\n\n    afterEach(function() {\n        // Reset configuration after each test\n        bluebird.config({ cancellation: false });\n    });\n\n    it('should warn when cancellation is disabled', function() {\n        bluebird.config({ cancellation: false });\n        const promise = new bluebird(() => {});\n        \n        let warned = false;\n        const originalWarn = promise._warn;\n        promise._warn = function(message) {\n            if (message === \"cancellation is disabled\") {\n                warned = true;\n            }\n        };\n\n        promise.cancel();\n        assert.strictEqual(warned, true);\n        promise._warn = originalWarn;\n    });\n\n    it('should cancel a cancellable promise', function() {\n        const promise = new bluebird(() => {});\n        promise.cancel();\n        assert.strictEqual(promise.isCancelled(), true);\n    });\n\n    it('should propagate cancellation to parent promise', function() {\n        let resolveParent;\n        const parent = new bluebird((resolve) => { resolveParent = resolve; });\n        const child = parent.then(() => {});\n\n        child.cancel();\n        assert.strictEqual(parent.isCancelled(), true);\n        assert.strictEqual(child.isCancelled(), true);\n    });\n\n    it('should not cancel non-cancellable promise', function() {\n        const promise = new bluebird(() => {});\n        promise._setIsCancellable(false);\n        promise.cancel();\n        assert.strictEqual(promise.isCancelled(), false);\n    });\n\n    it('should handle chained promises correctly', function() {\n        const promises = [];\n        let current = new bluebird(() => {});\n        \n        for (let i = 0; i < 3; i++) {\n            current = current.then(() => {});\n            promises.push(current);\n        }\n\n        promises[1].cancel();\n        \n        assert.strictEqual(promises[0].isCancelled(), true);\n        assert.strictEqual(promises[1].isCancelled(), true);\n        assert.strictEqual(promises[2].isCancelled(), true);\n    });\n\n    it('should call _cancelBranched when not following', function() {\n        const promise = new bluebird(() => {});\n        let called = false;\n        \n        promise._cancelBranched = function() {\n            called = true;\n            bluebird.prototype._cancelBranched.call(this);\n        };\n\n        promise.cancel();\n        assert.strictEqual(called, true);\n    });\n\n    it('should call _followee().cancel() when following', function() {\n        const root = new bluebird(() => {});\n        const follower = root.then(() => {});\n        \n        let followeeCancelled = false;\n        follower._followee = function() {\n            return {\n                cancel: () => { followeeCancelled = true; }\n            };\n        };\n\n        follower.cancel();\n        assert.strictEqual(followeeCancelled, true);\n    });\n\n    it('should stop at first uncancellable parent', function() {\n        const parent1 = new bluebird(() => {});\n        const parent2 = parent1.then(() => {});\n        const child = parent2.then(() => {});\n        \n        parent2._setIsCancellable(false);\n        \n        child.cancel();\n        \n        assert.strictEqual(child.isCancelled(), true);\n        assert.strictEqual(parent2.isCancelled(), false);\n        assert.strictEqual(parent1.isCancelled(), false);\n    });\n});\n```\n\nThis test suite includes:\n1. Basic cancellation functionality test\n2. Test for cancellation propagation\n3. Test for non-cancellable promises\n4. Test for promise chains\n5. Tests for internal method calls (_cancelBranched and _followee().cancel())\n6. Test for stopping at uncancellable parents\n7. Test for warning when cancellation is disabled\n\nThe tests cover the main paths in the cancellation logic while mocking necessary internal methods where appropriate. The beforeEach/afterEach hooks ensure cancellation is enabled for tests that need it and reset afterward."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 278,
+      "completion_tokens": 931,
+      "total_tokens": 1209,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 278
+    },
+    "system_fingerprint": ""
+  }
+}

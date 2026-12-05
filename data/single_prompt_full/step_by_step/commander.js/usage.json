@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "usage",
+  "tp_access_path": "commander.Command.prototype.usage",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.usage` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nusage(str) {\n    if (str === undefined) {\n      if (this._usage) return this._usage;\n\n      const args = this.registeredArguments.map((arg) => {\n        return humanReadableArgName(arg);\n      });\n      return []\n        .concat(\n          this.options.length || this._helpOption !== null ? '[options]' : [],\n          this.commands.length ? '[command]' : [],\n          this.registeredArguments.length ? args : [],\n        )\n        .join(' ');\n    }\n\n    this._usage = str;\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 240,
+    "completion_tokens": 743,
+    "total_tokens": 983,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 240
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:44:16+00:00",
+  "response": {
+    "id": "01a213ce6fde29bd108676df47029a2d",
+    "object": "chat.completion",
+    "created": 1795628626,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `usage()` function first:\n\nWhat it does:\n1. When called without arguments (undefined), it:\n   - Returns stored usage string (`this._usage`) if set\n   - Otherwise generates a usage string from:\n     * '[options]' if there are any options or help is enabled\n     * '[command]' if there are subcommands\n     * Argument names for registered arguments\n   - Joins these parts with spaces\n\n2. When called with a string argument:\n   - Stores the string in `this._usage`\n   - Returns the command instance for chaining\n\nKey test cases:\n1. Getting usage:\n   - With pre-set `_usage` should return that\n   - Without `_usage`, should generate string based on command state\n   - Should handle combinations of options, commands, arguments\n   - Should return empty string if nothing to show\n\n2. Setting usage:\n   - Should store the provided string\n   - Should return command instance\n   - Should overwrite previous usage string\n\nEdge cases:\n- Empty string as input\n- Other falsy values (null, false, 0)\n- Non-string inputs (shouldn't throw but behavior seems undefined)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.usage', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  describe('when getting usage', function() {\n    it('should return stored usage string when set', function() {\n      command._usage = 'custom usage';\n      assert.strictEqual(command.usage(), 'custom usage');\n    });\n\n    it('should generate \"[options]\" when options exist', function() {\n      command.option('-f, --flag');\n      assert.strictEqual(command.usage(), '[options]');\n    });\n\n    it('should generate \"[options]\" when help is enabled', function() {\n      command._helpOption = true;\n      assert.strictEqual(command.usage(), '[options]');\n    });\n\n    it('should generate \"[command]\" when subcommands exist', function() {\n      command.command('sub');\n      assert.strictEqual(command.usage(), '[command]');\n    });\n\n    it('should generate argument names when arguments exist', function() {\n      command.argument('<file>');\n      assert.strictEqual(command.usage(), 'file');\n    });\n\n    it('should combine multiple parts with spaces', function() {\n      command.option('-f, --flag');\n      command.command('sub');\n      command.argument('<file>');\n      assert.strictEqual(command.usage(), '[options] [command] file');\n    });\n\n    it('should return empty string when nothing to show', function() {\n      command._helpOption = false;\n      assert.strictEqual(command.usage(), '');\n    });\n  });\n\n  describe('when setting usage', function() {\n    it('should store the provided string', function() {\n      command.usage('custom usage');\n      assert.strictEqual(command._usage, 'custom usage');\n    });\n\n    it('should return command instance', function() {\n      assert.strictEqual(command.usage('custom'), command);\n    });\n\n    it('should overwrite previous usage string', function() {\n      command.usage('first');\n      command.usage('second');\n      assert.strictEqual(command._usage, 'second');\n    });\n\n    it('should handle empty string', function() {\n      command.usage('');\n      assert.strictEqual(command._usage, '');\n    });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 240,
+      "completion_tokens": 743,
+      "total_tokens": 983,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 240
+    },
+    "system_fingerprint": ""
+  }
+}

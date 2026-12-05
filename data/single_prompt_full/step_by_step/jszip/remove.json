@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "jszip",
+  "target": "remove",
+  "tp_access_path": "jszip.prototype.remove",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.remove` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction(name) {\n        name = this.root + name;\n        var file = this.files[name];\n        if (!file) {\n            // Look for any folders\n            if (name.slice(-1) !== \"/\") {\n                name += \"/\";\n            }\n            file = this.files[name];\n        }\n\n        if (file && !file.dir) {\n            // file\n            delete this.files[name];\n        } else {\n            // maybe a folder, delete recursively\n            var kids = this.filter(function(relativePath, file) {\n                return file.name.slice(0, name.length) === name;\n            });\n            for (var i = 0; i < kids.length; i++) {\n                delete this.files[kids[i].name];\n            }\n        }\n\n        return this;\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 287,
+    "completion_tokens": 1041,
+    "total_tokens": 1328,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 287
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:17:22+00:00",
+  "response": {
+    "id": "01a214238dfffa8334d8000d06a49caf",
+    "object": "chat.completion",
+    "created": 1795634204,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `jszip.prototype.remove` function first to understand what we need to test:\n\n1. **Function Purpose**: Removes a file or directory (recursively) from a JSZip instance.\n\n2. **Key Behaviors**:\n   - Handles both files and directories\n   - Automatically handles trailing slashes for directories\n   - Recursively deletes directory contents\n   - Returns the JSZip instance for chaining\n   - Uses `this.root` as a base path for operations\n\n3. **Test Cases to Consider**:\n   - Removing a file that exists\n   - Removing a file that doesn't exist (should do nothing)\n   - Removing a directory (should remove contents recursively)\n   - Removing a directory with/without trailing slash\n   - Edge cases: empty name, root directory, nested paths\n\n4. **Edge Cases**:\n   - Non-existent paths\n   - Paths with different slash patterns\n   - Empty strings\n   - Special characters in names\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\n\ndescribe('JSZip.remove', function() {\n    let zip;\n\n    beforeEach(function() {\n        zip = new JSZip();\n        // Setup initial files and folders\n        zip.file(\"test.txt\", \"content\");\n        zip.file(\"doc.pdf\", \"pdf content\");\n        zip.folder(\"emptyFolder\");\n        zip.folder(\"folder\").file(\"nested.txt\", \"nested content\");\n        zip.folder(\"folder\").file(\"another.txt\", \"more content\");\n    });\n\n    it('should remove an existing file', function() {\n        const initialCount = Object.keys(zip.files).length;\n        zip.remove(\"test.txt\");\n        assert.strictEqual(zip.file(\"test.txt\"), null);\n        assert.strictEqual(Object.keys(zip.files).length, initialCount - 1);\n    });\n\n    it('should do nothing when removing non-existent file', function() {\n        const initialCount = Object.keys(zip.files).length;\n        zip.remove(\"nonexistent.txt\");\n        assert.strictEqual(Object.keys(zip.files).length, initialCount);\n    });\n\n    it('should remove a directory with trailing slash', function() {\n        const initialCount = Object.keys(zip.files).length;\n        zip.remove(\"folder/\");\n        assert.strictEqual(zip.file(\"folder/nested.txt\"), null);\n        assert.strictEqual(zip.file(\"folder/another.txt\"), null);\n        assert.strictEqual(Object.keys(zip.files).length, initialCount - 3); // folder + 2 files\n    });\n\n    it('should remove a directory without trailing slash', function() {\n        const initialCount = Object.keys(zip.files).length;\n        zip.remove(\"folder\");\n        assert.strictEqual(zip.file(\"folder/nested.txt\"), null);\n        assert.strictEqual(zip.file(\"folder/another.txt\"), null);\n        assert.strictEqual(Object.keys(zip.files).length, initialCount - 3);\n    });\n\n    it('should remove empty directory', function() {\n        const initialCount = Object.keys(zip.files).length;\n        zip.remove(\"emptyFolder/\");\n        assert.strictEqual(zip.file(\"emptyFolder/\"), null);\n        assert.strictEqual(Object.keys(zip.files).length, initialCount - 1);\n    });\n\n    it('should return the JSZip instance for chaining', function() {\n        const result = zip.remove(\"test.txt\");\n        assert.strictEqual(result, zip);\n    });\n\n    it('should handle empty string input', function() {\n        const initialCount = Object.keys(zip.files).length;\n        zip.remove(\"\");\n        assert.strictEqual(Object.keys(zip.files).length, initialCount);\n    });\n\n    it('should handle root directory removal (edge case)', function() {\n        const initialCount = Object.keys(zip.files).length;\n        zip.remove(\"/\");\n        // Should remove everything except root\n        assert.strictEqual(Object.keys(zip.files).length, 1);\n        assert.ok(zip.files[\"/\"]);\n    });\n\n    it('should handle nested paths', function() {\n        zip.file(\"a/b/c/file.txt\", \"content\");\n        const initialCount = Object.keys(zip.files).length;\n        zip.remove(\"a/b/c/\");\n        assert.strictEqual(zip.file(\"a/b/c/file.txt\"), null);\n        assert.strictEqual(Object.keys(zip.files).length, initialCount - 1);\n    });\n});\n```\n\nThis test suite covers:\n- Basic file removal\n- Directory removal (with and without trailing slash)\n- Empty directory removal\n- Non-existent paths\n- Edge cases (empty string, root directory)\n- Nested path handling\n- Return value verification\n\nEach test maintains isolation by using a fresh `beforeEach` setup, and verifies both the direct effects (file removal) and side effects (count of remaining files)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 287,
+      "completion_tokens": 1041,
+      "total_tokens": 1328,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 287
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "padWidth",
+  "tp_access_path": "commander.Help.prototype.padWidth",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.padWidth` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\npadWidth(cmd, helper) {\n    return Math.max(\n      helper.longestOptionTermLength(cmd, helper),\n      helper.longestGlobalOptionTermLength(cmd, helper),\n      helper.longestSubcommandTermLength(cmd, helper),\n      helper.longestArgumentTermLength(cmd, helper),\n    );\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 151,
+    "completion_tokens": 805,
+    "total_tokens": 956,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 151
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:08:56+00:00",
+  "response": {
+    "id": "01a213ae115ffdb2e8394d919a840c79",
+    "object": "chat.completion",
+    "created": 1795626504,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `padWidth` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.prototype.padWidth', function() {\n  let help;\n  let mockHelper;\n\n  beforeEach(function() {\n    help = new Help();\n    mockHelper = {\n      longestOptionTermLength: () => 0,\n      longestGlobalOptionTermLength: () => 0,\n      longestSubcommandTermLength: () => 0,\n      longestArgumentTermLength: () => 0\n    };\n  });\n\n  it('should return the longest option term length', function() {\n    mockHelper.longestOptionTermLength = () => 10;\n    mockHelper.longestGlobalOptionTermLength = () => 5;\n    mockHelper.longestSubcommandTermLength = () => 3;\n    mockHelper.longestArgumentTermLength = () => 2;\n\n    const result = help.padWidth({}, mockHelper);\n    assert.strictEqual(result, 10);\n  });\n\n  it('should return the longest global option term length', function() {\n    mockHelper.longestOptionTermLength = () => 5;\n    mockHelper.longestGlobalOptionTermLength = () => 15;\n    mockHelper.longestSubcommandTermLength = () => 3;\n    mockHelper.longestArgumentTermLength = () => 2;\n\n    const result = help.padWidth({}, mockHelper);\n    assert.strictEqual(result, 15);\n  });\n\n  it('should return the longest subcommand term length', function() {\n    mockHelper.longestOptionTermLength = () => 5;\n    mockHelper.longestGlobalOptionTermLength = () => 3;\n    mockHelper.longestSubcommandTermLength = () => 20;\n    mockHelper.longestArgumentTermLength = () => 2;\n\n    const result = help.padWidth({}, mockHelper);\n    assert.strictEqual(result, 20);\n  });\n\n  it('should return the longest argument term length', function() {\n    mockHelper.longestOptionTermLength = () => 5;\n    mockHelper.longestGlobalOptionTermLength = () => 3;\n    mockHelper.longestSubcommandTermLength = () => 2;\n    mockHelper.longestArgumentTermLength = () => 25;\n\n    const result = help.padWidth({}, mockHelper);\n    assert.strictEqual(result, 25);\n  });\n\n  it('should return the maximum of all lengths when multiple are equal', function() {\n    mockHelper.longestOptionTermLength = () => 10;\n    mockHelper.longestGlobalOptionTermLength = () => 10;\n    mockHelper.longestSubcommandTermLength = () => 10;\n    mockHelper.longestArgumentTermLength = () => 10;\n\n    const result = help.padWidth({}, mockHelper);\n    assert.strictEqual(result, 10);\n  });\n\n  it('should return 0 when all lengths are 0', function() {\n    const result = help.padWidth({}, mockHelper);\n    assert.strictEqual(result, 0);\n  });\n});\n```\n\nThis test file:\n1. Sets up a mock helper object with all the required methods\n2. Tests each case where one of the helper methods returns the largest value\n3. Tests edge cases like all values being equal or zero\n4. Verifies that `Math.max` is correctly finding the largest value\n5. Uses Node's assert module for assertions\n6. Follows Mocha's BDD-style testing pattern with describe/it\n\nThe tests cover the main functionality of the `padWidth` method which is to return the maximum value from all the helper methods."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 151,
+      "completion_tokens": 805,
+      "total_tokens": 956,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 151
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getLines",
+  "tp_access_path": "eslint.SourceCode.prototype.getLines",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getLines` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetLines() {\n\t\treturn this.lines;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 136,
+    "completion_tokens": 710,
+    "total_tokens": 846,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 136
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:23:12+00:00",
+  "response": {
+    "id": "01a213f227f0e83f391ae1db2d9095da",
+    "object": "chat.completion",
+    "created": 1795630966,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's my step-by-step reasoning before writing the tests:\n\n1. **Function Analysis**:\n   - `getLines()` is a simple getter method that returns the `lines` property of the SourceCode instance\n   - It takes no parameters and returns whatever is stored in `this.lines`\n\n2. **Test Scenarios**:\n   - Should return the exact same lines array that was set during SourceCode construction\n   - Should handle empty lines array\n   - Should handle non-empty lines array\n   - Should return the actual reference (not a copy) since it's a direct property access\n\n3. **Edge Cases**:\n   - When `lines` is undefined/null (though likely not possible in normal usage)\n   - When `lines` is not an array (though constructor probably enforces this)\n\n4. **Expected Behavior**:\n   - Always returns `this.lines` exactly as stored\n   - Never throws errors\n   - Returns immediately (no async operations)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\n\ndescribe('SourceCode.prototype.getLines', () => {\n    it('should return the lines array when lines exist', () => {\n        const lines = ['line1', 'line2', 'line3'];\n        const sourceCode = new SourceCode('text', { lines });\n        \n        const result = sourceCode.getLines();\n        \n        assert.strictEqual(result, lines);\n        assert.deepStrictEqual(result, ['line1', 'line2', 'line3']);\n    });\n\n    it('should return empty array when no lines exist', () => {\n        const lines = [];\n        const sourceCode = new SourceCode('text', { lines });\n        \n        const result = sourceCode.getLines();\n        \n        assert.strictEqual(result, lines);\n        assert.deepStrictEqual(result, []);\n    });\n\n    it('should return the actual reference, not a copy', () => {\n        const lines = ['original'];\n        const sourceCode = new SourceCode('text', { lines });\n        \n        const result = sourceCode.getLines();\n        result.push('modified');\n        \n        assert.strictEqual(result, lines);\n        assert.deepStrictEqual(sourceCode.getLines(), ['original', 'modified']);\n    });\n\n    it('should return undefined when lines is not set', () => {\n        // Simulate construction without lines (even though real constructor probably requires it)\n        const sourceCode = new SourceCode('text', {});\n        sourceCode.lines = undefined;\n        \n        const result = sourceCode.getLines();\n        assert.strictEqual(result, undefined);\n    });\n\n    it('should return non-array values if somehow set', () => {\n        const sourceCode = new SourceCode('text', { lines: ['normal'] });\n        sourceCode.lines = 'not-an-array';\n        \n        const result = sourceCode.getLines();\n        assert.strictEqual(result, 'not-an-array');\n    });\n});\n```\n\nThe tests cover:\n1. Normal usage with populated lines array\n2. Empty lines array case\n3. Reference integrity check\n4. Undefined lines edge case\n5. Non-array values edge case\n\nNote that some tests modify the internal state directly (like setting `lines` to undefined or non-array) which wouldn't happen in normal usage but helps verify the function's behavior in all scenarios."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 136,
+      "completion_tokens": 710,
+      "total_tokens": 846,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 136
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "combineFlagAndOptionalValue",
+  "tp_access_path": "commander.Command.prototype.combineFlagAndOptionalValue",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.combineFlagAndOptionalValue` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ncombineFlagAndOptionalValue(combine = true) {\n    this._combineFlagAndOptionalValue = !!combine;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 116,
+    "completion_tokens": 496,
+    "total_tokens": 612,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 116
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:19:47+00:00",
+  "response": {
+    "id": "01a213813dbaa3c2e740b5f5a8a235a5",
+    "object": "chat.completion",
+    "created": 1795623566,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `combineFlagAndOptionalValue` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.combineFlagAndOptionalValue', function() {\n  it('should set _combineFlagAndOptionalValue to true when called with true', function() {\n    const cmd = new commander.Command();\n    cmd.combineFlagAndOptionalValue(true);\n    assert.strictEqual(cmd._combineFlagAndOptionalValue, true);\n  });\n\n  it('should set _combineFlagAndOptionalValue to true when called without arguments', function() {\n    const cmd = new commander.Command();\n    cmd.combineFlagAndOptionalValue();\n    assert.strictEqual(cmd._combineFlagAndOptionalValue, true);\n  });\n\n  it('should set _combineFlagAndOptionalValue to false when called with false', function() {\n    const cmd = new commander.Command();\n    cmd.combineFlagAndOptionalValue(false);\n    assert.strictEqual(cmd._combineFlagAndOptionalValue, false);\n  });\n\n  it('should return the command instance for chaining', function() {\n    const cmd = new commander.Command();\n    const returnValue = cmd.combineFlagAndOptionalValue();\n    assert.strictEqual(returnValue, cmd);\n  });\n\n  it('should coerce truthy values to true', function() {\n    const cmd = new commander.Command();\n    cmd.combineFlagAndOptionalValue('any truthy value');\n    assert.strictEqual(cmd._combineFlagAndOptionalValue, true);\n  });\n\n  it('should coerce falsy values to false', function() {\n    const cmd = new commander.Command();\n    cmd.combineFlagAndOptionalValue(0);\n    assert.strictEqual(cmd._combineFlagAndOptionalValue, false);\n  });\n});\n```\n\nThis test suite covers:\n1. The basic functionality with explicit true/false values\n2. The default behavior when no argument is provided\n3. The chaining capability (return value)\n4. Type coercion behavior for truthy/falsy values\n5. Edge cases with different input types\n\nAll tests use strict equality checks to ensure the boolean conversion works as expected. The tests follow a clear structure with descriptive names that explain what each test case verifies."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 116,
+      "completion_tokens": 496,
+      "total_tokens": 612,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 116
+    },
+    "system_fingerprint": ""
+  }
+}

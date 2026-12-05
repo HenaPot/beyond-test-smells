@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "Argument",
+  "tp_access_path": "commander.Argument",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Argument` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nclass Argument {\n  /**\n   * Initialize a new command argument with the given name and description.\n   * The default is that the argument is required, and you can explicitly\n   * indicate this with <> around the name. Put [] around the name for an optional argument.\n   *\n   * @param {string} name\n   * @param {string} [description]\n   */\n\n  constructor(name, description) {\n    this.description = description || '';\n    this.variadic = false;\n    this.parseArg = undefined;\n    this.defaultValue = undefined;\n    this.defaultValueDescription = undefined;\n    this.argChoices = undefined;\n\n    switch (name[0]) {\n      case '<': // e.g. <required>\n        this.required = true;\n        this._name = name.slice(1, -1);\n        break;\n      case '[': // e.g. [optional]\n        this.required = false;\n        this._name = name.slice(1, -1);\n        break;\n      default:\n        this.required = true;\n        this._name = name;\n        break;\n    }\n\n    if (this._name.length > 3 && this._name.slice(-3) === '...') {\n      this.variadic = true;\n      this._name = this._name.slice(0, -3);\n    }\n  }\n\n  /**\n   * Return argument name.\n   *\n   * @return {string}\n   */\n\n  name() {\n    return this._name;\n  }\n\n  /**\n   * @package\n   */\n\n  _concatValue(value, previous) {\n    if (previous === this.defaultValue || !Array.isArray(previous)) {\n      return [value];\n    }\n\n    return previous.concat(value);\n  }\n\n  /**\n   * Set the default value, and optionally supply the description to be displayed in the help.\n   *\n   * @param {*} value\n   * @param {string} [description]\n   * @return {Argument}\n   */\n\n  default(value, description) {\n    this.defaultValue = value;\n    this.defaultValueDescription = description;\n    return this;\n  }\n\n  /**\n   * Set the custom handler for processing CLI command arguments into argument values.\n   *\n   * @param {Function} [fn]\n   * @return {Argument}\n   */\n\n  argParser(fn) {\n    this.parseArg = fn;\n    return this;\n  }\n\n  /**\n   * Only allow argument value to be one of choices.\n   *\n   * @param {string[]} values\n   * @return {Argument}\n   */\n\n  choices(values) {\n    this.argChoices = values.slice();\n    this.parseArg = (arg, previous) => {\n      if (!this.argChoices.includes(arg)) {\n        throw new InvalidArgumentError(\n          `Allowed choices are ${this.argChoices.join(', ')}.`,\n        );\n      }\n      if (this.variadic) {\n        return this._concatValue(arg, previous);\n      }\n      return arg;\n    };\n    return this;\n  }\n\n  /**\n   * Make argument required.\n   *\n   * @returns {Argument}\n   */\n  argRequired() {\n    this.required = true;\n    return this;\n  }\n\n  /**\n   * Make argument optional.\n   *\n   * @returns {Argument}\n   */\n  argOptional() {\n    this.required = false;\n    return this;\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 783,
+    "completion_tokens": 1271,
+    "total_tokens": 2054,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 783
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:46:04+00:00",
+  "response": {
+    "id": "01a213621089e44e135ab97d3efbbbb5",
+    "object": "chat.completion",
+    "created": 1795621523,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Argument` class using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { InvalidArgumentError } = commander;\n\ndescribe('commander.Argument', () => {\n  describe('constructor', () => {\n    it('should initialize required argument with <> syntax', () => {\n      const arg = new commander.Argument('<name>');\n      assert.strictEqual(arg.name(), 'name');\n      assert.strictEqual(arg.required, true);\n      assert.strictEqual(arg.variadic, false);\n      assert.strictEqual(arg.description, '');\n    });\n\n    it('should initialize optional argument with [] syntax', () => {\n      const arg = new commander.Argument('[name]', 'description');\n      assert.strictEqual(arg.name(), 'name');\n      assert.strictEqual(arg.required, false);\n      assert.strictEqual(arg.variadic, false);\n      assert.strictEqual(arg.description, 'description');\n    });\n\n    it('should initialize required argument with plain name', () => {\n      const arg = new commander.Argument('name');\n      assert.strictEqual(arg.name(), 'name');\n      assert.strictEqual(arg.required, true);\n      assert.strictEqual(arg.variadic, false);\n    });\n\n    it('should initialize variadic argument with ... suffix', () => {\n      const arg = new commander.Argument('<names...>');\n      assert.strictEqual(arg.name(), 'names');\n      assert.strictEqual(arg.required, true);\n      assert.strictEqual(arg.variadic, true);\n    });\n\n    it('should initialize optional variadic argument with [] and ... suffix', () => {\n      const arg = new commander.Argument('[names...]');\n      assert.strictEqual(arg.name(), 'names');\n      assert.strictEqual(arg.required, false);\n      assert.strictEqual(arg.variadic, true);\n    });\n  });\n\n  describe('default', () => {\n    it('should set default value and description', () => {\n      const arg = new commander.Argument('<name>');\n      const result = arg.default('default', 'default description');\n      assert.strictEqual(arg.defaultValue, 'default');\n      assert.strictEqual(arg.defaultValueDescription, 'default description');\n      assert.strictEqual(result, arg); // should return this for chaining\n    });\n\n    it('should set default value without description', () => {\n      const arg = new commander.Argument('<name>');\n      arg.default('default');\n      assert.strictEqual(arg.defaultValue, 'default');\n      assert.strictEqual(arg.defaultValueDescription, undefined);\n    });\n  });\n\n  describe('argParser', () => {\n    it('should set custom parser function', () => {\n      const arg = new commander.Argument('<name>');\n      const parser = (val) => val.toUpperCase();\n      const result = arg.argParser(parser);\n      assert.strictEqual(arg.parseArg, parser);\n      assert.strictEqual(result, arg); // should return this for chaining\n    });\n  });\n\n  describe('choices', () => {\n    it('should set choices and parser that validates them', () => {\n      const arg = new commander.Argument('<color>');\n      const result = arg.choices(['red', 'green', 'blue']);\n      assert.deepStrictEqual(arg.argChoices, ['red', 'green', 'blue']);\n      assert.ok(arg.parseArg);\n\n      // Test the parser\n      assert.strictEqual(arg.parseArg('red'), 'red');\n      assert.throws(() => arg.parseArg('yellow'), InvalidArgumentError);\n    });\n\n    it('should work with variadic arguments', () => {\n      const arg = new commander.Argument('<colors...>').choices(['red', 'green']);\n      assert.deepStrictEqual(arg.parseArg('red', ['green']), ['green', 'red']);\n    });\n\n    it('should return the argument for chaining', () => {\n      const arg = new commander.Argument('<name>');\n      const result = arg.choices(['a', 'b']);\n      assert.strictEqual(result, arg);\n    });\n  });\n\n  describe('argRequired and argOptional', () => {\n    it('should make argument required', () => {\n      const arg = new commander.Argument('[name]').argRequired();\n      assert.strictEqual(arg.required, true);\n      assert.strictEqual(arg.name(), 'name');\n    });\n\n    it('should make argument optional', () => {\n      const arg = new commander.Argument('<name>').argOptional();\n      assert.strictEqual(arg.required, false);\n      assert.strictEqual(arg.name(), 'name');\n    });\n\n    it('should return the argument for chaining', () => {\n      const arg = new commander.Argument('<name>');\n      assert.strictEqual(arg.argRequired(), arg);\n      assert.strictEqual(arg.argOptional(), arg);\n    });\n  });\n\n  describe('_concatValue', () => {\n    it('should create new array with value when previous is default', () => {\n      const arg = new commander.Argument('<names...>').default([]);\n      const result = arg._concatValue('a', arg.defaultValue);\n      assert.deepStrictEqual(result, ['a']);\n    });\n\n    it('should concat value to previous array', () => {\n      const arg = new commander.Argument('<names...>');\n      const result = arg._concatValue('b', ['a']);\n      assert.deepStrictEqual(result, ['a', 'b']);\n    });\n  });\n});\n```\n\nThis test file covers:\n1. Constructor behavior with different argument name formats\n2. Default value setting\n3. Custom argument parser functionality\n4. Choices validation\n5. Required/optional toggling\n6. Variadic argument handling\n7. The internal _concatValue helper method\n8. Method chaining behavior\n\nEach test uses Node's assert module for verification and follows the Mocha testing structure with describe/it blocks. The tests cover both happy paths and error cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 783,
+      "completion_tokens": 1271,
+      "total_tokens": 2054,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 783
+    },
+    "system_fingerprint": ""
+  }
+}

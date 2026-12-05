@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "unique",
+  "tp_access_path": "pull-stream.unique",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.unique` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction unique (field, invert) {\n  field = prop(field) || id\n  var seen = {}\n  return filter(function (data) {\n    var key = field(data)\n    if(seen[key]) return !!invert //false, by default\n    else seen[key] = true\n    return !invert //true by default\n  })\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 152,
+    "completion_tokens": 886,
+    "total_tokens": 1038,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 152
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:56:26+00:00",
+  "response": {
+    "id": "01a2147e614a5c5f068c90104e2ef859",
+    "object": "chat.completion",
+    "created": 1795640156,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.unique` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.unique', () => {\n  it('should filter out duplicate values by default', (done) => {\n    const source = pull_stream.values([1, 2, 2, 3, 1, 4]);\n    const uniqueStream = pull_stream.unique();\n    const sink = pull_stream.collect((err, result) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, [1, 2, 3, 4]);\n      done();\n    });\n\n    pull_stream(source, uniqueStream, sink);\n  });\n\n  it('should work with custom field selector', (done) => {\n    const source = pull_stream.values([\n      {id: 1, name: 'Alice'},\n      {id: 2, name: 'Bob'},\n      {id: 1, name: 'Alice2'},\n      {id: 3, name: 'Charlie'}\n    ]);\n    const uniqueStream = pull_stream.unique('id');\n    const sink = pull_stream.collect((err, result) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, [\n        {id: 1, name: 'Alice'},\n        {id: 2, name: 'Bob'},\n        {id: 3, name: 'Charlie'}\n      ]);\n      done();\n    });\n\n    pull_stream(source, uniqueStream, sink);\n  });\n\n  it('should work with custom field function', (done) => {\n    const source = pull_stream.values([\n      {x: 1, y: 1},\n      {x: 2, y: 2},\n      {x: 1, y: 3},\n      {x: 3, y: 4}\n    ]);\n    const uniqueStream = pull_stream.unique(item => item.x);\n    const sink = pull_stream.collect((err, result) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, [\n        {x: 1, y: 1},\n        {x: 2, y: 2},\n        {x: 3, y: 4}\n      ]);\n      done();\n    });\n\n    pull_stream(source, uniqueStream, sink);\n  });\n\n  it('should include only duplicates when invert is true', (done) => {\n    const source = pull_stream.values([1, 2, 2, 3, 1, 4]);\n    const uniqueStream = pull_stream.unique(null, true);\n    const sink = pull_stream.collect((err, result) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, [2, 1]);\n      done();\n    });\n\n    pull_stream(source, uniqueStream, sink);\n  });\n\n  it('should handle empty stream', (done) => {\n    const source = pull_stream.values([]);\n    const uniqueStream = pull_stream.unique();\n    const sink = pull_stream.collect((err, result) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, []);\n      done();\n    });\n\n    pull_stream(source, uniqueStream, sink);\n  });\n\n  it('should handle single-item stream', (done) => {\n    const source = pull_stream.values([42]);\n    const uniqueStream = pull_stream.unique();\n    const sink = pull_stream.collect((err, result) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, [42]);\n      done();\n    });\n\n    pull_stream(source, uniqueStream, sink);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality with default behavior (removing duplicates)\n2. Custom field selector (string property)\n3. Custom field function (function property)\n4. Inverted behavior (keeping only duplicates)\n5. Edge cases (empty stream and single-item stream)\n\nThe tests use pull-stream's `values` to create a source stream, the `unique` function as the transform, and `collect` as the sink to verify the results. Each test includes proper error handling and assertions."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 152,
+      "completion_tokens": 886,
+      "total_tokens": 1038,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 152
+    },
+    "system_fingerprint": ""
+  }
+}

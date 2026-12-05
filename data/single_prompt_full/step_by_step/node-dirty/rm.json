@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-dirty",
+  "target": "rm",
+  "tp_access_path": "dirty.Dirty.prototype.rm",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.rm` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nrm(key, cb) {\n    this.set(key, undefined, cb);\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 139,
+    "completion_tokens": 783,
+    "total_tokens": 922,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 139
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:32:59+00:00",
+  "response": {
+    "id": "01a21431f42a1f6db2dda7e9f99f8bf3",
+    "object": "chat.completion",
+    "created": 1795635147,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `rm` function step by step:\n\n1. **Function Purpose**: The `rm` function removes a key-value pair from the Dirty database by setting the value to undefined. It's a wrapper around the `set` method.\n\n2. **Inputs**:\n   - `key` (string): The key to be removed\n   - `cb` (function, optional): Callback function to execute after removal\n\n3. **Edge Cases**:\n   - Key doesn't exist in the database\n   - Key is empty or invalid\n   - Callback is not provided\n   - Database is empty\n\n4. **Expected Behavior**:\n   - Should remove the key by setting its value to undefined\n   - Should call the callback if provided\n   - Should handle non-existent keys gracefully\n\n5. **What to Test**:\n   - Verify key is actually removed (value becomes undefined)\n   - Callback is called correctly\n   - Empty/non-existent keys are handled\n   - Type checking for key parameter\n\nNow, here's the complete test file:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\nconst Dirty = dirty.Dirty;\n\ndescribe('Dirty.prototype.rm', function() {\n  let db;\n\n  beforeEach(function() {\n    db = new Dirty();\n    // Set up some initial data\n    db.set('existingKey', 'value');\n    db.set('anotherKey', 123);\n  });\n\n  afterEach(function() {\n    db.close();\n  });\n\n  it('should remove an existing key by setting it to undefined', function(done) {\n    db.rm('existingKey', function(err) {\n      assert.ifError(err);\n      assert.strictEqual(db.get('existingKey'), undefined);\n      done();\n    });\n  });\n\n  it('should call the callback when complete', function(done) {\n    let callbackCalled = false;\n    db.rm('existingKey', function(err) {\n      callbackCalled = true;\n      assert.ifError(err);\n      done();\n    });\n    assert.ok(!callbackCalled, 'callback should be async');\n  });\n\n  it('should work when no callback is provided', function() {\n    assert.doesNotThrow(() => {\n      db.rm('existingKey');\n    });\n    assert.strictEqual(db.get('existingKey'), undefined);\n  });\n\n  it('should handle non-existent keys gracefully', function(done) {\n    db.rm('nonExistentKey', function(err) {\n      assert.ifError(err);\n      assert.strictEqual(db.get('nonExistentKey'), undefined);\n      done();\n    });\n  });\n\n  it('should handle empty string keys', function(done) {\n    db.set('', 'emptyKeyValue');\n    db.rm('', function(err) {\n      assert.ifError(err);\n      assert.strictEqual(db.get(''), undefined);\n      done();\n    });\n  });\n\n  it('should throw if key is not a string', function() {\n    assert.throws(() => db.rm(null), /key must be a string/);\n    assert.throws(() => db.rm(123), /key must be a string/);\n    assert.throws(() => db.rm({}), /key must be a string/);\n    assert.throws(() => db.rm(undefined), /key must be a string/);\n  });\n});\n```\n\nThis test file:\n1. Sets up a fresh Dirty instance before each test\n2. Tests basic removal functionality\n3. Verifies callback behavior\n4. Tests edge cases (empty keys, non-existent keys, missing callback)\n5. Includes type checking for the key parameter\n6. Cleans up after each test\n\nThe tests use Mocha's BDD style with `describe/it` and Node's built-in `assert` module as requested."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 139,
+      "completion_tokens": 783,
+      "total_tokens": 922,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 139
+    },
+    "system_fingerprint": ""
+  }
+}

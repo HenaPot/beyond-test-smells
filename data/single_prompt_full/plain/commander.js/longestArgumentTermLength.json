@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "longestArgumentTermLength",
+  "tp_access_path": "commander.Help.prototype.longestArgumentTermLength",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.longestArgumentTermLength` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nlongestArgumentTermLength(cmd, helper) {\n    return helper.visibleArguments(cmd).reduce((max, argument) => {\n      return Math.max(\n        max,\n        this.displayWidth(\n          helper.styleArgumentTerm(helper.argumentTerm(argument)),\n        ),\n      );\n    }, 0);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 148,
+    "completion_tokens": 612,
+    "total_tokens": 760,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 148
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:52:57+00:00",
+  "response": {
+    "id": "01a2139f939a7cd01854f4f6766e333f",
+    "object": "chat.completion",
+    "created": 1795625554,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `longestArgumentTermLength` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Help } = commander;\n\ndescribe('Help.prototype.longestArgumentTermLength', () => {\n  let help;\n  let helper;\n\n  beforeEach(() => {\n    help = new Help();\n    helper = {\n      visibleArguments: (cmd) => cmd._args,\n      styleArgumentTerm: (term) => term,\n      argumentTerm: (arg) => arg.name(),\n    };\n  });\n\n  it('should return 0 when there are no arguments', () => {\n    const cmd = new commander.Command();\n    assert.strictEqual(help.longestArgumentTermLength(cmd, helper), 0);\n  });\n\n  it('should return the length of the longest argument term', () => {\n    const cmd = new commander.Command();\n    cmd.argument('<file>', 'file description');\n    cmd.argument('<longer-arg-name>', 'long argument description');\n    cmd.argument('<short>', 'short description');\n\n    const result = help.longestArgumentTermLength(cmd, helper);\n    assert.strictEqual(result, 'longer-arg-name'.length);\n  });\n\n  it('should handle arguments with different lengths', () => {\n    const cmd = new commander.Command();\n    cmd.argument('<very-very-long-argument-name>', 'description');\n    cmd.argument('<short>', 'description');\n    cmd.argument('<medium-length>', 'description');\n\n    const result = help.longestArgumentTermLength(cmd, helper);\n    assert.strictEqual(result, 'very-very-long-argument-name'.length);\n  });\n\n  it('should consider styled terms', () => {\n    const styledHelper = {\n      ...helper,\n      styleArgumentTerm: (term) => `[${term}]`, // adds 2 characters\n    };\n    const cmd = new commander.Command();\n    cmd.argument('<file>', 'file description');\n    cmd.argument('<long-arg>', 'long argument description');\n\n    const result = help.longestArgumentTermLength(cmd, styledHelper);\n    assert.strictEqual(result, '[long-arg]'.length);\n  });\n});\n```\n\nThis test file includes:\n1. Setup with required modules and test suite structure\n2. A test for when there are no arguments\n3. A test with multiple arguments of different lengths\n4. A test with very long argument names\n5. A test that verifies styling of terms is considered in the length calculation\n\nThe tests cover the main functionality of the method:\n- Handling empty command arguments\n- Finding the maximum length from multiple arguments\n- Accounting for any style modifications to the argument terms\n- Using the displayWidth function for accurate length calculation\n\nThe helper mock object provides the minimal implementation needed to test the method in isolation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 148,
+      "completion_tokens": 612,
+      "total_tokens": 760,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 148
+    },
+    "system_fingerprint": ""
+  }
+}

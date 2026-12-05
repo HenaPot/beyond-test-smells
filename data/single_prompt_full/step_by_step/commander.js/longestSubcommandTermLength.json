@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "longestSubcommandTermLength",
+  "tp_access_path": "commander.Help.prototype.longestSubcommandTermLength",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.longestSubcommandTermLength` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nlongestSubcommandTermLength(cmd, helper) {\n    return helper.visibleCommands(cmd).reduce((max, command) => {\n      return Math.max(\n        max,\n        this.displayWidth(\n          helper.styleSubcommandTerm(helper.subcommandTerm(command)),\n        ),\n      );\n    }, 0);\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 194,
+    "completion_tokens": 995,
+    "total_tokens": 1189,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 194
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:57:07+00:00",
+  "response": {
+    "id": "01a213a30ac3985d74ee5a82827a3b78",
+    "object": "chat.completion",
+    "created": 1795625782,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and plan the tests step by step:\n\nAnalysis:\n1. Purpose: This function calculates the longest visible subcommand term length for formatting help output\n2. Key aspects:\n   - Uses `helper.visibleCommands()` to get visible subcommands\n   - For each command, gets its term via `helper.subcommandTerm()`\n   - Applies styling via `helper.styleSubcommandTerm()`\n   - Calculates display width with `this.displayWidth()`\n   - Returns the maximum length found (0 if no commands)\n3. Inputs/edge cases to test:\n   - No subcommands (should return 0)\n   - Single subcommand\n   - Multiple subcommands of varying lengths\n   - Subcommands with different display widths (e.g., due to ANSI colors)\n   - Hidden commands shouldn't be counted\n4. Dependencies:\n   - Need to mock the `helper` object and its methods\n   - Need to mock `this.displayWidth`\n\nTest file:\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('longestSubcommandTermLength', function() {\n  // Create mock helper object\n  function createMockHelper(commands, displayWidth = (s) => s.length) {\n    return {\n      visibleCommands: () => commands,\n      subcommandTerm: (cmd) => cmd.name,\n      styleSubcommandTerm: (term) => term, // No styling by default\n    };\n  }\n\n  it('should return 0 when no subcommands', function() {\n    const helper = createMockHelper([]);\n    const help = new Help();\n    help.displayWidth = (s) => s.length;\n\n    const result = help.longestSubcommandTermLength({}, helper);\n    assert.strictEqual(result, 0);\n  });\n\n  it('should return length of single subcommand', function() {\n    const commands = [{ name: 'install' }];\n    const helper = createMockHelper(commands);\n    const help = new Help();\n    help.displayWidth = (s) => s.length;\n\n    const result = help.longestSubcommandTermLength({}, helper);\n    assert.strictEqual(result, 'install'.length);\n  });\n\n  it('should return longest length from multiple subcommands', function() {\n    const commands = [\n      { name: 'init' },\n      { name: 'install' },\n      { name: 'update' }\n    ];\n    const helper = createMockHelper(commands);\n    const help = new Help();\n    help.displayWidth = (s) => s.length;\n\n    const result = help.longestSubcommandTermLength({}, helper);\n    assert.strictEqual(result, 'install'.length);\n  });\n\n  it('should account for display width (not just string length)', function() {\n    const commands = [\n      { name: 'init' },\n      { name: 'install' }\n    ];\n    const helper = createMockHelper(commands);\n    const help = new Help();\n    // Make displayWidth return double the actual length\n    help.displayWidth = (s) => s.length * 2;\n\n    const result = help.longestSubcommandTermLength({}, helper);\n    assert.strictEqual(result, 'install'.length * 2);\n  });\n\n  it('should account for styled subcommand terms', function() {\n    const commands = [\n      { name: 'init' },\n      { name: 'install' }\n    ];\n    // Custom helper with styling that adds brackets\n    const helper = {\n      visibleCommands: () => commands,\n      subcommandTerm: (cmd) => cmd.name,\n      styleSubcommandTerm: (term) => `[${term}]`, // Adds 2 characters\n    };\n    const help = new Help();\n    help.displayWidth = (s) => s.length;\n\n    const result = help.longestSubcommandTermLength({}, helper);\n    assert.strictEqual(result, '[install]'.length);\n  });\n\n  it('should ignore hidden commands', function() {\n    const allCommands = [\n      { name: 'init', hidden: true },\n      { name: 'install' },\n      { name: 'update', hidden: true }\n    ];\n    // Helper that filters out hidden commands\n    const helper = {\n      visibleCommands: () => allCommands.filter(cmd => !cmd.hidden),\n      subcommandTerm: (cmd) => cmd.name,\n      styleSubcommandTerm: (term) => term,\n    };\n    const help = new Help();\n    help.displayWidth = (s) => s.length;\n\n    const result = help.longestSubcommandTermLength({}, helper);\n    assert.strictEqual(result, 'install'.length);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 194,
+      "completion_tokens": 995,
+      "total_tokens": 1189,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 194
+    },
+    "system_fingerprint": ""
+  }
+}

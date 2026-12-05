@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "argumentTerm",
+  "tp_access_path": "commander.Help.prototype.argumentTerm",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.argumentTerm` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nargumentTerm(argument) {\n    return argument.name();\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 137,
+    "completion_tokens": 514,
+    "total_tokens": 651,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 137
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:14:52+00:00",
+  "response": {
+    "id": "01a2137cc030c24ed42c827d48c3657c",
+    "object": "chat.completion",
+    "created": 1795623272,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `argumentTerm` function step by step:\n\n1. **Function Purpose**: The function takes an `argument` object and returns the result of calling its `name()` method. Essentially, it's a simple accessor that gets the name of a command argument.\n\n2. **Inputs and Edge Cases**:\n   - Normal Case: Argument object with a `name()` method that returns a string\n   - Edge Case: Argument is `null` or `undefined`\n   - Edge Case: Argument object exists but `name()` method is missing\n   - Edge Case: Argument's `name()` method returns non-string value\n\n3. **Expected Behavior**:\n   - Should return the string from `argument.name()` when valid\n   - Should throw when argument is null/undefined\n   - Should throw when `name()` method is missing\n   - Should return whatever `name()` returns (even if non-string)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.prototype.argumentTerm', function() {\n  it('should return the name from argument.name()', function() {\n    const help = new Help();\n    const argument = {\n      name: () => 'filename'\n    };\n    assert.strictEqual(help.argumentTerm(argument), 'filename');\n  });\n\n  it('should return non-string value if name() returns it', function() {\n    const help = new Help();\n    const argument = {\n      name: () => 123\n    };\n    assert.strictEqual(help.argumentTerm(argument), 123);\n  });\n\n  it('should throw when argument is null', function() {\n    const help = new Help();\n    assert.throws(\n      () => help.argumentTerm(null),\n      /^TypeError: argument\\.name is not a function$/\n    );\n  });\n\n  it('should throw when argument is undefined', function() {\n    const help = new Help();\n    assert.throws(\n      () => help.argumentTerm(undefined),\n      /^TypeError: argument\\.name is not a function$/\n    );\n  });\n\n  it('should throw when argument lacks name method', function() {\n    const help = new Help();\n    const argument = {};\n    assert.throws(\n      () => help.argumentTerm(argument),\n      /^TypeError: argument\\.name is not a function$/\n    );\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 137,
+      "completion_tokens": 514,
+      "total_tokens": 651,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 137
+    },
+    "system_fingerprint": ""
+  }
+}

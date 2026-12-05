@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "jszip",
+  "target": "load",
+  "tp_access_path": "jszip.prototype.load",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.load` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction() {\n        throw new Error(\"This method has been removed in JSZip 3.0, please check the upgrade guide.\");\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 107,
+    "completion_tokens": 379,
+    "total_tokens": 486,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 107
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:14:31+00:00",
+  "response": {
+    "id": "01a214213ca7603c073563efc096656e",
+    "object": "chat.completion",
+    "created": 1795634052,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `jszip.prototype.load` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\n\ndescribe('JSZip.prototype.load', function() {\n  it('should throw an error with the correct message when called', function() {\n    const zip = new JSZip();\n    \n    assert.throws(\n      () => {\n        zip.load();\n      },\n      {\n        name: 'Error',\n        message: 'This method has been removed in JSZip 3.0, please check the upgrade guide.'\n      }\n    );\n  });\n\n  it('should throw an error regardless of arguments passed', function() {\n    const zip = new JSZip();\n    \n    assert.throws(\n      () => {\n        zip.load('some data');\n      },\n      Error\n    );\n\n    assert.throws(\n      () => {\n        zip.load({ option: 'value' });\n      },\n      Error\n    );\n\n    assert.throws(\n      () => {\n        zip.load(123);\n      },\n      Error\n    );\n  });\n\n  it('should have the load method present on the prototype', function() {\n    assert.strictEqual(typeof JSZip.prototype.load, 'function');\n  });\n});\n```\n\nThis test suite:\n1. Verifies that calling `load()` throws an error with the exact expected message\n2. Confirms that the error is thrown regardless of what arguments are passed\n3. Checks that the `load` method still exists on the prototype (even though it's deprecated/removed functionality)\n4. Uses Node's built-in assert module for all assertions\n5. Follows Mocha's describe/it structure for organization\n\nThe tests cover the basic functionality of the method as shown in the implementation, which is simply to throw an error with a specific message."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 107,
+      "completion_tokens": 379,
+      "total_tokens": 486,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 107
+    },
+    "system_fingerprint": ""
+  }
+}

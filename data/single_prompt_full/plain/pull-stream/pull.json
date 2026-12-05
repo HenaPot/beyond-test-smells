@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "pull",
+  "tp_access_path": "pull-stream",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction pull (a) {\n  var length = arguments.length\n  if (typeof a === 'function' && a.length === 1) {\n    var args = new Array(length)\n    for(var i = 0; i < length; i++)\n      args[i] = arguments[i]\n    return function (read) {\n      if (args == null) {\n        throw new TypeError(\"partial sink should only be called once!\")\n      }\n\n      // Grab the reference after the check, because it's always an array now\n      // (engines like that kind of consistency).\n      var ref = args\n      args = null\n\n      // Prioritize common case of small number of pulls.\n      switch (length) {\n      case 1: return pull(read, ref[0])\n      case 2: return pull(read, ref[0], ref[1])\n      case 3: return pull(read, ref[0], ref[1], ref[2])\n      case 4: return pull(read, ref[0], ref[1], ref[2], ref[3])\n      default:\n        ref.unshift(read)\n        return pull.apply(null, ref)\n      }\n    }\n  }\n\n  var read = a\n\n  if (read && typeof read.source === 'function') {\n    read = read.source\n  }\n\n  for (var i = 1; i < length; i++) {\n    var s = arguments[i]\n    if (typeof s === 'function') {\n      read = s(read)\n    } else if (s && typeof s === 'object') {\n      s.sink(read)\n      read = s.source\n    }\n  }\n\n  return read\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 422,
+    "completion_tokens": 954,
+    "total_tokens": 1376,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 422
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:51:32+00:00",
+  "response": {
+    "id": "01a21479c9cfc3bb2a6d9d17cc112487",
+    "object": "chat.completion",
+    "created": 1795639855,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull = require('pull-stream').pull;\n\ndescribe('pull-stream', function() {\n  describe('pull()', function() {\n    it('should return the same function when called with only a source', function() {\n      const source = function() {};\n      const result = pull(source);\n      assert.strictEqual(result, source);\n    });\n\n    it('should compose simple function transforms', function() {\n      const source = function() {};\n      const transform1 = function(read) {\n        return function() { return read() * 2; };\n      };\n      const transform2 = function(read) {\n        return function() { return read() + 1; };\n      };\n\n      const result = pull(source, transform1, transform2);\n      assert.notStrictEqual(result, source);\n      assert.strictEqual(typeof result, 'function');\n    });\n\n    it('should handle duplex streams (object with sink/source)', function() {\n      const source = function() { return 5; };\n      const duplex = {\n        sink: function(read) {\n          return function() { return read() * 3; };\n        },\n        source: function(read) {\n          return function() { return read() + 2; };\n        }\n      };\n\n      const result = pull(source, duplex);\n      assert.notStrictEqual(result, source);\n      assert.strictEqual(typeof result, 'function');\n      assert.strictEqual(result(), 17); // (5 * 3) + 2\n    });\n\n    it('should create partial sinks when given a function with arity 1', function() {\n      const sink = function(read) {\n        return function() { return read() * 2; };\n      };\n\n      const partial = pull(sink);\n      assert.strictEqual(typeof partial, 'function');\n      \n      const source = function() { return 5; };\n      const result = partial(source);\n      assert.strictEqual(typeof result, 'function');\n      assert.strictEqual(result(), 10);\n    });\n\n    it('should throw when partial sink is called more than once', function() {\n      const sink = function(read) {\n        return function() { return read() * 2; };\n      };\n\n      const partial = pull(sink);\n      const source = function() { return 5; };\n      partial(source); // First call is fine\n      \n      assert.throws(() => {\n        partial(source);\n      }, {\n        name: 'TypeError',\n        message: 'partial sink should only be called once!'\n      });\n    });\n\n    it('should handle multiple arguments efficiently (switch cases)', function() {\n      const source = function() { return 1; };\n      const t1 = function(read) { return function() { return read() + 1; }; };\n      const t2 = function(read) { return function() { return read() * 2; }; };\n      const t3 = function(read) { return function() { return read() - 3; }; };\n      const t4 = function(read) { return function() { return read() / 4; }; };\n\n      // Test different numbers of arguments\n      const r1 = pull(source, t1);\n      assert.strictEqual(r1(), 2);\n\n      const r2 = pull(source, t1, t2);\n      assert.strictEqual(r2(), 4);\n\n      const r3 = pull(source, t1, t2, t3);\n      assert.strictEqual(r3(), 1);\n\n      const r4 = pull(source, t1, t2, t3, t4);\n      assert.strictEqual(r4(), 0.25);\n\n      // Test more than 4 arguments\n      const t5 = function(read) { return function() { return read() + 5; }; };\n      const r5 = pull(source, t1, t2, t3, t4, t5);\n      assert.strictEqual(r5(), 5.25);\n    });\n  });\n});\n```\n\nThis test file covers:\n1. Basic functionality with just a source\n2. Simple function composition\n3. Handling of duplex streams (objects with sink/source)\n4. Partial sink creation and its single-use constraint\n5. The optimized switch cases for different numbers of arguments\n6. The fallback case for more than 4 arguments\n\nEach test verifies both the type of the returned value and its behavior where applicable. The error case is also tested to ensure proper error throwing."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 422,
+      "completion_tokens": 954,
+      "total_tokens": 1376,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 422
+    },
+    "system_fingerprint": ""
+  }
+}

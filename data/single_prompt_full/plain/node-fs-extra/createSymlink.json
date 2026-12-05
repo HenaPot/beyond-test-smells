@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "createSymlink",
+  "tp_access_path": "fs-extra.createSymlink",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.createSymlink` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 143,
+    "completion_tokens": 864,
+    "total_tokens": 1007,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 143
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:44:03+00:00",
+  "response": {
+    "id": "01a2143c21268efaaba4caee3a03e055",
+    "object": "chat.completion",
+    "created": 1795635814,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.createSymlink` function using Mocha and Node's assert module. The tests cover both callback and promise-based usage:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst fs = require('fs');\nconst path = require('path');\nconst { promisify } = require('util');\n\ndescribe('fs_extra.createSymlink', function() {\n  const testDir = path.join(__dirname, 'test-temp');\n  const srcFile = path.join(testDir, 'source.txt');\n  const symlinkPath = path.join(testDir, 'symlink.txt');\n\n  beforeEach(function() {\n    // Setup test directory and files\n    fs.mkdirSync(testDir, { recursive: true });\n    fs.writeFileSync(srcFile, 'test content');\n  });\n\n  afterEach(function() {\n    // Cleanup test directory\n    fs.rmSync(testDir, { recursive: true, force: true });\n  });\n\n  it('should create a symlink with callback', function(done) {\n    fs_extra.createSymlink(srcFile, symlinkPath, 'file', (err) => {\n      assert.ifError(err);\n      \n      // Verify symlink was created\n      const stats = fs.lstatSync(symlinkPath);\n      assert.ok(stats.isSymbolicLink());\n      \n      // Verify symlink points to correct file\n      const realPath = fs.realpathSync(symlinkPath);\n      assert.strictEqual(realPath, srcFile);\n      \n      done();\n    });\n  });\n\n  it('should create a symlink with promise', async function() {\n    await fs_extra.createSymlink(srcFile, symlinkPath, 'file');\n    \n    // Verify symlink was created\n    const stats = fs.lstatSync(symlinkPath);\n    assert.ok(stats.isSymbolicLink());\n    \n    // Verify symlink points to correct file\n    const realPath = fs.realpathSync(symlinkPath);\n    assert.strictEqual(realPath, srcFile);\n  });\n\n  it('should reject if source file does not exist (callback)', function(done) {\n    const badSrc = path.join(testDir, 'nonexistent.txt');\n    fs_extra.createSymlink(badSrc, symlinkPath, 'file', (err) => {\n      assert.ok(err);\n      assert.strictEqual(err.code, 'ENOENT');\n      done();\n    });\n  });\n\n  it('should reject if source file does not exist (promise)', async function() {\n    const badSrc = path.join(testDir, 'nonexistent.txt');\n    try {\n      await fs_extra.createSymlink(badSrc, symlinkPath, 'file');\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert.ok(err);\n      assert.strictEqual(err.code, 'ENOENT');\n    }\n  });\n\n  it('should handle invalid link type', function(done) {\n    fs_extra.createSymlink(srcFile, symlinkPath, 'invalid-type', (err) => {\n      assert.ok(err);\n      assert.strictEqual(err.message, 'Invalid symlink type: invalid-type');\n      done();\n    });\n  });\n\n  it('should throw if no callback provided and not using promises', function() {\n    assert.throws(() => {\n      fs_extra.createSymlink(srcFile, symlinkPath, 'file');\n    }, /TypeError: callback must be a function/);\n  });\n});\n```\n\nThis test file includes:\n1. Setup and cleanup of a temporary test directory\n2. Tests for both callback and promise-based usage\n3. Verification that symlinks are created correctly\n4. Error handling tests (nonexistent source, invalid link type)\n5. Test for the case when no callback is provided and promises aren't being used\n\nNote: You'll need to install the required dependencies (`mocha`, `fs-extra`) and run the tests with `mocha`. The test creates a temporary directory in the same location as the test file and cleans it up after each test."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 143,
+      "completion_tokens": 864,
+      "total_tokens": 1007,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 143
+    },
+    "system_fingerprint": ""
+  }
+}

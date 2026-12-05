@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "InvalidArgumentError",
+  "tp_access_path": "commander.InvalidArgumentError",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.InvalidArgumentError` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nclass InvalidArgumentError extends CommanderError {\n  /**\n   * Constructs the InvalidArgumentError class\n   * @param {string} [message] explanation of why argument is invalid\n   */\n  constructor(message) {\n    super(1, 'commander.invalidArgument', message);\n    // properly capture stack trace in Node.js\n    Error.captureStackTrace(this, this.constructor);\n    this.name = this.constructor.name;\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 213,
+    "completion_tokens": 634,
+    "total_tokens": 847,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 213
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:53:27+00:00",
+  "response": {
+    "id": "01a21369153c50b7d2e7fb3454827bb8",
+    "object": "chat.completion",
+    "created": 1795621983,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `InvalidArgumentError` function and plan the tests before writing them:\n\nAnalysis:\n1. This is a custom error class that extends `CommanderError`\n2. Key behaviors to test:\n   - It properly sets the error code (1)\n   - It sets the error name/type ('commander.invalidArgument')\n   - It accepts and stores an optional message\n   - It properly captures stack traces\n   - It sets the error name to match the class name ('InvalidArgumentError')\n\nTest cases needed:\n1. Basic instantiation - should create an error with default values\n2. With message parameter - should store the message\n3. Instance checks - should be instance of both Error and InvalidArgumentError\n4. Property checks - should have correct code, name, and exitCode\n5. Stack trace - should have a stack trace (basic check)\n6. Error name - should be 'InvalidArgumentError'\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('InvalidArgumentError', function() {\n  it('should create an error with default values when no message provided', function() {\n    const error = new commander.InvalidArgumentError();\n    assert.strictEqual(error.message, undefined);\n    assert.strictEqual(error.code, 'commander.invalidArgument');\n    assert.strictEqual(error.exitCode, 1);\n  });\n\n  it('should store the provided message', function() {\n    const testMessage = 'Test error message';\n    const error = new commander.InvalidArgumentError(testMessage);\n    assert.strictEqual(error.message, testMessage);\n  });\n\n  it('should be instance of Error and InvalidArgumentError', function() {\n    const error = new commander.InvalidArgumentError();\n    assert(error instanceof Error);\n    assert(error instanceof commander.InvalidArgumentError);\n  });\n\n  it('should have correct error properties', function() {\n    const error = new commander.InvalidArgumentError();\n    assert.strictEqual(error.name, 'InvalidArgumentError');\n    assert.strictEqual(error.code, 'commander.invalidArgument');\n    assert.strictEqual(error.exitCode, 1);\n  });\n\n  it('should have a stack trace', function() {\n    const error = new commander.InvalidArgumentError();\n    assert(typeof error.stack === 'string');\n    assert(error.stack.includes('InvalidArgumentError'));\n  });\n\n  it('should have correct error name', function() {\n    const error = new commander.InvalidArgumentError();\n    assert.strictEqual(error.name, 'InvalidArgumentError');\n  });\n});\n```\n\nThis test suite:\n1. Verifies all core functionality of the InvalidArgumentError class\n2. Tests both with and without message parameter\n3. Checks inheritance and instance relationships\n4. Validates all important properties\n5. Makes basic checks on the stack trace\n6. Uses Node's assert module for simplicity\n7. Follows Mocha's describe/it structure\n\nThe tests cover all the key aspects of the error class while being concise and focused on behavior rather than implementation details."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 213,
+      "completion_tokens": 634,
+      "total_tokens": 847,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 213
+    },
+    "system_fingerprint": ""
+  }
+}

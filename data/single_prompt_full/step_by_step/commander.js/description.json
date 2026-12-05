@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "description",
+  "tp_access_path": "commander.Command.prototype.description",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.description` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ndescription(str, argsDescription) {\n    if (str === undefined && argsDescription === undefined)\n      return this._description;\n    this._description = str;\n    if (argsDescription) {\n      this._argsDescription = argsDescription;\n    }\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 177,
+    "completion_tokens": 801,
+    "total_tokens": 978,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 177
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:33:41+00:00",
+  "response": {
+    "id": "01a2138dd75394e5971d1ba65a58cc1c",
+    "object": "chat.completion",
+    "created": 1795624392,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `description` function step by step:\n\n1. **Function Purpose**: \n   - Sets/gets the description of a command\n   - Optionally sets descriptions for command arguments\n   - Returns the command object for chaining when setting values\n   - Returns the description string when getting\n\n2. **Behavior Cases**:\n   - Getter mode: When no arguments provided, returns current description\n   - Setter mode: When `str` provided, sets description\n   - With argsDescription: When both parameters provided, sets both descriptions\n   - Chaining: Always returns command object when setting (except getter mode)\n\n3. **Edge Cases**:\n   - undefined/undefined input (getter mode)\n   - undefined/null/empty string for description\n   - undefined/null/empty object for argsDescription\n   - Non-string description input (should probably be coerced to string)\n\n4. **Expected Outputs**:\n   - Getter: Should return current description string or undefined\n   - Setter: Should always return command object\n   - Should maintain separate storage for description and argsDescription\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.description', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command('test');\n  });\n\n  it('should return undefined description when not set', function() {\n    assert.strictEqual(command.description(), undefined);\n  });\n\n  it('should return current description when getting', function() {\n    const testDesc = 'test description';\n    command._description = testDesc;\n    assert.strictEqual(command.description(), testDesc);\n  });\n\n  it('should set description and return command object', function() {\n    const testDesc = 'new description';\n    const result = command.description(testDesc);\n    assert.strictEqual(command._description, testDesc);\n    assert.strictEqual(result, command);\n  });\n\n  it('should set description to empty string', function() {\n    command.description('');\n    assert.strictEqual(command._description, '');\n  });\n\n  it('should set description when passed non-string value', function() {\n    const testValue = 12345;\n    command.description(testValue);\n    assert.strictEqual(command._description, String(testValue));\n  });\n\n  it('should set both description and argsDescription', function() {\n    const testDesc = 'main description';\n    const testArgsDesc = { arg1: 'arg1 description' };\n    const result = command.description(testDesc, testArgsDesc);\n    \n    assert.strictEqual(command._description, testDesc);\n    assert.deepStrictEqual(command._argsDescription, testArgsDesc);\n    assert.strictEqual(result, command);\n  });\n\n  it('should not set argsDescription when only description provided', function() {\n    command.description('test');\n    assert.strictEqual(command._argsDescription, undefined);\n  });\n\n  it('should not modify argsDescription when setting only description', function() {\n    const initialArgsDesc = { arg1: 'initial' };\n    command._argsDescription = initialArgsDesc;\n    command.description('new description');\n    assert.deepStrictEqual(command._argsDescription, initialArgsDesc);\n  });\n\n  it('should handle undefined argsDescription', function() {\n    command.description('test', undefined);\n    assert.strictEqual(command._argsDescription, undefined);\n  });\n});\n```\n\nThe tests cover:\n1. Default getter behavior\n2. Explicit getter behavior\n3. Basic setter functionality\n4. Empty string case\n5. Non-string input coercion\n6. Combined description and argsDescription setting\n7. Separation of concerns between description and argsDescription\n8. Edge cases with undefined values\n9. Chaining verification\n\nAll tests use strict equality checks where appropriate and verify both state changes and return values."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 177,
+      "completion_tokens": 801,
+      "total_tokens": 978,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 177
+    },
+    "system_fingerprint": ""
+  }
+}

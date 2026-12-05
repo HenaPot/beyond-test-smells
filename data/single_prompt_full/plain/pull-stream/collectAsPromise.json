@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "collectAsPromise",
+  "tp_access_path": "pull-stream.collectAsPromise",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.collectAsPromise` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction collectAsPromise() {\n  return (source) => {\n    let resolve\n    let reject\n    const promise = new Promise((res, rej) => {\n      resolve = res\n      reject = rej\n    });\n\n    collect((err, ary) => {\n      if (err) reject(err)\n      else resolve(ary)\n    })(source)\n\n    return promise\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 162,
+    "completion_tokens": 668,
+    "total_tokens": 830,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 162
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:34:08+00:00",
+  "response": {
+    "id": "01a21469f797bd4e0bb65e1cc5d06233",
+    "object": "chat.completion",
+    "created": 1795638818,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.collectAsPromise` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { collect } = pull_stream;\n\ndescribe('collectAsPromise', () => {\n  it('should resolve with an array when the stream completes successfully', async () => {\n    const source = pull_stream.values([1, 2, 3]);\n    const result = await pull_stream.collectAsPromise()(source);\n    assert.deepStrictEqual(result, [1, 2, 3]);\n  });\n\n  it('should resolve with an empty array when the stream is empty', async () => {\n    const source = pull_stream.values([]);\n    const result = await pull_stream.collectAsPromise()(source);\n    assert.deepStrictEqual(result, []);\n  });\n\n  it('should reject with an error when the stream errors', async () => {\n    const error = new Error('Test error');\n    const source = (abort, cb) => {\n      if (abort) return cb(abort);\n      cb(error);\n    };\n\n    try {\n      await pull_stream.collectAsPromise()(source);\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert.strictEqual(err, error);\n    }\n  });\n\n  it('should work with async source streams', async () => {\n    const source = (abort, cb) => {\n      if (abort) return cb(abort);\n      setTimeout(() => cb(null, 42), 10);\n      setTimeout(() => cb(true), 20); // end the stream\n    };\n\n    const result = await pull_stream.collectAsPromise()(source);\n    assert.deepStrictEqual(result, [42]);\n  });\n\n  it('should forward abort errors when aborted', async () => {\n    const abortError = new Error('Aborted');\n    let aborted = false;\n\n    const source = (abort, cb) => {\n      if (abort) {\n        aborted = true;\n        return cb(abortError);\n      }\n      cb(null, 'data');\n    };\n\n    const promise = pull_stream.collectAsPromise()(source);\n    \n    // Simulate abort by rejecting the promise before it completes\n    try {\n      // In a real scenario, you might abort by closing the stream\n      await Promise.reject(new Error('Test abort'));\n      await promise;\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert(aborted, 'Source should have been aborted');\n    }\n  });\n});\n```\n\nThis test suite covers:\n1. Successful stream completion with data\n2. Empty stream case\n3. Error handling\n4. Async source streams\n5. Abort behavior (though the test is a bit contrived since actual abort behavior would depend on how the stream is consumed)\n\nThe tests use async/await since `collectAsPromise` returns a Promise. Note that the abort test is more complex because it depends on how the stream is actually consumed in practice - you might need to adjust this based on your actual use case."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 162,
+      "completion_tokens": 668,
+      "total_tokens": 830,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 162
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "getOptionValueSourceWithGlobals",
+  "tp_access_path": "commander.Command.prototype.getOptionValueSourceWithGlobals",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.getOptionValueSourceWithGlobals` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ngetOptionValueSourceWithGlobals(key) {\n    // global overwrites local, like optsWithGlobals\n    let source;\n    this._getCommandAndAncestors().forEach((cmd) => {\n      if (cmd.getOptionValueSource(key) !== undefined) {\n        source = cmd.getOptionValueSource(key);\n      }\n    });\n    return source;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 164,
+    "completion_tokens": 847,
+    "total_tokens": 1011,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 164
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:43:43+00:00",
+  "response": {
+    "id": "01a21396f78445f9e2dad169cf380bb1",
+    "object": "chat.completion",
+    "created": 1795624990,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `getOptionValueSourceWithGlobals` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.getOptionValueSourceWithGlobals', function() {\n  let rootCommand;\n  let parentCommand;\n  let childCommand;\n\n  beforeEach(function() {\n    // Create command hierarchy\n    rootCommand = new commander.Command('root');\n    parentCommand = new commander.Command('parent');\n    childCommand = new commander.Command('child');\n\n    parentCommand.addCommand(childCommand);\n    rootCommand.addCommand(parentCommand);\n\n    // Add options to commands\n    rootCommand.option('--root-option <value>', 'root option');\n    parentCommand.option('--parent-option <value>', 'parent option');\n    childCommand.option('--child-option <value>', 'child option');\n  });\n\n  it('should return undefined when option is not set anywhere', function() {\n    const result = childCommand.getOptionValueSourceWithGlobals('nonexistent');\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should return correct source when option only set in child', function() {\n    childCommand.setOptionValueWithSource('child-option', 'child-value', 'cli');\n    const result = childCommand.getOptionValueSourceWithGlobals('child-option');\n    assert.strictEqual(result, 'cli');\n  });\n\n  it('should return correct source when option only set in parent', function() {\n    parentCommand.setOptionValueWithSource('parent-option', 'parent-value', 'config');\n    const result = childCommand.getOptionValueSourceWithGlobals('parent-option');\n    assert.strictEqual(result, 'config');\n  });\n\n  it('should return correct source when option only set in root', function() {\n    rootCommand.setOptionValueWithSource('root-option', 'root-value', 'env');\n    const result = childCommand.getOptionValueSourceWithGlobals('root-option');\n    assert.strictEqual(result, 'env');\n  });\n\n  it('should return child source when option set in multiple levels', function() {\n    rootCommand.setOptionValueWithSource('root-option', 'root-value', 'env');\n    parentCommand.setOptionValueWithSource('root-option', 'parent-value', 'config');\n    childCommand.setOptionValueWithSource('root-option', 'child-value', 'cli');\n    \n    const result = childCommand.getOptionValueSourceWithGlobals('root-option');\n    assert.strictEqual(result, 'cli');\n  });\n\n  it('should return parent source when option set in parent and root', function() {\n    rootCommand.setOptionValueWithSource('root-option', 'root-value', 'env');\n    parentCommand.setOptionValueWithSource('root-option', 'parent-value', 'config');\n    \n    const result = childCommand.getOptionValueSourceWithGlobals('root-option');\n    assert.strictEqual(result, 'config');\n  });\n\n  it('should handle when option value is set but source is undefined', function() {\n    // Simulate case where value is set but source is undefined\n    parentCommand.options.find(opt => opt.long === '--parent-option').value = 'some-value';\n    const result = childCommand.getOptionValueSourceWithGlobals('parent-option');\n    assert.strictEqual(result, undefined);\n  });\n});\n```\n\nThis test suite:\n1. Sets up a command hierarchy (root → parent → child) with different options\n2. Tests cases where the option is:\n   - Not set anywhere\n   - Set at different levels of the hierarchy\n   - Set at multiple levels (verifying child takes precedence over parent, etc.)\n   - Set with undefined source\n3. Uses `setOptionValueWithSource` to set values with specific sources for testing\n4. Verifies the function correctly follows the precedence rules (child > parent > root)"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 164,
+      "completion_tokens": 847,
+      "total_tokens": 1011,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 164
+    },
+    "system_fingerprint": ""
+  }
+}

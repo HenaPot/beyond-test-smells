@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "exitOverride",
+  "tp_access_path": "commander.Command.prototype.exitOverride",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.exitOverride` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nexitOverride(fn) {\n    if (fn) {\n      this._exitCallback = fn;\n    } else {\n      this._exitCallback = (err) => {\n        if (err.code !== 'commander.executeSubCommandAsync') {\n          throw err;\n        } else {\n          // Async callback from spawn events, not useful to throw.\n        }\n      };\n    }\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 161,
+    "completion_tokens": 512,
+    "total_tokens": 673,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 161
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:36:13+00:00",
+  "response": {
+    "id": "01a2139054cd13c0a81081b23a6407e7",
+    "object": "chat.completion",
+    "created": 1795624555,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `exitOverride` function:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.exitOverride', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should set custom exit callback when function provided', function() {\n    const customCallback = () => {};\n    command.exitOverride(customCallback);\n    assert.strictEqual(command._exitCallback, customCallback);\n  });\n\n  it('should return command instance for chaining', function() {\n    const result = command.exitOverride();\n    assert.strictEqual(result, command);\n  });\n\n  it('should set default callback that throws when no function provided', function() {\n    command.exitOverride();\n    assert.strictEqual(typeof command._exitCallback, 'function');\n\n    const testError = new Error('Test error');\n    assert.throws(() => command._exitCallback(testError), testError);\n  });\n\n  it('should not throw for commander.executeSubCommandAsync error code', function() {\n    command.exitOverride();\n    const asyncError = new Error('Async command error');\n    asyncError.code = 'commander.executeSubCommandAsync';\n\n    assert.doesNotThrow(() => command._exitCallback(asyncError));\n  });\n\n  it('should throw for other error codes when using default callback', function() {\n    command.exitOverride();\n    const otherError = new Error('Other error');\n    otherError.code = 'other.code';\n\n    assert.throws(() => command._exitCallback(otherError), otherError);\n  });\n\n  it('should use custom callback when provided', function() {\n    let callbackCalled = false;\n    const customCallback = () => {\n      callbackCalled = true;\n    };\n    command.exitOverride(customCallback);\n    command._exitCallback();\n    assert.strictEqual(callbackCalled, true);\n  });\n});\n```\n\nThis test suite covers:\n1. Setting a custom callback function\n2. The chaining behavior (returning the command instance)\n3. The default callback behavior (throwing errors)\n4. The special case for 'commander.executeSubCommandAsync' error code\n5. The behavior with other error codes\n6. Verification that custom callback is called\n\nEach test is isolated in its own `it` block and uses `beforeEach` to get a fresh command instance for each test. The assertions verify both the function's return values and its side effects."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 161,
+      "completion_tokens": 512,
+      "total_tokens": 673,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 161
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "cancel",
+  "tp_access_path": "bluebird.prototype.cancel",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.prototype.cancel` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction() {\n    if (!debug.cancellation()) return this._warn(\"cancellation is disabled\");\n\n    var promise = this;\n    var child = promise;\n    while (promise._isCancellable()) {\n        if (!promise._cancelBy(child)) {\n            if (child._isFollowing()) {\n                child._followee().cancel();\n            } else {\n                child._cancelBranched();\n            }\n            break;\n        }\n\n        var parent = promise._cancellationParent;\n        if (parent == null || !parent._isCancellable()) {\n            if (promise._isFollowing()) {\n                promise._followee().cancel();\n            } else {\n                promise._cancelBranched();\n            }\n            break;\n        } else {\n            if (promise._isFollowing()) promise._followee().cancel();\n            promise._setWillBeCancelled();\n            child = promise;\n            promise = parent;\n        }\n    }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 322,
+    "completion_tokens": 1105,
+    "total_tokens": 1427,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 322
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:27:35+00:00",
+  "response": {
+    "id": "01a213512bb753221101a45cf043e835",
+    "object": "chat.completion",
+    "created": 1795620416,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `bluebird.prototype.cancel` function first:\n\n**Function Behavior:**\n1. First checks if cancellation is enabled via `debug.cancellation()`\n2. If not, warns and exits early\n3. Otherwise, traverses up the promise chain to find cancellable promises\n4. For each promise in chain:\n   - Attempts to cancel via `_cancelBy(child)`\n   - If that fails, cancels either the followee or handles branched cancellation\n   - Moves up to parent promise if exists and cancellable\n5. Handles different cancellation scenarios (following, branched, etc.)\n\n**Key Test Cases:**\n1. When cancellation is disabled - should warn and do nothing\n2. Simple cancellable promise - should cancel successfully\n3. Promise chain - should cancel entire chain\n4. Following promise - should cancel followee\n5. Branched promise - should handle branched cancellation\n6. Non-cancellable promise - should not attempt cancellation\n7. Edge cases: null parent, undefined promises, etc.\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\nconst sinon = require('sinon');\n\ndescribe('bluebird.prototype.cancel', function() {\n    beforeEach(function() {\n        // Enable cancellation for most tests\n        bluebird.config({\n            cancellation: true\n        });\n    });\n\n    afterEach(function() {\n        // Reset to default config\n        bluebird.config({\n            cancellation: false\n        });\n    });\n\n    it('should warn and not cancel when cancellation is disabled', function() {\n        bluebird.config({ cancellation: false });\n        const warnStub = sinon.stub(bluebird.prototype, '_warn');\n        const promise = new bluebird(() => {});\n        \n        promise.cancel();\n        \n        assert(warnStub.calledOnce);\n        warnStub.restore();\n    });\n\n    it('should cancel a simple cancellable promise', function() {\n        const cancelStub = sinon.stub().returns(true);\n        const promise = new bluebird(() => {});\n        promise._cancelBy = cancelStub;\n        promise._isCancellable = () => true;\n\n        promise.cancel();\n        \n        assert(cancelStub.calledOnce);\n    });\n\n    it('should traverse and cancel a promise chain', function() {\n        const parent = new bluebird(() => {});\n        const child = new bluebird(() => {});\n        \n        // Setup chain\n        child._cancellationParent = parent;\n        parent._isCancellable = () => true;\n        child._isCancellable = () => true;\n        \n        const parentCancel = sinon.stub().returns(true);\n        const childCancel = sinon.stub().returns(true);\n        parent._cancelBy = parentCancel;\n        child._cancelBy = childCancel;\n\n        child.cancel();\n        \n        assert(childCancel.calledOnce);\n        assert(parentCancel.calledOnce);\n    });\n\n    it('should cancel followee when promise is following', function() {\n        const promise = new bluebird(() => {});\n        const followee = new bluebird(() => {});\n        \n        promise._isFollowing = () => true;\n        promise._followee = () => followee;\n        promise._isCancellable = () => true;\n        \n        const followeeCancel = sinon.spy(followee, 'cancel');\n\n        promise.cancel();\n        \n        assert(followeeCancel.calledOnce);\n    });\n\n    it('should handle branched cancellation when appropriate', function() {\n        const promise = new bluebird(() => {});\n        promise._isFollowing = () => false;\n        promise._isCancellable = () => true;\n        \n        const branchedCancel = sinon.stub(promise, '_cancelBranched');\n\n        promise.cancel();\n        \n        assert(branchedCancel.calledOnce);\n    });\n\n    it('should not attempt to cancel non-cancellable promises', function() {\n        const promise = new bluebird(() => {});\n        promise._isCancellable = () => false;\n        \n        const cancelBy = sinon.stub(promise, '_cancelBy');\n        const cancelBranched = sinon.stub(promise, '_cancelBranched');\n\n        promise.cancel();\n        \n        assert(!cancelBy.called);\n        assert(!cancelBranched.called);\n    });\n\n    it('should handle null parent in promise chain', function() {\n        const promise = new bluebird(() => {});\n        promise._isCancellable = () => true;\n        promise._cancellationParent = null;\n        \n        const cancelBranched = sinon.stub(promise, '_cancelBranched');\n        \n        promise.cancel();\n        \n        assert(cancelBranched.calledOnce);\n    });\n});\n```\n\nThis test suite:\n1. Sets up and tears down cancellation configuration\n2. Uses sinon for spies/stubs to verify internal behavior\n3. Tests all major scenarios identified in the analysis\n4. Verifies both happy paths and edge cases\n5. Checks proper method calls and chain traversal\n6. Uses Node's assert for assertions\n\nYou'll need to have mocha, sinon, and bluebird installed to run these tests. The tests mock internal methods that would normally be private, which is necessary to properly test the cancellation behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 322,
+      "completion_tokens": 1105,
+      "total_tokens": 1427,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 322
+    },
+    "system_fingerprint": ""
+  }
+}

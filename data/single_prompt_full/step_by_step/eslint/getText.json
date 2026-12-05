@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getText",
+  "tp_access_path": "eslint.SourceCode.prototype.getText",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getText` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetText(node, beforeCount, afterCount) {\n\t\tif (node) {\n\t\t\treturn this.text.slice(\n\t\t\t\tMath.max(node.range[0] - (beforeCount || 0), 0),\n\t\t\t\tnode.range[1] + (afterCount || 0),\n\t\t\t);\n\t\t}\n\t\treturn this.text;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 196,
+    "completion_tokens": 851,
+    "total_tokens": 1047,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 196
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:34:49+00:00",
+  "response": {
+    "id": "01a213fcb6ee4b588894f3b59798c52d",
+    "object": "chat.completion",
+    "created": 1795631658,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the function first:\n\n1. **Function Purpose**: `getText` returns a substring from `this.text` based on a node's range, with optional before/after character counts. If no node is provided, returns the full text.\n\n2. **Inputs to Test**:\n   - `node`: Can be undefined/null or an object with `range` property\n   - `beforeCount`: Optional number of characters to include before node start\n   - `afterCount`: Optional number of characters to include after node end\n\n3. **Edge Cases**:\n   - No node provided\n   - Node with valid range\n   - beforeCount/afterCount that would go beyond text boundaries\n   - Negative beforeCount/afterCount\n   - Non-number beforeCount/afterCount\n\n4. **Expected Behavior**:\n   - When no node: return full text\n   - With node: return text within node range ± before/after counts\n   - Should handle out-of-bound cases gracefully (clamp to text boundaries)\n   - Should treat undefined before/after counts as 0\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('SourceCode.prototype.getText', function() {\n    let sourceCode;\n\n    beforeEach(function() {\n        // Setup a SourceCode instance with sample text\n        sourceCode = new eslint.SourceCode({\n            text: '0123456789',\n            ast: {}\n        });\n    });\n\n    it('should return full text when no node is provided', function() {\n        assert.strictEqual(sourceCode.getText(), '0123456789');\n        assert.strictEqual(sourceCode.getText(null), '0123456789');\n        assert.strictEqual(sourceCode.getText(undefined), '0123456789');\n    });\n\n    it('should return node text when no before/after counts are provided', function() {\n        const node = { range: [2, 5] }; // covers '234'\n        assert.strictEqual(sourceCode.getText(node), '234');\n    });\n\n    it('should include extra characters before and after node', function() {\n        const node = { range: [2, 5] };\n        assert.strictEqual(sourceCode.getText(node, 1, 2), '123456');\n    });\n\n    it('should clamp to text boundaries when before/after exceed limits', function() {\n        const node = { range: [2, 5] };\n        // Before would go before start (0-10 is full text range)\n        assert.strictEqual(sourceCode.getText(node, 5, 20), '0123456789');\n        // After would go beyond end\n        assert.strictEqual(sourceCode.getText(node, 0, 20), '23456789');\n    });\n\n    it('should handle zero before/after counts', function() {\n        const node = { range: [2, 5] };\n        assert.strictEqual(sourceCode.getText(node, 0, 0), '234');\n    });\n\n    it('should treat non-number before/after counts as zero', function() {\n        const node = { range: [2, 5] };\n        assert.strictEqual(sourceCode.getText(node, 'a', 'b'), '234');\n        assert.strictEqual(sourceCode.getText(node, null, null), '234');\n    });\n\n    it('should handle negative before/after counts as zero', function() {\n        const node = { range: [2, 5] };\n        assert.strictEqual(sourceCode.getText(node, -1, -2), '234');\n    });\n\n    it('should handle node at text boundaries', function() {\n        const startNode = { range: [0, 2] };\n        const endNode = { range: [8, 10] };\n        assert.strictEqual(sourceCode.getText(startNode, 1, 0), '01');\n        assert.strictEqual(sourceCode.getText(endNode, 0, 1), '89');\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 196,
+      "completion_tokens": 851,
+      "total_tokens": 1047,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 196
+    },
+    "system_fingerprint": ""
+  }
+}

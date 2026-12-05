@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "read",
+  "tp_access_path": "fs-extra.read",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.read` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (fd, buffer, offset, length, position, callback) {\n  if (typeof callback === 'function') {\n    return fs.read(fd, buffer, offset, length, position, callback)\n  }\n  return new Promise((resolve, reject) => {\n    fs.read(fd, buffer, offset, length, position, (err, bytesRead, buffer) => {\n      if (err) return reject(err)\n      resolve({ bytesRead, buffer })\n    })\n  })\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 225,
+    "completion_tokens": 1226,
+    "total_tokens": 1451,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 225
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:57:02+00:00",
+  "response": {
+    "id": "01a21447d44860e4e0bc7d5773c3b48b",
+    "object": "chat.completion",
+    "created": 1795636581,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `fs_extra.read` function before writing the tests:\n\n**Function Analysis:**\n1. This is a dual-purpose function that works with both callbacks and promises\n2. It wraps Node's native `fs.read` function\n3. Parameters:\n   - `fd`: File descriptor\n   - `buffer`: The buffer that the data will be written to\n   - `offset`: The offset in the buffer to start writing at\n   - `length`: An integer specifying the number of bytes to read\n   - `position`: An integer specifying where to begin reading from\n   - `callback`: Optional callback function\n\n**Key Test Cases:**\n1. Callback mode:\n   - Should pass arguments correctly to fs.read\n   - Should call callback with same args as fs.read\n   - Should handle errors through callback\n\n2. Promise mode:\n   - Should return a Promise when no callback provided\n   - Should resolve with {bytesRead, buffer} on success\n   - Should reject with error on failure\n\n3. Edge cases:\n   - Invalid file descriptor\n   - Invalid buffer\n   - Invalid offset/length/position values\n   - Zero bytes read case\n\n**Mocking Approach:**\nWe'll need to mock `fs.read` to test both success and error cases without real files.\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\nconst sinon = require('sinon');\nconst fs = require('fs');\nconst fs_extra = require('fs-extra');\n\ndescribe('fs_extra.read', () => {\n  let fsReadStub;\n  const mockFd = 123;\n  const mockBuffer = Buffer.alloc(10);\n  const mockOffset = 0;\n  const mockLength = 10;\n  const mockPosition = 0;\n\n  beforeEach(() => {\n    fsReadStub = sinon.stub(fs, 'read');\n  });\n\n  afterEach(() => {\n    fsReadStub.restore();\n  });\n\n  describe('callback mode', () => {\n    it('should pass arguments to fs.read and call callback with results', (done) => {\n      const expectedBytesRead = 5;\n      const expectedBuffer = Buffer.from('test');\n      \n      fsReadStub.callsFake((fd, buffer, offset, length, position, cb) => {\n        cb(null, expectedBytesRead, expectedBuffer);\n      });\n\n      fs_extra.read(mockFd, mockBuffer, mockOffset, mockLength, mockPosition, (err, bytesRead, buffer) => {\n        assert.ifError(err);\n        assert.strictEqual(bytesRead, expectedBytesRead);\n        assert.strictEqual(buffer, expectedBuffer);\n        assert(fsReadStub.calledWith(\n          mockFd,\n          mockBuffer,\n          mockOffset,\n          mockLength,\n          mockPosition,\n          sinon.match.func\n        ));\n        done();\n      });\n    });\n\n    it('should pass errors to callback', (done) => {\n      const expectedError = new Error('Read error');\n      fsReadStub.callsFake((fd, buffer, offset, length, position, cb) => {\n        cb(expectedError);\n      });\n\n      fs_extra.read(mockFd, mockBuffer, mockOffset, mockLength, mockPosition, (err) => {\n        assert.strictEqual(err, expectedError);\n        done();\n      });\n    });\n  });\n\n  describe('promise mode', () => {\n    it('should return a promise when no callback provided', () => {\n      const result = fs_extra.read(mockFd, mockBuffer, mockOffset, mockLength, mockPosition);\n      assert(result instanceof Promise);\n    });\n\n    it('should resolve with {bytesRead, buffer} on success', async () => {\n      const expectedBytesRead = 5;\n      const expectedBuffer = Buffer.from('test');\n      fsReadStub.callsFake((fd, buffer, offset, length, position, cb) => {\n        cb(null, expectedBytesRead, expectedBuffer);\n      });\n\n      const result = await fs_extra.read(mockFd, mockBuffer, mockOffset, mockLength, mockPosition);\n      assert.deepStrictEqual(result, {\n        bytesRead: expectedBytesRead,\n        buffer: expectedBuffer\n      });\n    });\n\n    it('should reject with error on failure', async () => {\n      const expectedError = new Error('Read error');\n      fsReadStub.callsFake((fd, buffer, offset, length, position, cb) => {\n        cb(expectedError);\n      });\n\n      await assert.rejects(\n        fs_extra.read(mockFd, mockBuffer, mockOffset, mockLength, mockPosition),\n        expectedError\n      );\n    });\n  });\n\n  describe('edge cases', () => {\n    it('should handle zero bytes read case', async () => {\n      fsReadStub.callsFake((fd, buffer, offset, length, position, cb) => {\n        cb(null, 0, mockBuffer);\n      });\n\n      const result = await fs_extra.read(mockFd, mockBuffer, mockOffset, mockLength, mockPosition);\n      assert.deepStrictEqual(result, {\n        bytesRead: 0,\n        buffer: mockBuffer\n      });\n    });\n\n    it('should handle invalid fd gracefully', async () => {\n      const expectedError = new Error('EBADF: bad file descriptor');\n      expectedError.code = 'EBADF';\n      fsReadStub.callsFake((fd, buffer, offset, length, position, cb) => {\n        cb(expectedError);\n      });\n\n      await assert.rejects(\n        fs_extra.read(null, mockBuffer, mockOffset, mockLength, mockPosition),\n        expectedError\n      );\n    });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 225,
+      "completion_tokens": 1226,
+      "total_tokens": 1451,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 225
+    },
+    "system_fingerprint": ""
+  }
+}

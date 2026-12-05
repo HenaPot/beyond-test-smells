@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "createHelp",
+  "tp_access_path": "commander.Command.prototype.createHelp",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.createHelp` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ncreateHelp() {\n    return Object.assign(new Help(), this.configureHelp());\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 139,
+    "completion_tokens": 670,
+    "total_tokens": 809,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 139
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:32:01+00:00",
+  "response": {
+    "id": "01a2138c58fba3809ad5040a52f57648",
+    "object": "chat.completion",
+    "created": 1795624295,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `createHelp` function step by step:\n\n1. **Function Purpose**: \n   - Creates and returns a new Help instance\n   - Merges the default Help configuration with any custom configuration from `configureHelp()`\n   - Uses Object.assign to combine properties\n\n2. **Key Aspects to Test**:\n   - Return value should be an instance of Help\n   - Should include properties from both default Help and custom configuration\n   - Should handle empty/default configuration\n   - Should properly merge overlapping properties\n\n3. **Edge Cases**:\n   - When `configureHelp()` returns empty object\n   - When `configureHelp()` returns undefined\n   - When `configureHelp()` returns complex nested objects\n\n4. **Dependencies**:\n   - Requires `commander` package\n   - Needs access to Help class (likely exposed in commander)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Help } = commander;\n\ndescribe('commander.Command.prototype.createHelp', function() {\n  it('should return an instance of Help', function() {\n    const cmd = new commander.Command();\n    const help = cmd.createHelp();\n    assert(help instanceof Help);\n  });\n\n  it('should include default help properties', function() {\n    const cmd = new commander.Command();\n    const help = cmd.createHelp();\n    // Check some default Help properties exist\n    assert.strictEqual(typeof help.helpWidth, 'number');\n    assert.strictEqual(typeof help.sortSubcommands, 'boolean');\n  });\n\n  it('should merge properties from configureHelp', function() {\n    const cmd = new commander.Command();\n    const customHelpOption = '--help [verbose]';\n    cmd.configureHelp({\n      helpOption: customHelpOption\n    });\n    const help = cmd.createHelp();\n    assert.strictEqual(help.helpOption, customHelpOption);\n  });\n\n  it('should handle empty configureHelp', function() {\n    const cmd = new commander.Command();\n    cmd.configureHelp({});\n    const help = cmd.createHelp();\n    assert(help instanceof Help);\n    assert.strictEqual(typeof help.helpWidth, 'number');\n  });\n\n  it('should handle undefined configureHelp', function() {\n    const cmd = new commander.Command();\n    cmd.configureHelp(undefined);\n    const help = cmd.createHelp();\n    assert(help instanceof Help);\n    assert.strictEqual(typeof help.helpWidth, 'number');\n  });\n\n  it('should override default properties when configured', function() {\n    const cmd = new commander.Command();\n    const newWidth = 100;\n    cmd.configureHelp({\n      helpWidth: newWidth\n    });\n    const help = cmd.createHelp();\n    assert.strictEqual(help.helpWidth, newWidth);\n  });\n\n  it('should merge complex nested objects', function() {\n    const cmd = new commander.Command();\n    const customFormat = {\n      usage: '[options] <file>',\n      arguments: ' <file> file to process'\n    };\n    cmd.configureHelp({\n      formatHelp: customFormat\n    });\n    const help = cmd.createHelp();\n    assert.deepStrictEqual(help.formatHelp, customFormat);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 139,
+      "completion_tokens": 670,
+      "total_tokens": 809,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 139
+    },
+    "system_fingerprint": ""
+  }
+}

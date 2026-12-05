@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "filter",
+  "tp_access_path": "bluebird.filter",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.filter` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (promises, fn, options) {\n    return PromiseMap(promises, fn, options, INTERNAL);\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 146,
+    "completion_tokens": 1002,
+    "total_tokens": 1148,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 146
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:29:50+00:00",
+  "response": {
+    "id": "01a2135357f98e7ed04a93173af0be65",
+    "object": "chat.completion",
+    "created": 1795620559,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze `bluebird.filter` step by step:\n\n1. **Function Purpose**: \n   - It filters an array of promises (or values) using an async predicate function\n   - Similar to Array.filter but works with promises and async operations\n   - Returns a promise that resolves to the filtered array\n\n2. **Key Behaviors**:\n   - Accepts an array of promises/values (promises)\n   - Takes an async predicate function (fn) that should return a promise/truthy value\n   - Supports concurrency options via the options parameter\n   - Preserves order in output\n\n3. **Important Test Cases**:\n   - Basic filtering with sync values\n   - Filtering with promises\n   - Concurrency control\n   - Empty input array\n   - Invalid inputs (not an array)\n   - Predicate function throwing errors\n   - Predicate returning promises\n\n4. **Edge Cases**:\n   - Mixed sync/async values\n   - Predicate returns falsy values\n   - Sparse arrays\n   - Very large arrays\n   - Concurrency limit of 1\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.filter', function() {\n    it('should filter sync values', function() {\n        const input = [1, 2, 3, 4];\n        return bluebird.filter(input, x => x % 2 === 0)\n            .then(result => assert.deepStrictEqual(result, [2, 4]));\n    });\n\n    it('should filter promises', function() {\n        const input = [Promise.resolve(1), Promise.resolve(2), Promise.resolve(3)];\n        return bluebird.filter(input, x => x > 1)\n            .then(result => assert.deepStrictEqual(result, [2, 3]));\n    });\n\n    it('should handle mixed sync/async values', function() {\n        const input = [1, Promise.resolve(2), 3, Promise.resolve(4)];\n        return bluebird.filter(input, x => x % 2 === 0)\n            .then(result => assert.deepStrictEqual(result, [2, 4]));\n    });\n\n    it('should respect concurrency limit', function() {\n        const input = [1, 2, 3, 4];\n        let concurrent = 0;\n        let maxConcurrent = 0;\n\n        return bluebird.filter(input, x => {\n            concurrent++;\n            maxConcurrent = Math.max(maxConcurrent, concurrent);\n            return new Promise(resolve => {\n                setTimeout(() => {\n                    concurrent--;\n                    resolve(x % 2 === 0);\n                }, 10);\n            });\n        }, {concurrency: 2}).then(() => {\n            assert.strictEqual(maxConcurrent, 2);\n        });\n    });\n\n    it('should return empty array for empty input', function() {\n        return bluebird.filter([], () => true)\n            .then(result => assert.deepStrictEqual(result, []));\n    });\n\n    it('should reject if input is not an array', function() {\n        return bluebird.filter({}, () => true)\n            .then(() => assert.fail('should have rejected'), \n                  err => assert(err instanceof TypeError));\n    });\n\n    it('should propagate predicate errors', function() {\n        const input = [1, 2, 3];\n        const error = new Error('test');\n        return bluebird.filter(input, x => {\n            if (x === 2) throw error;\n            return true;\n        }).then(() => assert.fail('should have rejected'),\n               err => assert.strictEqual(err, error));\n    });\n\n    it('should handle sparse arrays', function() {\n        const input = [1,,3,,5]; // eslint-disable-line no-sparse-arrays\n        return bluebird.filter(input, x => x !== undefined)\n            .then(result => assert.deepStrictEqual(result, [1, 3, 5]));\n    });\n\n    it('should work with async predicates', function() {\n        const input = [1, 2, 3];\n        return bluebird.filter(input, x => Promise.resolve(x > 1))\n            .then(result => assert.deepStrictEqual(result, [2, 3]));\n    });\n});\n```\n\nThe tests cover:\n1. Basic synchronous filtering\n2. Promise-based filtering\n3. Mixed sync/async scenarios\n4. Concurrency control\n5. Empty input case\n6. Invalid input type\n7. Error propagation\n8. Sparse arrays\n9. Async predicates\n\nThe test file follows Mocha's structure with describe/it blocks and uses Node's assert module for assertions. Each test case is designed to verify a specific aspect of the filter functionality while maintaining isolation from other tests."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 146,
+      "completion_tokens": 1002,
+      "total_tokens": 1148,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 146
+    },
+    "system_fingerprint": ""
+  }
+}

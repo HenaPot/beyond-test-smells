@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "some",
+  "tp_access_path": "bluebird.some",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.some` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (promises, howMany) {\n    return some(promises, howMany);\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 97,
+    "completion_tokens": 704,
+    "total_tokens": 801,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 97
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:43:09+00:00",
+  "response": {
+    "id": "01a2135f8a008fc14f3e148a565fa691",
+    "object": "chat.completion",
+    "created": 1795621358,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `bluebird.some` function using Mocha and Node's assert module:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.some', function() {\n    it('should resolve with the first n fulfilled promises', function() {\n        const promises = [\n            bluebird.delay(30).then(() => 'a'),\n            bluebird.delay(10).then(() => 'b'),\n            bluebird.delay(20).then(() => 'c'),\n            bluebird.delay(40).then(() => { throw new Error('rejected') })\n        ];\n\n        return bluebird.some(promises, 2)\n            .then((results) => {\n                assert.deepStrictEqual(results.sort(), ['b', 'c']);\n            });\n    });\n\n    it('should reject if not enough promises fulfill', function() {\n        const promises = [\n            bluebird.delay(10).then(() => 'a'),\n            bluebird.delay(20).then(() => { throw new Error('rejected1') }),\n            bluebird.delay(30).then(() => { throw new Error('rejected2') })\n        ];\n\n        return bluebird.some(promises, 2)\n            .then(() => {\n                assert.fail('Should not reach here');\n            })\n            .catch((err) => {\n                assert(err instanceof Error);\n                assert.strictEqual(err.message, 'Too many promises rejected');\n            });\n    });\n\n    it('should work with non-promise values', function() {\n        const values = ['a', 'b', 'c', bluebird.delay(10).then(() => 'd')];\n\n        return bluebird.some(values, 3)\n            .then((results) => {\n                assert.deepStrictEqual(results.sort(), ['a', 'b', 'd']);\n            });\n    });\n\n    it('should reject immediately if howMany is 0', function() {\n        const promises = [\n            bluebird.delay(10).then(() => 'a'),\n            bluebird.delay(20).then(() => 'b')\n        ];\n\n        return bluebird.some(promises, 0)\n            .then(() => {\n                assert.fail('Should not reach here');\n            })\n            .catch((err) => {\n                assert(err instanceof bluebird.AggregateError);\n                assert.strictEqual(err[0].message, 'No promises in the array');\n            });\n    });\n\n    it('should reject if promises array is empty', function() {\n        return bluebird.some([], 1)\n            .then(() => {\n                assert.fail('Should not reach here');\n            })\n            .catch((err) => {\n                assert(err instanceof bluebird.AggregateError);\n                assert.strictEqual(err[0].message, 'No promises in the array');\n            });\n    });\n});\n```\n\nThis test suite covers:\n1. Basic functionality with mixed fulfilled/rejected promises\n2. Error case when not enough promises fulfill\n3. Handling of non-promise values in the input array\n4. Edge case when howMany is 0\n5. Edge case with empty promises array\n\nThe tests use bluebird's delay utility to create promises that resolve at different times, and verify both successful and error cases. The assert module is used to verify the expected outcomes."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 97,
+      "completion_tokens": 704,
+      "total_tokens": 801,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 97
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "showHelpAfterError",
+  "tp_access_path": "commander.Command.prototype.showHelpAfterError",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.showHelpAfterError` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nshowHelpAfterError(displayHelp = true) {\n    if (typeof displayHelp !== 'string') displayHelp = !!displayHelp;\n    this._showHelpAfterError = displayHelp;\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 169,
+    "completion_tokens": 691,
+    "total_tokens": 860,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 169
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:22:08+00:00",
+  "response": {
+    "id": "01a213ba33dce2541d8b0c8c948cdf06",
+    "object": "chat.completion",
+    "created": 1795627299,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function `showHelpAfterError` step by step before writing the tests:\n\n1. **Function Purpose**:\n   - Controls whether to show help text after an error occurs in the command\n   - Can be configured with different types of input\n   - Returns the command instance for method chaining\n\n2. **Input Cases to Test**:\n   - Boolean `true`/`false` inputs (direct usage)\n   - String input (custom help text)\n   - Undefined input (default parameter case)\n   - Other falsy values (0, null, etc.)\n   - Truthy non-boolean/string values\n\n3. **Edge Cases**:\n   - No arguments passed (should use default)\n   - Invalid types (though function handles them via coercion)\n   - Chaining behavior verification\n\n4. **Expected Outputs**:\n   - Should set `_showHelpAfterError` property appropriately\n   - Should always return the command instance\n   - Should coerce non-string/boolean inputs correctly\n\nHere's the complete test file:\n\n```js\nconst commander = require('commander');\nconst assert = require('assert');\n\ndescribe('commander.Command.prototype.showHelpAfterError', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command('test');\n  });\n\n  it('should set _showHelpAfterError to true when called with true', function() {\n    const result = command.showHelpAfterError(true);\n    assert.strictEqual(command._showHelpAfterError, true);\n    assert.strictEqual(result, command);\n  });\n\n  it('should set _showHelpAfterError to false when called with false', function() {\n    const result = command.showHelpAfterError(false);\n    assert.strictEqual(command._showHelpAfterError, false);\n    assert.strictEqual(result, command);\n  });\n\n  it('should set _showHelpAfterError to string when called with string', function() {\n    const helpText = 'Custom help message';\n    const result = command.showHelpAfterError(helpText);\n    assert.strictEqual(command._showHelpAfterError, helpText);\n    assert.strictEqual(result, command);\n  });\n\n  it('should default to true when called with no arguments', function() {\n    const result = command.showHelpAfterError();\n    assert.strictEqual(command._showHelpAfterError, true);\n    assert.strictEqual(result, command);\n  });\n\n  it('should coerce truthy non-boolean/string to true', function() {\n    const result = command.showHelpAfterError({});\n    assert.strictEqual(command._showHelpAfterError, true);\n    assert.strictEqual(result, command);\n  });\n\n  it('should coerce falsy values to false except strings', function() {\n    command.showHelpAfterError(0);\n    assert.strictEqual(command._showHelpAfterError, false);\n    \n    command.showHelpAfterError(null);\n    assert.strictEqual(command._showHelpAfterError, false);\n    \n    command.showHelpAfterError('');\n    assert.strictEqual(command._showHelpAfterError, '');\n  });\n\n  it('should maintain method chaining', function() {\n    const result = command\n      .showHelpAfterError(true)\n      .showHelpAfterError(false);\n    assert.strictEqual(result, command);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 169,
+      "completion_tokens": 691,
+      "total_tokens": 860,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 169
+    },
+    "system_fingerprint": ""
+  }
+}

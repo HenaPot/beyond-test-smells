@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "subcommandDescription",
+  "tp_access_path": "commander.Help.prototype.subcommandDescription",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.subcommandDescription` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nsubcommandDescription(cmd) {\n    // @ts-ignore: because overloaded return type\n    return cmd.summary() || cmd.description();\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 112,
+    "completion_tokens": 413,
+    "total_tokens": 525,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 112
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:38:24+00:00",
+  "response": {
+    "id": "01a213c94965acf804000ca455059842",
+    "object": "chat.completion",
+    "created": 1795628288,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `subcommandDescription` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.subcommandDescription', function() {\n  let Help;\n\n  beforeEach(function() {\n    Help = new commander.Help();\n  });\n\n  it('should return summary when command has summary', function() {\n    const cmd = new commander.Command('test');\n    cmd.summary('test summary').description('test description');\n    const result = Help.subcommandDescription(cmd);\n    assert.strictEqual(result, 'test summary');\n  });\n\n  it('should return description when command has no summary', function() {\n    const cmd = new commander.Command('test');\n    cmd.description('test description');\n    const result = Help.subcommandDescription(cmd);\n    assert.strictEqual(result, 'test description');\n  });\n\n  it('should return empty string when command has neither summary nor description', function() {\n    const cmd = new commander.Command('test');\n    const result = Help.subcommandDescription(cmd);\n    assert.strictEqual(result, '');\n  });\n\n  it('should return empty string for undefined command', function() {\n    const result = Help.subcommandDescription(undefined);\n    assert.strictEqual(result, '');\n  });\n\n  it('should return empty string for null command', function() {\n    const result = Help.subcommandDescription(null);\n    assert.strictEqual(result, '');\n  });\n});\n```\n\nThis test file covers:\n1. The basic case where the command has a summary\n2. The case where the command only has a description\n3. The case where the command has neither summary nor description\n4. Edge cases with undefined and null input\n5. Uses beforeEach to create a fresh Help instance for each test\n\nThe tests verify that the function follows the expected behavior of preferring summary over description, and returning an empty string when neither is available or when the input is invalid."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 112,
+      "completion_tokens": 413,
+      "total_tokens": 525,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 112
+    },
+    "system_fingerprint": ""
+  }
+}

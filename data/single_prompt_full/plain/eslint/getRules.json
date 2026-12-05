@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getRules",
+  "tp_access_path": "eslint.Linter.prototype.getRules",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.getRules` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetRules() {\n\t\tassertEslintrcConfig(this);\n\t\tconst { lastConfigArray, ruleMap } = internalSlotsMap.get(this);\n\n\t\treturn new Map(\n\t\t\t(function* () {\n\t\t\t\tyield* ruleMap;\n\n\t\t\t\tif (lastConfigArray) {\n\t\t\t\t\tyield* lastConfigArray.pluginRules;\n\t\t\t\t}\n\t\t\t})(),\n\t\t);\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 159,
+    "completion_tokens": 908,
+    "total_tokens": 1067,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 159
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:28:48+00:00",
+  "response": {
+    "id": "01a213f72b55ba4dd41e72072fb47049",
+    "object": "chat.completion",
+    "created": 1795631295,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `getRules` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\n\ndescribe('eslint.Linter.prototype.getRules', () => {\n    let linter;\n\n    beforeEach(() => {\n        linter = new Linter();\n    });\n\n    it('should throw when eslintrc config is not set', () => {\n        // Clear any existing config\n        const internalSlots = internalSlotsMap.get(linter);\n        internalSlots.lastConfigArray = null;\n        internalSlots.ruleMap = new Map();\n\n        assert.throws(\n            () => linter.getRules(),\n            {\n                name: 'Error',\n                message: 'This method requires ESLint configuration to be set.'\n            }\n        );\n    });\n\n    it('should return a Map with built-in rules', () => {\n        // Set up a basic config with no plugins\n        const internalSlots = internalSlotsMap.get(linter);\n        internalSlots.lastConfigArray = {\n            pluginRules: new Map()\n        };\n        internalSlots.ruleMap = new Map([\n            ['no-var', { meta: { type: 'suggestion' } }],\n            ['prefer-const', { meta: { type: 'suggestion' } }]\n        ]);\n\n        const rules = linter.getRules();\n        assert(rules instanceof Map);\n        assert.strictEqual(rules.size, 2);\n        assert(rules.has('no-var'));\n        assert(rules.has('prefer-const'));\n    });\n\n    it('should include plugin rules when present', () => {\n        // Set up config with plugin rules\n        const internalSlots = internalSlotsMap.get(linter);\n        internalSlots.lastConfigArray = {\n            pluginRules: new Map([\n                ['plugin/rule1', { meta: { type: 'layout' } }],\n                ['plugin/rule2', { meta: { type: 'problem' } }]\n            ])\n        };\n        internalSlots.ruleMap = new Map([\n            ['no-var', { meta: { type: 'suggestion' } }]\n        ]);\n\n        const rules = linter.getRules();\n        assert.strictEqual(rules.size, 3);\n        assert(rules.has('no-var'));\n        assert(rules.has('plugin/rule1'));\n        assert(rules.has('plugin/rule2'));\n    });\n\n    it('should return an empty Map when no rules are configured', () => {\n        // Set up empty config\n        const internalSlots = internalSlotsMap.get(linter);\n        internalSlots.lastConfigArray = {\n            pluginRules: new Map()\n        };\n        internalSlots.ruleMap = new Map();\n\n        const rules = linter.getRules();\n        assert(rules instanceof Map);\n        assert.strictEqual(rules.size, 0);\n    });\n});\n\n// Helper function to access internal slots (since they're not publicly exposed)\nconst internalSlotsMap = new WeakMap();\nconst originalInternalSlotsMap = Linter.prototype.getRules.internalSlotsMap;\n\nbefore(() => {\n    // Replace the internal slots map with our test version\n    Linter.prototype.getRules.internalSlotsMap = internalSlotsMap;\n});\n\nafter(() => {\n    // Restore the original internal slots map\n    Linter.prototype.getRules.internalSlotsMap = originalInternalSlotsMap;\n});\n\nfunction assertEslintrcConfig() {\n    const internalSlots = internalSlotsMap.get(this);\n    if (!internalSlots?.lastConfigArray && !internalSlots?.ruleMap) {\n        throw new Error('This method requires ESLint configuration to be set.');\n    }\n}\n```\n\nThis test suite covers:\n1. The error case when no ESLint configuration is set\n2. The basic case with only built-in rules\n3. The case with both built-in and plugin rules\n4. The edge case with an empty rule set\n\nNote that I had to mock the internal implementation details (like `internalSlotsMap` and `assertEslintrcConfig`) since these aren't publicly exposed by ESLint. In a real-world scenario, you might want to use the actual ESLint configuration methods to set up the rules rather than manipulating internal slots directly."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 159,
+      "completion_tokens": 908,
+      "total_tokens": 1067,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 159
+    },
+    "system_fingerprint": ""
+  }
+}

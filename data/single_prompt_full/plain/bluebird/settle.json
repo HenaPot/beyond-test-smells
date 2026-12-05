@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "settle",
+  "tp_access_path": "bluebird.settle",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.settle` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (promises) {\n    debug.deprecated(\".settle()\", \".reflect()\");\n    return new SettledPromiseArray(promises).promise();\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 112,
+    "completion_tokens": 710,
+    "total_tokens": 822,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 112
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:41:59+00:00",
+  "response": {
+    "id": "01a2135d6e1ebfc280b5c1aa757b035a",
+    "object": "chat.completion",
+    "created": 1795621221,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `bluebird.settle` function using Mocha and Node's assert module:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\nconst sinon = require('sinon');\n\ndescribe('bluebird.settle', function() {\n    let debugStub;\n\n    before(function() {\n        // Stub the debug.deprecated method to track calls\n        debugStub = sinon.stub(bluebird.getNewLibraryCopy().debug, 'deprecated');\n    });\n\n    after(function() {\n        debugStub.restore();\n    });\n\n    it('should call debug.deprecated with correct arguments', function() {\n        const promises = [];\n        bluebird.settle(promises);\n        \n        assert(debugStub.calledOnce);\n        assert(debugStub.calledWith('.settle()', '.reflect()'));\n    });\n\n    it('should return a promise that resolves with settled results for fulfilled promises', function() {\n        const fulfilledPromise = bluebird.resolve('success');\n        return bluebird.settle([fulfilledPromise])\n            .then(function(results) {\n                assert.strictEqual(results.length, 1);\n                assert.strictEqual(results[0].isFulfilled(), true);\n                assert.strictEqual(results[0].value(), 'success');\n            });\n    });\n\n    it('should return a promise that resolves with settled results for rejected promises', function() {\n        const rejectedPromise = bluebird.reject(new Error('failure'));\n        return bluebird.settle([rejectedPromise])\n            .then(function(results) {\n                assert.strictEqual(results.length, 1);\n                assert.strictEqual(results[0].isRejected(), true);\n                assert.strictEqual(results[0].reason().message, 'failure');\n            });\n    });\n\n    it('should work with mixed fulfilled and rejected promises', function() {\n        const fulfilledPromise = bluebird.resolve('success');\n        const rejectedPromise = bluebird.reject(new Error('failure'));\n        return bluebird.settle([fulfilledPromise, rejectedPromise])\n            .then(function(results) {\n                assert.strictEqual(results.length, 2);\n                \n                assert.strictEqual(results[0].isFulfilled(), true);\n                assert.strictEqual(results[0].value(), 'success');\n                \n                assert.strictEqual(results[1].isRejected(), true);\n                assert.strictEqual(results[1].reason().message, 'failure');\n            });\n    });\n\n    it('should work with an empty array of promises', function() {\n        return bluebird.settle([])\n            .then(function(results) {\n                assert.strictEqual(results.length, 0);\n            });\n    });\n});\n```\n\nNote:\n1. I've used sinon to stub the `debug.deprecated` method to verify it's called correctly.\n2. The tests cover the basic functionality including fulfilled, rejected, and mixed promise cases.\n3. I've included a test for the empty array case.\n4. The tests verify both the deprecation warning behavior and the actual settling functionality.\n5. You'll need to have sinon installed (`npm install sinon`) for the stubbing functionality to work.\n\nThe test file follows best practices by:\n- Separating different test cases into individual it blocks\n- Using descriptive test names\n- Testing both happy paths and edge cases\n- Cleaning up stubs after tests are done\n- Using proper assertions for each test case"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 112,
+      "completion_tokens": 710,
+      "total_tokens": 822,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 112
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "conflicts",
+  "tp_access_path": "commander.Option.prototype.conflicts",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Option.prototype.conflicts` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nconflicts(names) {\n    this.conflictsWith = this.conflictsWith.concat(names);\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 103,
+    "completion_tokens": 557,
+    "total_tokens": 660,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 103
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:26:36+00:00",
+  "response": {
+    "id": "01a213877a36f663741e39adf712b164",
+    "object": "chat.completion",
+    "created": 1795623975,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Option.prototype.conflicts` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Option.prototype.conflicts', function() {\n  it('should add single conflict to empty conflictsWith array', function() {\n    const option = new commander.Option('-a, --alpha');\n    option.conflictsWith = [];\n    const result = option.conflicts('--beta');\n    \n    assert.strictEqual(result, option);\n    assert.deepStrictEqual(option.conflictsWith, ['--beta']);\n  });\n\n  it('should add multiple conflicts to empty conflictsWith array', function() {\n    const option = new commander.Option('-a, --alpha');\n    option.conflictsWith = [];\n    const result = option.conflicts(['--beta', '--gamma']);\n    \n    assert.strictEqual(result, option);\n    assert.deepStrictEqual(option.conflictsWith, ['--beta', '--gamma']);\n  });\n\n  it('should append conflicts to existing conflictsWith array', function() {\n    const option = new commander.Option('-a, --alpha');\n    option.conflictsWith = ['--beta'];\n    const result = option.conflicts('--gamma');\n    \n    assert.strictEqual(result, option);\n    assert.deepStrictEqual(option.conflictsWith, ['--beta', '--gamma']);\n  });\n\n  it('should handle string and array inputs', function() {\n    const option = new commander.Option('-a, --alpha');\n    option.conflictsWith = [];\n    const result1 = option.conflicts('--beta');\n    const result2 = option.conflicts(['--gamma', '--delta']);\n    \n    assert.strictEqual(result2, option);\n    assert.deepStrictEqual(option.conflictsWith, ['--beta', '--gamma', '--delta']);\n  });\n\n  it('should return the option instance for chaining', function() {\n    const option = new commander.Option('-a, --alpha');\n    const result = option.conflicts('--beta');\n    \n    assert.strictEqual(result, option);\n  });\n});\n```\n\nThis test file includes five test cases:\n1. Tests adding a single conflict to an empty conflictsWith array\n2. Tests adding multiple conflicts to an empty conflictsWith array\n3. Tests appending conflicts to an existing conflictsWith array\n4. Tests handling both string and array inputs in sequence\n5. Tests that the function returns the option instance for chaining\n\nEach test verifies both the expected modification of the conflictsWith array and the return value. The tests cover the main functionality while keeping the tests simple and focused."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 103,
+      "completion_tokens": 557,
+      "total_tokens": 660,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 103
+    },
+    "system_fingerprint": ""
+  }
+}

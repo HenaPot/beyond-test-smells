@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Step 4f: original and patched detectors on the pilot files, flags assigned to tests -> output/pilot/detector_by_test.csv, detector_files.csv.
+Step 4f: original and patched detectors on the study's files, flags assigned to tests -> output/<study>/detector_by_test.csv, detector_files.csv.
 Usage: python scripts/detectors_by_test.py snuts | aromadr [--patched] | assign [--base-url URL]
 """
 import argparse, csv, json, subprocess, sys
 from collections import Counter, defaultdict
 
-from config import BASE, PILOT, WORK, pilot_manifest
+from config import BASE, RESULTS, WORK, study_manifest
 from detect_aromadr import detect_file, parse_aromadr_response, run as run_aromadr
 
 VERSIONS = [("snuts", ""), ("snuts", "_patched"), ("aromadr", ""), ("aromadr", "_patched")]
@@ -14,12 +14,12 @@ TEST_LEVEL = {"UnknownTest", "EmptyTest"}  # AromaDr flags these on the test's o
 
 
 def run_snuts():
-    man, n = pilot_manifest()
+    man, n = study_manifest()
     for sfx in ("", "_patched"):
         subprocess.run(["node", str(BASE / "scripts" / "snuts_driver.mjs")] + (["--patched"] if sfx else [])
                        + ["--flags", str(WORK / f"flags_snuts{sfx}.csv"), str(man), str(WORK / f"files_snuts{sfx}.csv")],
                        check=True)
-    print(f"SNUTS original and patched on {n} pilot files -> {WORK / 'flags_snuts*.csv'}")
+    print(f"SNUTS original and patched on {n} files -> {WORK / 'flags_snuts*.csv'}")
 
 
 def run_aromadr_step(patched, base_url):
@@ -33,7 +33,7 @@ def run_aromadr_step(patched, base_url):
     if is_patched != patched:
         sys.exit(f"The running container is the {'patched' if is_patched else 'original'} AromaDr, but you asked "
                  f"for the {'patched' if patched else 'original'} one. Stop it and start the other image.")
-    man, n = pilot_manifest()
+    man, n = study_manifest()
     sfx = "_patched" if patched else ""
     run_aromadr(man, WORK / f"files_aromadr{sfx}.csv", base_url, WORK / f"flags_aromadr{sfx}.csv",
                 tool=f"aromadr{sfx}")
@@ -45,7 +45,7 @@ def assign():
     if missing:
         sys.exit("Run the other steps first; missing: " + ", ".join(missing))
     failed = Counter()
-    with (PILOT / "detector_files.csv").open("w", newline="", encoding="utf-8") as fh:
+    with (RESULTS / "detector_files.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["file_id", "source", "detector", "version", "status", "tests_found", "note"])
         for det, sfx in VERSIONS:
@@ -58,9 +58,9 @@ def assign():
                 w.writerow([fid, r["source"], det, "patched" if sfx else "original", "ok" if ok else "failed",
                             r["it_count"], r["note"]])
     print("files a detector failed on: " + ", ".join(f"{d} {v} {n}" for (d, v), n in sorted(failed.items()))
-          + f" -> {PILOT / 'detector_files.csv'}")
+          + f" -> {RESULTS / 'detector_files.csv'}")
     tests = defaultdict(list)
-    for r in csv.DictReader((PILOT / "tests_index.csv").open(encoding="utf-8")):
+    for r in csv.DictReader((RESULTS / "tests_index.csv").open(encoding="utf-8")):
         tests[r["file_id"]].append(r)
     meta = {fid: ts[0] for fid, ts in tests.items()}
 
@@ -68,7 +68,7 @@ def assign():
         return [(r["file_id"], r["smell_type"], int(r["start_line"] or 0))
                 for r in csv.DictReader((WORK / f"flags_{det}{sfx}.csv").open(encoding="utf-8"))]
 
-    paths = {m["file_id"]: m["path"] for m in json.loads(pilot_manifest()[0].read_text(encoding="utf-8"))}
+    paths = {m["file_id"]: m["path"] for m in json.loads(study_manifest()[0].read_text(encoding="utf-8"))}
     def leading_blank_lines(fid):
         code = open(paths[fid], encoding="utf-8").read()
         return code[:len(code) - len(code.lstrip())].count("\n")
@@ -91,7 +91,7 @@ def assign():
             test = min(inside, key=lambda t: int(t["end_line"]) - int(t["start_line"]))["test_id"] if inside else ""
             counts[(test, fid, det, "patched" if sfx else "original", smell)] += 1
 
-    with (PILOT / "detector_by_test.csv").open("w", newline="", encoding="utf-8") as fh:
+    with (RESULTS / "detector_by_test.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["test_id", "file_id", "source", "project", "target", "detector", "version", "smell", "count"])
         for (test, fid, det, ver, smell), n in sorted(counts.items()):
@@ -115,7 +115,7 @@ def assign():
         no_assert = f"{len(unknown[key]) / n_tests[source]:.0%}" if det == "aromadr" else ""
         print(f"{source:13}{det:9}{ver:10}{total[key]:7}{len(flagged[key]):9} of {n_tests[source]:<4}"
               f"{outside[key]:15}{no_assert:>14}")
-    print(f"-> {PILOT / 'detector_by_test.csv'}")
+    print(f"-> {RESULTS / 'detector_by_test.csv'}")
 
 
 def main():

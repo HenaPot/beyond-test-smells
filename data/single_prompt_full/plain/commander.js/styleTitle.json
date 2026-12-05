@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "styleTitle",
+  "tp_access_path": "commander.Help.prototype.styleTitle",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleTitle` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleTitle(str) {\n    return str;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 90,
+    "completion_tokens": 427,
+    "total_tokens": 517,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 90
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:36:16+00:00",
+  "response": {
+    "id": "01a213c756090bebf2338dbec91cfbb3",
+    "object": "chat.completion",
+    "created": 1795628160,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Help.prototype.styleTitle` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.styleTitle', function() {\n  let helpInstance;\n\n  beforeEach(function() {\n    // Create a new instance of Help for each test\n    helpInstance = new commander.Help();\n  });\n\n  it('should return the input string unchanged', function() {\n    const input = 'Test Title';\n    const result = helpInstance.styleTitle(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle empty string', function() {\n    const input = '';\n    const result = helpInstance.styleTitle(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle special characters', function() {\n    const input = 'Title with $pec!al Ch@r@cters';\n    const result = helpInstance.styleTitle(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle long strings', function() {\n    const input = 'A very long title that goes on and on and on and on and on and on and on and on and on';\n    const result = helpInstance.styleTitle(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should return exactly the same reference when possible', function() {\n    const input = 'Same reference test';\n    const result = helpInstance.styleTitle(input);\n    assert.strictEqual(result, input);\n  });\n});\n```\n\nThis test file includes:\n1. Basic test for normal string input\n2. Test for empty string\n3. Test for special characters\n4. Test for long strings\n5. Test verifying it returns the exact same reference (since the implementation just returns the input)\n\nSince the function is currently a simple identity function (just returns the input unchanged), the tests are verifying that behavior. If the implementation changes in the future to add styling, these tests would need to be updated accordingly."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 90,
+      "completion_tokens": 427,
+      "total_tokens": 517,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 90
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "defineRules",
+  "tp_access_path": "eslint.Linter.prototype.defineRules",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.defineRules` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ndefineRules(rulesToDefine) {\n\t\tassertEslintrcConfig(this);\n\t\tObject.getOwnPropertyNames(rulesToDefine).forEach(ruleId => {\n\t\t\tthis.defineRule(ruleId, rulesToDefine[ruleId]);\n\t\t});\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 136,
+    "completion_tokens": 555,
+    "total_tokens": 691,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 136
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:06:36+00:00",
+  "response": {
+    "id": "01a213e305ab8b913ec1997c3e3903ae",
+    "object": "chat.completion",
+    "created": 1795629975,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `eslint.Linter.prototype.defineRules` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\n\ndescribe('Linter.prototype.defineRules', function() {\n    let linter;\n\n    beforeEach(function() {\n        linter = new Linter();\n    });\n\n    it('should define multiple rules at once', function() {\n        const rulesToDefine = {\n            'test-rule-1': { create: () => ({}) },\n            'test-rule-2': { create: () => ({}) }\n        };\n\n        linter.defineRules(rulesToDefine);\n\n        // Verify the rules were actually defined\n        assert.strictEqual(typeof linter.getRules().get('test-rule-1'), 'object');\n        assert.strictEqual(typeof linter.getRules().get('test-rule-2'), 'object');\n    });\n\n    it('should throw when called with invalid config', function() {\n        // Create a Linter instance without the required config\n        const invalidLinter = new Linter();\n        delete invalidLinter.config;\n\n        assert.throws(() => {\n            invalidLinter.defineRules({ 'test-rule': { create: () => ({}) } });\n        }, /Expected an ESLint config/);\n    });\n\n    it('should handle empty rules object', function() {\n        assert.doesNotThrow(() => {\n            linter.defineRules({});\n        });\n\n        assert.strictEqual(linter.getRules().size, 0);\n    });\n\n    it('should overwrite existing rules with the same name', function() {\n        const rule1 = { create: () => ({}) };\n        const rule2 = { create: () => ({}) };\n\n        linter.defineRule('test-rule', rule1);\n        linter.defineRules({ 'test-rule': rule2 });\n\n        // Verify the rule was overwritten\n        assert.notStrictEqual(\n            linter.getRules().get('test-rule'),\n            rule1\n        );\n        assert.strictEqual(\n            linter.getRules().get('test-rule'),\n            rule2\n        );\n    });\n});\n```\n\nThis test suite covers:\n1. Basic functionality of defining multiple rules at once\n2. Error handling when called with invalid config\n3. Edge case with an empty rules object\n4. Behavior when overwriting existing rules\n\nThe tests use Node's assert module for assertions and follow Mocha's describe/it structure. Each test is independent thanks to the beforeEach hook that creates a fresh Linter instance for each test."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 136,
+      "completion_tokens": 555,
+      "total_tokens": 691,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 136
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "image-downloader",
+  "target": "image",
+  "tp_access_path": "image-downloader.image",
+  "package": "image-downloader",
+  "prompt": "Write unit tests for the function `image_downloader.image` from the npm package `image-downloader`.\nLoad the package with: const image_downloader = require('image-downloader');\n\nHere is the function's code:\n```js\n({ extractFilename = true, ...options } = {}) => {\n  if (!options.url) {\n    return Promise.reject(new Error('The options.url is required'));\n  }\n\n  if (!options.dest) {\n    return Promise.reject(new Error('The options.dest is required'));\n  }\n\n  if (extractFilename) {\n    if (!path.extname(options.dest)) {\n      const url = new URL(options.url);\n      const pathname = url.pathname;\n      const basename = path.basename(pathname);\n      const decodedBasename = decodeURIComponent(basename);\n\n      options.dest = path.join(options.dest, decodedBasename);\n    }\n  }\n\n  if (!path.isAbsolute(options.dest)) {\n    options.dest = path.resolve(__dirname, options.dest);\n  }\n\n  return request(options);\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 304,
+    "completion_tokens": 1438,
+    "total_tokens": 1742,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 304
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:05:38+00:00",
+  "response": {
+    "id": "01a214181460abcbe3caac07015ff200",
+    "object": "chat.completion",
+    "created": 1795633452,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's my reasoning for testing the `image_downloader.image` function:\n\n1. **Function Purpose**: Downloads an image from a URL to a specified destination path, with options for filename extraction.\n\n2. **Key Behaviors to Test**:\n   - Rejects when required options (url, dest) are missing\n   - Handles filename extraction when extractFilename=true:\n     - Extracts filename from URL when dest is a directory\n     - Doesn't modify dest when it already includes a filename\n   - Handles path resolution:\n     - Converts relative dest paths to absolute\n     - Leaves absolute paths unchanged\n   - Passes options correctly to underlying request()\n\n3. **Edge Cases**:\n   - URLs with encoded characters in filename\n   - Relative vs absolute destination paths\n   - Missing or invalid options\n   - extractFilename false/true variations\n\n4. **Mocking**: Need to mock:\n   - `path` module methods (extname, basename, join, resolve, isAbsolute)\n   - `URL` class\n   - Underlying `request` function to avoid real network calls\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\nconst path = require('path');\nconst URL = require('url').URL;\nconst sinon = require('sinon');\nconst proxyquire = require('proxyquire');\n\ndescribe('image_downloader.image', () => {\n  let requestStub;\n  let imageDownloader;\n  let pathStubs;\n\n  beforeEach(() => {\n    // Stub the request function\n    requestStub = sinon.stub().resolves({});\n\n    // Create stubs for path methods\n    pathStubs = {\n      extname: sinon.stub(path, 'extname'),\n      basename: sinon.stub(path, 'basename'),\n      join: sinon.stub(path, 'join'),\n      resolve: sinon.stub(path, 'resolve'),\n      isAbsolute: sinon.stub(path, 'isAbsolute')\n    };\n\n    // Mock the URL class\n    global.URL = class MockURL {\n      constructor(url) {\n        this.url = url;\n        this.pathname = url.split('?')[0].split('/').pop();\n      }\n    };\n\n    // Load the module with stubbed dependencies\n    imageDownloader = proxyquire('image-downloader', {\n      './request': requestStub\n    });\n  });\n\n  afterEach(() => {\n    sinon.restore();\n  });\n\n  it('should reject when options.url is missing', async () => {\n    try {\n      await imageDownloader.image({ dest: '/tmp' });\n      assert.fail('Should have thrown error');\n    } catch (err) {\n      assert.strictEqual(err.message, 'The options.url is required');\n    }\n  });\n\n  it('should reject when options.dest is missing', async () => {\n    try {\n      await imageDownloader.image({ url: 'http://example.com/image.jpg' });\n      assert.fail('Should have thrown error');\n    } catch (err) {\n      assert.strictEqual(err.message, 'The options.dest is required');\n    }\n  });\n\n  it('should extract filename when dest is directory and extractFilename=true', async () => {\n    pathStubs.extname.returns(''); // Simulate directory path\n    pathStubs.basename.returns('image.jpg');\n    pathStubs.join.returns('/tmp/downloads/image.jpg');\n\n    await imageDownloader.image({\n      url: 'http://example.com/image.jpg',\n      dest: '/tmp/downloads'\n    });\n\n    assert.ok(pathStubs.basename.called);\n    assert.ok(pathStubs.join.calledWith('/tmp/downloads', 'image.jpg'));\n    assert.ok(requestStub.calledWithMatch({ dest: '/tmp/downloads/image.jpg' }));\n  });\n\n  it('should not extract filename when dest has extension', async () => {\n    pathStubs.extname.returns('.jpg'); // Simulate file path\n\n    await imageDownloader.image({\n      url: 'http://example.com/image.jpg',\n      dest: '/tmp/downloads/myimage.jpg'\n    });\n\n    assert.ok(!pathStubs.basename.called);\n    assert.ok(requestStub.calledWithMatch({ dest: '/tmp/downloads/myimage.jpg' }));\n  });\n\n  it('should handle URLs with encoded characters in filename', async () => {\n    pathStubs.extname.returns('');\n    pathStubs.basename.returns('image%20with%20spaces.jpg');\n    pathStubs.join.returns('/tmp/downloads/image with spaces.jpg');\n\n    await imageDownloader.image({\n      url: 'http://example.com/image%20with%20spaces.jpg',\n      dest: '/tmp/downloads'\n    });\n\n    assert.ok(pathStubs.join.calledWith('/tmp/downloads', 'image with spaces.jpg'));\n  });\n\n  it('should convert relative dest path to absolute', async () => {\n    pathStubs.extname.returns('.jpg');\n    pathStubs.isAbsolute.returns(false);\n    pathStubs.resolve.returns('/absolute/path/to/image.jpg');\n\n    await imageDownloader.image({\n      url: 'http://example.com/image.jpg',\n      dest: 'relative/path/image.jpg'\n    });\n\n    assert.ok(pathStubs.resolve.called);\n    assert.ok(requestStub.calledWithMatch({ dest: '/absolute/path/to/image.jpg' }));\n  });\n\n  it('should leave absolute dest path unchanged', async () => {\n    pathStubs.extname.returns('.jpg');\n    pathStubs.isAbsolute.returns(true);\n\n    await imageDownloader.image({\n      url: 'http://example.com/image.jpg',\n      dest: '/absolute/path/image.jpg'\n    });\n\n    assert.ok(!pathStubs.resolve.called);\n    assert.ok(requestStub.calledWithMatch({ dest: '/absolute/path/image.jpg' }));\n  });\n\n  it('should pass all options to request when extractFilename=false', async () => {\n    pathStubs.extname.returns('');\n\n    const options = {\n      url: 'http://example.com/image.jpg',\n      dest: '/tmp/downloads',\n      extractFilename: false,\n      headers: { 'User-Agent': 'test' }\n    };\n\n    await imageDownloader.image(options);\n\n    assert.ok(!pathStubs.basename.called);\n    assert.ok(requestStub.calledWithMatch(options));\n  });\n});\n```\n\nThis test suite:\n1. Uses sinon for stubbing/mocking\n2. Uses proxyquire to inject stubs\n3. Covers all major functionality and edge cases\n4. Verifies both error cases and successful paths\n5. Checks that path manipulation happens correctly\n6. Validates options are passed through properly\n\nThe tests are isolated from real filesystem/network operations by stubbing all dependencies."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 304,
+      "completion_tokens": 1438,
+      "total_tokens": 1742,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 304
+    },
+    "system_fingerprint": ""
+  }
+}

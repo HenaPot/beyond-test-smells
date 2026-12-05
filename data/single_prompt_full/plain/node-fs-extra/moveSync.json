@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "moveSync",
+  "tp_access_path": "fs-extra.moveSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.moveSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction moveSync (src, dest, opts) {\n  opts = opts || {}\n  const overwrite = opts.overwrite || opts.clobber || false\n\n  const { srcStat, isChangingCase = false } = stat.checkPathsSync(src, dest, 'move', opts)\n  stat.checkParentPathsSync(src, srcStat, dest, 'move')\n  if (!isParentRoot(dest)) mkdirpSync(path.dirname(dest))\n  return doRename(src, dest, overwrite, isChangingCase)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 193,
+    "completion_tokens": 906,
+    "total_tokens": 1099,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 193
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:49:24+00:00",
+  "response": {
+    "id": "01a2144106fa9c63c08134b4f91ecee3",
+    "object": "chat.completion",
+    "created": 1795636135,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for `fs_extra.moveSync` using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\nconst { tmpdir } = require('os');\nconst { promisify } = require('util');\n\nconst writeFile = promisify(fs.writeFile);\nconst mkdir = promisify(fs.mkdir);\nconst unlink = promisify(fs.unlink);\nconst rmdir = promisify(fs.rmdir);\n\ndescribe('fs_extra.moveSync', () => {\n  let tempDir;\n  let srcPath;\n  let destPath;\n\n  beforeEach(async () => {\n    tempDir = path.join(tmpdir(), `fs_extra_test_${Date.now()}`);\n    await mkdir(tempDir);\n    srcPath = path.join(tempDir, 'source.txt');\n    destPath = path.join(tempDir, 'destination.txt');\n    await writeFile(srcPath, 'test content');\n  });\n\n  afterEach(async () => {\n    try {\n      await unlink(srcPath);\n    } catch (err) {}\n    try {\n      await unlink(destPath);\n    } catch (err) {}\n    try {\n      await rmdir(tempDir);\n    } catch (err) {}\n  });\n\n  it('should move a file to destination', () => {\n    fs_extra.moveSync(srcPath, destPath);\n    \n    assert.strictEqual(fs.existsSync(srcPath), false);\n    assert.strictEqual(fs.existsSync(destPath), true);\n    assert.strictEqual(fs.readFileSync(destPath, 'utf8'), 'test content');\n  });\n\n  it('should overwrite destination when overwrite option is true', async () => {\n    await writeFile(destPath, 'old content');\n    fs_extra.moveSync(srcPath, destPath, { overwrite: true });\n    \n    assert.strictEqual(fs.existsSync(srcPath), false);\n    assert.strictEqual(fs.readFileSync(destPath, 'utf8'), 'test content');\n  });\n\n  it('should throw when destination exists and overwrite is false', async () => {\n    await writeFile(destPath, 'old content');\n    \n    assert.throws(() => {\n      fs_extra.moveSync(srcPath, destPath);\n    }, /dest already exists/);\n    \n    assert.strictEqual(fs.existsSync(srcPath), true);\n    assert.strictEqual(fs.readFileSync(destPath, 'utf8'), 'old content');\n  });\n\n  it('should move between directories when parent directories need to be created', () => {\n    const nestedDestPath = path.join(tempDir, 'nested', 'dir', 'destination.txt');\n    fs_extra.moveSync(srcPath, nestedDestPath);\n    \n    assert.strictEqual(fs.existsSync(srcPath), false);\n    assert.strictEqual(fs.existsSync(nestedDestPath), true);\n    assert.strictEqual(fs.readFileSync(nestedDestPath, 'utf8'), 'test content');\n  });\n\n  it('should handle case-changing moves on case-insensitive systems', () => {\n    if (process.platform === 'win32' || process.platform === 'darwin') {\n      const upperPath = path.join(tempDir, 'SOURCE.TXT');\n      fs_extra.moveSync(srcPath, upperPath);\n      \n      assert.strictEqual(fs.existsSync(srcPath), false);\n      assert.strictEqual(fs.existsSync(upperPath), true);\n      assert.strictEqual(fs.readFileSync(upperPath, 'utf8'), 'test content');\n    } else {\n      this.skip();\n    }\n  });\n});\n```\n\nThis test suite includes:\n\n1. Basic file move test\n2. Overwrite option test\n3. Error case when destination exists without overwrite\n4. Test for creating parent directories\n5. Case-insensitive move test (only runs on Windows/Mac)\n\nThe tests use temporary directories to avoid pollution and clean up after themselves. Each test verifies both the source file no longer exists and the destination contains the expected content.\n\nNote that we skip the case-changing test on case-sensitive filesystems (like most Linux systems) since it wouldn't be meaningful there."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 193,
+      "completion_tokens": 906,
+      "total_tokens": 1099,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 193
+    },
+    "system_fingerprint": ""
+  }
+}

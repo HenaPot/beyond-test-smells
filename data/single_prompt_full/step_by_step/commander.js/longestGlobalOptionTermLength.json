@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "longestGlobalOptionTermLength",
+  "tp_access_path": "commander.Help.prototype.longestGlobalOptionTermLength",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.longestGlobalOptionTermLength` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nlongestGlobalOptionTermLength(cmd, helper) {\n    return helper.visibleGlobalOptions(cmd).reduce((max, option) => {\n      return Math.max(\n        max,\n        this.displayWidth(helper.styleOptionTerm(helper.optionTerm(option))),\n      );\n    }, 0);\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 193,
+    "completion_tokens": 1017,
+    "total_tokens": 1210,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 193
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:54:33+00:00",
+  "response": {
+    "id": "01a213a0e4359b52f08fb3caf650fd08",
+    "object": "chat.completion",
+    "created": 1795625641,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the function first:\n\n1. **Function Purpose**: This function calculates the longest display width (considering visible width/special characters) among all visible global options of a command. It's used for formatting help text alignment.\n\n2. **Key Aspects**:\n   - Uses `helper.visibleGlobalOptions(cmd)` to get visible global options\n   - For each option, gets its term (name/synopsis) via `helper.optionTerm()`\n   - Applies styles via `helper.styleOptionTerm()`\n   - Calculates display width (handling special characters) via `this.displayWidth()`\n   - Returns the maximum width found, or 0 if no options\n\n3. **Test Cases**:\n   - Command with no global options (should return 0)\n   - Command with multiple global options (should return longest width)\n   - Options with different lengths and special characters\n   - Edge case: empty command object\n   - Mocking the helper functions since they're dependencies\n\n4. **Mocking Strategy**:\n   - Need to mock `helper.visibleGlobalOptions()`, `helper.optionTerm()`, `helper.styleOptionTerm()`\n   - Mock `this.displayWidth()` (it's a method of the Help class)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.prototype.longestGlobalOptionTermLength', function() {\n  it('should return 0 when no global options', function() {\n    const cmd = new commander.Command();\n    const helper = {\n      visibleGlobalOptions: () => [],\n      optionTerm: () => '',\n      styleOptionTerm: (term) => term\n    };\n    const help = new Help();\n    help.displayWidth = (term) => term.length;\n\n    const result = help.longestGlobalOptionTermLength(cmd, helper);\n    assert.strictEqual(result, 0);\n  });\n\n  it('should return longest width among global options', function() {\n    const cmd = new commander.Command();\n    const options = [\n      { flags: '-a, --alpha' },\n      { flags: '--beta' },\n      { flags: '-g, --gamma' }\n    ];\n    const helper = {\n      visibleGlobalOptions: () => options,\n      optionTerm: (option) => option.flags,\n      styleOptionTerm: (term) => term\n    };\n    const help = new Help();\n    help.displayWidth = (term) => term.length;\n\n    const result = help.longestGlobalOptionTermLength(cmd, helper);\n    assert.strictEqual(result, '--gamma'.length); // '-a, --alpha' is longer but we use displayWidth of just flags\n  });\n\n  it('should handle styled terms correctly', function() {\n    const cmd = new commander.Command();\n    const options = [\n      { flags: '--alpha' },\n      { flags: '--beta' }\n    ];\n    const helper = {\n      visibleGlobalOptions: () => options,\n      optionTerm: (option) => option.flags,\n      styleOptionTerm: (term) => `\\x1b[1m${term}\\x1b[0m` // add bold style\n    };\n    const help = new Help();\n    // displayWidth should ignore ANSI escape codes\n    help.displayWidth = (term) => term.replace(/\\x1b\\[[0-9;]*m/g, '').length;\n\n    const result = help.longestGlobalOptionTermLength(cmd, helper);\n    assert.strictEqual(result, '--alpha'.length); // should ignore style characters\n  });\n\n  it('should handle different option formats', function() {\n    const cmd = new commander.Command();\n    const options = [\n      { flags: '-a' },\n      { flags: '--very-long-option-name' },\n      { flags: '-s, --short' }\n    ];\n    const helper = {\n      visibleGlobalOptions: () => options,\n      optionTerm: (option) => option.flags,\n      styleOptionTerm: (term) => term\n    };\n    const help = new Help();\n    help.displayWidth = (term) => term.length;\n\n    const result = help.longestGlobalOptionTermLength(cmd, helper);\n    assert.strictEqual(result, '--very-long-option-name'.length);\n  });\n\n  it('should handle empty command object', function() {\n    const helper = {\n      visibleGlobalOptions: () => [],\n      optionTerm: () => '',\n      styleOptionTerm: (term) => term\n    };\n    const help = new Help();\n    help.displayWidth = (term) => term.length;\n\n    const result = help.longestGlobalOptionTermLength({}, helper);\n    assert.strictEqual(result, 0);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 193,
+      "completion_tokens": 1017,
+      "total_tokens": 1210,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 193
+    },
+    "system_fingerprint": ""
+  }
+}

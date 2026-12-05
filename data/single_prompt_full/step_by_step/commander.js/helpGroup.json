@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "helpGroup",
+  "tp_access_path": "commander.Command.prototype.helpGroup",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.helpGroup` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nhelpGroup(heading) {\n    if (heading === undefined) return this._helpGroupHeading ?? '';\n    this._helpGroupHeading = heading;\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 159,
+    "completion_tokens": 648,
+    "total_tokens": 807,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 159
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:48:02+00:00",
+  "response": {
+    "id": "01a2139ad2d21578511dadccfddb9ee1",
+    "object": "chat.completion",
+    "created": 1795625243,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `helpGroup` function first:\n\n1. **Function Purpose**:\n   - Acts as both a getter and setter for command help group headings\n   - When called with no arguments, returns the current help group heading (empty string if not set)\n   - When called with an argument, sets the help group heading and returns `this` for chaining\n\n2. **Key Test Cases**:\n   - Getter behavior (no args)\n     - When no heading set → should return empty string\n     - When heading set → should return that heading\n   - Setter behavior\n     - Should store the provided heading\n     - Should return the command instance (this)\n   - Edge Cases:\n     - Passing undefined (same as getter)\n     - Passing null/falsy values (should store as-is)\n     - Chaining calls\n\n3. **Behavior**:\n   - Doesn't throw any errors\n   - Handles all input values as-is\n   - Maintains command instance state\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.helpGroup', function() {\n  beforeEach(function() {\n    this.command = new commander.Command('test');\n  });\n\n  describe('getter behavior (no arguments)', function() {\n    it('should return empty string when help group not set', function() {\n      const result = this.command.helpGroup();\n      assert.strictEqual(result, '');\n    });\n\n    it('should return current help group when set', function() {\n      const expected = 'Group Heading';\n      this.command.helpGroup(expected);\n      const result = this.command.helpGroup();\n      assert.strictEqual(result, expected);\n    });\n  });\n\n  describe('setter behavior (with argument)', function() {\n    it('should store the help group heading', function() {\n      const heading = 'New Group';\n      this.command.helpGroup(heading);\n      assert.strictEqual(this.command._helpGroupHeading, heading);\n    });\n\n    it('should return the command instance for chaining', function() {\n      const result = this.command.helpGroup('Group');\n      assert.strictEqual(result, this.command);\n    });\n\n    it('should handle falsy values', function() {\n      this.command.helpGroup(null);\n      assert.strictEqual(this.command.helpGroup(), null);\n\n      this.command.helpGroup(0);\n      assert.strictEqual(this.command.helpGroup(), 0);\n\n      this.command.helpGroup('');\n      assert.strictEqual(this.command.helpGroup(), '');\n    });\n\n    it('should handle undefined as getter', function() {\n      this.command.helpGroup('Group');\n      const result = this.command.helpGroup(undefined);\n      assert.strictEqual(result, 'Group');\n    });\n  });\n\n  it('should support method chaining', function() {\n    const result = this.command\n      .helpGroup('Group 1')\n      .helpGroup('Group 2')\n      .helpGroup();\n    assert.strictEqual(result, 'Group 2');\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 159,
+      "completion_tokens": 648,
+      "total_tokens": 807,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 159
+    },
+    "system_fingerprint": ""
+  }
+}

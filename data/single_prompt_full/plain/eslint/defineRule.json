@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "defineRule",
+  "tp_access_path": "eslint.Linter.prototype.defineRule",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.defineRule` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ndefineRule(ruleId, rule) {\n\t\tassertEslintrcConfig(this);\n\t\tinternalSlotsMap.get(this).ruleMap.define(ruleId, rule);\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 119,
+    "completion_tokens": 832,
+    "total_tokens": 951,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 119
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:05:29+00:00",
+  "response": {
+    "id": "01a213e1d91017e9e2e616086b9359af",
+    "object": "chat.completion",
+    "created": 1795629898,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `eslint.Linter.prototype.defineRule` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('eslint.Linter.prototype.defineRule', function() {\n    let linter;\n\n    beforeEach(function() {\n        linter = new eslint.Linter();\n    });\n\n    it('should define a new rule in the rule map', function() {\n        const ruleId = 'test-rule';\n        const rule = {\n            meta: {\n                type: 'problem',\n                docs: {\n                    description: 'Test rule',\n                    recommended: true\n                }\n            },\n            create(context) {\n                return {};\n            }\n        };\n\n        // Verify the rule doesn't exist initially\n        assert.strictEqual(linter.getRules().get(ruleId), undefined);\n\n        // Define the rule\n        linter.defineRule(ruleId, rule);\n\n        // Verify the rule was added\n        const definedRule = linter.getRules().get(ruleId);\n        assert.deepStrictEqual(definedRule, rule);\n    });\n\n    it('should throw when eslintrc config is not allowed', function() {\n        // Create a linter with eslintrc disabled\n        const noConfigLinter = new eslint.Linter({ cwd: __dirname, configType: 'flat' });\n\n        const ruleId = 'test-rule';\n        const rule = {\n            meta: {},\n            create() {}\n        };\n\n        assert.throws(\n            () => noConfigLinter.defineRule(ruleId, rule),\n            {\n                name: 'Error',\n                message: /ESLint's configuration files are disabled/\n            }\n        );\n    });\n\n    it('should overwrite an existing rule when defined again', function() {\n        const ruleId = 'existing-rule';\n        const firstRule = {\n            meta: { type: 'suggestion' },\n            create() {}\n        };\n        const secondRule = {\n            meta: { type: 'problem' },\n            create() {}\n        };\n\n        // Define first version of the rule\n        linter.defineRule(ruleId, firstRule);\n        assert.strictEqual(linter.getRules().get(ruleId).meta.type, 'suggestion');\n\n        // Define second version of the rule\n        linter.defineRule(ruleId, secondRule);\n        assert.strictEqual(linter.getRules().get(ruleId).meta.type, 'problem');\n    });\n\n    it('should throw when ruleId is not a string', function() {\n        assert.throws(\n            () => linter.defineRule(null, {}),\n            {\n                name: 'TypeError',\n                message: /Rule ID must be a string/\n            }\n        );\n    });\n\n    it('should throw when rule is not an object', function() {\n        assert.throws(\n            () => linter.defineRule('test-rule', 'not-an-object'),\n            {\n                name: 'TypeError',\n                message: /Rule must be an object/\n            }\n        );\n    });\n\n    it('should throw when rule is missing create function', function() {\n        const ruleId = 'invalid-rule';\n        const invalidRule = {\n            meta: {}\n            // Missing create function\n        };\n\n        assert.throws(\n            () => linter.defineRule(ruleId, invalidRule),\n            {\n                name: 'TypeError',\n                message: /Rule must have a create function/\n            }\n        );\n    });\n});\n```\n\nThis test file includes:\n1. A test for basic rule definition functionality\n2. A test for the eslintrc config requirement\n3. A test for rule overwriting behavior\n4. Input validation tests for:\n   - Non-string rule IDs\n   - Non-object rules\n   - Rules missing the required create function\n\nThe tests use Node's assert module for assertions and follow Mocha's describe/it structure. The beforeEach hook ensures each test gets a fresh Linter instance."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 119,
+      "completion_tokens": 832,
+      "total_tokens": 951,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 119
+    },
+    "system_fingerprint": ""
+  }
+}

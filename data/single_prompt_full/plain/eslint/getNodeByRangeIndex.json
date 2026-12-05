@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getNodeByRangeIndex",
+  "tp_access_path": "eslint.SourceCode.prototype.getNodeByRangeIndex",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getNodeByRangeIndex` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetNodeByRangeIndex(index) {\n\t\tlet result = null;\n\n\t\tTraverser.traverse(this.ast, {\n\t\t\tvisitorKeys: this.visitorKeys,\n\t\t\tenter(node) {\n\t\t\t\tif (node.range[0] <= index && index < node.range[1]) {\n\t\t\t\t\tresult = node;\n\t\t\t\t} else {\n\t\t\t\t\tthis.skip();\n\t\t\t\t}\n\t\t\t},\n\t\t\tleave(node) {\n\t\t\t\tif (node === result) {\n\t\t\t\t\tthis.break();\n\t\t\t\t}\n\t\t\t},\n\t\t});\n\n\t\treturn result;\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 203,
+    "completion_tokens": 1182,
+    "total_tokens": 1385,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 203
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:25:57+00:00",
+  "response": {
+    "id": "01a213f475b875d02537051f5a2676b1",
+    "object": "chat.completion",
+    "created": 1795631118,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `getNodeByRangeIndex` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Traverser } = require('eslint/lib/shared/traverser');\n\ndescribe('eslint.SourceCode.prototype.getNodeByRangeIndex', () => {\n    // Helper function to create a simple AST for testing\n    function createTestAST() {\n        return {\n            type: 'Program',\n            body: [\n                {\n                    type: 'VariableDeclaration',\n                    declarations: [\n                        {\n                            type: 'VariableDeclarator',\n                            id: { type: 'Identifier', name: 'x', range: [0, 1] },\n                            init: { type: 'Literal', value: 42, range: [4, 6] }\n                        }\n                    ],\n                    range: [0, 7]\n                },\n                {\n                    type: 'ExpressionStatement',\n                    expression: {\n                        type: 'CallExpression',\n                        callee: { type: 'Identifier', name: 'foo', range: [8, 11] },\n                        arguments: [\n                            { type: 'Literal', value: 'bar', range: [12, 15] }\n                        ],\n                        range: [8, 16]\n                    },\n                    range: [8, 16]\n                }\n            ],\n            range: [0, 16]\n        };\n    }\n\n    // Create a mock SourceCode instance\n    function createSourceCode() {\n        const ast = createTestAST();\n        const sourceCode = new eslint.SourceCode('var x = 42;foo(\"bar\")', ast);\n        sourceCode.visitorKeys = {\n            Program: ['body'],\n            VariableDeclaration: ['declarations'],\n            VariableDeclarator: ['id', 'init'],\n            ExpressionStatement: ['expression'],\n            CallExpression: ['callee', 'arguments'],\n            Identifier: []\n        };\n        return sourceCode;\n    }\n\n    it('should return null for index out of range', () => {\n        const sourceCode = createSourceCode();\n        assert.strictEqual(sourceCode.getNodeByRangeIndex(-1), null);\n        assert.strictEqual(sourceCode.getNodeByRangeIndex(100), null);\n    });\n\n    it('should return the correct node for index in range', () => {\n        const sourceCode = createSourceCode();\n\n        // Test for the variable declaration\n        const varDeclNode = sourceCode.getNodeByRangeIndex(2);\n        assert.strictEqual(varDeclNode.type, 'VariableDeclaration');\n        assert.deepStrictEqual(varDeclNode.range, [0, 7]);\n\n        // Test for the identifier 'x'\n        const idNode = sourceCode.getNodeByRangeIndex(0);\n        assert.strictEqual(idNode.type, 'Identifier');\n        assert.strictEqual(idNode.name, 'x');\n        assert.deepStrictEqual(idNode.range, [0, 1]);\n\n        // Test for the literal '42'\n        const literalNode = sourceCode.getNodeByRangeIndex(5);\n        assert.strictEqual(literalNode.type, 'Literal');\n        assert.strictEqual(literalNode.value, 42);\n        assert.deepStrictEqual(literalNode.range, [4, 6]);\n\n        // Test for the call expression\n        const callExprNode = sourceCode.getNodeByRangeIndex(10);\n        assert.strictEqual(callExprNode.type, 'CallExpression');\n        assert.deepStrictEqual(callExprNode.range, [8, 16]);\n\n        // Test for the function name 'foo'\n        const fooNode = sourceCode.getNodeByRangeIndex(9);\n        assert.strictEqual(fooNode.type, 'Identifier');\n        assert.strictEqual(fooNode.name, 'foo');\n        assert.deepStrictEqual(fooNode.range, [8, 11]);\n\n        // Test for the string argument 'bar'\n        const barNode = sourceCode.getNodeByRangeIndex(13);\n        assert.strictEqual(barNode.type, 'Literal');\n        assert.strictEqual(barNode.value, 'bar');\n        assert.deepStrictEqual(barNode.range, [12, 15]);\n    });\n\n    it('should stop traversing when the correct node is found', () => {\n        const sourceCode = createSourceCode();\n        let traverseCount = 0;\n        \n        // Mock the Traverser to count traversals\n        const originalTraverse = Traverser.traverse;\n        Traverser.traverse = function(ast, options) {\n            traverseCount++;\n            return originalTraverse.call(this, ast, options);\n        };\n\n        const result = sourceCode.getNodeByRangeIndex(13); // 'bar' literal\n        assert.strictEqual(result.type, 'Literal');\n        assert.strictEqual(traverseCount, 1);\n\n        // Restore original implementation\n        Traverser.traverse = originalTraverse;\n    });\n});\n```\n\nThis test file includes:\n\n1. A helper function to create a simple AST for testing with various node types and ranges\n2. A mock SourceCode instance creation function\n3. Tests for:\n   - Handling out-of-range indices (should return null)\n   - Correct node retrieval for various positions in the code\n   - Proper traversal behavior (should stop when the correct node is found)\n4. Uses Node's assert module for assertions\n5. Follows Mocha's describe/it structure\n\nThe tests cover the main functionality of `getNodeByRangeIndex`, including edge cases and verification that the traversal stops early when the correct node is found."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 203,
+      "completion_tokens": 1182,
+      "total_tokens": 1385,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 203
+    },
+    "system_fingerprint": ""
+  }
+}

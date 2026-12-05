@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "jszip",
+  "target": "filter",
+  "tp_access_path": "jszip.prototype.filter",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.filter` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction(search) {\n        var result = [];\n        this.forEach(function (relativePath, entry) {\n            if (search(relativePath, entry)) { // the file matches the function\n                result.push(entry);\n            }\n\n        });\n        return result;\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 132,
+    "completion_tokens": 790,
+    "total_tokens": 922,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 132
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:07:20+00:00",
+  "response": {
+    "id": "01a2141a61885e70a39b8ce388306573",
+    "object": "chat.completion",
+    "created": 1795633603,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `jszip.prototype.filter` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\nconst { describe, it } = require('mocha');\n\ndescribe('JSZip.prototype.filter', function() {\n    it('should return an empty array when no files match the filter', async function() {\n        const zip = new JSZip();\n        zip.file('test.txt', 'content');\n        zip.file('readme.md', 'documentation');\n\n        const result = zip.filter((path, entry) => path.endsWith('.js'));\n        assert.strictEqual(result.length, 0);\n    });\n\n    it('should return all entries when filter always returns true', async function() {\n        const zip = new JSZip();\n        zip.file('file1.txt', 'content1');\n        zip.file('file2.txt', 'content2');\n        zip.file('file3.txt', 'content3');\n\n        const result = zip.filter(() => true);\n        assert.strictEqual(result.length, 3);\n    });\n\n    it('should return only matching entries based on path', async function() {\n        const zip = new JSZip();\n        zip.file('images/photo.jpg', 'binarydata');\n        zip.file('documents/resume.pdf', 'pdfdata');\n        zip.file('scripts/main.js', 'jsdata');\n\n        const result = zip.filter((path) => path.includes('scripts/'));\n        assert.strictEqual(result.length, 1);\n        assert.strictEqual(result[0].name, 'scripts/main.js');\n    });\n\n    it('should return only matching entries based on entry properties', async function() {\n        const zip = new JSZip();\n        zip.file('small.txt', 'short');\n        zip.file('large.txt', 'a'.repeat(1000));\n\n        // Filter files with size > 100 bytes\n        const result = zip.filter((path, entry) => entry._data.uncompressedSize > 100);\n        assert.strictEqual(result.length, 1);\n        assert.strictEqual(result[0].name, 'large.txt');\n    });\n\n    it('should work with nested directory structures', async function() {\n        const zip = new JSZip();\n        zip.file('root.txt', 'root content');\n        const folder = zip.folder('subdir');\n        folder.file('nested.txt', 'nested content');\n        folder.file('nested.js', 'js content');\n\n        const result = zip.filter((path) => path.endsWith('.js'));\n        assert.strictEqual(result.length, 1);\n        assert.strictEqual(result[0].name, 'subdir/nested.js');\n    });\n\n    it('should pass both path and entry to the filter function', async function() {\n        const zip = new JSZip();\n        zip.file('test.txt', 'content');\n\n        let receivedPath, receivedEntry;\n        zip.filter((path, entry) => {\n            receivedPath = path;\n            receivedEntry = entry;\n            return false;\n        });\n\n        assert.strictEqual(receivedPath, 'test.txt');\n        assert(receivedEntry instanceof JSZip.JSZipObject);\n        assert.strictEqual(receivedEntry.name, 'test.txt');\n    });\n});\n```\n\nThis test file covers:\n1. Cases where no files match the filter\n2. Cases where all files match the filter\n3. Filtering based on file paths\n4. Filtering based on file properties (like size)\n5. Nested directory structures\n6. Verification that both path and entry are passed to the filter function\n\nThe tests use both synchronous operations (since we're not testing async loading) and verify the expected behavior of the filter function. The assertions check both the quantity and quality of the filtered results."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 132,
+      "completion_tokens": 790,
+      "total_tokens": 922,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 132
+    },
+    "system_fingerprint": ""
+  }
+}

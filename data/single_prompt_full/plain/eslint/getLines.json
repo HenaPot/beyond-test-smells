@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getLines",
+  "tp_access_path": "eslint.SourceCode.prototype.getLines",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getLines` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetLines() {\n\t\treturn this.lines;\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 92,
+    "completion_tokens": 442,
+    "total_tokens": 534,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 92
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:22:46+00:00",
+  "response": {
+    "id": "01a213f1e35ab68c252345c9965a5d86",
+    "object": "chat.completion",
+    "created": 1795630949,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `getLines` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('eslint.SourceCode.prototype.getLines', function() {\n    it('should return the lines array when called', function() {\n        // Create a mock SourceCode instance with test lines\n        const testLines = ['line1', 'line2', 'line3'];\n        const sourceCode = new eslint.SourceCode({\n            text: testLines.join('\\n'),\n            ast: {}\n        });\n\n        // Call getLines and verify it returns the expected array\n        const result = sourceCode.getLines();\n        assert.deepStrictEqual(result, testLines);\n    });\n\n    it('should return an empty array when SourceCode has no text', function() {\n        // Create a SourceCode instance with empty text\n        const sourceCode = new eslint.SourceCode({\n            text: '',\n            ast: {}\n        });\n\n        // Call getLines and verify it returns an empty array\n        const result = sourceCode.getLines();\n        assert.deepStrictEqual(result, []);\n    });\n\n    it('should return an array with one element for single-line text', function() {\n        const singleLineText = 'single line of code';\n        const sourceCode = new eslint.SourceCode({\n            text: singleLineText,\n            ast: {}\n        });\n\n        // Call getLines and verify it returns a single-element array\n        const result = sourceCode.getLines();\n        assert.deepStrictEqual(result, [singleLineText]);\n    });\n});\n```\n\nThis test file includes three test cases:\n1. Verifies that `getLines()` correctly returns the lines array for multi-line content\n2. Tests the behavior with empty input text (should return empty array)\n3. Tests the behavior with single-line input text (should return single-element array)\n\nThe tests use `deepStrictEqual` to compare arrays since we want to verify both the content and the structure of the returned value. The test creates mock `SourceCode` instances with different inputs to test various scenarios."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 92,
+      "completion_tokens": 442,
+      "total_tokens": 534,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 92
+    },
+    "system_fingerprint": ""
+  }
+}

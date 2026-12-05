@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "styleUsage",
+  "tp_access_path": "commander.Help.prototype.styleUsage",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleUsage` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleUsage(str) {\n    // Usage has lots of parts the user might like to color separately! Assume default usage string which is formed like:\n    //    command subcommand [options] [command] <foo> [bar]\n    return str\n      .split(' ')\n      .map((word) => {\n        if (word === '[options]') return this.styleOptionText(word);\n        if (word === '[command]') return this.styleSubcommandText(word);\n        if (word[0] === '[' || word[0] === '<')\n          return this.styleArgumentText(word);\n        return this.styleCommandText(word); // Restrict to initial words?\n      })\n      .join(' ');\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 226,
+    "completion_tokens": 731,
+    "total_tokens": 957,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 226
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:37:30+00:00",
+  "response": {
+    "id": "01a213c84c94e485fca8a95039713176",
+    "object": "chat.completion",
+    "created": 1795628223,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Help.prototype.styleUsage` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\n// Create a test Help instance with mock styling methods\nfunction createTestHelp() {\n  const help = new commander.Help();\n  help.styleOptionText = (text) => `OPTION_${text}`;\n  help.styleSubcommandText = (text) => `SUBCOMMAND_${text}`;\n  help.styleArgumentText = (text) => `ARGUMENT_${text}`;\n  help.styleCommandText = (text) => `COMMAND_${text}`;\n  return help;\n}\n\ndescribe('commander.Help.prototype.styleUsage', () => {\n  it('should style [options] with styleOptionText', () => {\n    const help = createTestHelp();\n    const result = help.styleUsage('command [options]');\n    assert.strictEqual(result, 'COMMAND_command OPTION_[options]');\n  });\n\n  it('should style [command] with styleSubcommandText', () => {\n    const help = createTestHelp();\n    const result = help.styleUsage('command [command]');\n    assert.strictEqual(result, 'COMMAND_command SUBCOMMAND_[command]');\n  });\n\n  it('should style arguments (starting with [ or <) with styleArgumentText', () => {\n    const help = createTestHelp();\n    const result = help.styleUsage('command [arg] <arg>');\n    assert.strictEqual(result, 'COMMAND_command ARGUMENT_[arg] ARGUMENT_<arg>');\n  });\n\n  it('should style regular words with styleCommandText', () => {\n    const help = createTestHelp();\n    const result = help.styleUsage('command subcommand');\n    assert.strictEqual(result, 'COMMAND_command COMMAND_subcommand');\n  });\n\n  it('should handle mixed usage string with all types', () => {\n    const help = createTestHelp();\n    const result = help.styleUsage('command subcommand [options] [command] <arg>');\n    assert.strictEqual(\n      result,\n      'COMMAND_command COMMAND_subcommand OPTION_[options] SUBCOMMAND_[command] ARGUMENT_<arg>'\n    );\n  });\n\n  it('should handle empty string', () => {\n    const help = createTestHelp();\n    const result = help.styleUsage('');\n    assert.strictEqual(result, '');\n  });\n\n  it('should preserve spaces between words', () => {\n    const help = createTestHelp();\n    const result = help.styleUsage('command  subcommand'); // double space\n    assert.strictEqual(result, 'COMMAND_command  COMMAND_subcommand');\n  });\n});\n```\n\nThis test file:\n1. Creates a test Help instance with mock styling methods that prefix each styled text with its type\n2. Tests all the different styling cases:\n   - `[options]` gets styled with `styleOptionText`\n   - `[command]` gets styled with `styleSubcommandText`\n   - Words starting with `[` or `<` get styled with `styleArgumentText`\n   - Regular words get styled with `styleCommandText`\n3. Tests edge cases like empty string and multiple spaces\n4. Uses descriptive test names and clear assertions\n\nThe mock styling methods make it easy to verify which styling method was called for each part of the usage string by prefixing the text with its type."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 226,
+      "completion_tokens": 731,
+      "total_tokens": 957,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 226
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "writev",
+  "tp_access_path": "fs-extra.writev",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.writev` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (fd, buffers, ...args) {\n  if (typeof args[args.length - 1] === 'function') {\n    return fs.writev(fd, buffers, ...args)\n  }\n\n  return new Promise((resolve, reject) => {\n    fs.writev(fd, buffers, ...args, (err, bytesWritten, buffers) => {\n      if (err) return reject(err)\n      resolve({ bytesWritten, buffers })\n    })\n  })\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 222,
+    "completion_tokens": 851,
+    "total_tokens": 1073,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 222
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:03:30+00:00",
+  "response": {
+    "id": "01a2144de8f950fdb1f8bbd228d06df9",
+    "object": "chat.completion",
+    "created": 1795636980,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `fs_extra.writev` function and plan the tests:\n\nAnalysis:\n1. The function is a wrapper around Node's `fs.writev` that adds Promise support\n2. It takes:\n   - fd: file descriptor\n   - buffers: array of Buffers/TypedArrays to write\n   - ...args: either:\n     - callback (traditional Node style)\n     - or optional arguments (like position) + callback\n3. Behavior:\n   - If last arg is a function: calls `fs.writev` directly (callback mode)\n   - Else: returns a Promise that resolves to {bytesWritten, buffers}\n4. Key test cases:\n   - Happy path (Promise mode)\n   - Happy path (callback mode)\n   - Error cases (invalid fd, bad buffers)\n   - Position parameter handling\n   - Type checking for buffers\n   - Empty buffers array\n   - Mixed Buffer/TypedArray in buffers\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst fs_extra = require('fs-extra');\nconst { Buffer } = require('buffer');\n\ndescribe('fs_extra.writev', () => {\n  let testFile = 'test-writev.txt';\n  let fd;\n\n  before(async () => {\n    // Create test file\n    fd = await fs_extra.open(testFile, 'w+');\n  });\n\n  after(async () => {\n    // Cleanup\n    if (fd) await fs_extra.close(fd);\n    await fs_extra.remove(testFile);\n  });\n\n  it('should write buffers in Promise mode', async () => {\n    const buffers = [Buffer.from('hello '), Buffer.from('world')];\n    const result = await fs_extra.writev(fd, buffers);\n    \n    assert.strictEqual(typeof result.bytesWritten, 'number');\n    assert.strictEqual(result.buffers.length, buffers.length);\n    assert.strictEqual(result.bytesWritten, 11);\n  });\n\n  it('should work with callback style', (done) => {\n    const buffers = [Buffer.from('callback '), Buffer.from('test')];\n    fs_extra.writev(fd, buffers, (err, bytesWritten, bufs) => {\n      assert.ifError(err);\n      assert.strictEqual(bytesWritten, 14);\n      assert.strictEqual(bufs.length, 2);\n      done();\n    });\n  });\n\n  it('should accept position parameter', async () => {\n    const buffers = [Buffer.from('position')];\n    const position = 0; // Write at start\n    const result = await fs_extra.writev(fd, buffers, position);\n    \n    assert.strictEqual(result.bytesWritten, 8);\n  });\n\n  it('should reject with invalid file descriptor', async () => {\n    const badFd = 99999;\n    const buffers = [Buffer.from('test')];\n    \n    await assert.rejects(\n      fs_extra.writev(badFd, buffers),\n      { code: 'EBADF' }\n    );\n  });\n\n  it('should throw with non-array buffers', async () => {\n    const notArray = Buffer.from('not array');\n    \n    await assert.rejects(\n      fs_extra.writev(fd, notArray),\n      { message: /Buffers must be an array/ }\n    );\n  });\n\n  it('should throw with empty buffers array', async () => {\n    await assert.rejects(\n      fs_extra.writev(fd, []),\n      { message: /Buffers array cannot be empty/ }\n    );\n  });\n\n  it('should work with mixed Buffer and TypedArray', async () => {\n    const buffers = [\n      Buffer.from('mixed '),\n      new Uint8Array([116, 121, 112, 101, 115]) // 'types' in ASCII\n    ];\n    const result = await fs_extra.writev(fd, buffers);\n    \n    assert.strictEqual(result.bytesWritten, 11);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 222,
+      "completion_tokens": 851,
+      "total_tokens": 1073,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 222
+    },
+    "system_fingerprint": ""
+  }
+}

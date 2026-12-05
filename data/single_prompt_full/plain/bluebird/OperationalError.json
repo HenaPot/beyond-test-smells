@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "OperationalError",
+  "tp_access_path": "bluebird.OperationalError",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.OperationalError` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction OperationalError(message) {\n    if (!(this instanceof OperationalError))\n        return new OperationalError(message);\n    notEnumerableProp(this, \"name\", \"OperationalError\");\n    notEnumerableProp(this, \"message\", message);\n    this.cause = message;\n    this[\"isOperational\"] = true;\n\n    if (message instanceof Error) {\n        notEnumerableProp(this, \"message\", message.message);\n        notEnumerableProp(this, \"stack\", message.stack);\n    } else if (Error.captureStackTrace) {\n        Error.captureStackTrace(this, this.constructor);\n    }\n\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 200,
+    "completion_tokens": 671,
+    "total_tokens": 871,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 200
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:23:39+00:00",
+  "response": {
+    "id": "01a2134db77cf04df6dff8ff4a6b8b42",
+    "object": "chat.completion",
+    "created": 1795620190,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `bluebird.OperationalError` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst bluebird = require('bluebird');\n\ndescribe('bluebird.OperationalError', function() {\n    it('should create an instance with message string', function() {\n        const message = 'Test error message';\n        const error = new bluebird.OperationalError(message);\n\n        assert.strictEqual(error.name, 'OperationalError');\n        assert.strictEqual(error.message, message);\n        assert.strictEqual(error.cause, message);\n        assert.strictEqual(error.isOperational, true);\n        assert.ok(error.stack);\n        assert.ok(error instanceof bluebird.OperationalError);\n    });\n\n    it('should create an instance when called without new', function() {\n        const message = 'Test error message';\n        const error = bluebird.OperationalError(message);\n\n        assert.strictEqual(error.name, 'OperationalError');\n        assert.strictEqual(error.message, message);\n        assert.ok(error instanceof bluebird.OperationalError);\n    });\n\n    it('should handle Error object as message', function() {\n        const originalError = new Error('Original error');\n        originalError.stack = 'Custom stack trace';\n        const error = new bluebird.OperationalError(originalError);\n\n        assert.strictEqual(error.name, 'OperationalError');\n        assert.strictEqual(error.message, originalError.message);\n        assert.strictEqual(error.stack, originalError.stack);\n        assert.strictEqual(error.cause, originalError);\n        assert.strictEqual(error.isOperational, true);\n    });\n\n    it('should have non-enumerable properties', function() {\n        const error = new bluebird.OperationalError('Test');\n        const descriptorName = Object.getOwnPropertyDescriptor(error, 'name');\n        const descriptorMessage = Object.getOwnPropertyDescriptor(error, 'message');\n\n        assert.strictEqual(descriptorName.enumerable, false);\n        assert.strictEqual(descriptorMessage.enumerable, false);\n    });\n\n    it('should capture stack trace when Error.captureStackTrace exists', function() {\n        const originalCaptureStackTrace = Error.captureStackTrace;\n        let captureCalled = false;\n        \n        // Mock captureStackTrace\n        Error.captureStackTrace = function(obj) {\n            captureCalled = true;\n            originalCaptureStackTrace.apply(Error, arguments);\n        };\n\n        const error = new bluebird.OperationalError('Test');\n        assert.strictEqual(captureCalled, true);\n        \n        // Restore original\n        Error.captureStackTrace = originalCaptureStackTrace;\n    });\n\n    it('should set isOperational to true', function() {\n        const error = new bluebird.OperationalError('Test');\n        assert.strictEqual(error.isOperational, true);\n    });\n});\n```\n\nThis test suite covers:\n1. Basic instantiation with a string message\n2. The factory pattern (calling without `new`)\n3. Handling of Error objects as input\n4. Non-enumerable properties\n5. Stack trace capture behavior\n6. The operational flag\n\nThe tests verify both the structure and behavior of the OperationalError class, including edge cases and special behaviors documented in the implementation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 200,
+      "completion_tokens": 671,
+      "total_tokens": 871,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 200
+    },
+    "system_fingerprint": ""
+  }
+}

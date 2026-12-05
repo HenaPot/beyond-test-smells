@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dirty",
+  "target": "rm",
+  "tp_access_path": "dirty.Dirty.prototype.rm",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.rm` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nrm(key, cb) {\n    this.set(key, undefined, cb);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 95,
+    "completion_tokens": 517,
+    "total_tokens": 612,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 95
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:32:27+00:00",
+  "response": {
+    "id": "01a21431a34664d2d9e9f532324fbfab",
+    "object": "chat.completion",
+    "created": 1795635127,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `dirty.Dirty.prototype.rm` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\nconst { describe, it, before, after } = require('mocha');\n\ndescribe('dirty.Dirty.prototype.rm', function() {\n  let db;\n\n  before(function() {\n    db = dirty('test.db');\n  });\n\n  after(function(done) {\n    db.close();\n    // Add any additional cleanup here if needed\n    done();\n  });\n\n  it('should remove a key by setting it to undefined', function(done) {\n    const testKey = 'keyToRemove';\n    const testValue = 'valueToRemove';\n\n    db.set(testKey, testValue, (err) => {\n      assert.ifError(err);\n\n      db.get(testKey, (err, value) => {\n        assert.ifError(err);\n        assert.strictEqual(value, testValue);\n\n        db.rm(testKey, (err) => {\n          assert.ifError(err);\n\n          db.get(testKey, (err, value) => {\n            assert.ifError(err);\n            assert.strictEqual(value, undefined);\n            done();\n          });\n        });\n      });\n    });\n  });\n\n  it('should call callback when removing a non-existent key', function(done) {\n    const nonExistentKey = 'nonExistentKey';\n\n    db.get(nonExistentKey, (err, value) => {\n      assert.ifError(err);\n      assert.strictEqual(value, undefined);\n\n      db.rm(nonExistentKey, (err) => {\n        assert.ifError(err);\n        done();\n      });\n    });\n  });\n\n  it('should handle callback when not provided', function() {\n    const testKey = 'keyWithoutCallback';\n    assert.doesNotThrow(() => {\n      db.rm(testKey);\n    });\n  });\n});\n```\n\nThis test file includes:\n1. A setup that creates a test database before running tests\n2. A cleanup that closes the database after tests complete\n3. Three test cases:\n   - Verifies that a key is properly removed (set to undefined)\n   - Verifies behavior when removing a non-existent key\n   - Verifies that the function works when no callback is provided\n4. Uses proper error handling and assertions throughout\n\nThe tests follow the asynchronous nature of the Dirty database operations and properly chain the callbacks to ensure operations complete in the correct order."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 95,
+      "completion_tokens": 517,
+      "total_tokens": 612,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 95
+    },
+    "system_fingerprint": ""
+  }
+}

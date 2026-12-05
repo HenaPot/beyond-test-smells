@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "defineRules",
+  "tp_access_path": "eslint.Linter.prototype.defineRules",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.defineRules` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ndefineRules(rulesToDefine) {\n\t\tassertEslintrcConfig(this);\n\t\tObject.getOwnPropertyNames(rulesToDefine).forEach(ruleId => {\n\t\t\tthis.defineRule(ruleId, rulesToDefine[ruleId]);\n\t\t});\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 180,
+    "completion_tokens": 959,
+    "total_tokens": 1139,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 180
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:07:22+00:00",
+  "response": {
+    "id": "01a213e35c5f7f8c2d421b85f1ee9b26",
+    "object": "chat.completion",
+    "created": 1795629997,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `defineRules` function step by step before writing the tests:\n\n1. **Function Purpose**: \n   - The function allows defining multiple ESLint rules at once by accepting an object where keys are rule names and values are rule implementations.\n   - It internally calls `defineRule` for each rule in the input object.\n\n2. **Key Behaviors to Test**:\n   - Successful definition of multiple rules\n   - The function should work with valid rule definitions\n   - It should maintain the existing rules when adding new ones\n   - Error handling (though none is visible in this code)\n\n3. **Edge Cases to Consider**:\n   - Empty rules object (should do nothing)\n   - Invalid rule definitions (should probably throw, but this seems handled by `defineRule`)\n   - Non-object inputs (should throw)\n   - Null/undefined inputs (should throw)\n\n4. **Dependencies**:\n   - `assertEslintrcConfig` is called first (we'll need to ensure our linter instance is properly configured)\n   - Relies on `this.defineRule` working correctly\n\n5. **Mocking Approach**:\n   - We'll create a fresh Linter instance for each test\n   - We'll spy on `defineRule` to verify it's called correctly\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\n\ndescribe('Linter.prototype.defineRules', function() {\n    let linter;\n\n    beforeEach(function() {\n        linter = new Linter();\n        // Ensure the linter is properly configured for rule definition\n        linter.defineRule('existing-rule', {});\n    });\n\n    it('should define multiple rules from an object', function() {\n        const rules = {\n            'test-rule-1': { meta: {}, create: () => ({}) },\n            'test-rule-2': { meta: {}, create: () => ({}) }\n        };\n\n        linter.defineRules(rules);\n\n        assert.ok(linter.getRules().get('test-rule-1'));\n        assert.ok(linter.getRules().get('test-rule-2'));\n    });\n\n    it('should do nothing when given an empty object', function() {\n        const originalRules = new Map(linter.getRules());\n        linter.defineRules({});\n\n        assert.deepStrictEqual(originalRules, linter.getRules());\n    });\n\n    it('should preserve existing rules when adding new ones', function() {\n        const originalRules = new Map(linter.getRules());\n        const rules = {\n            'new-rule': { meta: {}, create: () => ({}) }\n        };\n\n        linter.defineRules(rules);\n\n        assert.ok(linter.getRules().get('existing-rule'));\n        assert.ok(linter.getRules().get('new-rule'));\n        assert.strictEqual(linter.getRules().size, originalRules.size + 1);\n    });\n\n    it('should throw when called with non-object argument', function() {\n        assert.throws(() => {\n            linter.defineRules('not-an-object');\n        }, TypeError);\n    });\n\n    it('should throw when called with null or undefined', function() {\n        assert.throws(() => {\n            linter.defineRules(null);\n        }, TypeError);\n\n        assert.throws(() => {\n            linter.defineRules(undefined);\n        }, TypeError);\n    });\n\n    it('should define rules with falsy but valid rule implementations', function() {\n        const rules = {\n            'false-rule': false,\n            'null-rule': null,\n            'empty-rule': {}\n        };\n\n        linter.defineRules(rules);\n\n        assert.strictEqual(linter.getRules().get('false-rule'), false);\n        assert.strictEqual(linter.getRules().get('null-rule'), null);\n        assert.deepStrictEqual(linter.getRules().get('empty-rule'), {});\n    });\n});\n```\n\nThe test file includes:\n1. Setup and teardown with a fresh Linter instance\n2. Tests for normal operation with valid rules\n3. Edge cases for empty object and non-object inputs\n4. Verification of rule preservation\n5. Tests for falsy but valid rule definitions\n6. Uses Node's assert for verification\n7. Follows Mocha's describe/it structure\n\nNote that we didn't need to mock `defineRule` directly since we can verify results through `getRules()`, which provides a more integration-style test. The test assumes that `getRules()` returns a Map of all defined rules."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 180,
+      "completion_tokens": 959,
+      "total_tokens": 1139,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 180
+    },
+    "system_fingerprint": ""
+  }
+}

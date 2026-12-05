@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "styleSubcommandTerm",
+  "tp_access_path": "commander.Help.prototype.styleSubcommandTerm",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleSubcommandTerm` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleSubcommandTerm(str) {\n    // This is very like usage with lots of parts! Assume default string which is formed like:\n    //    subcommand [options] <foo> [bar]\n    return str\n      .split(' ')\n      .map((word) => {\n        if (word === '[options]') return this.styleOptionText(word);\n        if (word[0] === '[' || word[0] === '<')\n          return this.styleArgumentText(word);\n        return this.styleSubcommandText(word); // Restrict to initial words?\n      })\n      .join(' ');\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 206,
+    "completion_tokens": 661,
+    "total_tokens": 867,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 206
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:34:07+00:00",
+  "response": {
+    "id": "01a213c535a8d6d2d02e0923924f197b",
+    "object": "chat.completion",
+    "created": 1795628021,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `styleSubcommandTerm` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.styleSubcommandTerm', function() {\n  let help;\n\n  beforeEach(function() {\n    help = new Help();\n    // Mock styling functions to make tests independent of actual styling implementations\n    help.styleOptionText = (text) => `OPTION(${text})`;\n    help.styleArgumentText = (text) => `ARG(${text})`;\n    help.styleSubcommandText = (text) => `SUB(${text})`;\n  });\n\n  it('should handle empty string', function() {\n    const result = help.styleSubcommandTerm('');\n    assert.strictEqual(result, '');\n  });\n\n  it('should style [options] as option text', function() {\n    const result = help.styleSubcommandTerm('[options]');\n    assert.strictEqual(result, 'OPTION([options])');\n  });\n\n  it('should style words starting with [ as argument text', function() {\n    const result = help.styleSubcommandTerm('[arg]');\n    assert.strictEqual(result, 'ARG([arg])');\n  });\n\n  it('should style words starting with < as argument text', function() {\n    const result = help.styleSubcommandTerm('<arg>');\n    assert.strictEqual(result, 'ARG(<arg>)');\n  });\n\n  it('should style regular words as subcommand text', function() {\n    const result = help.styleSubcommandTerm('subcommand');\n    assert.strictEqual(result, 'SUB(subcommand)');\n  });\n\n  it('should handle mixed input with all types of terms', function() {\n    const result = help.styleSubcommandTerm('subcommand [options] <foo> [bar] extra');\n    assert.strictEqual(result, 'SUB(subcommand) OPTION([options]) ARG(<foo>) ARG([bar]) SUB(extra)');\n  });\n\n  it('should preserve whitespace between words', function() {\n    const result = help.styleSubcommandTerm('  cmd  [opt]  <arg>  ');\n    assert.strictEqual(result, '  SUB(cmd)  ARG([opt])  ARG(<arg>)  ');\n  });\n\n  it('should handle multiple spaces between words', function() {\n    const result = help.styleSubcommandTerm('cmd   [opt]   <arg>');\n    assert.strictEqual(result, 'SUB(cmd)   ARG([opt])   ARG(<arg>)');\n  });\n});\n```\n\nThis test file:\n\n1. Sets up the test environment with mocks for the styling functions to make the tests independent of actual styling implementations\n2. Tests various cases including:\n   - Empty string input\n   - Individual term types ([options], [argument], <argument>, plain subcommand)\n   - Mixed input with all term types\n   - Whitespace handling\n   - Multiple spaces between words\n\nThe mocks ensure that if the styling functions change in the future, these tests won't break while still verifying the correct logic of term classification."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 206,
+      "completion_tokens": 661,
+      "total_tokens": 867,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 206
+    },
+    "system_fingerprint": ""
+  }
+}

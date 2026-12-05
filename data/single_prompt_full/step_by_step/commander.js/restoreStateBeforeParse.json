@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "restoreStateBeforeParse",
+  "tp_access_path": "commander.Command.prototype.restoreStateBeforeParse",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.restoreStateBeforeParse` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nrestoreStateBeforeParse() {\n    if (this._storeOptionsAsProperties)\n      throw new Error(`Can not call parse again when storeOptionsAsProperties is true.\n- either make a new Command for each call to parse, or stop storing options as properties`);\n\n    // clear state from _prepareUserArgs\n    this._name = this._savedState._name;\n    this._scriptPath = null;\n    this.rawArgs = [];\n    // clear state from setOptionValueWithSource\n    this._optionValues = { ...this._savedState._optionValues };\n    this._optionValueSources = { ...this._savedState._optionValueSources };\n    // clear state from _parseCommand\n    this.args = [];\n    // clear state from _processArguments\n    this.processedArgs = [];\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 297,
+    "completion_tokens": 1012,
+    "total_tokens": 1309,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 297
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:18:22+00:00",
+  "response": {
+    "id": "01a213b69b3977a017ad10606f2791b3",
+    "object": "chat.completion",
+    "created": 1795627064,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function first:\n\n1. **Function Purpose**: \n   - Restores a Command object's state to what it was before parsing (as saved in _savedState)\n   - Throws an error if `storeOptionsAsProperties` is true\n   - Clears various parsing-related state properties\n\n2. **Key Behaviors to Test**:\n   - Error throwing when `storeOptionsAsProperties` is true\n   - Restoration of `_name` from saved state\n   - Clearing of `_scriptPath`, `rawArgs`, `args`, `processedArgs`\n   - Restoration of `_optionValues` and `_optionValueSources` from saved state\n\n3. **Edge Cases**:\n   - Calling when no parsing has occurred (should still work)\n   - Calling multiple times (should maintain consistency)\n   - With and without saved state\n\n4. **Test Approach**:\n   - Need to create Command instances with different states\n   - Verify properties before/after calling restoreStateBeforeParse\n   - Verify error throwing for illegal state\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.restoreStateBeforeParse', function() {\n  it('should throw error when storeOptionsAsProperties is true', function() {\n    const cmd = new commander.Command();\n    cmd.storeOptionsAsProperties(true);\n    assert.throws(\n      () => cmd.restoreStateBeforeParse(),\n      Error,\n      'Can not call parse again when storeOptionsAsProperties is true'\n    );\n  });\n\n  it('should restore _name from saved state', function() {\n    const cmd = new commander.Command();\n    const originalName = 'originalName';\n    cmd._name = originalName;\n    cmd._savedState = { _name: originalName, _optionValues: {}, _optionValueSources: {} };\n    \n    cmd._name = 'changedName';\n    cmd.restoreStateBeforeParse();\n    assert.strictEqual(cmd._name, originalName);\n  });\n\n  it('should clear parsing-related properties', function() {\n    const cmd = new commander.Command();\n    cmd._savedState = { _name: 'test', _optionValues: {}, _optionValueSources: {} };\n    \n    // Set some parsing state\n    cmd._scriptPath = '/path/to/script';\n    cmd.rawArgs = ['arg1', 'arg2'];\n    cmd.args = ['parsedArg'];\n    cmd.processedArgs = ['processedArg'];\n    \n    cmd.restoreStateBeforeParse();\n    \n    assert.strictEqual(cmd._scriptPath, null);\n    assert.deepStrictEqual(cmd.rawArgs, []);\n    assert.deepStrictEqual(cmd.args, []);\n    assert.deepStrictEqual(cmd.processedArgs, []);\n  });\n\n  it('should restore option values and sources from saved state', function() {\n    const cmd = new commander.Command();\n    const savedOptionValues = { opt1: 'value1' };\n    const savedOptionSources = { opt1: 'config' };\n    cmd._savedState = { \n      _name: 'test', \n      _optionValues: savedOptionValues, \n      _optionValueSources: savedOptionSources \n    };\n    \n    // Modify current state\n    cmd._optionValues = { opt1: 'changed' };\n    cmd._optionValueSources = { opt1: 'changedSource' };\n    \n    cmd.restoreStateBeforeParse();\n    \n    assert.deepStrictEqual(cmd._optionValues, savedOptionValues);\n    assert.deepStrictEqual(cmd._optionValueSources, savedOptionSources);\n  });\n\n  it('should work when called multiple times', function() {\n    const cmd = new commander.Command();\n    const savedState = { \n      _name: 'test', \n      _optionValues: { opt: 'val' }, \n      _optionValueSources: { opt: 'config' } \n    };\n    cmd._savedState = savedState;\n    \n    // First call\n    cmd.restoreStateBeforeParse();\n    assert.deepStrictEqual(cmd._optionValues, savedState._optionValues);\n    \n    // Modify and call again\n    cmd._optionValues.opt = 'changed';\n    cmd.restoreStateBeforeParse();\n    assert.deepStrictEqual(cmd._optionValues, savedState._optionValues);\n  });\n\n  it('should work even with empty saved state', function() {\n    const cmd = new commander.Command();\n    cmd._savedState = { _name: undefined, _optionValues: {}, _optionValueSources: {} };\n    \n    assert.doesNotThrow(() => cmd.restoreStateBeforeParse());\n    assert.strictEqual(cmd._name, undefined);\n    assert.deepStrictEqual(cmd._optionValues, {});\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 297,
+      "completion_tokens": 1012,
+      "total_tokens": 1309,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 297
+    },
+    "system_fingerprint": ""
+  }
+}

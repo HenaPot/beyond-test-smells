@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getDeclaredVariables",
+  "tp_access_path": "eslint.SourceCode.prototype.getDeclaredVariables",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getDeclaredVariables` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetDeclaredVariables(node) {\n\t\treturn this.scopeManager.getDeclaredVariables(node);\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 147,
+    "completion_tokens": 1067,
+    "total_tokens": 1214,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 147
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:12:50+00:00",
+  "response": {
+    "id": "01a213e883ca1cae4c9dc1e8ed04ea2c",
+    "object": "chat.completion",
+    "created": 1795630335,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `getDeclaredVariables` function and plan the tests:\n\n**Function Analysis:**\n1. The function acts as a wrapper around `scopeManager.getDeclaredVariables()`\n2. It takes an AST node as input and returns variables declared by that node\n3. Works with different types of nodes that can declare variables (VariableDeclaration, FunctionDeclaration, etc.)\n4. Should throw if given invalid input (non-node or unsupported node type)\n\n**Test Cases to Cover:**\n1. Happy path:\n   - Variable declarations (var, let, const)\n   - Function declarations\n   - Class declarations\n   - Catch clause parameters\n\n2. Edge cases:\n   - Undefined/null input\n   - Non-node input\n   - Unsupported node types\n   - Nodes with no declared variables\n\n3. Error cases:\n   - Missing scopeManager\n   - scopeManager.getDeclaredVariables throws\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { ESLint } = eslint;\nconst { SourceCode } = eslint;\n\ndescribe('SourceCode.prototype.getDeclaredVariables', () => {\n    let sourceCode;\n\n    before(async () => {\n        // Initialize ESLint and parse some sample code\n        const linter = new ESLint();\n        const results = await linter.lintText(`\n            var a;\n            let b;\n            const c = 1;\n            function d() {}\n            class E {}\n            try {} catch (e) {}\n        `);\n        sourceCode = new SourceCode(results[0].source, results[0].ast);\n    });\n\n    it('should return variables for VariableDeclaration (var)', () => {\n        const varNode = sourceCode.ast.body[0];\n        const variables = sourceCode.getDeclaredVariables(varNode);\n        assert.strictEqual(variables.length, 1);\n        assert.strictEqual(variables[0].name, 'a');\n    });\n\n    it('should return variables for VariableDeclaration (let)', () => {\n        const letNode = sourceCode.ast.body[1];\n        const variables = sourceCode.getDeclaredVariables(letNode);\n        assert.strictEqual(variables.length, 1);\n        assert.strictEqual(variables[0].name, 'b');\n    });\n\n    it('should return variables for VariableDeclaration (const)', () => {\n        const constNode = sourceCode.ast.body[2];\n        const variables = sourceCode.getDeclaredVariables(constNode);\n        assert.strictEqual(variables.length, 1);\n        assert.strictEqual(variables[0].name, 'c');\n    });\n\n    it('should return variables for FunctionDeclaration', () => {\n        const funcNode = sourceCode.ast.body[3];\n        const variables = sourceCode.getDeclaredVariables(funcNode);\n        assert.strictEqual(variables.length, 1);\n        assert.strictEqual(variables[0].name, 'd');\n    });\n\n    it('should return variables for ClassDeclaration', () => {\n        const classNode = sourceCode.ast.body[4];\n        const variables = sourceCode.getDeclaredVariables(classNode);\n        assert.strictEqual(variables.length, 1);\n        assert.strictEqual(variables[0].name, 'E');\n    });\n\n    it('should return variables for CatchClause', () => {\n        const tryNode = sourceCode.ast.body[5];\n        const catchNode = tryNode.handler;\n        const variables = sourceCode.getDeclaredVariables(catchNode);\n        assert.strictEqual(variables.length, 1);\n        assert.strictEqual(variables[0].name, 'e');\n    });\n\n    it('should return empty array for nodes with no declarations', () => {\n        const literalNode = { type: 'Literal', value: 42 };\n        const variables = sourceCode.getDeclaredVariables(literalNode);\n        assert.strictEqual(Array.isArray(variables), true);\n        assert.strictEqual(variables.length, 0);\n    });\n\n    it('should throw for null/undefined input', () => {\n        assert.throws(() => sourceCode.getDeclaredVariables(null));\n        assert.throws(() => sourceCode.getDeclaredVariables(undefined));\n    });\n\n    it('should throw for non-node input', () => {\n        assert.throws(() => sourceCode.getDeclaredVariables('not a node'));\n        assert.throws(() => sourceCode.getDeclaredVariables(123));\n    });\n\n    it('should propagate errors from scopeManager', () => {\n        const brokenSourceCode = new SourceCode('', {});\n        assert.throws(() => brokenSourceCode.getDeclaredVariables({}));\n    });\n});\n```\n\nThis test file:\n1. Sets up a real ESLint environment with sample code containing various declarations\n2. Tests all major declaration types\n3. Verifies edge cases (empty results, invalid inputs)\n4. Checks error conditions\n5. Uses Node's assert for verification\n6. Follows Mocha's describe/it structure\n\nThe tests cover both the happy path and error scenarios while maintaining clear separation of concerns between different test cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 147,
+      "completion_tokens": 1067,
+      "total_tokens": 1214,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 147
+    },
+    "system_fingerprint": ""
+  }
+}

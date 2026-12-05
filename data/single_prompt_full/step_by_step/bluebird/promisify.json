@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "promisify",
+  "tp_access_path": "bluebird.promisify",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.promisify` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (fn, options) {\n    if (typeof fn !== \"function\") {\n        throw new TypeError(\"expecting a function but got \" + util.classString(fn));\n    }\n    if (isPromisified(fn)) {\n        return fn;\n    }\n    options = Object(options);\n    var receiver = options.context === undefined ? THIS : options.context;\n    var multiArgs = !!options.multiArgs;\n    var ret = promisify(fn, receiver, multiArgs);\n    util.copyDescriptors(fn, ret, propsFilter);\n    return ret;\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 241,
+    "completion_tokens": 949,
+    "total_tokens": 1190,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 241
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:36:44+00:00",
+  "response": {
+    "id": "01a21359692e68f043e02b9f15bb1144",
+    "object": "chat.completion",
+    "created": 1795620960,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze `bluebird.promisify` and plan the tests:\n\n**Function Behavior:**\n1. Takes a function `fn` and optional `options` object\n2. Validates input is a function, throws TypeError otherwise\n3. If function already promisified, returns it as-is\n4. Creates promisified version with options:\n   - `context`: binding context (defaults to `THIS`)\n   - `multiArgs`: whether callback receives multiple args (default false)\n5. Copies descriptors from original function to promisified version\n\n**Test Cases Needed:**\n1. Happy path - basic callback function conversion\n2. With options: \n   - context binding\n   - multiArgs=true\n3. Error cases:\n   - Non-function input throws TypeError\n   - Already promisified function returns same\n4. Edge cases:\n   - Undefined/null input\n   - Empty options\n   - Invalid options\n\n**Assertions Needed:**\n- Return type should be function (promise-returning)\n- Context binding works\n- Multi-args handling\n- Error throwing\n- Descriptor copying\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\nconst util = require('util');\n\ndescribe('bluebird.promisify', function() {\n    it('should promisify a standard callback function', function() {\n        function callbackFn(arg, cb) {\n            cb(null, arg * 2);\n        }\n        const promisified = bluebird.promisify(callbackFn);\n        assert.strictEqual(typeof promisified, 'function');\n        \n        return promisified(5).then(result => {\n            assert.strictEqual(result, 10);\n        });\n    });\n\n    it('should respect context binding', function() {\n        const ctx = { value: 42 };\n        function callbackFn(cb) {\n            cb(null, this.value);\n        }\n        const promisified = bluebird.promisify(callbackFn, { context: ctx });\n        \n        return promisified().then(result => {\n            assert.strictEqual(result, 42);\n        });\n    });\n\n    it('should handle multiArgs option', function() {\n        function callbackFn(cb) {\n            cb(null, 1, 2, 3);\n        }\n        const promisified = bluebird.promisify(callbackFn, { multiArgs: true });\n        \n        return promisified().then(results => {\n            assert.deepStrictEqual(results, [1, 2, 3]);\n        });\n    });\n\n    it('should return same function if already promisified', function() {\n        function callbackFn(arg, cb) {\n            cb(null, arg);\n        }\n        const promisified1 = bluebird.promisify(callbackFn);\n        const promisified2 = bluebird.promisify(promisified1);\n        \n        assert.strictEqual(promisified1, promisified2);\n    });\n\n    it('should throw TypeError for non-function input', function() {\n        const nonFunctions = [null, undefined, 42, 'string', {}, []];\n        \n        nonFunctions.forEach(fn => {\n            assert.throws(\n                () => bluebird.promisify(fn),\n                {\n                    name: 'TypeError',\n                    message: `expecting a function but got ${util.format(fn)}`\n                }\n            );\n        });\n    });\n\n    it('should copy descriptors from original function', function() {\n        function callbackFn() {}\n        callbackFn.someProperty = 'test';\n        const promisified = bluebird.promisify(callbackFn);\n        \n        assert.strictEqual(promisified.someProperty, 'test');\n    });\n\n    it('should use default context if not specified', function() {\n        function callbackFn(cb) {\n            cb(null, this === undefined);\n        }\n        const promisified = bluebird.promisify(callbackFn);\n        \n        return promisified().then(result => {\n            assert.strictEqual(result, true);\n        });\n    });\n});\n```\n\nThis test suite:\n1. Uses Mocha's describe/it structure\n2. Tests all major functionality and edge cases\n3. Uses Node's assert for assertions\n4. Includes both sync and async test cases\n5. Verifies error cases with assert.throws\n6. Checks descriptor copying behavior\n7. Validates default behavior when options aren't provided\n\nThe tests cover the full range of expected behavior while being concise and readable."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 241,
+      "completion_tokens": 949,
+      "total_tokens": 1190,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 241
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "remove",
+  "tp_access_path": "fs-extra.remove",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.remove` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 156,
+    "completion_tokens": 814,
+    "total_tokens": 970,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 156
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:58:55+00:00",
+  "response": {
+    "id": "01a21449c0ecd75c0ff873dc1959d171",
+    "object": "chat.completion",
+    "created": 1795636707,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.remove` function using Mocha and Node's assert module. The tests cover both the callback and Promise-based usage of the function:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst fs_extra = require('fs-extra');\nconst path = require('path');\n\ndescribe('fs_extra.remove', function() {\n  const testDir = path.join(__dirname, 'test-remove');\n  const testFile = path.join(testDir, 'file.txt');\n\n  beforeEach(function() {\n    // Create test directory and file before each test\n    fs.mkdirSync(testDir, { recursive: true });\n    fs.writeFileSync(testFile, 'test content');\n  });\n\n  afterEach(function() {\n    // Clean up after tests (in case any fail)\n    try {\n      fs.rmSync(testDir, { recursive: true, force: true });\n    } catch (err) {\n      // Ignore errors\n    }\n  });\n\n  it('should remove a file (callback)', function(done) {\n    assert.ok(fs.existsSync(testFile), 'File should exist before removal');\n    \n    fs_extra.remove(testFile, function(err) {\n      assert.ifError(err);\n      assert.ok(!fs.existsSync(testFile), 'File should not exist after removal');\n      done();\n    });\n  });\n\n  it('should remove a directory (callback)', function(done) {\n    assert.ok(fs.existsSync(testDir), 'Directory should exist before removal');\n    \n    fs_extra.remove(testDir, function(err) {\n      assert.ifError(err);\n      assert.ok(!fs.existsSync(testDir), 'Directory should not exist after removal');\n      done();\n    });\n  });\n\n  it('should remove a file (Promise)', function() {\n    assert.ok(fs.existsSync(testFile), 'File should exist before removal');\n    \n    return fs_extra.remove(testFile)\n      .then(() => {\n        assert.ok(!fs.existsSync(testFile), 'File should not exist after removal');\n      });\n  });\n\n  it('should remove a directory (Promise)', function() {\n    assert.ok(fs.existsSync(testDir), 'Directory should exist before removal');\n    \n    return fs_extra.remove(testDir)\n      .then(() => {\n        assert.ok(!fs.existsSync(testDir), 'Directory should not exist after removal');\n      });\n  });\n\n  it('should reject when trying to remove non-existent file (Promise)', function() {\n    const nonExistentFile = path.join(testDir, 'nonexistent.txt');\n    assert.ok(!fs.existsSync(nonExistentFile), 'File should not exist before test');\n    \n    return fs_extra.remove(nonExistentFile)\n      .then(() => {\n        assert.fail('Promise should have rejected');\n      })\n      .catch(err => {\n        assert.ok(err instanceof Error, 'Should reject with an error');\n      });\n  });\n\n  it('should callback with error when trying to remove non-existent file (callback)', function(done) {\n    const nonExistentFile = path.join(testDir, 'nonexistent.txt');\n    assert.ok(!fs.existsSync(nonExistentFile), 'File should not exist before test');\n    \n    fs_extra.remove(nonExistentFile, function(err) {\n      assert.ok(err instanceof Error, 'Should callback with an error');\n      done();\n    });\n  });\n});\n```\n\nThis test suite:\n1. Sets up and cleans up test files/directories before and after each test\n2. Tests both callback and Promise-based usage\n3. Tests removing both files and directories\n4. Tests error cases (removing non-existent files)\n5. Uses proper assertions for each scenario\n6. Follows Mocha's best practices for asynchronous tests\n\nThe tests can be run using `mocha` command after installing the required dependencies (`mocha`, `fs-extra`)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 156,
+      "completion_tokens": 814,
+      "total_tokens": 970,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 156
+    },
+    "system_fingerprint": ""
+  }
+}

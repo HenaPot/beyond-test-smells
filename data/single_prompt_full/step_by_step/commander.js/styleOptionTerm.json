@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "styleOptionTerm",
+  "tp_access_path": "commander.Help.prototype.styleOptionTerm",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleOptionTerm` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleOptionTerm(str) {\n    return this.styleOptionText(str);\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 140,
+    "completion_tokens": 842,
+    "total_tokens": 982,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 140
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:31:45+00:00",
+  "response": {
+    "id": "01a213c300debd7465355014f7c6b4e4",
+    "object": "chat.completion",
+    "created": 1795627876,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `styleOptionTerm` function step by step:\n\n1. **Function Purpose**: \n   - This is a simple wrapper function that delegates to `styleOptionText`\n   - It appears to be part of command-line option formatting/display functionality\n   - The purpose seems to be styling the text representation of command options\n\n2. **Input/Output Analysis**:\n   - Input: A string (`str`) representing an option term\n   - Output: Styled version of that string (returned by `styleOptionText`)\n   - The function doesn't perform any validation or transformation itself\n\n3. **Test Cases to Consider**:\n   - Happy path: Basic string input\n   - Empty string input\n   - Non-string inputs (should they be handled?)\n   - Verify the delegation to `styleOptionText` works correctly\n   - Check that the styling is applied consistently\n\n4. **Edge Cases**:\n   - Null/undefined input\n   - Non-string types (numbers, objects)\n   - Very long strings\n   - Strings with special characters\n\n5. **What to Verify**:\n   - That the output matches what `styleOptionText` would return\n   - That the input is passed through unchanged to `styleOptionText`\n   - That it doesn't throw on unexpected inputs (if that's the expected behavior)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.prototype.styleOptionTerm', function() {\n  let helpInstance;\n\n  beforeEach(function() {\n    helpInstance = new Help();\n    // Mock styleOptionText to isolate tests for styleOptionTerm\n    helpInstance.styleOptionText = function(str) {\n      return `styled:${str}`;\n    };\n  });\n\n  it('should delegate to styleOptionText with the same input', function() {\n    const input = '--example';\n    const result = helpInstance.styleOptionTerm(input);\n    assert.strictEqual(result, `styled:${input}`);\n  });\n\n  it('should handle empty string', function() {\n    const input = '';\n    const result = helpInstance.styleOptionTerm(input);\n    assert.strictEqual(result, `styled:${input}`);\n  });\n\n  it('should pass through numbers by converting them to strings', function() {\n    const input = 123;\n    const result = helpInstance.styleOptionTerm(input);\n    assert.strictEqual(result, `styled:${input}`);\n  });\n\n  it('should handle null input by converting to string', function() {\n    const input = null;\n    const result = helpInstance.styleOptionTerm(input);\n    assert.strictEqual(result, 'styled:null');\n  });\n\n  it('should handle undefined input by converting to string', function() {\n    const input = undefined;\n    const result = helpInstance.styleOptionTerm(input);\n    assert.strictEqual(result, 'styled:undefined');\n  });\n\n  it('should handle objects by converting them to strings', function() {\n    const input = { key: 'value' };\n    const result = helpInstance.styleOptionTerm(input);\n    assert.strictEqual(result, `styled:${input.toString()}`);\n  });\n\n  it('should handle special characters in strings', function() {\n    const input = '--option=<value>';\n    const result = helpInstance.styleOptionTerm(input);\n    assert.strictEqual(result, `styled:${input}`);\n  });\n});\n```\n\nKey points about the test implementation:\n1. I mocked `styleOptionText` to make the tests predictable and focused only on `styleOptionTerm`'s behavior\n2. Tests cover the basic happy path as well as edge cases\n3. The tests verify that the function delegates correctly and handles various input types\n4. I included tests for type coercion since the function doesn't explicitly validate input types\n5. The special characters test ensures there's no unexpected behavior with CLI-relevant characters\n\nThe tests assume that type coercion to string is acceptable behavior, which might need adjustment based on the actual requirements of the `commander` package."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 140,
+      "completion_tokens": 842,
+      "total_tokens": 982,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 140
+    },
+    "system_fingerprint": ""
+  }
+}

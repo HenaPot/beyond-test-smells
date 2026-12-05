@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "summary",
+  "tp_access_path": "commander.Command.prototype.summary",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.summary` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nsummary(str) {\n    if (str === undefined) return this._summary;\n    this._summary = str;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 107,
+    "completion_tokens": 451,
+    "total_tokens": 558,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 107
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:40:18+00:00",
+  "response": {
+    "id": "01a213caf86053b62338192577b1f3e4",
+    "object": "chat.completion",
+    "created": 1795628398,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.summary` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.summary', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should return undefined when no summary is set', function() {\n    assert.strictEqual(command.summary(), undefined);\n  });\n\n  it('should return the command instance when setting a summary', function() {\n    const result = command.summary('test summary');\n    assert.strictEqual(result, command);\n  });\n\n  it('should return the set summary when getting after setting', function() {\n    const summaryText = 'test summary';\n    command.summary(summaryText);\n    assert.strictEqual(command.summary(), summaryText);\n  });\n\n  it('should overwrite previous summary when setting a new one', function() {\n    command.summary('first summary');\n    command.summary('second summary');\n    assert.strictEqual(command.summary(), 'second summary');\n  });\n\n  it('should handle empty string as summary', function() {\n    command.summary('');\n    assert.strictEqual(command.summary(), '');\n  });\n\n  it('should handle non-string values by converting them to strings', function() {\n    command.summary(123);\n    assert.strictEqual(command.summary(), '123');\n    \n    command.summary(null);\n    assert.strictEqual(command.summary(), 'null');\n    \n    command.summary({ toString: () => 'custom object' });\n    assert.strictEqual(command.summary(), 'custom object');\n  });\n});\n```\n\nThis test file covers:\n1. The default behavior when no summary is set\n2. The chainable return value when setting a summary\n3. Basic get/set functionality\n4. Overwriting behavior\n5. Edge case with empty string\n6. Type coercion behavior for non-string values\n\nThe tests follow Mocha's describe/it structure and use Node's assert module for assertions. Each test is independent thanks to the beforeEach hook that creates a fresh command instance for each test."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 107,
+      "completion_tokens": 451,
+      "total_tokens": 558,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 107
+    },
+    "system_fingerprint": ""
+  }
+}

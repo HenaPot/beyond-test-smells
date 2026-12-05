@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "calculateDistance",
+  "tp_access_path": "geo-point.GeoPoint.calculateDistance",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.calculateDistance` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ncalculateDistance(point1, point2) {\n        const point1Rad = deg2rad(point1.latitude);\n        const point2Rad = deg2rad(point2.latitude);\n        const a = deg2rad(point2.longitude) - deg2rad(point1.longitude);\n        const b = cos(point1Rad) * cos(point2Rad) * cos(a);\n        const c = sin(point1Rad) * sin(point2Rad);\n        const r = b + c;\n        return acos(r > 1 ? 1 : r) * 6371392.896;\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 251,
+    "completion_tokens": 1075,
+    "total_tokens": 1326,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 251
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:11:21+00:00",
+  "response": {
+    "id": "01a2145506ee72f5ffffa3fdeaa68536",
+    "object": "chat.completion",
+    "created": 1795637446,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a step-by-step reasoning before writing the tests:\n\n1. **Function Purpose**: The `calculateDistance` function computes the distance between two geographic points (in meters) using the spherical law of cosines formula. It takes two GeoPoint objects with latitude/longitude properties and returns the distance.\n\n2. **Key Inputs to Test**:\n   - Valid points at different locations\n   - Same point (distance should be 0)\n   - Points at antipodes (opposite sides of Earth)\n   - Points crossing the prime meridian or international date line\n   - Points near the poles\n   - Points with invalid coordinates (should throw)\n\n3. **Edge Cases**:\n   - Null/undefined inputs\n   - Missing latitude/longitude\n   - Non-numeric coordinates\n   - Coordinates out of valid range (-90 to +90 for latitude, -180 to +180 for longitude)\n\n4. **Expected Outputs**:\n   - Correct distance for known locations\n   - 0 for identical points\n   - Approximately Earth's half-circumference for antipodes\n   - Error throws for invalid inputs\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\nconst GeoPoint = geo_point.GeoPoint;\n\ndescribe('GeoPoint.calculateDistance', function() {\n    // Helper for approximate equality checks (meters)\n    function approxEqual(actual, expected, epsilon = 1) {\n        return Math.abs(actual - expected) <= epsilon;\n    }\n\n    // Known distances (in meters) for verification\n    const STATUE_OF_LIBERTY = new GeoPoint(40.6892, -74.0445);\n    const EIFFEL_TOWER = new GeoPoint(48.8584, 2.2945);\n    const KNOWN_DISTANCE = 5837000; // Approx distance between the two landmarks\n\n    it('should calculate distance between two distinct points', function() {\n        const distance = GeoPoint.calculateDistance(STATUE_OF_LIBERTY, EIFFEL_TOWER);\n        assert.ok(approxEqual(distance, KNOWN_DISTANCE, 10000), \n            `Expected ~${KNOWN_DISTANCE}m, got ${distance}m`);\n    });\n\n    it('should return 0 for identical points', function() {\n        const point = new GeoPoint(34.0522, -118.2437);\n        assert.strictEqual(GeoPoint.calculateDistance(point, point), 0);\n    });\n\n    it('should handle antipodal points (half Earth circumference)', function() {\n        const point1 = new GeoPoint(0, 0);\n        const point2 = new GeoPoint(0, 180);\n        const distance = GeoPoint.calculateDistance(point1, point2);\n        const halfCircumference = Math.PI * 6371392.896; // ~20037508m\n        assert.ok(approxEqual(distance, halfCircumference, 1000));\n    });\n\n    it('should handle points near poles', function() {\n        const northPole = new GeoPoint(90, 0);\n        const nearNorthPole = new GeoPoint(89.999, 0);\n        const distance = GeoPoint.calculateDistance(northPole, nearNorthPole);\n        assert.ok(approxEqual(distance, 111, 1)); // ~111 meters per degree\n    });\n\n    it('should handle date line crossing', function() {\n        const point1 = new GeoPoint(0, 179.999);\n        const point2 = new GeoPoint(0, -179.999);\n        const distance = GeoPoint.calculateDistance(point1, point2);\n        assert.ok(approxEqual(distance, 222, 1)); // ~222 meters apart\n    });\n\n    it('should throw for invalid point objects', function() {\n        const validPoint = new GeoPoint(0, 0);\n        assert.throws(() => GeoPoint.calculateDistance(null, validPoint));\n        assert.throws(() => GeoPoint.calculateDistance(validPoint, undefined));\n        assert.throws(() => GeoPoint.calculateDistance({}, validPoint));\n    });\n\n    it('should throw for invalid coordinates', function() {\n        const validPoint = new GeoPoint(0, 0);\n        assert.throws(() => GeoPoint.calculateDistance(\n            new GeoPoint(91, 0), validPoint)); // Invalid latitude\n        assert.throws(() => GeoPoint.calculateDistance(\n            validPoint, new GeoPoint(0, 181))); // Invalid longitude\n        assert.throws(() => GeoPoint.calculateDistance(\n            new GeoPoint('abc', 0), validPoint)); // Non-numeric\n    });\n\n    it('should throw for missing coordinates', function() {\n        const validPoint = new GeoPoint(0, 0);\n        assert.throws(() => GeoPoint.calculateDistance(\n            {longitude: 0}, validPoint)); // Missing latitude\n        assert.throws(() => GeoPoint.calculateDistance(\n            validPoint, {latitude: 0})); // Missing longitude\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 251,
+      "completion_tokens": 1075,
+      "total_tokens": 1326,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 251
+    },
+    "system_fingerprint": ""
+  }
+}

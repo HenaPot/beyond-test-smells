@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "race",
+  "tp_access_path": "bluebird.race",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.race` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (promises) {\n    return race(promises, undefined);\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 137,
+    "completion_tokens": 791,
+    "total_tokens": 928,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 137
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:38:38+00:00",
+  "response": {
+    "id": "01a2135b65fff8c39765e380ba760936",
+    "object": "chat.completion",
+    "created": 1795621087,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze `bluebird.race` before writing tests:\n\n1. **Function Purpose**: `bluebird.race` takes an array of promises and returns a promise that settles (resolves/rejects) as soon as the first promise in the array settles.\n\n2. **Key Test Cases**:\n   - Basic functionality: First promise resolves first\n   - First promise rejects first\n   - Empty input array (should never settle)\n   - Non-promise values in array (should treat as already resolved promises)\n   - Mixed promises and non-promise values\n   - Invalid inputs (non-array, null/undefined)\n\n3. **Edge Cases**:\n   - Single promise in array\n   - Multiple promises resolving in order\n   - Multiple promises rejecting in order\n   - Immediate vs delayed promises\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.race', function() {\n    it('should resolve with first resolving promise', function() {\n        const promises = [\n            bluebird.delay(30).then(() => 'first'),\n            bluebird.delay(10).then(() => 'second'),\n            bluebird.delay(20).then(() => 'third')\n        ];\n\n        return bluebird.race(promises).then((result) => {\n            assert.strictEqual(result, 'second');\n        });\n    });\n\n    it('should reject with first rejecting promise', function() {\n        const error = new Error('First error');\n        const promises = [\n            bluebird.delay(30).then(() => 'first'),\n            bluebird.delay(10).then(() => { throw error; }),\n            bluebird.delay(20).then(() => 'third')\n        ];\n\n        return bluebird.race(promises).catch((err) => {\n            assert.strictEqual(err, error);\n        });\n    });\n\n    it('should handle non-promise values', function() {\n        const promises = [\n            'immediate',\n            bluebird.delay(10).then(() => 'delayed')\n        ];\n\n        return bluebird.race(promises).then((result) => {\n            assert.strictEqual(result, 'immediate');\n        });\n    });\n\n    it('should handle mixed promises and non-promises', function() {\n        const promises = [\n            bluebird.delay(20).then(() => 'delayed'),\n            'immediate',\n            bluebird.delay(10).then(() => 'middle')\n        ];\n\n        return bluebird.race(promises).then((result) => {\n            assert.strictEqual(result, 'immediate');\n        });\n    });\n\n    it('should handle empty array (never settles)', function(done) {\n        const promises = [];\n        let settled = false;\n\n        bluebird.race(promises)\n            .then(() => { settled = true; })\n            .catch(() => { settled = true; });\n\n        setTimeout(() => {\n            assert.strictEqual(settled, false);\n            done();\n        }, 50);\n    });\n\n    it('should throw when given non-array input', function() {\n        assert.throws(() => {\n            bluebird.race({});\n        }, TypeError);\n    });\n\n    it('should handle array with single promise', function() {\n        const promise = bluebird.resolve('single');\n        return bluebird.race([promise]).then((result) => {\n            assert.strictEqual(result, 'single');\n        });\n    });\n\n    it('should handle array with single rejecting promise', function() {\n        const error = new Error('Single error');\n        const promise = bluebird.reject(error);\n        return bluebird.race([promise]).catch((err) => {\n            assert.strictEqual(err, error);\n        });\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 137,
+      "completion_tokens": 791,
+      "total_tokens": 928,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 137
+    },
+    "system_fingerprint": ""
+  }
+}

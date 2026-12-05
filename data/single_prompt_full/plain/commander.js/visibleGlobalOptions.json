@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "visibleGlobalOptions",
+  "tp_access_path": "commander.Help.prototype.visibleGlobalOptions",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.visibleGlobalOptions` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nvisibleGlobalOptions(cmd) {\n    if (!this.showGlobalOptions) return [];\n\n    const globalOptions = [];\n    for (\n      let ancestorCmd = cmd.parent;\n      ancestorCmd;\n      ancestorCmd = ancestorCmd.parent\n    ) {\n      const visibleOptions = ancestorCmd.options.filter(\n        (option) => !option.hidden,\n      );\n      globalOptions.push(...visibleOptions);\n    }\n    if (this.sortOptions) {\n      globalOptions.sort(this.compareOptions);\n    }\n    return globalOptions;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 187,
+    "completion_tokens": 768,
+    "total_tokens": 955,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 187
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:47:01+00:00",
+  "response": {
+    "id": "01a213d0f98b7018857408cfd6b03e88",
+    "object": "chat.completion",
+    "created": 1795628792,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file using Mocha and Node's assert module to test the `visibleGlobalOptions` function:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.visibleGlobalOptions', function() {\n  let Help;\n  let cmd;\n\n  beforeEach(function() {\n    Help = commander.Help.prototype;\n    cmd = new commander.Command('test');\n  });\n\n  it('should return empty array when showGlobalOptions is false', function() {\n    const help = new commander.Help();\n    help.showGlobalOptions = false;\n    assert.deepStrictEqual(help.visibleGlobalOptions(cmd), []);\n  });\n\n  it('should return empty array when no parent commands', function() {\n    const help = new commander.Help();\n    help.showGlobalOptions = true;\n    assert.deepStrictEqual(help.visibleGlobalOptions(cmd), []);\n  });\n\n  it('should return visible options from parent commands', function() {\n    const help = new commander.Help();\n    help.showGlobalOptions = true;\n\n    const parent = new commander.Command('parent');\n    parent.option('--visible1');\n    parent.option('--hidden1').hideHelp();\n    const grandparent = new commander.Command('grandparent');\n    grandparent.option('--visible2');\n    grandparent.option('--hidden2').hideHelp();\n\n    cmd.parent = parent;\n    parent.parent = grandparent;\n\n    const result = help.visibleGlobalOptions(cmd);\n    assert.strictEqual(result.length, 2);\n    assert(result.some(opt => opt.long === '--visible1'));\n    assert(result.some(opt => opt.long === '--visible2'));\n    assert(!result.some(opt => opt.long === '--hidden1'));\n    assert(!result.some(opt => opt.long === '--hidden2'));\n  });\n\n  it('should sort options when sortOptions is true', function() {\n    const help = new commander.Help();\n    help.showGlobalOptions = true;\n    help.sortOptions = true;\n\n    // Mock compareOptions for predictable sorting\n    help.compareOptions = (a, b) => a.long.localeCompare(b.long);\n\n    const parent = new commander.Command('parent');\n    parent.option('--beta');\n    parent.option('--alpha');\n    cmd.parent = parent;\n\n    const result = help.visibleGlobalOptions(cmd);\n    assert.strictEqual(result.length, 2);\n    assert.strictEqual(result[0].long, '--alpha');\n    assert.strictEqual(result[1].long, '--beta');\n  });\n\n  it('should maintain option order when sortOptions is false', function() {\n    const help = new commander.Help();\n    help.showGlobalOptions = true;\n    help.sortOptions = false;\n\n    const parent = new commander.Command('parent');\n    parent.option('--second');\n    parent.option('--first');\n    cmd.parent = parent;\n\n    const result = help.visibleGlobalOptions(cmd);\n    assert.strictEqual(result.length, 2);\n    assert.strictEqual(result[0].long, '--second');\n    assert.strictEqual(result[1].long, '--first');\n  });\n});\n```\n\nThis test file covers:\n1. The case when `showGlobalOptions` is false\n2. When there are no parent commands\n3. The normal case with visible and hidden options from multiple parent levels\n4. Both sorted and unsorted output cases\n5. Proper filtering of hidden options\n\nEach test sets up the necessary command hierarchy and verifies the expected behavior of the `visibleGlobalOptions` function."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 187,
+      "completion_tokens": 768,
+      "total_tokens": 955,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 187
+    },
+    "system_fingerprint": ""
+  }
+}

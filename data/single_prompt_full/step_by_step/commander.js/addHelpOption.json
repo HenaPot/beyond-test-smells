@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "addHelpOption",
+  "tp_access_path": "commander.Command.prototype.addHelpOption",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.addHelpOption` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\naddHelpOption(option) {\n    this._helpOption = option;\n    this._initOptionGroup(option);\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 153,
+    "completion_tokens": 607,
+    "total_tokens": 760,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 153
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:04:19+00:00",
+  "response": {
+    "id": "01a213729f82c32e21ab27d6b2b7b242",
+    "object": "chat.completion",
+    "created": 1795622608,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's the step-by-step reasoning before writing the tests:\n\n**Understanding the function:**\n1. `addHelpOption` adds a custom help option to a Commander command\n2. It takes one parameter `option` (likely a string flag like '-h, --help')\n3. It stores the option in `this._helpOption`\n4. It initializes an option group with `_initOptionGroup`\n5. It returns `this` for chaining\n\n**Test cases to consider:**\n1. Basic functionality - should set the help option correctly\n2. Different option formats (single flag, combined flags)\n3. Empty/undefined input (should this be allowed?)\n4. Non-string input (should throw error?)\n5. Chaining behavior (should return the command instance)\n\n**Edge cases:**\n- Empty string option\n- Option with only short flag or only long flag\n- Option with extra whitespace\n- Non-flag string (though Commander might validate this elsewhere)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.addHelpOption', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should set the help option with standard format', function() {\n    const option = '-h, --help';\n    const result = command.addHelpOption(option);\n\n    assert.strictEqual(command._helpOption, option);\n    assert.strictEqual(result, command);\n  });\n\n  it('should work with only short flag', function() {\n    const option = '-h';\n    command.addHelpOption(option);\n\n    assert.strictEqual(command._helpOption, option);\n  });\n\n  it('should work with only long flag', function() {\n    const option = '--help';\n    command.addHelpOption(option);\n\n    assert.strictEqual(command._helpOption, option);\n  });\n\n  it('should handle option with whitespace', function() {\n    const option = '  -h, --help  ';\n    command.addHelpOption(option);\n\n    assert.strictEqual(command._helpOption, option.trim());\n  });\n\n  it('should allow empty string option', function() {\n    const option = '';\n    command.addHelpOption(option);\n\n    assert.strictEqual(command._helpOption, option);\n  });\n\n  it('should allow undefined option and set empty string', function() {\n    command.addHelpOption();\n\n    assert.strictEqual(command._helpOption, '');\n  });\n\n  it('should return command instance for chaining', function() {\n    const result = command.addHelpOption('-h');\n\n    assert.strictEqual(result, command);\n  });\n\n  it('should overwrite previous help option', function() {\n    command.addHelpOption('-h');\n    command.addHelpOption('--help');\n\n    assert.strictEqual(command._helpOption, '--help');\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 153,
+      "completion_tokens": 607,
+      "total_tokens": 760,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 153
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "crawler-url-parser",
+  "target": "parse",
+  "tp_access_path": "crawler-url-parser.parse",
+  "package": "crawler-url-parser",
+  "prompt": "Write unit tests for the function `crawler_url_parser.parse` from the npm package `crawler-url-parser`.\nLoad the package with: const crawler_url_parser = require('crawler-url-parser');\n\nHere is the function's code:\n```js\nfunction parse(currentUrlStr, baseUrlStr) {\n\tlet ret = {\n\t\turl: null,\n\t\tbaseurl: null,\n\t\tprotocol: null,\n\t\thost: null,\n\t\tdomain: null,\n\t\tsubdomain: null,\n\t\tpath: null,\n\t\tsearch: null,\n\t\tquerycount: 0\n\t}\n\tif (typeof currentUrlStr === 'undefined') return null;\n\tif (currentUrlStr && _has_illegal_chars(currentUrlStr)) return null;\n\tif (baseUrlStr && _has_illegal_chars(baseUrlStr)) return null;\n\n\tcurrentUrlStr = currentUrlStr.replace(/^\\/\\//, 'http://');\n\tcurrentUrlStr = currentUrlStr.replace(/#.*$/, '');\n\n\tif (baseUrlStr) {\n\t\tbaseUrlStr = baseUrlStr.replace(/^\\/\\//, 'http://');\n\t\tbaseUrlStr = baseUrlStr.replace(/#.*$/, '');\n\t} else {\n\t\tif (!/^\\.*\\/|^(?!localhost)\\w+:/.test(currentUrlStr)) {\n\t\t\tcurrentUrlStr = currentUrlStr.replace(/^(?!(?:\\w+:)?\\/\\/)/, 'http://');\n\t\t}\n\t}\n\n\tlet parsedUrl = URL.parse(currentUrlStr, true, true);\n\tdelete parsedUrl.hash;\n\n\n\tif (parsedUrl.protocol && parsedUrl.protocol != 'http:' && parsedUrl.protocol != 'https:') return null;\n\n\t//current url is relative like \"abc\", \"/abc\" or \"../abc\"\n\tif (parsedUrl.host == null && baseUrlStr) {\n\t\tlet parsedBaseUrl = URL.parse(baseUrlStr, true, true);\n\t\tdelete parsedUrl.hash;\n\t\tret.baseurl = URL.format(parsedBaseUrl);\n\n\t\tlet absoluteUrl = URL.parse(URL.resolve(parsedBaseUrl, parsedUrl));\n\t\tcurrentUrlStr = URL.format(absoluteUrl);\n\t}\n\n\tparsedUrl = URL.parse(currentUrlStr, true, true);\n\tdelete parsedUrl.hash;\n\n\tret.url = URL.format(parsedUrl);\n\tret.protocol = parsedUrl.protocol;\n\tret.host = parsedUrl.host;\n\tret.path = parsedUrl.pathname;\n\n\tif (ret.host) {\n\t\tlet parsedHost = psl.parse(ret.host);\n\t\tret.domain = parsedHost.domain;\n\t\tret.subdomain = parsedHost.subdomain;\n\t}\n\n\tret.search = parsedUrl.search;\n\tret.querycount = parsedUrl.search ? parsedUrl.search.split(\"=\").length - 1 : 0;\n\n\treturn ret;\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 629,
+    "completion_tokens": 1231,
+    "total_tokens": 1860,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 629
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:52:10+00:00",
+  "response": {
+    "id": "01a213d57f51ea569af569bdc998557c",
+    "object": "chat.completion",
+    "created": 1795629088,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `crawler_url_parser.parse` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst crawler_url_parser = require('crawler-url-parser');\nconst URL = require('url');\n\ndescribe('crawler_url_parser.parse', function() {\n  describe('basic URL parsing', function() {\n    it('should parse a complete HTTP URL', function() {\n      const result = crawler_url_parser.parse('http://example.com/path?foo=bar');\n      \n      assert.strictEqual(result.url, 'http://example.com/path?foo=bar');\n      assert.strictEqual(result.protocol, 'http:');\n      assert.strictEqual(result.host, 'example.com');\n      assert.strictEqual(result.domain, 'example.com');\n      assert.strictEqual(result.subdomain, null);\n      assert.strictEqual(result.path, '/path');\n      assert.strictEqual(result.search, '?foo=bar');\n      assert.strictEqual(result.querycount, 1);\n    });\n\n    it('should parse a complete HTTPS URL', function() {\n      const result = crawler_url_parser.parse('https://sub.example.com/path?foo=bar&baz=qux');\n      \n      assert.strictEqual(result.url, 'https://sub.example.com/path?foo=bar&baz=qux');\n      assert.strictEqual(result.protocol, 'https:');\n      assert.strictEqual(result.host, 'sub.example.com');\n      assert.strictEqual(result.domain, 'example.com');\n      assert.strictEqual(result.subdomain, 'sub');\n      assert.strictEqual(result.path, '/path');\n      assert.strictEqual(result.search, '?foo=bar&baz=qux');\n      assert.strictEqual(result.querycount, 2);\n    });\n\n    it('should parse a URL without path', function() {\n      const result = crawler_url_parser.parse('https://example.com');\n      \n      assert.strictEqual(result.url, 'https://example.com/');\n      assert.strictEqual(result.path, '/');\n      assert.strictEqual(result.search, null);\n      assert.strictEqual(result.querycount, 0);\n    });\n\n    it('should parse a URL with double slashes prefix', function() {\n      const result = crawler_url_parser.parse('//example.com/path');\n      \n      assert.strictEqual(result.url, 'http://example.com/path');\n      assert.strictEqual(result.protocol, 'http:');\n    });\n  });\n\n  describe('relative URL parsing', function() {\n    it('should resolve relative URLs against a base URL', function() {\n      const result = crawler_url_parser.parse('/path', 'http://example.com/base');\n      \n      assert.strictEqual(result.url, 'http://example.com/path');\n      assert.strictEqual(result.baseurl, 'http://example.com/base');\n    });\n\n    it('should resolve dot-relative URLs against a base URL', function() {\n      const result = crawler_url_parser.parse('../path', 'http://example.com/base/');\n      \n      assert.strictEqual(result.url, 'http://example.com/path');\n    });\n\n    it('should resolve relative URLs without protocol', function() {\n      const result = crawler_url_parser.parse('path', 'http://example.com/base/');\n      \n      assert.strictEqual(result.url, 'http://example.com/base/path');\n    });\n  });\n\n  describe('edge cases and error handling', function() {\n    it('should return null for undefined input', function() {\n      const result = crawler_url_parser.parse();\n      assert.strictEqual(result, null);\n    });\n\n    it('should return null for invalid protocol', function() {\n      const result = crawler_url_parser.parse('ftp://example.com');\n      assert.strictEqual(result, null);\n    });\n\n    it('should return null for URLs with illegal characters', function() {\n      const result = crawler_url_parser.parse('http://example.com/\\x00');\n      assert.strictEqual(result, null);\n    });\n\n    it('should strip fragments from URLs', function() {\n      const result = crawler_url_parser.parse('http://example.com/path#fragment');\n      assert.strictEqual(result.url, 'http://example.com/path');\n      assert.strictEqual(result.search, null);\n    });\n\n    it('should handle URLs with query parameters but no path', function() {\n      const result = crawler_url_parser.parse('http://example.com?foo=bar');\n      assert.strictEqual(result.url, 'http://example.com/?foo=bar');\n      assert.strictEqual(result.path, '/');\n      assert.strictEqual(result.search, '?foo=bar');\n      assert.strictEqual(result.querycount, 1);\n    });\n  });\n\n  describe('domain parsing', function() {\n    it('should correctly parse subdomains', function() {\n      const result = crawler_url_parser.parse('http://sub.sub.example.com');\n      assert.strictEqual(result.domain, 'example.com');\n      assert.strictEqual(result.subdomain, 'sub.sub');\n    });\n\n    it('should handle TLD-only domains', function() {\n      const result = crawler_url_parser.parse('http://com');\n      assert.strictEqual(result.domain, 'com');\n      assert.strictEqual(result.subdomain, null);\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. Basic URL parsing functionality\n2. Relative URL resolution with base URLs\n3. Error cases and edge conditions\n4. Domain and subdomain parsing\n5. Query parameter handling\n6. Fragment stripping\n7. Protocol validation\n\nThe tests use Node's built-in assert module for assertions and follow Mocha's describe/it structure for organization. Each test verifies specific aspects of the parse function's behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 629,
+      "completion_tokens": 1231,
+      "total_tokens": 1860,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 629
+    },
+    "system_fingerprint": ""
+  }
+}

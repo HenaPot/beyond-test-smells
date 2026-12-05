@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "addCommand",
+  "tp_access_path": "commander.Command.prototype.addCommand",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.addCommand` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\naddCommand(cmd, opts) {\n    if (!cmd._name) {\n      throw new Error(`Command passed to .addCommand() must have a name\n- specify the name in Command constructor or using .name()`);\n    }\n\n    opts = opts || {};\n    if (opts.isDefault) this._defaultCommandName = cmd._name;\n    if (opts.noHelp || opts.hidden) cmd._hidden = true; // modifying passed command due to existing implementation\n\n    this._registerCommand(cmd);\n    cmd.parent = this;\n    cmd._checkForBrokenPassThrough();\n\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 251,
+    "completion_tokens": 722,
+    "total_tokens": 973,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 251
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:58:11+00:00",
+  "response": {
+    "id": "01a2136d5f72dc1f680819da724af561",
+    "object": "chat.completion",
+    "created": 1795622264,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `addCommand` function and plan the tests:\n\nAnalysis:\n1. Purpose: Adds a subcommand to a parent command, with options to configure behavior\n2. Key behaviors:\n   - Throws error if subcommand has no name\n   - Sets default command name if opts.isDefault is true\n   - Marks command as hidden if opts.noHelp or opts.hidden is true\n   - Registers the command and sets parent reference\n   - Returns parent command for chaining\n3. Important test cases:\n   - Happy path: successfully add a named command\n   - Error case: adding unnamed command throws\n   - Options tests: isDefault, noHelp, hidden\n   - Return value verification\n   - Parent-child relationship verification\n\nEdge cases:\n- Null/undefined inputs\n- Different option combinations\n- Multiple calls with same command name\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.addCommand', function() {\n  let parentCommand;\n\n  beforeEach(function() {\n    parentCommand = new commander.Command('parent');\n  });\n\n  it('should successfully add a named subcommand', function() {\n    const subCommand = new commander.Command('sub');\n    const result = parentCommand.addCommand(subCommand);\n\n    assert.strictEqual(result, parentCommand);\n    assert.strictEqual(subCommand.parent, parentCommand);\n    assert(parentCommand.commands.includes(subCommand));\n  });\n\n  it('should throw when adding unnamed command', function() {\n    const unnamedCommand = new commander.Command();\n    assert.throws(\n      () => parentCommand.addCommand(unnamedCommand),\n      /Command passed to .addCommand\\(\\) must have a name/\n    );\n  });\n\n  it('should set as default command when opts.isDefault is true', function() {\n    const subCommand = new commander.Command('sub');\n    parentCommand.addCommand(subCommand, { isDefault: true });\n\n    assert.strictEqual(parentCommand._defaultCommandName, 'sub');\n  });\n\n  it('should mark command as hidden when opts.noHelp is true', function() {\n    const subCommand = new commander.Command('sub');\n    parentCommand.addCommand(subCommand, { noHelp: true });\n\n    assert.strictEqual(subCommand._hidden, true);\n  });\n\n  it('should mark command as hidden when opts.hidden is true', function() {\n    const subCommand = new commander.Command('sub');\n    parentCommand.addCommand(subCommand, { hidden: true });\n\n    assert.strictEqual(subCommand._hidden, true);\n  });\n\n  it('should handle multiple subcommands correctly', function() {\n    const sub1 = new commander.Command('sub1');\n    const sub2 = new commander.Command('sub2');\n    parentCommand.addCommand(sub1);\n    parentCommand.addCommand(sub2);\n\n    assert.strictEqual(parentCommand.commands.length, 2);\n    assert(parentCommand.commands.includes(sub1));\n    assert(parentCommand.commands.includes(sub2));\n  });\n\n  it('should return parent command for chaining', function() {\n    const subCommand = new commander.Command('sub');\n    const result = parentCommand.addCommand(subCommand);\n\n    assert.strictEqual(result, parentCommand);\n  });\n\n  it('should maintain parent-child relationship', function() {\n    const subCommand = new commander.Command('sub');\n    parentCommand.addCommand(subCommand);\n\n    assert.strictEqual(subCommand.parent, parentCommand);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 251,
+      "completion_tokens": 722,
+      "total_tokens": 973,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 251
+    },
+    "system_fingerprint": ""
+  }
+}

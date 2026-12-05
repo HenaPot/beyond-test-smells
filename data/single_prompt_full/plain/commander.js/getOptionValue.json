@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "getOptionValue",
+  "tp_access_path": "commander.Command.prototype.getOptionValue",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.getOptionValue` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ngetOptionValue(key) {\n    if (this._storeOptionsAsProperties) {\n      return this[key];\n    }\n    return this._optionValues[key];\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 113,
+    "completion_tokens": 566,
+    "total_tokens": 679,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 113
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:41:38+00:00",
+  "response": {
+    "id": "01a2139534d5130ca54ca9c65cda8f78",
+    "object": "chat.completion",
+    "created": 1795624875,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.getOptionValue` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.getOptionValue', function() {\n  let command;\n\n  beforeEach(function() {\n    // Create a fresh command instance for each test\n    command = new commander.Command();\n  });\n\n  it('should return option value from properties when _storeOptionsAsProperties is true', function() {\n    // Setup\n    command._storeOptionsAsProperties = true;\n    command.testOption = 'testValue';\n\n    // Test\n    const result = command.getOptionValue('testOption');\n\n    // Verify\n    assert.strictEqual(result, 'testValue');\n  });\n\n  it('should return undefined when _storeOptionsAsProperties is true and property does not exist', function() {\n    // Setup\n    command._storeOptionsAsProperties = true;\n\n    // Test\n    const result = command.getOptionValue('nonExistentOption');\n\n    // Verify\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should return option value from _optionValues when _storeOptionsAsProperties is false', function() {\n    // Setup\n    command._storeOptionsAsProperties = false;\n    command._optionValues = { testOption: 'testValue' };\n\n    // Test\n    const result = command.getOptionValue('testOption');\n\n    // Verify\n    assert.strictEqual(result, 'testValue');\n  });\n\n  it('should return undefined when _storeOptionsAsProperties is false and option does not exist', function() {\n    // Setup\n    command._storeOptionsAsProperties = false;\n    command._optionValues = {};\n\n    // Test\n    const result = command.getOptionValue('nonExistentOption');\n\n    // Verify\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should handle null option values correctly', function() {\n    // Test both storage modes\n    command._storeOptionsAsProperties = true;\n    command.testOption = null;\n    assert.strictEqual(command.getOptionValue('testOption'), null);\n\n    command._storeOptionsAsProperties = false;\n    command._optionValues = { testOption: null };\n    assert.strictEqual(command.getOptionValue('testOption'), null);\n  });\n});\n```\n\nThis test suite covers:\n1. Both storage modes (_storeOptionsAsProperties true/false)\n2. Cases where the option exists and doesn't exist\n3. Null values handling\n4. Different return value scenarios\n\nEach test is isolated with a fresh command instance created in the beforeEach hook. The tests verify the behavior matches expectations for both storage modes and edge cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 113,
+      "completion_tokens": 566,
+      "total_tokens": 679,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 113
+    },
+    "system_fingerprint": ""
+  }
+}

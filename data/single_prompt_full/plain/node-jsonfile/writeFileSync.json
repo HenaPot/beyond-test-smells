@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-jsonfile",
+  "target": "writeFileSync",
+  "tp_access_path": "jsonfile.writeFileSync",
+  "package": "jsonfile",
+  "prompt": "Write unit tests for the function `jsonfile.writeFileSync` from the npm package `jsonfile`.\nLoad the package with: const jsonfile = require('jsonfile');\n\nHere is the function's code:\n```js\nfunction writeFileSync (file, obj, options = {}) {\n  const fs = options.fs || _fs\n\n  const str = stringify(obj, options)\n  // not sure if fs.writeFileSync returns anything, but just in case\n  return fs.writeFileSync(file, str, options)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 143,
+    "completion_tokens": 894,
+    "total_tokens": 1037,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 143
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:25:35+00:00",
+  "response": {
+    "id": "01a21462105d92263dd10373e1e632c2",
+    "object": "chat.completion",
+    "created": 1795638300,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for `jsonfile.writeFileSync` using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst path = require('path');\nconst fs = require('fs');\nconst jsonfile = require('jsonfile');\nconst os = require('os');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('jsonfile.writeFileSync', () => {\n  let tempDir;\n  let testFilePath;\n\n  beforeEach(() => {\n    // Create a temp directory for test files\n    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'jsonfile-test-'));\n    testFilePath = path.join(tempDir, 'test.json');\n  });\n\n  afterEach(() => {\n    // Clean up temp directory\n    try {\n      fs.rmSync(tempDir, { recursive: true });\n    } catch (err) {\n      console.error('Failed to clean up temp directory:', err);\n    }\n  });\n\n  it('should write JSON object to file', () => {\n    const testObj = { name: 'Test', value: 42, nested: { foo: 'bar' } };\n    jsonfile.writeFileSync(testFilePath, testObj);\n\n    const fileContent = fs.readFileSync(testFilePath, 'utf8');\n    const parsedContent = JSON.parse(fileContent);\n    \n    assert.deepStrictEqual(parsedContent, testObj);\n  });\n\n  it('should write with custom spaces when options.spaces is set', () => {\n    const testObj = { a: 1, b: 2 };\n    const spaces = 4;\n    jsonfile.writeFileSync(testFilePath, testObj, { spaces });\n\n    const fileContent = fs.readFileSync(testFilePath, 'utf8');\n    \n    // Check if the file is formatted with 4 spaces\n    assert(fileContent.includes('    \"a\": 1'));\n    assert(fileContent.includes('    \"b\": 2'));\n  });\n\n  it('should accept custom fs implementation', () => {\n    const mockFs = {\n      writeFileSync: (file, data, options) => {\n        mockFs.lastFile = file;\n        mockFs.lastData = data;\n      }\n    };\n\n    const testObj = { test: 'custom fs' };\n    jsonfile.writeFileSync(testFilePath, testObj, { fs: mockFs });\n\n    assert.strictEqual(mockFs.lastFile, testFilePath);\n    assert.strictEqual(mockFs.lastData, JSON.stringify(testObj));\n  });\n\n  it('should handle ENOENT error when directory does not exist', () => {\n    const nonExistentPath = path.join(tempDir, 'nonexistent', 'file.json');\n    const testObj = { error: 'test' };\n\n    assert.throws(() => {\n      jsonfile.writeFileSync(nonExistentPath, testObj);\n    }, { code: 'ENOENT' });\n  });\n\n  it('should return the same value as fs.writeFileSync', () => {\n    const testObj = { return: 'value' };\n    const result = jsonfile.writeFileSync(testFilePath, testObj);\n    \n    // fs.writeFileSync returns undefined in Node.js\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should write JSON with replacer function when provided', () => {\n    const testObj = { a: 1, b: 'secret', c: 3 };\n    const replacer = (key, value) => key === 'b' ? undefined : value;\n    \n    jsonfile.writeFileSync(testFilePath, testObj, { replacer });\n    const fileContent = fs.readFileSync(testFilePath, 'utf8');\n    const parsedContent = JSON.parse(fileContent);\n    \n    assert.deepStrictEqual(parsedContent, { a: 1, c: 3 });\n  });\n});\n```\n\nThis test file includes:\n1. Basic functionality test\n2. Test for formatting with spaces\n3. Test for custom fs implementation\n4. Error handling test\n5. Return value verification\n6. Test for JSON replacer functionality\n\nThe tests use a temporary directory that's created before each test and cleaned up afterward. The tests cover the main functionality of the function while also checking some edge cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 143,
+      "completion_tokens": 894,
+      "total_tokens": 1037,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 143
+    },
+    "system_fingerprint": ""
+  }
+}

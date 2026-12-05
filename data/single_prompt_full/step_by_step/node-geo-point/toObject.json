@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "toObject",
+  "tp_access_path": "geo-point.GeoPoint.prototype.toObject",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.prototype.toObject` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ntoObject() {\n        return {\n            latitude: this.latitude,\n            longitude: this.longitude,\n        };\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 151,
+    "completion_tokens": 727,
+    "total_tokens": 878,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 151
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:18:42+00:00",
+  "response": {
+    "id": "01a2145bdc7dbf02dba325d503c3c28b",
+    "object": "chat.completion",
+    "created": 1795637894,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `toObject()` function step by step before writing the tests:\n\n1. **Function Purpose**: \n   - Converts a GeoPoint instance into a plain JavaScript object with `latitude` and `longitude` properties\n   - Essentially provides a serializable representation of the point\n\n2. **Inputs/Edge Cases to Consider**:\n   - Normal case: GeoPoint with valid latitude/longitude\n   - Edge cases:\n     - GeoPoint with minimum/maximum valid coordinates (-90/90, -180/180)\n     - GeoPoint with 0,0 coordinates\n     - GeoPoint with floating point coordinates\n     - Should maintain exact coordinate values (no rounding/transformation)\n\n3. **Expected Behavior**:\n   - Always returns an object with exactly two properties\n   - Returned latitude/longitude should match instance values exactly\n   - Should not throw any errors (it's a simple accessor)\n\n4. **What Not to Test**:\n   - Doesn't need to validate coordinates (that's the constructor's job)\n   - Doesn't modify the original object\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toObject', function() {\n    it('should return an object with latitude and longitude properties', function() {\n        const point = new geo_point.GeoPoint(40.7128, -74.0060);\n        const result = point.toObject();\n        \n        assert.strictEqual(typeof result, 'object');\n        assert.strictEqual(Object.keys(result).length, 2);\n        assert.strictEqual('latitude' in result, true);\n        assert.strictEqual('longitude' in result, true);\n    });\n\n    it('should return exact coordinate values', function() {\n        const lat = 40.7128;\n        const lng = -74.0060;\n        const point = new geo_point.GeoPoint(lat, lng);\n        const result = point.toObject();\n        \n        assert.strictEqual(result.latitude, lat);\n        assert.strictEqual(result.longitude, lng);\n    });\n\n    it('should handle minimum valid coordinates', function() {\n        const point = new geo_point.GeoPoint(-90, -180);\n        const result = point.toObject();\n        \n        assert.strictEqual(result.latitude, -90);\n        assert.strictEqual(result.longitude, -180);\n    });\n\n    it('should handle maximum valid coordinates', function() {\n        const point = new geo_point.GeoPoint(90, 180);\n        const result = point.toObject();\n        \n        assert.strictEqual(result.latitude, 90);\n        assert.strictEqual(result.longitude, 180);\n    });\n\n    it('should handle zero coordinates', function() {\n        const point = new geo_point.GeoPoint(0, 0);\n        const result = point.toObject();\n        \n        assert.strictEqual(result.latitude, 0);\n        assert.strictEqual(result.longitude, 0);\n    });\n\n    it('should handle floating point precision', function() {\n        const lat = 34.052235;\n        const lng = -118.243683;\n        const point = new geo_point.GeoPoint(lat, lng);\n        const result = point.toObject();\n        \n        assert.strictEqual(result.latitude, lat);\n        assert.strictEqual(result.longitude, lng);\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 151,
+      "completion_tokens": 727,
+      "total_tokens": 878,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 151
+    },
+    "system_fingerprint": ""
+  }
+}

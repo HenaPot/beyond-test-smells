@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "createArgument",
+  "tp_access_path": "commander.createArgument",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.createArgument` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\n(name, description) => new Argument(name, description)\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 131,
+    "completion_tokens": 721,
+    "total_tokens": 852,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 131
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:30:23+00:00",
+  "response": {
+    "id": "01a2138a8476d9a13d6a4b949fc06b57",
+    "object": "chat.completion",
+    "created": 1795624174,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `commander.createArgument` function step by step before writing the tests:\n\n1. **Function Purpose**: Creates and returns a new `Argument` instance with the given name and description.\n\n2. **Inputs**:\n   - `name` (string): The argument name (like '<file>')\n   - `description` (string): Help text for the argument\n\n3. **Edge Cases**:\n   - Missing or empty name\n   - Missing or empty description\n   - Non-string inputs\n   - Valid name and description combinations\n   - Special characters in name/description\n\n4. **Expected Behavior**:\n   - Should return an Argument instance when given valid inputs\n   - Should handle empty strings (though this might not be useful in practice)\n   - Should throw or return invalid Argument for non-string inputs\n\n5. **Verification**:\n   - Check returned object is an Argument instance\n   - Check properties match inputs\n   - Check error cases\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.createArgument', function() {\n  it('should create an Argument with name and description', function() {\n    const name = '<file>';\n    const description = 'Input file path';\n    const argument = commander.createArgument(name, description);\n    \n    assert.ok(argument);\n    assert.strictEqual(argument.name(), name);\n    assert.strictEqual(argument.description(), description);\n  });\n\n  it('should create an Argument with empty strings', function() {\n    const argument = commander.createArgument('', '');\n    \n    assert.ok(argument);\n    assert.strictEqual(argument.name(), '');\n    assert.strictEqual(argument.description(), '');\n  });\n\n  it('should create an Argument with special characters', function() {\n    const name = '<file*.txt>';\n    const description = 'File path (may contain wildcards)';\n    const argument = commander.createArgument(name, description);\n    \n    assert.ok(argument);\n    assert.strictEqual(argument.name(), name);\n    assert.strictEqual(argument.description(), description);\n  });\n\n  it('should throw or return invalid Argument when name is not a string', function() {\n    try {\n      const argument = commander.createArgument(123, 'description');\n      // If it doesn't throw, at least verify the argument is invalid\n      assert.notStrictEqual(typeof argument.name(), 'string');\n    } catch (err) {\n      assert.ok(err instanceof Error);\n    }\n  });\n\n  it('should throw or return invalid Argument when description is not a string', function() {\n    try {\n      const argument = commander.createArgument('name', 456);\n      // If it doesn't throw, at least verify the argument is invalid\n      assert.notStrictEqual(typeof argument.description(), 'string');\n    } catch (err) {\n      assert.ok(err instanceof Error);\n    }\n  });\n\n  it('should create Argument when only name is provided', function() {\n    const argument = commander.createArgument('name');\n    \n    assert.ok(argument);\n    assert.strictEqual(argument.name(), 'name');\n    assert.strictEqual(argument.description(), '');\n  });\n});\n```\n\nNote: The exact behavior for non-string inputs might vary depending on the Commander.js implementation. The tests account for both throwing an error or creating an invalid argument. You might want to adjust these based on the actual behavior of the specific Commander.js version you're using."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 131,
+      "completion_tokens": 721,
+      "total_tokens": 852,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 131
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "copy",
+  "tp_access_path": "fs-extra.copy",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.copy` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 141,
+    "completion_tokens": 821,
+    "total_tokens": 962,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 141
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:36:58+00:00",
+  "response": {
+    "id": "01a21435ab73c56bb337ab30fc80ee82",
+    "object": "chat.completion",
+    "created": 1795635391,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `fs_extra.copy` function using Node's built-in assert module:\n\n```js\nconst fs_extra = require('fs-extra');\nconst assert = require('assert');\nconst path = require('path');\nconst { promises: fs } = require('fs');\n\ndescribe('fs_extra.copy', function() {\n  const testDir = path.join(__dirname, 'test-temp');\n  const sourceFile = path.join(testDir, 'source.txt');\n  const destFile = path.join(testDir, 'dest.txt');\n  const sourceDir = path.join(testDir, 'source-dir');\n  const destDir = path.join(testDir, 'dest-dir');\n\n  beforeEach(async function() {\n    // Create test directory and files\n    await fs.mkdir(testDir, { recursive: true });\n    await fs.writeFile(sourceFile, 'test content');\n    await fs.mkdir(sourceDir, { recursive: true });\n    await fs.writeFile(path.join(sourceDir, 'file.txt'), 'dir content');\n  });\n\n  afterEach(async function() {\n    // Clean up test directory\n    await fs_extra.remove(testDir);\n  });\n\n  it('should copy a file successfully with callback', function(done) {\n    fs_extra.copy(sourceFile, destFile, (err) => {\n      assert.ifError(err);\n      fs.readFile(destFile, 'utf8').then(content => {\n        assert.strictEqual(content, 'test content');\n        done();\n      }).catch(done);\n    });\n  });\n\n  it('should copy a file successfully with promise', async function() {\n    await fs_extra.copy(sourceFile, destFile);\n    const content = await fs.readFile(destFile, 'utf8');\n    assert.strictEqual(content, 'test content');\n  });\n\n  it('should copy a directory recursively', async function() {\n    await fs_extra.copy(sourceDir, destDir);\n    const content = await fs.readFile(path.join(destDir, 'file.txt'), 'utf8');\n    assert.strictEqual(content, 'dir content');\n  });\n\n  it('should fail when source doesn\\'t exist', function(done) {\n    const badSource = path.join(testDir, 'nonexistent.txt');\n    fs_extra.copy(badSource, destFile, (err) => {\n      assert(err);\n      assert.strictEqual(err.code, 'ENOENT');\n      done();\n    });\n  });\n\n  it('should fail with promise when source doesn\\'t exist', async function() {\n    const badSource = path.join(testDir, 'nonexistent.txt');\n    try {\n      await fs_extra.copy(badSource, destFile);\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert(err);\n      assert.strictEqual(err.code, 'ENOENT');\n    }\n  });\n\n  it('should overwrite existing files by default', async function() {\n    await fs.writeFile(destFile, 'old content');\n    await fs_extra.copy(sourceFile, destFile);\n    const content = await fs.readFile(destFile, 'utf8');\n    assert.strictEqual(content, 'test content');\n  });\n});\n```\n\nThis test file includes:\n1. Setup and cleanup of a temporary test directory\n2. Tests for both callback and promise styles\n3. Tests for file and directory copying\n4. Tests for error cases (non-existent source)\n5. Test for overwrite behavior\n6. Uses Node's built-in assert module for assertions\n\nThe tests verify that:\n- Files are copied correctly\n- Directories are copied recursively\n- Errors are properly handled\n- The function works in both callback and promise modes\n- Existing files are overwritten by default\n\nNote that you may need to adjust paths or test cases based on your specific requirements, but this provides a comprehensive starting point for testing the `fs_extra.copy` function."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 141,
+      "completion_tokens": 821,
+      "total_tokens": 962,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 141
+    },
+    "system_fingerprint": ""
+  }
+}

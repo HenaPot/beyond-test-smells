@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "addCommand",
+  "tp_access_path": "commander.Command.prototype.addCommand",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.addCommand` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\naddCommand(cmd, opts) {\n    if (!cmd._name) {\n      throw new Error(`Command passed to .addCommand() must have a name\n- specify the name in Command constructor or using .name()`);\n    }\n\n    opts = opts || {};\n    if (opts.isDefault) this._defaultCommandName = cmd._name;\n    if (opts.noHelp || opts.hidden) cmd._hidden = true; // modifying passed command due to existing implementation\n\n    this._registerCommand(cmd);\n    cmd.parent = this;\n    cmd._checkForBrokenPassThrough();\n\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 207,
+    "completion_tokens": 623,
+    "total_tokens": 830,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 207
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:57:44+00:00",
+  "response": {
+    "id": "01a2136cffa9e16c761bf73d831ba953",
+    "object": "chat.completion",
+    "created": 1795622240,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file using Mocha and Node's assert module to test the `addCommand` function:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.addCommand', function() {\n  let parentCommand;\n  let childCommand;\n\n  beforeEach(function() {\n    parentCommand = new commander.Command();\n    childCommand = new commander.Command();\n  });\n\n  it('should throw an error when adding a command without a name', function() {\n    assert.throws(\n      () => parentCommand.addCommand(childCommand),\n      Error,\n      'Command passed to .addCommand() must have a name\\n- specify the name in Command constructor or using .name()'\n    );\n  });\n\n  it('should successfully add a named command', function() {\n    childCommand.name('child');\n    const result = parentCommand.addCommand(childCommand);\n    \n    assert.strictEqual(result, parentCommand, 'should return parent command for chaining');\n    assert.strictEqual(childCommand.parent, parentCommand, 'should set parent reference');\n    assert(parentCommand.commands.includes(childCommand), 'should add command to parent');\n  });\n\n  it('should set default command name when opts.isDefault is true', function() {\n    childCommand.name('child');\n    parentCommand.addCommand(childCommand, { isDefault: true });\n    \n    assert.strictEqual(parentCommand._defaultCommandName, 'child');\n  });\n\n  it('should hide command when opts.noHelp is true', function() {\n    childCommand.name('child');\n    parentCommand.addCommand(childCommand, { noHelp: true });\n    \n    assert(childCommand._hidden);\n  });\n\n  it('should hide command when opts.hidden is true', function() {\n    childCommand.name('child');\n    parentCommand.addCommand(childCommand, { hidden: true });\n    \n    assert(childCommand._hidden);\n  });\n\n  it('should call _checkForBrokenPassThrough on the child command', function() {\n    childCommand.name('child');\n    let called = false;\n    childCommand._checkForBrokenPassThrough = () => called = true;\n    \n    parentCommand.addCommand(childCommand);\n    assert(called, '_checkForBrokenPassThrough should be called');\n  });\n\n  it('should not modify hidden status when no opts specified', function() {\n    childCommand.name('child');\n    parentCommand.addCommand(childCommand);\n    \n    assert.strictEqual(childCommand._hidden, undefined);\n  });\n});\n```\n\nThis test suite covers:\n1. The error case when adding a command without a name\n2. The basic successful case of adding a named command\n3. The `isDefault` option behavior\n4. The `noHelp` and `hidden` options behavior\n5. Verification that `_checkForBrokenPassThrough` is called\n6. The case when no options are specified\n\nEach test follows the Arrange-Act-Assert pattern and uses meaningful assertions. The beforeEach hook ensures fresh command instances for each test case."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 207,
+      "completion_tokens": 623,
+      "total_tokens": 830,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 207
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "exists",
+  "tp_access_path": "fs-extra.exists",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.exists` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (filename, callback) {\n  if (typeof callback === 'function') {\n    return fs.exists(filename, callback)\n  }\n  return new Promise(resolve => {\n    return fs.exists(filename, resolve)\n  })\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 126,
+    "completion_tokens": 708,
+    "total_tokens": 834,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 126
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:47:11+00:00",
+  "response": {
+    "id": "01a2143f18da6e841110aaca645e4c55",
+    "object": "chat.completion",
+    "created": 1795636009,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.exists` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst fs = require('fs');\nconst path = require('path');\nconst { promisify } = require('util');\n\ndescribe('fs_extra.exists', function() {\n  const testDir = path.join(__dirname, 'test-temp');\n  const existingFile = path.join(testDir, 'exists.txt');\n  const nonExistingFile = path.join(testDir, 'does-not-exist.txt');\n\n  before(async function() {\n    // Create test directory and file\n    await fs_extra.ensureDir(testDir);\n    await fs_extra.writeFile(existingFile, 'test content');\n  });\n\n  after(async function() {\n    // Clean up\n    await fs_extra.remove(testDir);\n  });\n\n  it('should return true for existing file (callback)', function(done) {\n    fs_extra.exists(existingFile, (exists) => {\n      assert.strictEqual(exists, true);\n      done();\n    });\n  });\n\n  it('should return false for non-existing file (callback)', function(done) {\n    fs_extra.exists(nonExistingFile, (exists) => {\n      assert.strictEqual(exists, false);\n      done();\n    });\n  });\n\n  it('should return Promise that resolves to true for existing file', async function() {\n    const exists = await fs_extra.exists(existingFile);\n    assert.strictEqual(exists, true);\n  });\n\n  it('should return Promise that resolves to false for non-existing file', async function() {\n    const exists = await fs_extra.exists(nonExistingFile);\n    assert.strictEqual(exists, false);\n  });\n\n  it('should work with both callback and Promise styles', async function() {\n    // Test callback style\n    const callbackResult = await promisify(fs_extra.exists)(existingFile);\n    assert.strictEqual(callbackResult, true);\n\n    // Test Promise style\n    const promiseResult = await fs_extra.exists(existingFile);\n    assert.strictEqual(promiseResult, true);\n  });\n\n  it('should handle directory paths correctly', async function() {\n    const exists = await fs_extra.exists(testDir);\n    assert.strictEqual(exists, true);\n  });\n\n  it('should reject when filename is not provided (callback)', function(done) {\n    fs_extra.exists(undefined, (exists) => {\n      assert.strictEqual(exists, false);\n      done();\n    });\n  });\n\n  it('should resolve to false when filename is not provided (Promise)', async function() {\n    const exists = await fs_extra.exists(undefined);\n    assert.strictEqual(exists, false);\n  });\n});\n```\n\nThis test file includes:\n1. Setup and teardown of a test directory with one existing file\n2. Tests for both callback and Promise-based usage\n3. Tests for both existing and non-existing paths\n4. Tests for edge cases like undefined filename\n5. Verification that it works with directory paths\n6. Tests that demonstrate the dual callback/Promise behavior\n\nThe tests cover all the functionality shown in the implementation while following best practices for async testing in Mocha. The test creates a temporary directory for the tests and cleans it up afterward to ensure no side effects."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 126,
+      "completion_tokens": 708,
+      "total_tokens": 834,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 126
+    },
+    "system_fingerprint": ""
+  }
+}

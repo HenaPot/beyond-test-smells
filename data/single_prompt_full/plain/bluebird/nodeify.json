@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "nodeify",
+  "tp_access_path": "bluebird.prototype.nodeify",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.prototype.nodeify` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (nodeback,\n                                                                     options) {\n    if (typeof nodeback == \"function\") {\n        var adapter = successAdapter;\n        if (options !== undefined && Object(options).spread) {\n            adapter = spreadAdapter;\n        }\n        this._then(\n            adapter,\n            errorAdapter,\n            undefined,\n            this,\n            nodeback\n        );\n    }\n    return this;\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 159,
+    "completion_tokens": 509,
+    "total_tokens": 668,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 159
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:34:53+00:00",
+  "response": {
+    "id": "01a213581ed4876fd1de0a76693f5d58",
+    "object": "chat.completion",
+    "created": 1795620872,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `bluebird.prototype.nodeify` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst bluebird = require('bluebird');\n\ndescribe('bluebird.prototype.nodeify', function() {\n    it('should call nodeback with success value when promise resolves', function(done) {\n        const expectedValue = 'success value';\n        const promise = bluebird.resolve(expectedValue);\n\n        promise.nodeify((err, value) => {\n            assert.strictEqual(err, null);\n            assert.strictEqual(value, expectedValue);\n            done();\n        });\n    });\n\n    it('should call nodeback with error when promise rejects', function(done) {\n        const expectedError = new Error('rejected');\n        const promise = bluebird.reject(expectedError);\n\n        promise.nodeify((err, value) => {\n            assert.strictEqual(err, expectedError);\n            assert.strictEqual(value, undefined);\n            done();\n        });\n    });\n\n    it('should not call nodeback when none provided', function() {\n        const promise = bluebird.resolve('value');\n        // Should not throw\n        promise.nodeify();\n    });\n\n    it('should support spread option for multiple success values', function(done) {\n        const expectedValues = [1, 2, 3];\n        const promise = bluebird.resolve(expectedValues);\n\n        promise.nodeify((err, ...values) => {\n            assert.strictEqual(err, null);\n            assert.deepStrictEqual(values, expectedValues);\n            done();\n        }, { spread: true });\n    });\n\n    it('should return the promise instance for chaining', function() {\n        const promise = bluebird.resolve('value');\n        const result = promise.nodeify(() => {});\n        assert.strictEqual(result, promise);\n    });\n\n    it('should handle non-function nodeback argument gracefully', function() {\n        const promise = bluebird.resolve('value');\n        // Should not throw with non-function argument\n        promise.nodeify(null);\n        promise.nodeify({});\n        promise.nodeify('not a function');\n    });\n});\n```\n\nThis test suite covers:\n1. Successful promise resolution\n2. Promise rejection\n3. No callback provided\n4. Spread option for multiple values\n5. Return value verification\n6. Non-function callback handling\n\nThe tests use both sync and async assertions where appropriate. The `done` callback is used for async tests to ensure proper test completion timing."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 159,
+      "completion_tokens": 509,
+      "total_tokens": 668,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 159
+    },
+    "system_fingerprint": ""
+  }
+}

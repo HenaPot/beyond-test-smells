@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "getOptionValueSource",
+  "tp_access_path": "commander.Command.prototype.getOptionValueSource",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.getOptionValueSource` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ngetOptionValueSource(key) {\n    return this._optionValueSources[key];\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 98,
+    "completion_tokens": 484,
+    "total_tokens": 582,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 98
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:42:32+00:00",
+  "response": {
+    "id": "01a21396222092ae443f31b8c826e6dc",
+    "object": "chat.completion",
+    "created": 1795624936,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.getOptionValueSource` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.getOptionValueSource', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should return undefined when option value source is not set', function() {\n    const result = command.getOptionValueSource('nonexistent');\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should return the correct value source for an existing option', function() {\n    const key = 'testOption';\n    const expectedSource = 'config';\n    command._optionValueSources = { [key]: expectedSource };\n\n    const result = command.getOptionValueSource(key);\n    assert.strictEqual(result, expectedSource);\n  });\n\n  it('should work with different types of keys', function() {\n    const stringKey = 'stringKey';\n    const symbolKey = Symbol('symbolKey');\n    const numberKey = 42;\n\n    command._optionValueSources = {\n      [stringKey]: 'env',\n      [symbolKey]: 'cli',\n      [numberKey]: 'default'\n    };\n\n    assert.strictEqual(command.getOptionValueSource(stringKey), 'env');\n    assert.strictEqual(command.getOptionValueSource(symbolKey), 'cli');\n    assert.strictEqual(command.getOptionValueSource(numberKey), 'default');\n  });\n\n  it('should not be affected by prototype pollution', function() {\n    // Simulate prototype pollution attempt\n    Object.prototype.polluted = 'polluted';\n\n    const result = command.getOptionValueSource('polluted');\n    assert.strictEqual(result, undefined);\n\n    // Clean up\n    delete Object.prototype.polluted;\n  });\n});\n```\n\nThis test suite covers:\n1. The basic case of getting an option value source\n2. The case when the key doesn't exist in the sources\n3. Different key types (string, symbol, number)\n4. Protection against prototype pollution\n5. Each test is properly isolated using beforeEach\n\nThe tests follow Mocha's BDD style with describe/it and use Node's assert module for assertions. The beforeEach hook ensures each test gets a fresh command instance, preventing test pollution."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 98,
+      "completion_tokens": 484,
+      "total_tokens": 582,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 98
+    },
+    "system_fingerprint": ""
+  }
+}

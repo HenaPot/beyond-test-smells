@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-dir",
+  "target": "paths",
+  "tp_access_path": "node-dir.paths",
+  "package": "node-dir",
+  "prompt": "Write unit tests for the function `node_dir.paths` from the npm package `node-dir`.\nLoad the package with: const node_dir = require('node-dir');\n\nHere is the function's code:\n```js\nfunction paths(dir, combine, callback) {\n\n    var type;\n\n    if (typeof combine === 'function') {\n        callback = combine;\n        combine = false;\n    }\n\n    exports.files(dir, 'all', function(err, results) {\n        if (err) return callback(err);\n        if (combine) {\n\n            callback(null, results.files.concat(results.dirs));\n        } else {\n            callback(null, results);\n        }\n    });\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 216,
+    "completion_tokens": 908,
+    "total_tokens": 1124,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 216
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:21:02+00:00",
+  "response": {
+    "id": "01a214270f1dad8337d602240d4c66dc",
+    "object": "chat.completion",
+    "created": 1795634434,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `node_dir.paths` function and plan the tests:\n\nAnalysis:\n1. Purpose:\n   - Lists all files and directories under a given directory path\n   - Can return combined or separated results based on `combine` parameter\n   - Wrapper around `node_dir.files()` with 'all' option\n\n2. Parameters:\n   - `dir`: Directory path to scan (string)\n   - `combine`: Boolean flag to determine output format (optional)\n   - `callback`: Callback function to handle results/errors\n\n3. Behavior:\n   - When `combine` is true: returns array with files and dirs concatenated\n   - When `combine` is false (default): returns object with separate `files` and `dirs` arrays\n   - Handles parameter flexibility (combine can be omitted)\n   - Propagates errors from underlying `files()` call\n\n4. Edge cases:\n   - Non-existent directory\n   - No permission to read directory\n   - Invalid directory path (non-string)\n   - Missing callback\n   - Empty directory\n   - Directory with only files or only subdirs\n\n5. Test approach:\n   - Need mock filesystem (use `mock-fs`)\n   - Test normal cases with combine true/false\n   - Test parameter variation (combine omitted)\n   - Test error cases\n   - Verify output structure\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst node_dir = require('node-dir');\nconst mock = require('mock-fs');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('node_dir.paths', () => {\n  beforeEach(() => {\n    // Mock filesystem with sample structure\n    mock({\n      '/test': {\n        'file1.txt': 'content',\n        'file2.js': 'content',\n        'subdir1': {\n          'file3.md': 'content'\n        },\n        'emptyDir': {}\n      }\n    });\n  });\n\n  afterEach(() => {\n    mock.restore();\n  });\n\n  it('should return separated files and dirs when combine is false', (done) => {\n    node_dir.paths('/test', false, (err, results) => {\n      assert.ifError(err);\n      assert.strictEqual(typeof results, 'object');\n      assert(Array.isArray(results.files));\n      assert(Array.isArray(results.dirs));\n      assert.strictEqual(results.files.length, 2);\n      assert.strictEqual(results.dirs.length, 2);\n      done();\n    });\n  });\n\n  it('should return combined array when combine is true', (done) => {\n    node_dir.paths('/test', true, (err, results) => {\n      assert.ifError(err);\n      assert(Array.isArray(results));\n      assert.strictEqual(results.length, 4);\n      done();\n    });\n  });\n\n  it('should default to separated when combine is omitted', (done) => {\n    node_dir.paths('/test', (err, results) => {\n      assert.ifError(err);\n      assert.strictEqual(typeof results, 'object');\n      assert(Array.isArray(results.files));\n      assert(Array.isArray(results.dirs));\n      done();\n    });\n  });\n\n  it('should return empty arrays for empty directory', (done) => {\n    node_dir.paths('/test/emptyDir', false, (err, results) => {\n      assert.ifError(err);\n      assert.strictEqual(results.files.length, 0);\n      assert.strictEqual(results.dirs.length, 0);\n      done();\n    });\n  });\n\n  it('should return error for non-existent directory', (done) => {\n    node_dir.paths('/nonexistent', false, (err) => {\n      assert(err);\n      assert.strictEqual(err.code, 'ENOENT');\n      done();\n    });\n  });\n\n  it('should throw when callback is not provided', () => {\n    assert.throws(() => {\n      node_dir.paths('/test');\n    }, /Missing callback/);\n  });\n\n  it('should throw when dir is not a string', () => {\n    assert.throws(() => {\n      node_dir.paths(123, () => {});\n    }, /Directory path must be a string/);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 216,
+      "completion_tokens": 908,
+      "total_tokens": 1124,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 216
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "plural",
+  "target": "plural",
+  "tp_access_path": "plural",
+  "package": "plural",
+  "prompt": "Write unit tests for the function `plural` from the npm package `plural`.\nLoad the package with: const plural = require('plural');\n\nHere is the function's code:\n```js\nfunction plural(word, num) {\n  var i\n    , rule\n\n  if (num !== 1 || num === undefined) {\n    for (i = 0; i < rules.length; i++) {\n      rule = rules[i]\n\n      if (type(rule[0]) === 'RegExp' && rule[0].test(word)) {\n        return type(rule[1]) === 'Function' ? rule[1](word, rule[0]) : rule[1]\n      }\n      if (type(rule[0]) === 'String' && rule[0] === word) {\n        return type(rule[1]) === 'Function' ? rule[1](word) : rule[1]\n      }\n\n    }\n\n    return word + 's'\n  }\n  return word\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 238,
+    "completion_tokens": 746,
+    "total_tokens": 984,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 238
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:29:55+00:00",
+  "response": {
+    "id": "01a2146620b8f776002a1bbcce990456",
+    "object": "chat.completion",
+    "created": 1795638567,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `plural` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst plural = require('plural');\n\ndescribe('plural', function() {\n  it('should return singular form when count is 1', function() {\n    assert.strictEqual(plural('apple', 1), 'apple');\n    assert.strictEqual(plural('person', 1), 'person');\n    assert.strictEqual(plural('child', 1), 'child');\n  });\n\n  it('should return plural form when count is not 1', function() {\n    assert.strictEqual(plural('apple', 2), 'apples');\n    assert.strictEqual(plural('person', 0), 'persons');\n    assert.strictEqual(plural('child', 5), 'children');\n  });\n\n  it('should handle undefined count by returning plural form', function() {\n    assert.strictEqual(plural('apple'), 'apples');\n    assert.strictEqual(plural('box'), 'boxs'); // This shows default behavior when no rule matches\n  });\n\n  it('should follow special pluralization rules', function() {\n    // Test some known irregular plurals\n    assert.strictEqual(plural('child', 2), 'children');\n    assert.strictEqual(plural('person', 2), 'people');\n    assert.strictEqual(plural('mouse', 2), 'mice');\n    assert.strictEqual(plural('goose', 2), 'geese');\n  });\n\n  it('should handle words ending with s/x/z/ch/sh by adding \"es\"', function() {\n    assert.strictEqual(plural('box', 2), 'boxes');\n    assert.strictEqual(plural('bus', 2), 'buses');\n    assert.strictEqual(plural('quiz', 2), 'quizzes');\n    assert.strictEqual(plural('wish', 2), 'wishes');\n    assert.strictEqual(plural('watch', 2), 'watches');\n  });\n\n  it('should handle words ending with \"y\"', function() {\n    assert.strictEqual(plural('city', 2), 'cities');\n    assert.strictEqual(plural('baby', 2), 'babies');\n    assert.strictEqual(plural('day', 2), 'days'); // vowel before y\n  });\n\n  it('should return the same word for uncountable nouns', function() {\n    assert.strictEqual(plural('sheep', 2), 'sheep');\n    assert.strictEqual(plural('fish', 2), 'fish');\n    assert.strictEqual(plural('series', 2), 'series');\n  });\n\n  it('should default to adding \"s\" when no rule matches', function() {\n    assert.strictEqual(plural('unknownword', 2), 'unknownwords');\n    assert.strictEqual(plural('test', 2), 'tests');\n  });\n});\n```\n\nNote that the actual behavior might differ slightly depending on the specific rules implemented in the version of the `plural` package you're using. The tests above cover:\n1. Basic singular/plural cases\n2. Special pluralization rules (irregular nouns)\n3. Common suffix patterns (words ending in s/x/z/ch/sh, words ending in y)\n4. Uncountable nouns\n5. Default behavior when no rules match\n\nYou might need to adjust the test cases if the package's rules don't exactly match the expectations shown here, particularly for irregular plurals."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 238,
+      "completion_tokens": 746,
+      "total_tokens": 984,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 238
+    },
+    "system_fingerprint": ""
+  }
+}

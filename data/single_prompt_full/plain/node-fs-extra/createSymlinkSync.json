@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "createSymlinkSync",
+  "tp_access_path": "fs-extra.createSymlinkSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.createSymlinkSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction createSymlinkSync (srcpath, dstpath, type) {\n  let stats\n  try {\n    stats = fs.lstatSync(dstpath)\n  } catch { }\n  if (stats && stats.isSymbolicLink()) {\n    const srcStat = fs.statSync(srcpath)\n    const dstStat = fs.statSync(dstpath)\n    if (areIdentical(srcStat, dstStat)) return\n  }\n\n  const relative = symlinkPathsSync(srcpath, dstpath)\n  srcpath = relative.toDst\n  type = symlinkTypeSync(relative.toCwd, type)\n  const dir = path.dirname(dstpath)\n  const exists = fs.existsSync(dir)\n  if (exists) return fs.symlinkSync(srcpath, dstpath, type)\n  mkdirsSync(dir)\n  return fs.symlinkSync(srcpath, dstpath, type)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 272,
+    "completion_tokens": 1007,
+    "total_tokens": 1279,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 272
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:45:10+00:00",
+  "response": {
+    "id": "01a2143d17da98a7e3553073f4df734c",
+    "object": "chat.completion",
+    "created": 1795635877,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `fs_extra.createSymlinkSync` function:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\nconst tmp = require('tmp'); // Using tmp for temporary test directories\n\ndescribe('fs_extra.createSymlinkSync', function() {\n  let testDir;\n  let srcFile;\n  let dstLink;\n\n  beforeEach(function() {\n    // Create a temporary directory for each test\n    testDir = tmp.dirSync({ unsafeCleanup: true });\n    srcFile = path.join(testDir.name, 'source.txt');\n    dstLink = path.join(testDir.name, 'link.txt');\n    \n    // Create a source file for testing\n    fs.writeFileSync(srcFile, 'test content');\n  });\n\n  afterEach(function() {\n    // Clean up the temporary directory\n    testDir.removeCallback();\n  });\n\n  it('should create a symlink when destination does not exist', function() {\n    fs_extra.createSymlinkSync(srcFile, dstLink);\n    \n    assert.strictEqual(fs.existsSync(dstLink), true);\n    assert.strictEqual(fs.lstatSync(dstLink).isSymbolicLink(), true);\n    assert.strictEqual(fs.readFileSync(dstLink, 'utf8'), 'test content');\n  });\n\n  it('should not recreate symlink if identical link already exists', function() {\n    // Create initial symlink\n    fs_extra.createSymlinkSync(srcFile, dstLink);\n    const initialStats = fs.lstatSync(dstLink);\n    \n    // Try to create again\n    fs_extra.createSymlinkSync(srcFile, dstLink);\n    const newStats = fs.lstatSync(dstLink);\n    \n    // Verify stats (especially inode) didn't change\n    assert.strictEqual(initialStats.ino, newStats.ino);\n  });\n\n  it('should create parent directories if they don\\'t exist', function() {\n    const nestedLink = path.join(testDir.name, 'nested', 'dir', 'link.txt');\n    fs_extra.createSymlinkSync(srcFile, nestedLink);\n    \n    assert.strictEqual(fs.existsSync(nestedLink), true);\n    assert.strictEqual(fs.lstatSync(nestedLink).isSymbolicLink(), true);\n  });\n\n  it('should work with relative paths', function() {\n    const relativeSrc = path.relative(testDir.name, srcFile);\n    fs_extra.createSymlinkSync(relativeSrc, dstLink);\n    \n    assert.strictEqual(fs.existsSync(dstLink), true);\n    assert.strictEqual(fs.readFileSync(dstLink, 'utf8'), 'test content');\n  });\n\n  it('should handle different symlink types (file)', function() {\n    fs_extra.createSymlinkSync(srcFile, dstLink, 'file');\n    \n    assert.strictEqual(fs.lstatSync(dstLink).isSymbolicLink(), true);\n    assert.strictEqual(fs.readFileSync(dstLink, 'utf8'), 'test content');\n  });\n\n  it('should throw when source file does not exist', function() {\n    const nonExistingFile = path.join(testDir.name, 'nonexistent.txt');\n    \n    assert.throws(() => {\n      fs_extra.createSymlinkSync(nonExistingFile, dstLink);\n    }, { code: 'ENOENT' });\n  });\n\n  it('should overwrite existing symlink to different target', function() {\n    // Create first symlink\n    const otherFile = path.join(testDir.name, 'other.txt');\n    fs.writeFileSync(otherFile, 'other content');\n    fs_extra.createSymlinkSync(otherFile, dstLink);\n    \n    // Overwrite with new symlink\n    fs_extra.createSymlinkSync(srcFile, dstLink);\n    \n    assert.strictEqual(fs.readFileSync(dstLink, 'utf8'), 'test content');\n  });\n});\n```\n\nNotes about the test file:\n1. Uses the `tmp` package to create temporary directories for tests (you'll need to install it with `npm install tmp`)\n2. Tests various scenarios including:\n   - Creating new symlinks\n   - Handling existing identical symlinks\n   - Creating parent directories when needed\n   - Using relative paths\n   - Specifying symlink types\n   - Error cases (non-existent source)\n   - Overwriting existing symlinks\n3. Each test is isolated with its own temporary directory\n4. Uses Node's assert module for assertions\n5. Follows Mocha's describe/it structure\n\nYou may want to add more test cases depending on your specific needs, but this covers the main functionality of the `createSymlinkSync` function."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 272,
+      "completion_tokens": 1007,
+      "total_tokens": 1279,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 272
+    },
+    "system_fingerprint": ""
+  }
+}

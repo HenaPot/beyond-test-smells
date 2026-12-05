@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "toLatLngArray",
+  "tp_access_path": "geo-point.GeoPoint.prototype.toLatLngArray",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.prototype.toLatLngArray` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ntoLatLngArray() {\n        return [this.latitude, this.longitude];\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 105,
+    "completion_tokens": 589,
+    "total_tokens": 694,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 105
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:16:37+00:00",
+  "response": {
+    "id": "01a2145a0a19e31599450c06ee162327",
+    "object": "chat.completion",
+    "created": 1795637775,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `toLatLngArray` method using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint', function() {\n    describe('toLatLngArray()', function() {\n        it('should return an array with latitude and longitude in correct order', function() {\n            const point = new geo_point.GeoPoint(40.7128, -74.0060); // New York coordinates\n            const result = point.toLatLngArray();\n            \n            assert.strictEqual(Array.isArray(result), true);\n            assert.strictEqual(result.length, 2);\n            assert.strictEqual(result[0], 40.7128);\n            assert.strictEqual(result[1], -74.0060);\n        });\n\n        it('should handle positive coordinates correctly', function() {\n            const point = new geo_point.GeoPoint(35.6895, 139.6917); // Tokyo coordinates\n            const result = point.toLatLngArray();\n            \n            assert.deepStrictEqual(result, [35.6895, 139.6917]);\n        });\n\n        it('should handle negative coordinates correctly', function() {\n            const point = new geo_point.GeoPoint(-33.8688, -151.2093); // Sydney coordinates\n            const result = point.toLatLngArray();\n            \n            assert.deepStrictEqual(result, [-33.8688, -151.2093]);\n        });\n\n        it('should handle zero coordinates correctly', function() {\n            const point = new geo_point.GeoPoint(0, 0); // Null Island coordinates\n            const result = point.toLatLngArray();\n            \n            assert.deepStrictEqual(result, [0, 0]);\n        });\n\n        it('should return the same values that were set in constructor', function() {\n            const lat = 51.5074;\n            const lng = -0.1278;\n            const point = new geo_point.GeoPoint(lat, lng); // London coordinates\n            const result = point.toLatLngArray();\n            \n            assert.strictEqual(result[0], lat);\n            assert.strictEqual(result[1], lng);\n        });\n    });\n});\n```\n\nThis test suite:\n1. Verifies the basic functionality with a known coordinate pair\n2. Tests positive coordinates\n3. Tests negative coordinates\n4. Tests zero coordinates\n5. Confirms the output matches the input values\n6. Uses both `strictEqual` for individual value checks and `deepStrictEqual` for array comparisons\n7. Includes descriptive test names that explain the expected behavior\n\nThe tests cover both the happy path and edge cases while maintaining readability. Each test focuses on a specific aspect of the functionality."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 105,
+      "completion_tokens": 589,
+      "total_tokens": 694,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 105
+    },
+    "system_fingerprint": ""
+  }
+}

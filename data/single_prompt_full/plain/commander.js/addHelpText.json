@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "addHelpText",
+  "tp_access_path": "commander.Command.prototype.addHelpText",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.addHelpText` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\naddHelpText(position, text) {\n    const allowedValues = ['beforeAll', 'before', 'after', 'afterAll'];\n    if (!allowedValues.includes(position)) {\n      throw new Error(`Unexpected value for position to addHelpText.\nExpecting one of '${allowedValues.join(\"', '\")}'`);\n    }\n\n    const helpEvent = `${position}Help`;\n    this.on(helpEvent, (/** @type {HelpTextEventContext} */ context) => {\n      let helpStr;\n      if (typeof text === 'function') {\n        helpStr = text({ error: context.error, command: context.command });\n      } else {\n        helpStr = text;\n      }\n      // Ignore falsy value when nothing to output.\n      if (helpStr) {\n        context.write(`${helpStr}\\n`);\n      }\n    });\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 260,
+    "completion_tokens": 855,
+    "total_tokens": 1115,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 260
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:05:01+00:00",
+  "response": {
+    "id": "01a2137368208584c1478f8201ee3b42",
+    "object": "chat.completion",
+    "created": 1795622660,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `addHelpText` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.addHelpText', () => {\n  let command;\n\n  beforeEach(() => {\n    command = new commander.Command();\n  });\n\n  describe('position validation', () => {\n    const validPositions = ['beforeAll', 'before', 'after', 'afterAll'];\n    const invalidPosition = 'invalidPosition';\n\n    validPositions.forEach((position) => {\n      it(`should accept valid position '${position}'`, () => {\n        assert.doesNotThrow(() => {\n          command.addHelpText(position, 'test text');\n        });\n      });\n    });\n\n    it('should throw error for invalid position', () => {\n      assert.throws(() => {\n        command.addHelpText(invalidPosition, 'test text');\n      }, {\n        name: 'Error',\n        message: new RegExp(`Unexpected value for position to addHelpText.\\\\nExpecting one of '${validPositions.join(\"', '\")}'`)\n      });\n    });\n  });\n\n  describe('text handling', () => {\n    it('should add static text correctly', () => {\n      const testText = 'This is help text';\n      let output = '';\n      command._writeHelp = (write) => { output = write; };\n      \n      command.addHelpText('before', testText);\n      command.outputHelp();\n\n      assert(output.includes(testText));\n    });\n\n    it('should call function text with context', () => {\n      const contextReceived = {};\n      const textFn = (context) => {\n        contextReceived.error = context.error;\n        contextReceived.command = context.command;\n        return 'Function text';\n      };\n      let output = '';\n      command._writeHelp = (write) => { output = write; };\n      \n      command.addHelpText('after', textFn);\n      command.outputHelp();\n\n      assert.strictEqual(contextReceived.command, command);\n      assert.strictEqual(contextReceived.error, false);\n      assert(output.includes('Function text'));\n    });\n\n    it('should handle error context in function text', () => {\n      const testError = new Error('Test error');\n      const textFn = ({ error }) => `Error: ${error.message}`;\n      let output = '';\n      command._writeHelp = (write) => { output = write; };\n      \n      command.addHelpText('beforeAll', textFn);\n      command.outputHelp({ error: testError });\n\n      assert(output.includes(`Error: ${testError.message}`));\n    });\n\n    it('should ignore falsy text values', () => {\n      const originalHelp = command.helpInformation();\n      let output = '';\n      command._writeHelp = (write) => { output = write; };\n      \n      command.addHelpText('afterAll', '');\n      command.outputHelp();\n\n      assert.strictEqual(output.trim(), originalHelp.trim());\n    });\n  });\n\n  describe('chaining', () => {\n    it('should return the command instance for chaining', () => {\n      const result = command.addHelpText('before', 'test');\n      assert.strictEqual(result, command);\n    });\n  });\n\n  describe('event handling', () => {\n    it('should trigger correct help event', () => {\n      let eventTriggered = false;\n      command.on('beforeHelp', () => {\n        eventTriggered = true;\n      });\n      \n      command.addHelpText('before', 'test');\n      command.help();\n\n      assert(eventTriggered);\n    });\n  });\n});\n```\n\nThis test file includes:\n1. Tests for position validation (both valid and invalid cases)\n2. Tests for text handling (static text and function text)\n3. Tests for context handling (including error context)\n4. Tests for falsy text values\n5. Tests for method chaining\n6. Tests for event triggering\n\nThe tests cover all the main functionality of the `addHelpText` method, including error cases and edge cases. The beforeEach hook ensures each test starts with a fresh Command instance."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 260,
+      "completion_tokens": 855,
+      "total_tokens": 1115,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 260
+    },
+    "system_fingerprint": ""
+  }
+}

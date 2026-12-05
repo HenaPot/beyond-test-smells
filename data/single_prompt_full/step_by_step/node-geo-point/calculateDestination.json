@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "calculateDestination",
+  "tp_access_path": "geo-point.GeoPoint.calculateDestination",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.calculateDestination` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ncalculateDestination(coordinate, distance, bearing) {\n        // sinφ2 = sinφ1⋅cosδ + cosφ1⋅sinδ⋅cosθ\n        // tanΔλ = sinθ⋅sinδ⋅cosφ1 / cosδ−sinφ1⋅sinφ2\n        // see http://williams.best.vwh.net/avform.htm#LL\n        const δ = Number(distance) / radius; // angular distance in radians\n        const θ = deg2rad(Number(bearing));\n        const φ1 = deg2rad(coordinate.latitude);\n        const λ1 = deg2rad(coordinate.longitude);\n        const sinφ1 = sin(φ1), cosφ1 = cos(φ1);\n        const sinδ = sin(δ), cosδ = cos(δ);\n        const sinθ = sin(θ), cosθ = cos(θ);\n        const sinφ2 = sinφ1 * cosδ + cosφ1 * sinδ * cosθ;\n        const φ2 = asin(sinφ2);\n        const y = sinθ * sinδ * cosφ1;\n        const x = cosδ - sinφ1 * sinφ2;\n        const λ2 = λ1 + atan2(y, x);\n        const latitude = rad2deg(φ2);\n        const longitude = (rad2deg(λ2) + 540) % 360 - 180; // normalise to −180..+180°\n        return new GeoPoint(latitude, longitude);\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 448,
+    "completion_tokens": 1232,
+    "total_tokens": 1680,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 448
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:10:00+00:00",
+  "response": {
+    "id": "01a2145380760ac1c7bd567cdb675845",
+    "object": "chat.completion",
+    "created": 1795637350,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and plan the tests before writing them:\n\n1. **Function Purpose**: \n   - Calculates a destination point given a starting coordinate, distance, and bearing (direction)\n   - Uses spherical geometry calculations (Haversine formula variations)\n\n2. **Key Inputs to Test**:\n   - Valid coordinates (latitude/longitude objects)\n   - Valid distances (positive numbers)\n   - Valid bearings (0-360 degrees)\n   - Edge cases: \n     - Zero distance (should return same point)\n     - Poles (latitudes near 90/-90)\n     - International date line (longitudes near 180/-180)\n     - Invalid inputs (non-numbers, missing properties)\n\n3. **Expected Behavior**:\n   - Should return a new GeoPoint instance\n   - Should handle normal cases correctly (verify with known good calculations)\n   - Should normalize longitude between -180 and 180\n   - Should throw on invalid inputs\n\n4. **Test Cases**:\n   - Basic destination calculation (known input/output pairs)\n   - Zero distance\n   - North/South/East/West bearings\n   - Pole calculations\n   - Date line crossing\n   - Invalid inputs (should throw)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\nconst GeoPoint = geo_point.GeoPoint;\n\ndescribe('GeoPoint.calculateDestination', function() {\n    // Helper for approximate equality checks\n    function almostEqual(actual, expected, epsilon = 1e-6) {\n        return Math.abs(actual - expected) < epsilon;\n    }\n\n    it('should calculate basic destination correctly', function() {\n        const start = new GeoPoint(51.4778, -0.0015); // Greenwich, UK\n        const distance = 10000; // 10 km\n        const bearing = 45; // NE direction\n        \n        const result = GeoPoint.calculateDestination(start, distance, bearing);\n        \n        // Expected values calculated with independent implementation\n        assert.ok(almostEqual(result.latitude, 51.5536));\n        assert.ok(almostEqual(result.longitude, 0.0986));\n    });\n\n    it('should return same point for zero distance', function() {\n        const start = new GeoPoint(40.7128, -74.0060); // New York\n        const distance = 0;\n        const bearing = 90; // East\n        \n        const result = GeoPoint.calculateDestination(start, distance, bearing);\n        \n        assert.strictEqual(result.latitude, start.latitude);\n        assert.strictEqual(result.longitude, start.longitude);\n    });\n\n    it('should handle North/South/East/West bearings correctly', function() {\n        const start = new GeoPoint(0, 0); // Equator/prime meridian\n        const distance = 111000; // ~1 degree at equator\n        \n        const north = GeoPoint.calculateDestination(start, distance, 0);\n        assert.ok(almostEqual(north.latitude, 1));\n        assert.ok(almostEqual(north.longitude, 0));\n\n        const east = GeoPoint.calculateDestination(start, distance, 90);\n        assert.ok(almostEqual(east.latitude, 0));\n        assert.ok(almostEqual(east.longitude, 1));\n\n        const south = GeoPoint.calculateDestination(start, distance, 180);\n        assert.ok(almostEqual(south.latitude, -1));\n        assert.ok(almostEqual(south.longitude, 0));\n\n        const west = GeoPoint.calculateDestination(start, distance, 270);\n        assert.ok(almostEqual(west.latitude, 0));\n        assert.ok(almostEqual(west.longitude, -1));\n    });\n\n    it('should handle pole calculations correctly', function() {\n        const nearNorthPole = new GeoPoint(89.9, 0);\n        const distance = 11100; // ~0.1 degree\n        \n        const result = GeoPoint.calculateDestination(nearNorthPole, distance, 0);\n        assert.ok(result.latitude > nearNorthPole.latitude);\n        // Longitude should change significantly when near pole\n    });\n\n    it('should normalize longitude between -180 and 180', function() {\n        const start = new GeoPoint(0, 179);\n        const distance = 111000 * 2; // ~2 degrees\n        const bearing = 90; // East\n        \n        const result = GeoPoint.calculateDestination(start, distance, bearing);\n        assert.ok(result.longitude >= -180 && result.longitude <= 180);\n        assert.ok(almostEqual(result.longitude, -179));\n    });\n\n    it('should throw on invalid coordinate input', function() {\n        assert.throws(() => {\n            GeoPoint.calculateDestination(null, 100, 0);\n        });\n        \n        assert.throws(() => {\n            GeoPoint.calculateDestination({}, 100, 0);\n        });\n    });\n\n    it('should throw on invalid distance', function() {\n        const start = new GeoPoint(0, 0);\n        \n        assert.throws(() => {\n            GeoPoint.calculateDestination(start, -100, 0);\n        });\n        \n        assert.throws(() => {\n            GeoPoint.calculateDestination(start, 'not a number', 0);\n        });\n    });\n\n    it('should throw on invalid bearing', function() {\n        const start = new GeoPoint(0, 0);\n        \n        assert.throws(() => {\n            GeoPoint.calculateDestination(start, 100, -10);\n        });\n        \n        assert.throws(() => {\n            GeoPoint.calculateDestination(start, 100, 400);\n        });\n        \n        assert.throws(() => {\n            GeoPoint.calculateDestination(start, 100, 'not a number');\n        });\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 448,
+      "completion_tokens": 1232,
+      "total_tokens": 1680,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 448
+    },
+    "system_fingerprint": ""
+  }
+}

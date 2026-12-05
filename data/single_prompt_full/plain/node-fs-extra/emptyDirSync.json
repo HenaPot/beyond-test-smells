@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "emptyDirSync",
+  "tp_access_path": "fs-extra.emptyDirSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.emptyDirSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction emptyDirSync (dir) {\n  let items\n  try {\n    items = fs.readdirSync(dir)\n  } catch {\n    return mkdir.mkdirsSync(dir)\n  }\n\n  items.forEach(item => {\n    item = path.join(dir, item)\n    remove.removeSync(item)\n  })\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 147,
+    "completion_tokens": 915,
+    "total_tokens": 1062,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 147
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:46:15+00:00",
+  "response": {
+    "id": "01a2143e253043b32b1b8c5bb544b42c",
+    "object": "chat.completion",
+    "created": 1795635947,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for `fs_extra.emptyDirSync` using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('fs_extra.emptyDirSync', () => {\n  const testDir = path.join(__dirname, 'test-dir');\n  const testFile = path.join(testDir, 'test-file.txt');\n  const testSubDir = path.join(testDir, 'subdir');\n  const testSubFile = path.join(testSubDir, 'subfile.txt');\n\n  beforeEach(() => {\n    // Clean up any previous test directory\n    if (fs.existsSync(testDir)) {\n      fs.rmSync(testDir, { recursive: true, force: true });\n    }\n  });\n\n  afterEach(() => {\n    // Clean up after tests\n    if (fs.existsSync(testDir)) {\n      fs.rmSync(testDir, { recursive: true, force: true });\n    }\n  });\n\n  it('should create directory if it does not exist', () => {\n    assert.strictEqual(fs.existsSync(testDir), false);\n    fs_extra.emptyDirSync(testDir);\n    assert.strictEqual(fs.existsSync(testDir), true);\n    assert.strictEqual(fs.readdirSync(testDir).length, 0);\n  });\n\n  it('should empty an existing directory', () => {\n    // Setup test directory with files\n    fs.mkdirSync(testDir);\n    fs.writeFileSync(testFile, 'test content');\n    fs.mkdirSync(testSubDir);\n    fs.writeFileSync(testSubFile, 'sub content');\n\n    assert.strictEqual(fs.readdirSync(testDir).length, 2);\n    assert.strictEqual(fs.existsSync(testFile), true);\n    assert.strictEqual(fs.existsSync(testSubFile), true);\n\n    // Test the function\n    fs_extra.emptyDirSync(testDir);\n\n    // Verify directory is empty but still exists\n    assert.strictEqual(fs.existsSync(testDir), true);\n    assert.strictEqual(fs.readdirSync(testDir).length, 0);\n    assert.strictEqual(fs.existsSync(testFile), false);\n    assert.strictEqual(fs.existsSync(testSubFile), false);\n  });\n\n  it('should handle already empty directory', () => {\n    fs.mkdirSync(testDir);\n    assert.strictEqual(fs.readdirSync(testDir).length, 0);\n\n    fs_extra.emptyDirSync(testDir);\n\n    assert.strictEqual(fs.existsSync(testDir), true);\n    assert.strictEqual(fs.readdirSync(testDir).length, 0);\n  });\n\n  it('should handle directory with only files', () => {\n    fs.mkdirSync(testDir);\n    fs.writeFileSync(testFile, 'test content');\n    fs.writeFileSync(path.join(testDir, 'file2.txt'), 'test2');\n\n    fs_extra.emptyDirSync(testDir);\n\n    assert.strictEqual(fs.existsSync(testDir), true);\n    assert.strictEqual(fs.readdirSync(testDir).length, 0);\n  });\n\n  it('should handle directory with only subdirectories', () => {\n    fs.mkdirSync(testDir);\n    fs.mkdirSync(testSubDir);\n    fs.mkdirSync(path.join(testDir, 'subdir2'));\n\n    fs_extra.emptyDirSync(testDir);\n\n    assert.strictEqual(fs.existsSync(testDir), true);\n    assert.strictEqual(fs.readdirSync(testDir).length, 0);\n  });\n});\n```\n\nThis test suite covers:\n1. Creating a directory when it doesn't exist\n2. Emptying an existing directory with files and subdirectories\n3. Handling an already empty directory\n4. Handling a directory with only files\n5. Handling a directory with only subdirectories\n\nThe tests use beforeEach and afterEach hooks to ensure a clean state before and after each test. The test directory and files are created and destroyed for each test case to prevent interference between tests.\n\nThe assert module is used to verify the expected behavior of the emptyDirSync function, checking both the existence of the directory and its contents after each operation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 147,
+      "completion_tokens": 915,
+      "total_tokens": 1062,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 147
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "createArgument",
+  "tp_access_path": "commander.createArgument",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.createArgument` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\n(name, description) => new Argument(name, description)\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 87,
+    "completion_tokens": 487,
+    "total_tokens": 574,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 87
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:29:34+00:00",
+  "response": {
+    "id": "01a2138a3f33b189623b0b28e9a915c2",
+    "object": "chat.completion",
+    "created": 1795624157,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.createArgument` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\nconst { Argument } = commander;\n\ndescribe('commander.createArgument', () => {\n  it('should return an instance of Argument', () => {\n    const result = commander.createArgument('--test', 'test argument');\n    assert.ok(result instanceof Argument);\n  });\n\n  it('should create an Argument with the correct name', () => {\n    const name = '--test-arg';\n    const result = commander.createArgument(name, 'test argument');\n    assert.strictEqual(result.name(), name);\n  });\n\n  it('should create an Argument with the correct description', () => {\n    const description = 'This is a test argument';\n    const result = commander.createArgument('--test', description);\n    assert.strictEqual(result.description, description);\n  });\n\n  it('should handle empty description', () => {\n    const result = commander.createArgument('--test');\n    assert.strictEqual(result.description, '');\n  });\n\n  it('should throw when name is not provided', () => {\n    assert.throws(() => {\n      commander.createArgument();\n    }, {\n      name: 'TypeError',\n      message: /argument name/\n    });\n  });\n\n  it('should handle name and description with special characters', () => {\n    const name = '--test-arg-123';\n    const description = 'Test argument with numbers 123 and symbols !@#';\n    const result = commander.createArgument(name, description);\n    assert.strictEqual(result.name(), name);\n    assert.strictEqual(result.description, description);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality of returning an Argument instance\n2. Proper handling of the name parameter\n3. Proper handling of the description parameter\n4. Edge cases like empty description\n5. Error handling when name is missing\n6. Special cases with numbers and symbols in both name and description\n\nThe tests use Node's built-in assert module to verify:\n- Instance types with `assert.ok(instanceof)`\n- Strict equality with `assert.strictEqual`\n- Error throwing with `assert.throws`\n\nThe tests are organized in a typical Mocha structure with `describe` and `it` blocks."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 87,
+      "completion_tokens": 487,
+      "total_tokens": 574,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 87
+    },
+    "system_fingerprint": ""
+  }
+}

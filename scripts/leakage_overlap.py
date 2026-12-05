@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Step 3b: copy check, each LLM test against the project's human tests -> output/pilot/leakage_overlap.csv.
+Step 3b: copy check, each LLM test against the project's human tests -> output/<study>/leakage_overlap.csv.
 Usage: python scripts/leakage_overlap.py
 """
 import csv, json, re
 from collections import defaultdict
 
-from config import MANIFEST, PILOT, RAW_TESTPILOT
+from config import MANIFEST, RESULTS, RAW_TESTPILOT
 from import_external import TP_PROJECTS
 
 TOKEN = re.compile(r"""
@@ -60,7 +60,7 @@ def load_snippets():
 def load_tests():
     manifest = {m["file_id"]: m for m in json.loads(MANIFEST.read_text(encoding="utf-8"))}
     lines_of, tests = {}, []
-    for r in csv.DictReader((PILOT / "tests_index.csv").open(encoding="utf-8")):
+    for r in csv.DictReader((RESULTS / "tests_index.csv").open(encoding="utf-8")):
         fid = r["file_id"]
         if fid not in lines_of:
             with open(manifest[fid]["path"], encoding="utf-8", errors="replace") as fh:
@@ -106,7 +106,7 @@ def main():
         })
     rows.sort(key=lambda r: -r["code_sim"])
 
-    with (PILOT / "leakage_overlap.csv").open("w", newline="", encoding="utf-8") as fh:
+    with (RESULTS / "leakage_overlap.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
@@ -117,7 +117,7 @@ def main():
         sims = [r["code_sim"] for r in rows if r["source"] == source]
         counts = [sum(lo <= s < hi for s in sims) for lo, hi in zip([0] + bins, bins)]
         print(f"{source:12} " + "  ".join(f"{c:4}" for c in counts) + f"   ({len(sims)} tests)")
-    print(f"{len(rows)} LLM tests -> {PILOT / 'leakage_overlap.csv'} (most similar first)")
+    print(f"{len(rows)} LLM tests -> {RESULTS / 'leakage_overlap.csv'} (most similar first)")
 
 
 if __name__ == "__main__":

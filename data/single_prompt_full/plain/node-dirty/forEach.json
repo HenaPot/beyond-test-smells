@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dirty",
+  "target": "forEach",
+  "tp_access_path": "dirty.Dirty.prototype.forEach",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.forEach` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nforEach(fn) {\n    for (const [key, val] of this._data) {\n      if (fn(key, val) === false) break;\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 689,
+    "total_tokens": 804,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 115
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:30:50+00:00",
+  "response": {
+    "id": "01a214300c335226cbb940735475cd6e",
+    "object": "chat.completion",
+    "created": 1795635023,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `dirty.Dirty.prototype.forEach` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\nconst { describe, it, beforeEach } = require('mocha');\n\ndescribe('dirty.Dirty.prototype.forEach', function() {\n  let db;\n\n  beforeEach(function() {\n    db = dirty();\n    // Clear and initialize test data before each test\n    db._data = new Map();\n    db.set('key1', 'value1');\n    db.set('key2', 'value2');\n    db.set('key3', 'value3');\n  });\n\n  it('should iterate over all key-value pairs', function() {\n    const result = [];\n    db.forEach((key, val) => {\n      result.push({ key, val });\n    });\n\n    assert.strictEqual(result.length, 3);\n    assert.deepStrictEqual(result, [\n      { key: 'key1', val: 'value1' },\n      { key: 'key2', val: 'value2' },\n      { key: 'key3', val: 'value3' }\n    ]);\n  });\n\n  it('should stop iteration when callback returns false', function() {\n    const result = [];\n    db.forEach((key, val) => {\n      result.push({ key, val });\n      if (key === 'key2') return false;\n    });\n\n    assert.strictEqual(result.length, 2);\n    assert.deepStrictEqual(result, [\n      { key: 'key1', val: 'value1' },\n      { key: 'key2', val: 'value2' }\n    ]);\n  });\n\n  it('should handle empty database', function() {\n    db._data = new Map(); // Clear the data\n    const result = [];\n    db.forEach((key, val) => {\n      result.push({ key, val });\n    });\n\n    assert.strictEqual(result.length, 0);\n  });\n\n  it('should pass the correct context to callback', function() {\n    const context = { test: true };\n    let callbackContext;\n    \n    db.forEach(function(key, val) {\n      callbackContext = this;\n    }, context);\n\n    assert.strictEqual(callbackContext, context);\n  });\n\n  it('should maintain original data integrity', function() {\n    const originalData = new Map(db._data);\n    db.forEach((key, val) => {\n      // Try to modify (shouldn't affect original data)\n      val = 'modified';\n    });\n\n    assert.deepStrictEqual(db._data, originalData);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic iteration through all key-value pairs\n2. Early termination when callback returns false\n3. Handling of empty databases\n4. Context binding for the callback function\n5. Data integrity verification\n\nThe tests use Mocha's `describe`/`it` structure and Node's `assert` module. The `beforeEach` hook ensures each test starts with a clean, initialized database.\n\nNote that since we're directly accessing `db._data` (which is normally internal), these tests might need adjustment if the internal implementation of the Dirty package changes. In a real-world scenario, you might want to use only the public API (`set` method) to populate the database."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 115,
+      "completion_tokens": 689,
+      "total_tokens": 804,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 115
+    },
+    "system_fingerprint": ""
+  }
+}

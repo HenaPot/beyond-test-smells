@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "CommanderError",
+  "tp_access_path": "commander.CommanderError",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.CommanderError` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nclass CommanderError extends Error {\n  /**\n   * Constructs the CommanderError class\n   * @param {number} exitCode suggested exit code which could be used with process.exit\n   * @param {string} code an id string representing the error\n   * @param {string} message human-readable description of the error\n   */\n  constructor(exitCode, code, message) {\n    super(message);\n    // properly capture stack trace in Node.js\n    Error.captureStackTrace(this, this.constructor);\n    this.name = this.constructor.name;\n    this.code = code;\n    this.exitCode = exitCode;\n    this.nestedError = undefined;\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 261,
+    "completion_tokens": 821,
+    "total_tokens": 1082,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 261
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:50:19+00:00",
+  "response": {
+    "id": "01a21365e3f157e8cdbae3a92f14a8f8",
+    "object": "chat.completion",
+    "created": 1795621774,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `CommanderError` class and determine what tests we need:\n\n1. **Function Purpose**: \n   - This is a custom Error class extension used by commander.js\n   - It adds additional properties (exitCode, code, nestedError) to standard Error\n   - It properly captures stack traces in Node.js\n\n2. **Key Features to Test**:\n   - It should create an Error instance with correct properties\n   - It should maintain proper inheritance (instanceof Error)\n   - The stack trace should be captured\n   - All constructor parameters should be properly assigned\n   - Optional nestedError should work when provided\n\n3. **Test Cases**:\n   - Basic instantiation with all required params\n   - Verify property assignments\n   - Check instanceof relationships\n   - Verify stack trace exists\n   - Test with nestedError\n   - Check default Error properties (message, name)\n\n4. **Edge Cases**:\n   - Undefined/null parameters\n   - Non-number exitCode\n   - Non-string code/message\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('CommanderError', function() {\n  it('should create an instance with correct properties', function() {\n    const exitCode = 1;\n    const code = 'commander.test';\n    const message = 'Test error message';\n    const error = new commander.CommanderError(exitCode, code, message);\n\n    assert.strictEqual(error.exitCode, exitCode);\n    assert.strictEqual(error.code, code);\n    assert.strictEqual(error.message, message);\n    assert.strictEqual(error.name, 'CommanderError');\n    assert.strictEqual(error.nestedError, undefined);\n  });\n\n  it('should be an instance of Error and CommanderError', function() {\n    const error = new commander.CommanderError(1, 'test', 'message');\n    assert(error instanceof Error);\n    assert(error instanceof commander.CommanderError);\n  });\n\n  it('should capture stack trace', function() {\n    const error = new commander.CommanderError(1, 'test', 'message');\n    assert(typeof error.stack === 'string');\n    assert(error.stack.includes('CommanderError'));\n  });\n\n  it('should allow nestedError', function() {\n    const nested = new Error('Nested error');\n    const error = new commander.CommanderError(1, 'test', 'message');\n    error.nestedError = nested;\n    \n    assert.strictEqual(error.nestedError, nested);\n  });\n\n  it('should handle undefined/null parameters', function() {\n    const error1 = new commander.CommanderError(undefined, undefined, undefined);\n    assert.strictEqual(error1.exitCode, undefined);\n    assert.strictEqual(error1.code, undefined);\n    assert.strictEqual(error1.message, undefined);\n\n    const error2 = new commander.CommanderError(null, null, null);\n    assert.strictEqual(error2.exitCode, null);\n    assert.strictEqual(error2.code, null);\n    assert.strictEqual(error2.message, null);\n  });\n\n  it('should handle non-number exitCode', function() {\n    const error = new commander.CommanderError('not a number', 'test', 'message');\n    assert.strictEqual(error.exitCode, 'not a number');\n  });\n\n  it('should handle non-string code/message', function() {\n    const error = new commander.CommanderError(1, 123, 456);\n    assert.strictEqual(error.code, 123);\n    assert.strictEqual(error.message, '456');\n  });\n});\n```\n\nThis test suite covers:\n- Basic functionality\n- Type checking\n- Inheritance\n- Property assignments\n- Edge cases\n- Error handling characteristics\n\nThe tests use Node's built-in assert module and Mocha's describe/it syntax as requested. Each test verifies a specific aspect of the CommanderError class behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 261,
+      "completion_tokens": 821,
+      "total_tokens": 1082,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 261
+    },
+    "system_fingerprint": ""
+  }
+}

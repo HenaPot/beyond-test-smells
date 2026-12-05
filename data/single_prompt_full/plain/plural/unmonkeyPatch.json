@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "plural",
+  "target": "unmonkeyPatch",
+  "tp_access_path": "plural.unmonkeyPatch",
+  "package": "plural",
+  "prompt": "Write unit tests for the function `plural.unmonkeyPatch` from the npm package `plural`.\nLoad the package with: const plural = require('plural');\n\nHere is the function's code:\n```js\nfunction() {\n  String.prototype.plural = null;\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 87,
+    "completion_tokens": 473,
+    "total_tokens": 560,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 87
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:30:50+00:00",
+  "response": {
+    "id": "01a21467223a937d846c0c05c1e65622",
+    "object": "chat.completion",
+    "created": 1795638633,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `plural.unmonkeyPatch` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst plural = require('plural');\n\ndescribe('plural.unmonkeyPatch', function() {\n  beforeEach(function() {\n    // Ensure the patch is applied before each test\n    String.prototype.plural = function() { return 'test'; };\n  });\n\n  afterEach(function() {\n    // Clean up after each test\n    if (String.prototype.plural) {\n      plural.unmonkeyPatch();\n    }\n  });\n\n  it('should remove the plural method from String.prototype', function() {\n    // Verify the patch exists before removal\n    assert.strictEqual(typeof String.prototype.plural, 'function');\n    \n    // Call the function under test\n    plural.unmonkeyPatch();\n    \n    // Verify the patch was removed\n    assert.strictEqual(String.prototype.plural, null);\n  });\n\n  it('should be safe to call multiple times', function() {\n    // First call\n    plural.unmonkeyPatch();\n    assert.strictEqual(String.prototype.plural, null);\n    \n    // Second call\n    plural.unmonkeyPatch();\n    assert.strictEqual(String.prototype.plural, null);\n  });\n\n  it('should not affect other String.prototype properties', function() {\n    // Store original properties count\n    const originalPropertyCount = Object.getOwnPropertyNames(String.prototype).length;\n    \n    plural.unmonkeyPatch();\n    \n    // Verify no other properties were added or removed\n    const newPropertyCount = Object.getOwnPropertyNames(String.prototype).length;\n    assert.strictEqual(newPropertyCount, originalPropertyCount);\n  });\n});\n```\n\nThis test suite:\n1. Verifies that `unmonkeyPatch` correctly removes the `plural` method from `String.prototype`\n2. Ensures the function is idempotent (safe to call multiple times)\n3. Checks that no other properties on `String.prototype` are affected\n4. Includes proper setup and teardown to ensure test isolation\n\nThe tests use Node's built-in assert module and follow Mocha's BDD style with describe/it. The beforeEach ensures the monkey-patch exists before each test, and afterEach cleans up after each test to avoid affecting other tests."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 87,
+      "completion_tokens": 473,
+      "total_tokens": 560,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 87
+    },
+    "system_fingerprint": ""
+  }
+}

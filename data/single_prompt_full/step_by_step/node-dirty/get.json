@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-dirty",
+  "target": "get",
+  "tp_access_path": "dirty.Dirty.prototype.get",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.get` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nget(key) {\n    return this._data.get(key);\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 136,
+    "completion_tokens": 646,
+    "total_tokens": 782,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 136
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:32:06+00:00",
+  "response": {
+    "id": "01a214313ca31dcda883aa234cda5d0a",
+    "object": "chat.completion",
+    "created": 1795635101,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `dirty.Dirty.prototype.get` function step by step:\n\n1. **Function Purpose**: The function retrieves a value from the internal `_data` Map-like storage using a provided key.\n\n2. **Inputs and Edge Cases**:\n   - Happy path: Key exists in storage\n   - Key doesn't exist in storage (should return undefined)\n   - Empty key (should handle, though unlikely practical)\n   - Non-string keys (should handle since Map accepts any type)\n   - Missing/undefined key (should throw or return undefined)\n   - `_data` not initialized (should throw)\n\n3. **Expected Outputs**:\n   - Returns value when key exists\n   - Returns undefined when key doesn't exist\n   - Should handle all key types the underlying Map supports\n   - Should be consistent with Map's get behavior\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\n\ndescribe('dirty.Dirty.prototype.get', function() {\n  let db;\n\n  beforeEach(function() {\n    db = dirty();\n    // Initialize with test data\n    db._data = new Map([\n      ['existingKey', 'value'],\n      ['', 'emptyKeyValue'],\n      [123, 'numericKey'],\n      [null, 'nullKey']\n    ]);\n  });\n\n  it('should return value for existing string key', function() {\n    const result = db.get('existingKey');\n    assert.strictEqual(result, 'value');\n  });\n\n  it('should return undefined for non-existent key', function() {\n    const result = db.get('nonExistentKey');\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should handle empty string key', function() {\n    const result = db.get('');\n    assert.strictEqual(result, 'emptyKeyValue');\n  });\n\n  it('should handle numeric keys', function() {\n    const result = db.get(123);\n    assert.strictEqual(result, 'numericKey');\n  });\n\n  it('should handle null key', function() {\n    const result = db.get(null);\n    assert.strictEqual(result, 'nullKey');\n  });\n\n  it('should return undefined for undefined key', function() {\n    const result = db.get(undefined);\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should throw if _data is not initialized', function() {\n    db._data = null;\n    assert.throws(() => db.get('someKey'), /Cannot read properties of null/);\n  });\n});\n```\n\nThe test file:\n1. Creates a new Dirty instance before each test\n2. Initializes it with various key types for testing\n3. Tests all important cases:\n   - Normal string key lookup\n   - Missing key\n   - Edge cases (empty string, numeric, null keys)\n   - Error case (_data not initialized)\n4. Uses Node's assert for simple assertions\n5. Follows Mocha's describe/it structure\n\nThe tests verify both the happy path and edge cases while matching the expected behavior of the underlying Map.get() method that the function wraps."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 136,
+      "completion_tokens": 646,
+      "total_tokens": 782,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 136
+    },
+    "system_fingerprint": ""
+  }
+}

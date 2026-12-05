@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "toObject",
+  "tp_access_path": "geo-point.GeoPoint.prototype.toObject",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.prototype.toObject` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ntoObject() {\n        return {\n            latitude: this.latitude,\n            longitude: this.longitude,\n        };\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 107,
+    "completion_tokens": 497,
+    "total_tokens": 604,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 107
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:18:14+00:00",
+  "response": {
+    "id": "01a2145b9dbc766c1608351ccea6c6e2",
+    "object": "chat.completion",
+    "created": 1795637878,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `geo_point.GeoPoint.prototype.toObject` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toObject', function() {\n    it('should return an object with latitude and longitude properties', function() {\n        const lat = 40.7128;\n        const lon = -74.0060;\n        const point = new geo_point.GeoPoint(lat, lon);\n        const result = point.toObject();\n        \n        assert.strictEqual(typeof result, 'object');\n        assert.strictEqual(result.latitude, lat);\n        assert.strictEqual(result.longitude, lon);\n    });\n\n    it('should return the correct values for negative coordinates', function() {\n        const lat = -33.8688;\n        const lon = -151.2093;\n        const point = new geo_point.GeoPoint(lat, lon);\n        const result = point.toObject();\n        \n        assert.strictEqual(result.latitude, lat);\n        assert.strictEqual(result.longitude, lon);\n    });\n\n    it('should return the correct values for zero coordinates', function() {\n        const lat = 0;\n        const lon = 0;\n        const point = new geo_point.GeoPoint(lat, lon);\n        const result = point.toObject();\n        \n        assert.strictEqual(result.latitude, lat);\n        assert.strictEqual(result.longitude, lon);\n    });\n\n    it('should return a new object each time called', function() {\n        const point = new geo_point.GeoPoint(34.0522, -118.2437);\n        const result1 = point.toObject();\n        const result2 = point.toObject();\n        \n        assert.notStrictEqual(result1, result2); // Different object references\n        assert.deepStrictEqual(result1, result2); // But same content\n    });\n});\n```\n\nThis test suite:\n1. Verifies the basic functionality of returning an object with correct properties\n2. Tests with negative coordinates\n3. Tests with zero coordinates\n4. Verifies that each call returns a new object (not the same reference)\n5. Uses both strict equality checks for values and deep equality for object comparison\n\nYou can save this as `geo-point-toObject.test.js` and run it with mocha."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 107,
+      "completion_tokens": 497,
+      "total_tokens": 604,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 107
+    },
+    "system_fingerprint": ""
+  }
+}

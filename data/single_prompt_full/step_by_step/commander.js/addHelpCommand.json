@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "addHelpCommand",
+  "tp_access_path": "commander.Command.prototype.addHelpCommand",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.addHelpCommand` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\naddHelpCommand(helpCommand, deprecatedDescription) {\n    // If not passed an object, call through to helpCommand for backwards compatibility,\n    // as addHelpCommand was originally used like helpCommand is now.\n    if (typeof helpCommand !== 'object') {\n      this.helpCommand(helpCommand, deprecatedDescription);\n      return this;\n    }\n\n    this._addImplicitHelpCommand = true;\n    this._helpCommand = helpCommand;\n    this._initCommandGroup(helpCommand);\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 231,
+    "completion_tokens": 983,
+    "total_tokens": 1214,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 231
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:59:17+00:00",
+  "response": {
+    "id": "01a2136e3141985140a85c8bfa5cc61b",
+    "object": "chat.completion",
+    "created": 1795622318,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `addHelpCommand` function step by step:\n\n1. **Function Purpose**:\n   - Adds a help command to the Command object\n   - Has backwards compatibility for old usage (non-object parameter)\n   - Can configure help command behavior via an options object\n\n2. **Parameters**:\n   - `helpCommand`: Can be either:\n     - A boolean (legacy mode, passed to helpCommand)\n     - An options object (modern mode)\n   - `deprecatedDescription`: Only used in legacy mode\n\n3. **Behavior**:\n   - When passed a non-object: calls `helpCommand()` for backwards compatibility\n   - When passed an object: \n     - Sets `_addImplicitHelpCommand` flag\n     - Stores the help command configuration in `_helpCommand`\n     - Initializes command group\n   - Always returns `this` for chaining\n\n4. **Test Cases**:\n   - Legacy mode (boolean parameter)\n   - Modern mode (object parameter)\n   - Undefined/null parameters\n   - Verifies return value is chainable\n   - Verifies internal state changes\n\n5. **Edge Cases**:\n   - Passing unexpected types\n   - Empty object vs populated object\n   - Chaining multiple calls\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Command } = commander;\n\ndescribe('Command.prototype.addHelpCommand', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new Command();\n  });\n\n  it('should handle legacy boolean true parameter', function() {\n    const result = command.addHelpCommand(true);\n    assert.strictEqual(result, command); // chaining\n    // Verify legacy behavior by checking if help was added\n    assert(command._hasHelpOption);\n  });\n\n  it('should handle legacy boolean false parameter', function() {\n    const result = command.addHelpCommand(false);\n    assert.strictEqual(result, command); // chaining\n    assert(!command._hasHelpOption);\n  });\n\n  it('should handle legacy mode with description', function() {\n    const description = 'deprecated help';\n    const result = command.addHelpCommand(true, description);\n    assert.strictEqual(result, command);\n    // Actual effect would depend on helpCommand implementation\n  });\n\n  it('should handle modern mode with object parameter', function() {\n    const helpConfig = { name: 'assist', description: 'get help' };\n    const result = command.addHelpCommand(helpConfig);\n    \n    assert.strictEqual(result, command);\n    assert.strictEqual(command._addImplicitHelpCommand, true);\n    assert.deepStrictEqual(command._helpCommand, helpConfig);\n    // Would need to inspect command._commands to verify initialization\n  });\n\n  it('should handle empty object parameter', function() {\n    const result = command.addHelpCommand({});\n    \n    assert.strictEqual(result, command);\n    assert.strictEqual(command._addImplicitHelpCommand, true);\n    assert.deepStrictEqual(command._helpCommand, {});\n  });\n\n  it('should handle undefined parameter (defaults to true in legacy mode)', function() {\n    const result = command.addHelpCommand();\n    assert.strictEqual(result, command);\n    assert(command._hasHelpOption);\n  });\n\n  it('should handle null parameter (treated as legacy mode)', function() {\n    const result = command.addHelpCommand(null);\n    assert.strictEqual(result, command);\n    assert(command._hasHelpOption);\n  });\n\n  it('should handle chaining multiple calls', function() {\n    const result = command\n      .addHelpCommand(false)\n      .addHelpCommand({ name: 'help' });\n    \n    assert.strictEqual(result, command);\n    assert.strictEqual(command._addImplicitHelpCommand, true);\n    assert.deepStrictEqual(command._helpCommand, { name: 'help' });\n  });\n\n  it('should ignore subsequent description in modern mode', function() {\n    const helpConfig = { name: 'help' };\n    const result = command.addHelpCommand(helpConfig, 'ignored description');\n    \n    assert.strictEqual(result, command);\n    assert.deepStrictEqual(command._helpCommand, helpConfig);\n  });\n});\n```\n\nThe tests cover:\n1. Legacy boolean parameter behavior\n2. Modern object parameter behavior\n3. Edge cases (undefined, null, empty object)\n4. Parameter variations (with/without description)\n5. Chaining behavior\n6. Internal state verification\n\nNote that some tests verify internal state (_addImplicitHelpCommand, _helpCommand) which is implementation-dependent. In a real project, you might want to test the observable behavior rather than internal state."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 231,
+      "completion_tokens": 983,
+      "total_tokens": 1214,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 231
+    },
+    "system_fingerprint": ""
+  }
+}

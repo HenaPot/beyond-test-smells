@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "allowUnknownOption",
+  "tp_access_path": "commander.Command.prototype.allowUnknownOption",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.allowUnknownOption` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nallowUnknownOption(allowUnknown = true) {\n    this._allowUnknownOption = !!allowUnknown;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 107,
+    "completion_tokens": 508,
+    "total_tokens": 615,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 107
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:10:15+00:00",
+  "response": {
+    "id": "01a213786ed11f5d18961e5e06dff33a",
+    "object": "chat.completion",
+    "created": 1795622989,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `allowUnknownOption` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.allowUnknownOption', () => {\n  let command;\n\n  beforeEach(() => {\n    command = new commander.Command();\n  });\n\n  it('should set _allowUnknownOption to true when called with no arguments', () => {\n    command.allowUnknownOption();\n    assert.strictEqual(command._allowUnknownOption, true);\n  });\n\n  it('should set _allowUnknownOption to true when called with true', () => {\n    command.allowUnknownOption(true);\n    assert.strictEqual(command._allowUnknownOption, true);\n  });\n\n  it('should set _allowUnknownOption to false when called with false', () => {\n    command.allowUnknownOption(false);\n    assert.strictEqual(command._allowUnknownOption, false);\n  });\n\n  it('should coerce truthy values to true', () => {\n    command.allowUnknownOption('hello');\n    assert.strictEqual(command._allowUnknownOption, true);\n    \n    command.allowUnknownOption(1);\n    assert.strictEqual(command._allowUnknownOption, true);\n    \n    command.allowUnknownOption({});\n    assert.strictEqual(command._allowUnknownOption, true);\n  });\n\n  it('should coerce falsy values to false', () => {\n    command.allowUnknownOption('');\n    assert.strictEqual(command._allowUnknownOption, false);\n    \n    command.allowUnknownOption(0);\n    assert.strictEqual(command._allowUnknownOption, false);\n    \n    command.allowUnknownOption(null);\n    assert.strictEqual(command._allowUnknownOption, false);\n  });\n\n  it('should return the command instance for chaining', () => {\n    const returnValue = command.allowUnknownOption();\n    assert.strictEqual(returnValue, command);\n  });\n});\n```\n\nThis test file covers:\n1. The default behavior (no arguments)\n2. Explicit true/false values\n3. Truthy/falsy value coercion\n4. The return value (command instance for chaining)\n5. Uses beforeEach to ensure fresh command instances for each test\n6. Uses strict equality checks for all assertions\n\nThe tests follow the common pattern of:\n- Arrange (set up the command instance)\n- Act (call the method being tested)\n- Assert (verify the expected outcome)"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 107,
+      "completion_tokens": 508,
+      "total_tokens": 615,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 107
+    },
+    "system_fingerprint": ""
+  }
+}

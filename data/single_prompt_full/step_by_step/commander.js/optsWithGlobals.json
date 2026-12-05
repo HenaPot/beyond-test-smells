@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "optsWithGlobals",
+  "tp_access_path": "commander.Command.prototype.optsWithGlobals",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.optsWithGlobals` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\noptsWithGlobals() {\n    // globals overwrite locals\n    return this._getCommandAndAncestors().reduce(\n      (combinedOptions, cmd) => Object.assign(combinedOptions, cmd.opts()),\n      {},\n    );\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 180,
+    "completion_tokens": 890,
+    "total_tokens": 1070,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 180
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:07:20+00:00",
+  "response": {
+    "id": "01a213ac8df760c29c3bce099949ec2a",
+    "object": "chat.completion",
+    "created": 1795626405,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and plan the tests before writing them:\n\nAnalysis:\n1. Function purpose: `optsWithGlobals()` combines options from the current command and all its parent commands, with parent (global) options overriding child (local) options when there are conflicts.\n\n2. Key behaviors to test:\n- Should return empty object when no commands have options\n- Should combine options from multiple command levels\n- Should give precedence to parent commands' options (last in chain wins)\n- Should handle different option types (strings, numbers, booleans)\n- Should work with deeply nested command hierarchies\n\n3. Edge cases:\n- Commands with no options\n- Commands with same option names at different levels\n- Options with falsy values (0, false, '')\n- Undefined/null options\n\n4. Test approach:\n- Need to create a command hierarchy\n- Set options at different levels\n- Verify merging works correctly\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.optsWithGlobals', () => {\n  it('should return empty object when no commands have options', () => {\n    const program = new commander.Command();\n    const cmd = program.command('sub');\n    assert.deepStrictEqual(cmd.optsWithGlobals(), {});\n  });\n\n  it('should combine options from multiple levels', () => {\n    const program = new commander.Command();\n    program.option('--global-option <value>');\n    program.setOptionValue('globalOption', 'global');\n\n    const cmd = program.command('sub');\n    cmd.option('--local-option <value>');\n    cmd.setOptionValue('localOption', 'local');\n\n    assert.deepStrictEqual(cmd.optsWithGlobals(), {\n      globalOption: 'global',\n      localOption: 'local'\n    });\n  });\n\n  it('should give precedence to parent commands options', () => {\n    const program = new commander.Command();\n    program.option('--shared <value>');\n    program.setOptionValue('shared', 'parent');\n\n    const cmd = program.command('sub');\n    cmd.option('--shared <value>');\n    cmd.setOptionValue('shared', 'child');\n\n    assert.deepStrictEqual(cmd.optsWithGlobals(), {\n      shared: 'parent' // parent overrides child\n    });\n  });\n\n  it('should work with multiple levels of inheritance', () => {\n    const grandparent = new commander.Command();\n    grandparent.option('--level <value>');\n    grandparent.setOptionValue('level', 'grandparent');\n\n    const parent = grandparent.command('parent');\n    parent.option('--level <value>');\n    parent.setOptionValue('level', 'parent');\n\n    const child = parent.command('child');\n    child.option('--level <value>');\n    child.setOptionValue('level', 'child');\n\n    assert.deepStrictEqual(child.optsWithGlobals(), {\n      level: 'grandparent' // deepest ancestor wins\n    });\n  });\n\n  it('should handle falsy option values', () => {\n    const program = new commander.Command();\n    program.option('--zero');\n    program.setOptionValue('zero', 0);\n\n    const cmd = program.command('sub');\n    cmd.option('--empty');\n    cmd.setOptionValue('empty', '');\n\n    assert.deepStrictEqual(cmd.optsWithGlobals(), {\n      zero: 0,\n      empty: ''\n    });\n  });\n\n  it('should combine options from all ancestors', () => {\n    const program = new commander.Command();\n    program.option('--first <value>');\n    program.setOptionValue('first', '1');\n\n    const middle = program.command('middle');\n    middle.option('--second <value>');\n    middle.setOptionValue('second', '2');\n\n    const leaf = middle.command('leaf');\n    leaf.option('--third <value>');\n    leaf.setOptionValue('third', '3');\n\n    assert.deepStrictEqual(leaf.optsWithGlobals(), {\n      first: '1',\n      second: '2',\n      third: '3'\n    });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 180,
+      "completion_tokens": 890,
+      "total_tokens": 1070,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 180
+    },
+    "system_fingerprint": ""
+  }
+}

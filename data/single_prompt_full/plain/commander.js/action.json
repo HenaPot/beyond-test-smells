@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "action",
+  "tp_access_path": "commander.Command.prototype.action",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.action` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\naction(fn) {\n    const listener = (args) => {\n      // The .action callback takes an extra parameter which is the command or options.\n      const expectedArgsCount = this.registeredArguments.length;\n      const actionArgs = args.slice(0, expectedArgsCount);\n      if (this._storeOptionsAsProperties) {\n        actionArgs[expectedArgsCount] = this; // backwards compatible \"options\"\n      } else {\n        actionArgs[expectedArgsCount] = this.opts();\n      }\n      actionArgs.push(this);\n\n      return fn.apply(this, actionArgs);\n    };\n    this._actionHandler = listener;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 212,
+    "completion_tokens": 745,
+    "total_tokens": 957,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 212
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:55:56+00:00",
+  "response": {
+    "id": "01a2136b53aa3d372e1ed91367147d67",
+    "object": "chat.completion",
+    "created": 1795622130,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.action` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Command } = commander;\n\ndescribe('Command.prototype.action', () => {\n  it('should call the action callback with correct arguments', () => {\n    const cmd = new Command('test');\n    const expectedArg = 'testArg';\n    const expectedOptionValue = 'testOptionValue';\n    \n    cmd.argument('<arg>')\n      .option('--option <value>')\n      .action((arg, options, command) => {\n        assert.strictEqual(arg, expectedArg);\n        assert.strictEqual(options.option, expectedOptionValue);\n        assert.strictEqual(command, cmd);\n      });\n    \n    cmd.parse(['node', 'test', expectedArg, '--option', expectedOptionValue], { from: 'user' });\n  });\n\n  it('should handle action with storeOptionsAsProperties=true', () => {\n    const cmd = new Command('test');\n    cmd.storeOptionsAsProperties(true);\n    \n    const expectedArg = 'testArg';\n    const expectedOptionValue = 'testOptionValue';\n    \n    cmd.argument('<arg>')\n      .option('--option <value>')\n      .action((arg, command) => {\n        assert.strictEqual(arg, expectedArg);\n        assert.strictEqual(command.option, expectedOptionValue);\n        assert.strictEqual(command, cmd);\n      });\n    \n    cmd.parse(['node', 'test', expectedArg, '--option', expectedOptionValue], { from: 'user' });\n  });\n\n  it('should pass correct number of arguments to action callback', () => {\n    const cmd = new Command('test');\n    const args = [];\n    \n    cmd.argument('<arg1>')\n      .argument('[arg2]')\n      .action((arg1, arg2, options, command) => {\n        args.push(arg1, arg2);\n        assert.strictEqual(typeof options, 'object');\n        assert.strictEqual(command, cmd);\n      });\n    \n    cmd.parse(['node', 'test', 'value1', 'value2'], { from: 'user' });\n    assert.deepStrictEqual(args, ['value1', 'value2']);\n  });\n\n  it('should handle action callback with only command parameter', () => {\n    const cmd = new Command('test');\n    let called = false;\n    \n    cmd.action((command) => {\n      called = true;\n      assert.strictEqual(command, cmd);\n    });\n    \n    cmd.parse(['node', 'test'], { from: 'user' });\n    assert.strictEqual(called, true);\n  });\n\n  it('should return the command instance for chaining', () => {\n    const cmd = new Command('test');\n    const returned = cmd.action(() => {});\n    assert.strictEqual(returned, cmd);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality with arguments and options\n2. Backwards compatibility mode with `storeOptionsAsProperties`\n3. Correct argument count handling\n4. Minimum callback with just the command parameter\n5. Chainable return value\n\nThe tests verify that:\n- Arguments are properly passed to the action callback\n- Options are correctly provided either as an object or as command properties\n- The command instance is always passed as the last parameter\n- The function returns the command instance for chaining\n- All variations of argument combinations work correctly\n\nEach test case is isolated and focuses on a specific aspect of the functionality."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 212,
+      "completion_tokens": 745,
+      "total_tokens": 957,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 212
+    },
+    "system_fingerprint": ""
+  }
+}

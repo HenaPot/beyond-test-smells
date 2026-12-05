@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "onEnd",
+  "tp_access_path": "pull-stream.onEnd",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.onEnd` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction onEnd (done) {\n  return drain(null, done)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 136,
+    "completion_tokens": 717,
+    "total_tokens": 853,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 136
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:50:06+00:00",
+  "response": {
+    "id": "01a21478b3bfc0a4c8b8f2b89a61b475",
+    "object": "chat.completion",
+    "created": 1795639784,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze `pull_stream.onEnd` step by step:\n\n1. **Function Purpose**: \n- It's a wrapper around `drain` that only cares about stream completion\n- Creates a sink that consumes all data (ignoring it) and calls `done` when stream ends\n- Meant for side-effects after stream completion\n\n2. **Key Test Cases**:\n- Happy path: Should call done callback when stream ends\n- Error case: Should propagate errors to done callback\n- Edge case: Should handle immediate end (empty stream)\n- Edge case: Should handle null/undefined done callback\n- Edge case: Should handle sync vs async completion\n\n3. **Behavior Expectations**:\n- Must call done when stream ends successfully\n- Must call done with error if stream errors\n- Shouldn't throw if no done callback provided\n- Should work with both sync and async streams\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull = require('pull-stream');\nconst { onEnd } = require('pull-stream');\n\ndescribe('pull-stream.onEnd', () => {\n  it('should call done when stream ends successfully', (done) => {\n    const stream = pull.values([1, 2, 3]);\n    const sink = onEnd(() => done());\n    \n    pull(stream, sink);\n  });\n\n  it('should call done with error when stream errors', (done) => {\n    const error = new Error('test error');\n    const stream = pull(\n      pull.values([1, 2, 3]),\n      pull.asyncMap((data, cb) => cb(error))\n    );\n    \n    const sink = onEnd((err) => {\n      assert.strictEqual(err, error);\n      done();\n    });\n    \n    pull(stream, sink);\n  });\n\n  it('should handle empty streams', (done) => {\n    const stream = pull.values([]);\n    const sink = onEnd(() => done());\n    \n    pull(stream, sink);\n  });\n\n  it('should not throw when no done callback provided', () => {\n    const stream = pull.values([1, 2, 3]);\n    const sink = onEnd(); // no callback\n    \n    assert.doesNotThrow(() => {\n      pull(stream, sink);\n    });\n  });\n\n  it('should work with async streams', (done) => {\n    const stream = pull(\n      pull.values([1, 2, 3]),\n      pull.asyncMap((data, cb) => setTimeout(() => cb(null, data), 10))\n    );\n    \n    const sink = onEnd(() => done());\n    \n    pull(stream, sink);\n  });\n\n  it('should immediately complete if source ends synchronously', (done) => {\n    let ended = false;\n    const stream = pull(\n      pull.values([]),\n      pull.drain(null, () => { ended = true; })\n    );\n    \n    const sink = onEnd(() => {\n      assert(ended, 'should wait for source to end');\n      done();\n    });\n    \n    pull(stream, sink);\n  });\n});\n```\n\nThe tests cover:\n1. Normal successful completion\n2. Error propagation\n3. Empty stream handling\n4. Missing callback edge case\n5. Async stream compatibility\n6. Synchronous completion timing\n\nAll tests use Mocha's async support via the `done` callback where needed. The Node.js `assert` module verifies the expected behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 136,
+      "completion_tokens": 717,
+      "total_tokens": 853,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 136
+    },
+    "system_fingerprint": ""
+  }
+}

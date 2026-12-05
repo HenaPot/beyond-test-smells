@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "take",
+  "tp_access_path": "pull-stream.take",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.take` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction take (test, opts) {\n  opts = opts || {}\n  var last = opts.last || false // whether the first item for which !test(item) should still pass\n  var ended = false\n  if('number' === typeof test) {\n    last = true\n    var n = test; test = function () {\n      return --n\n    }\n  }\n\n  return function (read) {\n\n    function terminate (cb) {\n      read(true, function (err) {\n        last = false; cb(err || true)\n      })\n    }\n\n    return function (end, cb) {\n      if(ended && !end) last ? terminate(cb) : cb(ended)\n      else if(ended = end) read(ended, cb)\n      else\n        read(null, function (end, data) {\n          if(ended = ended || end) {\n            //last ? terminate(cb) :\n            cb(ended)\n          }\n          else if(!test(data)) {\n            ended = true\n            last ? cb(null, data) : terminate(cb)\n          }\n          else\n            cb(null, data)\n        })\n    }\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 318,
+    "completion_tokens": 934,
+    "total_tokens": 1252,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 318
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:53:59+00:00",
+  "response": {
+    "id": "01a2147c117bb3cb0ac093872a927dfb",
+    "object": "chat.completion",
+    "created": 1795640005,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.take` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.take', () => {\n  it('should take N items when given a number', (done) => {\n    const source = pull_stream.values([1, 2, 3, 4, 5]);\n    const take3 = pull_stream.take(3);\n    \n    pull_stream(\n      source,\n      take3,\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [1, 2, 3]);\n        done();\n      })\n    );\n  });\n\n  it('should take items while test function returns truthy', (done) => {\n    const source = pull_stream.values([1, 2, 3, 4, 5, 6]);\n    const takeWhileLessThan4 = pull_stream.take(x => x < 4);\n    \n    pull_stream(\n      source,\n      takeWhileLessThan4,\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [1, 2, 3]);\n        done();\n      })\n    );\n  });\n\n  it('should include last item when opts.last is true', (done) => {\n    const source = pull_stream.values([1, 2, 3, 4, 5]);\n    const takeUntil4WithLast = pull_stream.take(x => x < 4, { last: true });\n    \n    pull_stream(\n      source,\n      takeUntil4WithLast,\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, [1, 2, 3, 4]);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty source', (done) => {\n    const source = pull_stream.values([]);\n    const take3 = pull_stream.take(3);\n    \n    pull_stream(\n      source,\n      take3,\n      pull_stream.collect((err, results) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(results, []);\n        done();\n      })\n    );\n  });\n\n  it('should terminate source when done', (done) => {\n    let terminated = false;\n    const source = (end, cb) => {\n      if (end) {\n        terminated = true;\n        return cb(end);\n      }\n      cb(null, 1);\n    };\n    \n    const take1 = pull_stream.take(1);\n    \n    pull_stream(\n      source,\n      take1,\n      pull_stream.collect((err) => {\n        assert.ifError(err);\n        assert.strictEqual(terminated, true);\n        done();\n      })\n    );\n  });\n\n  it('should propagate errors', (done) => {\n    const error = new Error('test error');\n    const source = (end, cb) => {\n      if (end) return cb(end);\n      cb(error);\n    };\n    \n    const take1 = pull_stream.take(1);\n    \n    pull_stream(\n      source,\n      take1,\n      pull_stream.collect((err) => {\n        assert.strictEqual(err, error);\n        done();\n      })\n    );\n  });\n\n  it('should handle end signal', (done) => {\n    let ended = false;\n    const source = (end, cb) => {\n      if (end) {\n        ended = true;\n        return cb(end);\n      }\n      cb(null, 1);\n    };\n    \n    const take1 = pull_stream.take(1);\n    \n    pull_stream(\n      source,\n      take1,\n      (end, cb) => {\n        if (end) {\n          assert.strictEqual(ended, true);\n          cb(end);\n          done();\n        } else {\n          cb();\n        }\n      }\n    );\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality with numeric limit\n2. Predicate-based taking\n3. The `last` option behavior\n4. Empty source handling\n5. Proper stream termination\n6. Error propagation\n7. End signal handling\n\nThe tests use `pull-stream.values` to create source streams and `pull-stream.collect` to verify the output. Each test checks both the expected values and proper stream termination behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 318,
+      "completion_tokens": 934,
+      "total_tokens": 1252,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 318
+    },
+    "system_fingerprint": ""
+  }
+}

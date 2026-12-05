@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "loadFormatter",
+  "tp_access_path": "eslint.ESLint.prototype.loadFormatter",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.ESLint.prototype.loadFormatter` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nasync loadFormatter(name = \"stylish\") {\n\t\tif (typeof name !== \"string\") {\n\t\t\tthrow new Error(\"'name' must be a string\");\n\t\t}\n\n\t\t// replace \\ with / for Windows compatibility\n\t\tconst normalizedFormatName = name.replace(/\\\\/gu, \"/\");\n\t\tconst namespace = getNamespaceFromTerm(normalizedFormatName);\n\n\t\t// grab our options\n\t\tconst { cwd } = privateMembers.get(this).options;\n\n\t\tlet formatterPath;\n\n\t\t// if there's a slash, then it's a file (TODO: this check seems dubious for scoped npm packages)\n\t\tif (!namespace && normalizedFormatName.includes(\"/\")) {\n\t\t\tformatterPath = path.resolve(cwd, normalizedFormatName);\n\t\t} else {\n\t\t\ttry {\n\t\t\t\tconst npmFormat = normalizePackageName(\n\t\t\t\t\tnormalizedFormatName,\n\t\t\t\t\t\"eslint-formatter\",\n\t\t\t\t);\n\n\t\t\t\t// TODO: This is pretty dirty...would be nice to clean up at some point.\n\t\t\t\tformatterPath = resolve(npmFormat, getPlaceholderPath(cwd));\n\t\t\t} catch {\n\t\t\t\tformatterPath = path.resolve(\n\t\t\t\t\t__dirname,\n\t\t\t\t\t\"../\",\n\t\t\t\t\t\"cli-engine\",\n\t\t\t\t\t\"formatters\",\n\t\t\t\t\t`${normalizedFormatName}.js`,\n\t\t\t\t);\n\t\t\t}\n\t\t}\n\n\t\tlet formatter;\n\n\t\ttry {\n\t\t\tformatter = (await import(pathToFileURL(formatterPath))).default;\n\t\t} catch (ex) {\n\t\t\t// check for formatters that have been removed\n\t\t\tif (removedFormatters.has(name)) {\n\t\t\t\tex.message = `The ${name} formatter is no longer part of core ESLint. Install it manually with \\`npm install -D eslint-formatter-${name}\\``;\n\t\t\t} else {\n\t\t\t\tex.message = `There was a problem loading formatter: ${formatterPath}\\nError: ${ex.message}`;\n\t\t\t}\n\n\t\t\tthrow ex;\n\t\t}\n\n\t\tif (typeof formatter !== \"function\") {\n\t\t\tthrow new TypeError(\n\t\t\t\t`Formatter must be a function, but got a ${typeof formatter}.`,\n\t\t\t);\n\t\t}\n\n\t\tconst eslint = this;\n\n\t\treturn {\n\t\t\t/**\n\t\t\t * The main formatter method.\n\t\t\t * @param {LintResult[]} results The lint results to format.\n\t\t\t * @param {ResultsMeta} resultsMeta Warning count and max threshold.\n\t\t\t * @returns {string} The formatted lint results.\n\t\t\t */\n\t\t\tformat(results, resultsMeta) {\n\t\t\t\tlet rulesMeta = null;\n\n\t\t\t\tresults.sort(compareResultsByFilePath);\n\n\t\t\t\treturn formatter(results, {\n\t\t\t\t\t...resultsMeta,\n\t\t\t\t\tcwd,\n\t\t\t\t\tget rulesMeta() {\n\t\t\t\t\t\tif (!rulesMeta) {\n\t\t\t\t\t\t\trulesMeta = eslint.getRulesMetaForResults(results);\n\t\t\t\t\t\t}\n\n\t\t\t\t\t\treturn rulesMeta;\n\t\t\t\t\t},\n\t\t\t\t});\n\t\t\t},\n\t\t};\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 705,
+    "completion_tokens": 947,
+    "total_tokens": 1652,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 705
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:46:32+00:00",
+  "response": {
+    "id": "01a2140771c29da7f0d8d3a3c947f08f",
+    "object": "chat.completion",
+    "created": 1795632362,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file using Mocha and Node's built-in assert module to test the `loadFormatter` function:\n\n```js\nconst assert = require('assert');\nconst { describe, it } = require('mocha');\nconst path = require('path');\nconst sinon = require('sinon');\nconst eslint = require('eslint');\nconst { ESLint } = eslint;\n\ndescribe('ESLint.prototype.loadFormatter', () => {\n    let eslintInstance;\n\n    beforeEach(() => {\n        eslintInstance = new ESLint({\n            cwd: process.cwd()\n        });\n    });\n\n    it('should load the default stylish formatter', async () => {\n        const formatter = await eslintInstance.loadFormatter();\n        assert.strictEqual(typeof formatter.format, 'function');\n    });\n\n    it('should load a built-in formatter by name', async () => {\n        const formatter = await eslintInstance.loadFormatter('compact');\n        assert.strictEqual(typeof formatter.format, 'function');\n    });\n\n    it('should throw error when name is not a string', async () => {\n        try {\n            await eslintInstance.loadFormatter(123);\n            assert.fail('Should have thrown an error');\n        } catch (error) {\n            assert.strictEqual(error.message, \"'name' must be a string\");\n        }\n    });\n\n    it('should throw error when formatter is not found', async () => {\n        try {\n            await eslintInstance.loadFormatter('nonexistent-formatter');\n            assert.fail('Should have thrown an error');\n        } catch (error) {\n            assert(error.message.includes('There was a problem loading formatter:'));\n        }\n    });\n\n    it('should throw error for removed formatters with helpful message', async () => {\n        const removedFormatterName = 'jslint-xml'; // Example of a removed formatter\n        try {\n            await eslintInstance.loadFormatter(removedFormatterName);\n            assert.fail('Should have thrown an error');\n        } catch (error) {\n            assert.strictEqual(\n                error.message,\n                `The ${removedFormatterName} formatter is no longer part of core ESLint. Install it manually with \\`npm install -D eslint-formatter-${removedFormatterName}\\``\n            );\n        }\n    });\n\n    it('should handle Windows path separators', async () => {\n        const formatter = await eslintInstance.loadFormatter('compact\\\\path');\n        assert.strictEqual(typeof formatter.format, 'function');\n    });\n\n    it('should throw error when formatter is not a function', async () => {\n        // Mock the import to return a non-function formatter\n        const originalImport = require('node:module').createRequire(import.meta.url).import;\n        sinon.stub(require('node:module').createRequire(import.meta.url), 'import').resolves({ default: {} });\n\n        try {\n            await eslintInstance.loadFormatter('compact');\n            assert.fail('Should have thrown an error');\n        } catch (error) {\n            assert.strictEqual(\n                error.message,\n                'Formatter must be a function, but got a object.'\n            );\n        } finally {\n            require('node:module').createRequire(import.meta.url).import.restore();\n        }\n    });\n\n    it('should load local file formatter when path contains slash', async () => {\n        // Create a simple formatter file for testing\n        const formatterPath = path.join(__dirname, 'test-formatter.js');\n        const fs = require('fs');\n        fs.writeFileSync(formatterPath, 'module.exports = () => \"test output\";');\n\n        try {\n            const formatter = await eslintInstance.loadFormatter(formatterPath);\n            assert.strictEqual(typeof formatter.format, 'function');\n            assert.strictEqual(formatter.format([]), 'test output');\n        } finally {\n            fs.unlinkSync(formatterPath);\n        }\n    });\n});\n```\n\nNote: This test file includes some advanced testing techniques:\n\n1. It tests the basic functionality of loading formatters\n2. It includes error cases for invalid inputs\n3. It tests Windows path compatibility\n4. It includes a test for loading local file formatters\n5. It uses sinon to mock the import function for testing error cases\n\nYou'll need to install sinon as a dev dependency to run all tests:\n```bash\nnpm install --save-dev sinon\n```\n\nThe test creates a temporary formatter file for the local file test case and cleans it up afterward. Make sure you have write permissions in the test directory."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 705,
+      "completion_tokens": 947,
+      "total_tokens": 1652,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 705
+    },
+    "system_fingerprint": ""
+  }
+}

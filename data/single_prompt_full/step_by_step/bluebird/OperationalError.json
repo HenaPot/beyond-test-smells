@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "OperationalError",
+  "tp_access_path": "bluebird.OperationalError",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.OperationalError` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction OperationalError(message) {\n    if (!(this instanceof OperationalError))\n        return new OperationalError(message);\n    notEnumerableProp(this, \"name\", \"OperationalError\");\n    notEnumerableProp(this, \"message\", message);\n    this.cause = message;\n    this[\"isOperational\"] = true;\n\n    if (message instanceof Error) {\n        notEnumerableProp(this, \"message\", message.message);\n        notEnumerableProp(this, \"stack\", message.stack);\n    } else if (Error.captureStackTrace) {\n        Error.captureStackTrace(this, this.constructor);\n    }\n\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 244,
+    "completion_tokens": 911,
+    "total_tokens": 1155,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 244
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:24:21+00:00",
+  "response": {
+    "id": "01a2134e4e66fa63422fa8cf8d4bd155",
+    "object": "chat.completion",
+    "created": 1795620228,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `OperationalError` function and what we should test:\n\n1. **Function Purpose**: Creates a special error type called `OperationalError` that inherits from Error, marks operational errors (expected errors), and can wrap other errors.\n\n2. **Key Behaviors to Test**:\n   - Creates an instance when called with `new` or without (factory pattern)\n   - Sets proper error name and message\n   - Marks the error as operational (`isOperational: true`)\n   - Properly handles both string and Error object inputs\n   - Copies stack trace when input is an Error\n   - Makes name and message non-enumerable properties\n   - Sets cause property to the message/error\n\n3. **Edge Cases**:\n   - Empty string message\n   - Non-string, non-Error message\n   - Undefined message\n   - When Error.captureStackTrace isn't available\n\n4. **Test Approach**:\n   - Verify instance creation and inheritance\n   - Check property values and enumerability\n   - Test both string and Error inputs\n   - Verify stack trace behavior\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst bluebird = require('bluebird');\nconst OperationalError = bluebird.OperationalError;\n\ndescribe('bluebird.OperationalError', function() {\n    it('should create instance with or without new', function() {\n        const withNew = new OperationalError('test');\n        const withoutNew = OperationalError('test');\n        \n        assert.ok(withNew instanceof OperationalError);\n        assert.ok(withoutNew instanceof OperationalError);\n    });\n\n    it('should set correct properties for string message', function() {\n        const message = 'Test error';\n        const err = new OperationalError(message);\n        \n        assert.strictEqual(err.name, 'OperationalError');\n        assert.strictEqual(err.message, message);\n        assert.strictEqual(err.cause, message);\n        assert.strictEqual(err.isOperational, true);\n    });\n\n    it('should handle Error object as message', function() {\n        const originalError = new Error('Original error');\n        const err = new OperationalError(originalError);\n        \n        assert.strictEqual(err.message, originalError.message);\n        assert.strictEqual(err.stack, originalError.stack);\n        assert.strictEqual(err.cause, originalError);\n    });\n\n    it('should make name and message non-enumerable', function() {\n        const err = new OperationalError('test');\n        const descriptors = Object.getOwnPropertyDescriptors(err);\n        \n        assert.strictEqual(descriptors.name.enumerable, false);\n        assert.strictEqual(descriptors.message.enumerable, false);\n        // Verify other properties are enumerable\n        assert.strictEqual(descriptors.cause.enumerable, true);\n        assert.strictEqual(descriptors.isOperational.enumerable, true);\n    });\n\n    it('should capture stack trace when not given an Error', function() {\n        const err = new OperationalError('test');\n        assert.ok(typeof err.stack === 'string');\n        assert.ok(err.stack.includes('OperationalError'));\n    });\n\n    it('should handle empty string message', function() {\n        const err = new OperationalError('');\n        assert.strictEqual(err.message, '');\n        assert.strictEqual(err.cause, '');\n    });\n\n    it('should handle undefined message', function() {\n        const err = new OperationalError();\n        assert.strictEqual(err.message, undefined);\n        assert.strictEqual(err.cause, undefined);\n    });\n\n    it('should handle non-string, non-Error message', function() {\n        const message = { key: 'value' };\n        const err = new OperationalError(message);\n        \n        assert.strictEqual(err.message, undefined); // Because we don't set message for non-Error objects\n        assert.strictEqual(err.cause, message);\n    });\n});\n```\n\nThis test suite covers:\n1. Construction behavior (with/without new)\n2. Property setup and values\n3. Error object handling\n4. Property enumerability\n5. Stack trace behavior\n6. Edge cases (empty string, undefined, non-Error objects)\n7. Type safety and interface contracts\n\nEach test is focused on a specific aspect of the function's behavior, making failures easy to diagnose. The tests use Node's built-in assert module and follow Mocha's describe/it structure as requested."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 244,
+      "completion_tokens": 911,
+      "total_tokens": 1155,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 244
+    },
+    "system_fingerprint": ""
+  }
+}

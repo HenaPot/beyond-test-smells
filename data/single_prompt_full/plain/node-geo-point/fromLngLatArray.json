@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "fromLngLatArray",
+  "tp_access_path": "geo-point.GeoPoint.fromLngLatArray",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.fromLngLatArray` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\nfromLngLatArray(array) {\n        return new GeoPoint(array[1], array[0]);\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 480,
+    "total_tokens": 586,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 106
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:13:41+00:00",
+  "response": {
+    "id": "01a2145773204382066b122164324c06",
+    "object": "chat.completion",
+    "created": 1795637605,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `geo_point.GeoPoint.fromLngLatArray` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.fromLngLatArray', function() {\n    it('should create a GeoPoint from a [longitude, latitude] array', function() {\n        const array = [-73.935242, 40.730610]; // [lng, lat]\n        const point = geo_point.GeoPoint.fromLngLatArray(array);\n        \n        assert.strictEqual(point.lat, 40.730610);\n        assert.strictEqual(point.lng, -73.935242);\n    });\n\n    it('should handle integer coordinates', function() {\n        const array = [100, 50]; // [lng, lat]\n        const point = geo_point.GeoPoint.fromLngLatArray(array);\n        \n        assert.strictEqual(point.lat, 50);\n        assert.strictEqual(point.lng, 100);\n    });\n\n    it('should handle decimal coordinates', function() {\n        const array = [-122.4194, 37.7749]; // [lng, lat]\n        const point = geo_point.GeoPoint.fromLngLatArray(array);\n        \n        assert.strictEqual(point.lat, 37.7749);\n        assert.strictEqual(point.lng, -122.4194);\n    });\n\n    it('should throw error when array is undefined', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLngLatArray(undefined);\n        }, TypeError);\n    });\n\n    it('should throw error when array has insufficient elements', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromLngLatArray([100]);\n        }, Error);\n    });\n});\n```\n\nThis test suite includes:\n1. A basic test for standard [lng, lat] array input\n2. Tests for integer and decimal coordinates\n3. Error cases for undefined input and insufficient array length\n\nThe tests verify both the happy path and error cases while using Node's built-in assert module for assertions. Note that the actual error types thrown might need adjustment based on the actual implementation of the `geo-point` package."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 106,
+      "completion_tokens": 480,
+      "total_tokens": 586,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 106
+    },
+    "system_fingerprint": ""
+  }
+}

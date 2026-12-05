@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "prepareContext",
+  "tp_access_path": "commander.Help.prototype.prepareContext",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.prepareContext` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nprepareContext(contextOptions) {\n    this.helpWidth = this.helpWidth ?? contextOptions.helpWidth ?? 80;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 109,
+    "completion_tokens": 481,
+    "total_tokens": 590,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 109
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:15:40+00:00",
+  "response": {
+    "id": "01a213b46981379d24e07783f34c6289",
+    "object": "chat.completion",
+    "created": 1795626920,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `prepareContext` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.prepareContext', function() {\n  let Help;\n  let helpInstance;\n\n  beforeEach(function() {\n    // Create a fresh instance of Help for each test\n    Help = commander.Help.prototype.constructor;\n    helpInstance = new Help();\n  });\n\n  it('should set helpWidth to default 80 when no options provided', function() {\n    helpInstance.prepareContext({});\n    assert.strictEqual(helpInstance.helpWidth, 80);\n  });\n\n  it('should keep existing helpWidth when already set', function() {\n    helpInstance.helpWidth = 120;\n    helpInstance.prepareContext({ helpWidth: 90 });\n    assert.strictEqual(helpInstance.helpWidth, 120);\n  });\n\n  it('should use contextOptions.helpWidth when no helpWidth set', function() {\n    helpInstance.prepareContext({ helpWidth: 90 });\n    assert.strictEqual(helpInstance.helpWidth, 90);\n  });\n\n  it('should handle undefined contextOptions', function() {\n    helpInstance.prepareContext(undefined);\n    assert.strictEqual(helpInstance.helpWidth, 80);\n  });\n\n  it('should handle null contextOptions', function() {\n    helpInstance.prepareContext(null);\n    assert.strictEqual(helpInstance.helpWidth, 80);\n  });\n\n  it('should ignore contextOptions without helpWidth property', function() {\n    helpInstance.prepareContext({ otherOption: 100 });\n    assert.strictEqual(helpInstance.helpWidth, 80);\n  });\n});\n```\n\nThis test suite covers:\n1. The default behavior when no options are provided\n2. The case where helpWidth is already set (nullish coalescing behavior)\n3. The case where helpWidth comes from contextOptions\n4. Edge cases with undefined/null contextOptions\n5. Cases where contextOptions exists but doesn't have helpWidth property\n\nEach test is isolated and uses a fresh Help instance to prevent test pollution. The assertions verify that the helpWidth property is set correctly according to the function's logic."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 109,
+      "completion_tokens": 481,
+      "total_tokens": 590,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 109
+    },
+    "system_fingerprint": ""
+  }
+}

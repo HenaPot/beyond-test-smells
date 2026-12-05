@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "createFile",
+  "tp_access_path": "fs-extra.createFile",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.createFile` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 142,
+    "completion_tokens": 656,
+    "total_tokens": 798,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 142
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:39:13+00:00",
+  "response": {
+    "id": "01a21437cacf52501213e3bd109a5122",
+    "object": "chat.completion",
+    "created": 1795635530,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.createFile` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst fs_extra = require('fs-extra');\nconst path = require('path');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('fs_extra.createFile', () => {\n  const testDir = path.join(__dirname, 'test-temp');\n  const testFilePath = path.join(testDir, 'testfile.txt');\n\n  beforeEach(() => {\n    // Create test directory before each test\n    fs.mkdirSync(testDir, { recursive: true });\n  });\n\n  afterEach(() => {\n    // Clean up test directory after each test\n    fs.rmSync(testDir, { recursive: true, force: true });\n  });\n\n  it('should create a file when called with a path string', async () => {\n    await fs_extra.createFile(testFilePath);\n    assert.ok(fs.existsSync(testFilePath), 'File should exist');\n  });\n\n  it('should work with callback style', (done) => {\n    fs_extra.createFile(testFilePath, (err) => {\n      assert.ifError(err);\n      assert.ok(fs.existsSync(testFilePath), 'File should exist');\n      done();\n    });\n  });\n\n  it('should create intermediate directories if they dont exist', async () => {\n    const nestedPath = path.join(testDir, 'nested', 'dir', 'testfile.txt');\n    await fs_extra.createFile(nestedPath);\n    assert.ok(fs.existsSync(nestedPath), 'File should exist');\n  });\n\n  it('should reject if path is not provided', async () => {\n    try {\n      await fs_extra.createFile();\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert.ok(err instanceof Error, 'Should throw an error');\n    }\n  });\n\n  it('should not error if file already exists', async () => {\n    // Create file first\n    fs.writeFileSync(testFilePath, 'test content');\n    \n    // Try to create again\n    await fs_extra.createFile(testFilePath);\n    assert.ok(fs.existsSync(testFilePath), 'File should still exist');\n  });\n\n  it('should resolve with undefined when successful', async () => {\n    const result = await fs_extra.createFile(testFilePath);\n    assert.strictEqual(result, undefined, 'Should resolve with undefined');\n  });\n});\n```\n\nThis test file includes:\n\n1. Setup and teardown with `beforeEach` and `afterEach` to ensure a clean test environment\n2. Tests for both promise-based and callback-style usage\n3. Tests for various scenarios:\n   - Basic file creation\n   - Nested directory creation\n   - Error handling for missing path\n   - Idempotency (creating existing file)\n   - Return value verification\n\nThe tests use Node's built-in `assert` module for assertions and follow Mocha's `describe`/`it` structure. The tests are isolated and clean up after themselves to avoid leaving test artifacts."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 656,
+      "total_tokens": 798,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 142
+    },
+    "system_fingerprint": ""
+  }
+}

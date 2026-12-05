@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "createFileSync",
+  "tp_access_path": "fs-extra.createFileSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.createFileSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction createFileSync (file) {\n  let stats\n  try {\n    stats = fs.statSync(file)\n  } catch { }\n  if (stats && stats.isFile()) return\n\n  const dir = path.dirname(file)\n  try {\n    if (!fs.statSync(dir).isDirectory()) {\n      // parent is not a directory\n      // This is just to cause an internal ENOTDIR error to be thrown\n      fs.readdirSync(dir)\n    }\n  } catch (err) {\n    // If the stat call above failed because the directory doesn't exist, create it\n    if (err && err.code === 'ENOENT') mkdir.mkdirsSync(dir)\n    else throw err\n  }\n\n  fs.writeFileSync(file, '')\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 243,
+    "completion_tokens": 905,
+    "total_tokens": 1148,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 243
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:40:40+00:00",
+  "response": {
+    "id": "01a21438f18c127b7090bab62225b964",
+    "object": "chat.completion",
+    "created": 1795635606,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for `fs_extra.createFileSync` using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\nconst mkdir = require('mkdirp');\nconst sinon = require('sinon');\n\ndescribe('createFileSync', () => {\n  const testDir = path.join(__dirname, 'test-temp');\n  const testFile = path.join(testDir, 'test-file.txt');\n  const nonExistentDir = path.join(testDir, 'nonexistent');\n  const fileInNonExistentDir = path.join(nonExistentDir, 'file.txt');\n  const invalidParentPath = path.join(testDir, 'file', 'invalid-parent.txt');\n\n  beforeEach(() => {\n    // Clean up test directory before each test\n    if (fs.existsSync(testDir)) {\n      fs.rmSync(testDir, { recursive: true });\n    }\n    fs.mkdirSync(testDir);\n  });\n\n  afterEach(() => {\n    // Clean up after tests\n    if (fs.existsSync(testDir)) {\n      fs.rmSync(testDir, { recursive: true });\n    }\n  });\n\n  it('should create a new file if it does not exist', () => {\n    fs_extra.createFileSync(testFile);\n    assert.strictEqual(fs.existsSync(testFile), true);\n    assert.ok(fs.statSync(testFile).isFile());\n  });\n\n  it('should not modify an existing file', () => {\n    // Create initial file with content\n    fs.writeFileSync(testFile, 'original content');\n    const originalStats = fs.statSync(testFile);\n\n    fs_extra.createFileSync(testFile);\n\n    // Verify file wasn't modified\n    assert.strictEqual(fs.readFileSync(testFile, 'utf8'), 'original content');\n    const newStats = fs.statSync(testFile);\n    assert.strictEqual(newStats.size, originalStats.size);\n  });\n\n  it('should create parent directories if they do not exist', () => {\n    fs_extra.createFileSync(fileInNonExistentDir);\n    assert.strictEqual(fs.existsSync(fileInNonExistentDir), true);\n    assert.ok(fs.statSync(nonExistentDir).isDirectory());\n  });\n\n  it('should throw an error if parent path is not a directory', () => {\n    // Create a file where a directory should be\n    fs.writeFileSync(path.join(testDir, 'file'), '');\n\n    assert.throws(\n      () => fs_extra.createFileSync(invalidParentPath),\n      {\n        code: 'ENOTDIR'\n      }\n    );\n  });\n\n  it('should handle when parent directory creation fails', () => {\n    // Stub mkdirsSync to throw an error\n    const mkdirStub = sinon.stub(mkdir, 'mkdirsSync').throws(new Error('Mock error'));\n\n    assert.throws(\n      () => fs_extra.createFileSync(fileInNonExistentDir),\n      {\n        message: 'Mock error'\n      }\n    );\n\n    mkdirStub.restore();\n  });\n\n  it('should handle file creation in root directory', () => {\n    const rootFile = path.join(path.parse(testDir).root, 'temp-root-file.txt');\n    try {\n      fs_extra.createFileSync(rootFile);\n      assert.strictEqual(fs.existsSync(rootFile), true);\n    } finally {\n      // Clean up\n      if (fs.existsSync(rootFile)) {\n        fs.unlinkSync(rootFile);\n      }\n    }\n  });\n});\n```\n\nNote:\n1. This test suite uses sinon for stubbing `mkdirp` functionality in one test.\n2. The tests create and clean up a temporary directory for isolation.\n3. The tests cover:\n   - Creating new files\n   - Handling existing files\n   - Creating parent directories\n   - Error cases (non-directory parent paths)\n   - Edge case with root directory\n4. You'll need to install sinon as a dev dependency (`npm install sinon --save-dev`).\n5. The test file assumes you're running it from a directory where you have write permissions.\n6. The root directory test cleans up after itself but might still fail if you don't have permissions."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 243,
+      "completion_tokens": 905,
+      "total_tokens": 1148,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 243
+    },
+    "system_fingerprint": ""
+  }
+}

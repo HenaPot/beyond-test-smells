@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "readv",
+  "tp_access_path": "fs-extra.readv",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.readv` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (fd, buffers, ...args) {\n  if (typeof args[args.length - 1] === 'function') {\n    return fs.readv(fd, buffers, ...args)\n  }\n\n  return new Promise((resolve, reject) => {\n    fs.readv(fd, buffers, ...args, (err, bytesRead, buffers) => {\n      if (err) return reject(err)\n      resolve({ bytesRead, buffers })\n    })\n  })\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 178,
+    "completion_tokens": 934,
+    "total_tokens": 1112,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 178
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:57:31+00:00",
+  "response": {
+    "id": "01a21448754b228fa090a04e6d7c3baa",
+    "object": "chat.completion",
+    "created": 1795636622,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.readv` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst fs = require('fs');\nconst { describe, it, before, after } = require('mocha');\nconst path = require('path');\nconst os = require('os');\n\ndescribe('fs_extra.readv', () => {\n  let testFilePath;\n  let testFileFd;\n  const testContent = 'This is test content for readv testing\\nSecond line\\nThird line';\n\n  before(async () => {\n    // Create a test file\n    testFilePath = path.join(os.tmpdir(), 'readv-test.txt');\n    await fs_extra.writeFile(testFilePath, testContent);\n    testFileFd = await fs_extra.open(testFilePath, 'r');\n  });\n\n  after(async () => {\n    // Clean up\n    if (testFileFd) {\n      await fs_extra.close(testFileFd);\n    }\n    await fs_extra.remove(testFilePath);\n  });\n\n  describe('callback version', () => {\n    it('should read data into multiple buffers', (done) => {\n      const buffers = [Buffer.alloc(10), Buffer.alloc(20)];\n      \n      fs_extra.readv(testFileFd, buffers, (err, bytesRead, buffers) => {\n        assert.ifError(err);\n        assert.strictEqual(bytesRead, 30);\n        \n        const firstChunk = buffers[0].toString('utf8', 0, 10);\n        const secondChunk = buffers[1].toString('utf8', 0, 20);\n        assert.strictEqual(firstChunk + secondChunk, testContent.substring(0, 30));\n        \n        done();\n      });\n    });\n\n    it('should handle errors', (done) => {\n      const badFd = 999999; // Invalid file descriptor\n      const buffers = [Buffer.alloc(10)];\n      \n      fs_extra.readv(badFd, buffers, (err) => {\n        assert(err);\n        assert.strictEqual(err.code, 'EBADF');\n        done();\n      });\n    });\n  });\n\n  describe('promise version', () => {\n    it('should read data into multiple buffers', async () => {\n      const buffers = [Buffer.alloc(5), Buffer.alloc(10), Buffer.alloc(15)];\n      \n      const result = await fs_extra.readv(testFileFd, buffers);\n      assert.strictEqual(result.bytesRead, 30);\n      \n      const combined = result.buffers.map(buf => buf.toString('utf8')).join('');\n      assert.strictEqual(combined, testContent.substring(0, 30));\n    });\n\n    it('should handle errors', async () => {\n      const badFd = 999999; // Invalid file descriptor\n      const buffers = [Buffer.alloc(10)];\n      \n      try {\n        await fs_extra.readv(badFd, buffers);\n        assert.fail('Should have thrown an error');\n      } catch (err) {\n        assert(err);\n        assert.strictEqual(err.code, 'EBADF');\n      }\n    });\n\n    it('should work with position parameter', async () => {\n      const buffers = [Buffer.alloc(10), Buffer.alloc(10)];\n      const position = 10; // Start reading from position 10\n      \n      const result = await fs_extra.readv(testFileFd, buffers, position);\n      assert.strictEqual(result.bytesRead, 20);\n      \n      const combined = result.buffers.map(buf => buf.toString('utf8')).join('');\n      assert.strictEqual(combined, testContent.substring(position, position + 20));\n    });\n  });\n});\n```\n\nThis test file includes:\n\n1. Setup and teardown with a temporary test file\n2. Tests for both callback and promise versions of the function\n3. Tests for successful reads with multiple buffers\n4. Tests for error cases (invalid file descriptor)\n5. A test for the positional read functionality\n6. Verification of both bytes read and content correctness\n\nThe tests cover the main functionality of `readv` including:\n- Reading into multiple buffers\n- Both callback and promise interfaces\n- Error handling\n- Positional reading\n\nThe tests use Node's built-in assert module for assertions and follow Mocha's describe/it structure."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 178,
+      "completion_tokens": 934,
+      "total_tokens": 1112,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 178
+    },
+    "system_fingerprint": ""
+  }
+}

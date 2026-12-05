@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "collect",
+  "tp_access_path": "pull-stream.collect",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.collect` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction collect (cb) {\n  return reduce(function (arr, item) {\n    arr.push(item)\n    return arr\n  }, [], cb)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 152,
+    "completion_tokens": 928,
+    "total_tokens": 1080,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 152
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:33:38+00:00",
+  "response": {
+    "id": "01a21469651f3374ba6cd655edfb7824",
+    "object": "chat.completion",
+    "created": 1795638781,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.collect` function step by step before writing the tests:\n\n1. **Function Purpose**: \n   - It's a pull-stream sink (terminal operation) that collects all stream values into an array\n   - Wraps the `reduce` function with array accumulation logic\n   - Takes a callback that receives the collected array or error\n\n2. **Inputs & Behavior**:\n   - Normal case: Stream emits several values -> collects into array in order\n   - Empty stream: Should return empty array\n   - Error case: Stream emits error -> should propagate to callback\n   - Synchronous values: Should handle immediate values\n   - Asynchronous values: Should handle delayed values\n\n3. **Edge Cases**:\n   - Null/undefined values in stream - should collect them\n   - Callback isn't a function - should throw\n   - Stream ends without values - empty array\n   - Stream never ends - should timeout (test with timeout)\n\n4. **Output Expectations**:\n   - Successful collection: Callback with null error and array of items\n   - Error case: Callback with error and possibly partial collection\n   - Must maintain order of items\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull = require('pull-stream');\nconst collect = require('pull-stream').collect;\n\ndescribe('pull-stream.collect', function() {\n  it('should collect values from a synchronous stream', function(done) {\n    pull(\n      pull.values([1, 2, 3]),\n      collect(function(err, result) {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1, 2, 3]);\n        done();\n      })\n    );\n  });\n\n  it('should handle an empty stream', function(done) {\n    pull(\n      pull.values([]),\n      collect(function(err, result) {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, []);\n        done();\n      })\n    );\n  });\n\n  it('should collect values including null and undefined', function(done) {\n    pull(\n      pull.values([null, undefined, 0, false, '']),\n      collect(function(err, result) {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [null, undefined, 0, false, '']);\n        done();\n      })\n    );\n  });\n\n  it('should propagate stream errors to callback', function(done) {\n    const testError = new Error('test error');\n    pull(\n      pull.values([1, 2, 3]),\n      pull.asyncMap(function(data, cb) {\n        if (data === 2) return cb(testError);\n        cb(null, data);\n      }),\n      collect(function(err, result) {\n        assert.strictEqual(err, testError);\n        assert.ok(Array.isArray(result)); // might have partial results\n        done();\n      })\n    );\n  });\n\n  it('should handle asynchronous streams', function(done) {\n    pull(\n      pull.infinite(function() {\n        return Math.random();\n      }),\n      pull.take(5),\n      collect(function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result.length, 5);\n        done();\n      })\n    );\n  });\n\n  it('should throw if callback is not a function', function() {\n    assert.throws(\n      () => collect(null),\n      TypeError\n    );\n    assert.throws(\n      () => collect(123),\n      TypeError\n    );\n    assert.throws(\n      () => collect('not a function'),\n      TypeError\n    );\n  });\n\n  it('should handle stream that never ends (with timeout)', function(done) {\n    this.timeout(100); // short timeout for test\n    \n    let called = false;\n    pull(\n      pull.infinite(() => 1),\n      collect(function() {\n        called = true;\n      })\n    );\n\n    // Verify callback wasn't called immediately\n    setTimeout(() => {\n      assert.strictEqual(called, false);\n      done();\n    }, 50);\n  });\n});\n```\n\nThe tests cover:\n1. Basic happy path\n2. Empty stream case\n3. Special values (null/undefined)\n4. Error propagation\n5. Asynchronous behavior\n6. Input validation\n7. Infinite stream scenario\n\nThe test uses Mocha's timeout feature to verify the infinite stream case doesn't call the callback immediately, while keeping the test duration reasonable."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 152,
+      "completion_tokens": 928,
+      "total_tokens": 1080,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 152
+    },
+    "system_fingerprint": ""
+  }
+}

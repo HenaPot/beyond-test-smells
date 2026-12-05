@@ -2,8 +2,9 @@
 # Sources: the commits in data/SOURCE.md; package.json and lockfiles: data/run_env/.
 FROM node:24.4.0-bookworm
 
+ARG PROJECTS
 COPY --from=env . /env
-COPY setup.sh reporter.cjs run_one.mjs /opt/run/
+COPY setup.sh reporter.cjs run_one.mjs bluebird_setup.cjs /opt/run/
 RUN sh /opt/run/setup.sh && rm -rf /env && chown -R node:node /UT
 
 # Not root: a test about file permissions must behave as it does for a normal user.

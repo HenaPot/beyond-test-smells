@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "splitLines",
+  "tp_access_path": "eslint.SourceCode.splitLines",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.splitLines` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nsplitLines(text) {\n\t\treturn text.split(astUtils.createGlobalLinebreakMatcher());\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 144,
+    "completion_tokens": 867,
+    "total_tokens": 1011,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 144
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:53:13+00:00",
+  "response": {
+    "id": "01a2140d97dae6ad2c7037a9f0dc4f7b",
+    "object": "chat.completion",
+    "created": 1795632765,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `splitLines` function first:\n\n1. **Function Purpose**: Splits a string into an array of lines by detecting line breaks. It uses `astUtils.createGlobalLinebreakMatcher()` to identify line endings.\n\n2. **Key Considerations**:\n   - Should handle all standard line break types (Unix \\n, Windows \\r\\n, old Mac \\r)\n   - Should handle mixed line breaks in the same text\n   - Should handle empty strings\n   - Should handle strings without any line breaks\n   - Should preserve empty lines\n   - Should handle text ending with or without a line break\n\n3. **Edge Cases**:\n   - Empty string (should return array with empty string)\n   - String with only line breaks\n   - String ending with line break\n   - String with consecutive line breaks\n   - String with no line breaks (should return single-element array)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('eslint.SourceCode.splitLines', function() {\n    it('should split Unix-style line breaks', function() {\n        const text = 'line1\\nline2\\nline3';\n        const result = eslint.SourceCode.prototype.splitLines(text);\n        assert.deepStrictEqual(result, ['line1', 'line2', 'line3']);\n    });\n\n    it('should split Windows-style line breaks', function() {\n        const text = 'line1\\r\\nline2\\r\\nline3';\n        const result = eslint.SourceCode.prototype.splitLines(text);\n        assert.deepStrictEqual(result, ['line1', 'line2', 'line3']);\n    });\n\n    it('should split old Mac-style line breaks', function() {\n        const text = 'line1\\rline2\\rline3';\n        const result = eslint.SourceCode.prototype.splitLines(text);\n        assert.deepStrictEqual(result, ['line1', 'line2', 'line3']);\n    });\n\n    it('should handle mixed line breaks', function() {\n        const text = 'line1\\nline2\\r\\nline3\\rline4';\n        const result = eslint.SourceCode.prototype.splitLines(text);\n        assert.deepStrictEqual(result, ['line1', 'line2', 'line3', 'line4']);\n    });\n\n    it('should handle empty string', function() {\n        const text = '';\n        const result = eslint.SourceCode.prototype.splitLines(text);\n        assert.deepStrictEqual(result, ['']);\n    });\n\n    it('should handle string with no line breaks', function() {\n        const text = 'single line';\n        const result = eslint.SourceCode.prototype.splitLines(text);\n        assert.deepStrictEqual(result, ['single line']);\n    });\n\n    it('should preserve empty lines', function() {\n        const text = 'line1\\n\\nline3\\n\\n\\n';\n        const result = eslint.SourceCode.prototype.splitLines(text);\n        assert.deepStrictEqual(result, ['line1', '', 'line3', '', '', '']);\n    });\n\n    it('should handle string ending with line break', function() {\n        const text = 'line1\\nline2\\n';\n        const result = eslint.SourceCode.prototype.splitLines(text);\n        assert.deepStrictEqual(result, ['line1', 'line2', '']);\n    });\n\n    it('should handle consecutive line breaks', function() {\n        const text = 'line1\\n\\r\\n\\rline2';\n        const result = eslint.SourceCode.prototype.splitLines(text);\n        assert.deepStrictEqual(result, ['line1', '', '', 'line2']);\n    });\n\n    it('should handle only line breaks', function() {\n        const text = '\\n\\r\\n\\r';\n        const result = eslint.SourceCode.prototype.splitLines(text);\n        assert.deepStrictEqual(result, ['', '', '', '']);\n    });\n});\n```\n\nThe tests cover:\n- All standard line break types\n- Mixed line breaks\n- Edge cases (empty string, no breaks, ending with break)\n- Preservation of empty lines\n- Multiple consecutive breaks\n- Text with only line breaks\n\nEach test verifies the correct splitting behavior while maintaining the expected array structure."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 144,
+      "completion_tokens": 867,
+      "total_tokens": 1011,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 144
+    },
+    "system_fingerprint": ""
+  }
+}

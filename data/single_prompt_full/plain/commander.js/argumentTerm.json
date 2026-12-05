@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "argumentTerm",
+  "tp_access_path": "commander.Help.prototype.argumentTerm",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.argumentTerm` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nargumentTerm(argument) {\n    return argument.name();\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 93,
+    "completion_tokens": 408,
+    "total_tokens": 501,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 93
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:14:31+00:00",
+  "response": {
+    "id": "01a2137c866330dd82646546826e390d",
+    "object": "chat.completion",
+    "created": 1795623257,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `commander.Help.prototype.argumentTerm` function:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { describe, it } = require('mocha');\n\ndescribe('commander.Help.prototype.argumentTerm', () => {\n  it('should return the name of the argument', () => {\n    // Create a mock argument object with a name method\n    const mockArgument = {\n      name: () => 'test-argument'\n    };\n\n    // Create an instance of commander.Help\n    const help = new commander.Help();\n\n    // Call the method and assert the result\n    const result = help.argumentTerm(mockArgument);\n    assert.strictEqual(result, 'test-argument');\n  });\n\n  it('should return empty string when argument name is empty', () => {\n    // Create a mock argument object with empty name\n    const mockArgument = {\n      name: () => ''\n    };\n\n    const help = new commander.Help();\n    const result = help.argumentTerm(mockArgument);\n    assert.strictEqual(result, '');\n  });\n\n  it('should handle argument with special characters in name', () => {\n    const mockArgument = {\n      name: () => 'arg@special!chars'\n    };\n\n    const help = new commander.Help();\n    const result = help.argumentTerm(mockArgument);\n    assert.strictEqual(result, 'arg@special!chars');\n  });\n});\n```\n\nThis test file includes:\n1. A basic test case that verifies the function returns the argument name\n2. A test case for empty argument name\n3. A test case for argument names with special characters\n\nThe tests use Node's built-in `assert` module and follow Mocha's `describe`/`it` structure. Each test creates a mock argument object with a `name()` method and verifies that `argumentTerm` returns the expected value."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 93,
+      "completion_tokens": 408,
+      "total_tokens": 501,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 93
+    },
+    "system_fingerprint": ""
+  }
+}

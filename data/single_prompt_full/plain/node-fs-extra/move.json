@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "move",
+  "tp_access_path": "fs-extra.move",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.move` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 141,
+    "completion_tokens": 891,
+    "total_tokens": 1032,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 141
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:48:18+00:00",
+  "response": {
+    "id": "01a2143fec0dc132e3d7764a292a725e",
+    "object": "chat.completion",
+    "created": 1795636063,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `fs_extra.move` function, covering both callback and Promise-based usage:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst path = require('path');\nconst { promises: fs } = require('fs');\n\ndescribe('fs_extra.move', function() {\n  const testDir = path.join(__dirname, 'test_temp');\n  const sourceDir = path.join(testDir, 'source');\n  const destDir = path.join(testDir, 'destination');\n\n  // Setup and teardown\n  beforeEach(async function() {\n    await fs_extra.ensureDir(sourceDir);\n    await fs_extra.outputFile(path.join(sourceDir, 'test.txt'), 'hello world');\n  });\n\n  afterEach(async function() {\n    await fs_extra.remove(testDir);\n  });\n\n  it('should move a file (callback style)', function(done) {\n    const sourceFile = path.join(sourceDir, 'test.txt');\n    const destFile = path.join(destDir, 'test.txt');\n\n    fs_extra.move(sourceFile, destFile, (err) => {\n      assert.ifError(err);\n      \n      // Verify source doesn't exist anymore\n      fs_extra.pathExists(sourceFile, (err, exists) => {\n        assert.ifError(err);\n        assert.strictEqual(exists, false);\n\n        // Verify destination exists\n        fs_extra.pathExists(destFile, (err, exists) => {\n          assert.ifError(err);\n          assert.strictEqual(exists, true);\n          done();\n        });\n      });\n    });\n  });\n\n  it('should move a file (Promise style)', async function() {\n    const sourceFile = path.join(sourceDir, 'test.txt');\n    const destFile = path.join(destDir, 'test.txt');\n\n    await fs_extra.move(sourceFile, destFile);\n\n    // Verify source doesn't exist anymore\n    const sourceExists = await fs_extra.pathExists(sourceFile);\n    assert.strictEqual(sourceExists, false);\n\n    // Verify destination exists\n    const destExists = await fs_extra.pathExists(destFile);\n    assert.strictEqual(destExists, true);\n  });\n\n  it('should reject when source file doesn\\'t exist (Promise style)', async function() {\n    const nonExistentFile = path.join(sourceDir, 'nonexistent.txt');\n    const destFile = path.join(destDir, 'test.txt');\n\n    try {\n      await fs_extra.move(nonExistentFile, destFile);\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert(err instanceof Error);\n    }\n  });\n\n  it('should call callback with error when source file doesn\\'t exist (callback style)', function(done) {\n    const nonExistentFile = path.join(sourceDir, 'nonexistent.txt');\n    const destFile = path.join(destDir, 'test.txt');\n\n    fs_extra.move(nonExistentFile, destFile, (err) => {\n      assert(err instanceof Error);\n      done();\n    });\n  });\n\n  it('should overwrite existing destination when overwrite=true', async function() {\n    const sourceFile = path.join(sourceDir, 'test.txt');\n    const destFile = path.join(destDir, 'test.txt');\n\n    // Create destination first\n    await fs_extra.ensureDir(destDir);\n    await fs_extra.outputFile(destFile, 'old content');\n\n    await fs_extra.move(sourceFile, destFile, { overwrite: true });\n\n    const content = await fs.readFile(destFile, 'utf8');\n    assert.strictEqual(content, 'hello world');\n  });\n});\n```\n\nThis test suite:\n\n1. Sets up a temporary test directory before each test and cleans it up afterward\n2. Tests both callback-style and Promise-style usage\n3. Verifies the basic move operation works\n4. Tests error cases (non-existent source file)\n5. Tests the overwrite option\n6. Uses Node's built-in assert module for assertions\n7. Follows Mocha's describe/it structure\n\nThe tests cover the main functionality shown in the wrapper function code you provided, which handles both callback and Promise-based invocation patterns."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 141,
+      "completion_tokens": 891,
+      "total_tokens": 1032,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 141
+    },
+    "system_fingerprint": ""
+  }
+}

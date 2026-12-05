@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "map",
+  "tp_access_path": "pull-stream.map",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.map` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction map (mapper) {\n  if(!mapper) return id\n  mapper = prop(mapper)\n  return function (read) {\n    return function (abort, cb) {\n      read(abort, function (end, data) {\n        try {\n        data = !end ? mapper(data) : null\n        } catch (err) {\n          return read(err, function () {\n            return cb(err)\n          })\n        }\n        cb(end, data)\n      })\n    }\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 179,
+    "completion_tokens": 726,
+    "total_tokens": 905,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 179
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:47:31+00:00",
+  "response": {
+    "id": "01a2147631f303266f0d004f1d672838",
+    "object": "chat.completion",
+    "created": 1795639620,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.map` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst map = pull_stream.map;\n\ndescribe('pull-stream.map', function() {\n  it('should return identity function when no mapper is provided', function() {\n    const result = map();\n    assert.strictEqual(result, pull_stream.id, 'should return identity function');\n  });\n\n  it('should map values using a function mapper', function(done) {\n    const source = pull_stream.values([1, 2, 3]);\n    const mapper = x => x * 2;\n    const stream = map(mapper)(source);\n\n    pull_stream.collect(stream, function(err, results) {\n      assert.ifError(err);\n      assert.deepStrictEqual(results, [2, 4, 6]);\n      done();\n    });\n  });\n\n  it('should map values using a string property mapper', function(done) {\n    const source = pull_stream.values([{val: 1}, {val: 2}, {val: 3}]);\n    const stream = map('val')(source);\n\n    pull_stream.collect(stream, function(err, results) {\n      assert.ifError(err);\n      assert.deepStrictEqual(results, [1, 2, 3]);\n      done();\n    });\n  });\n\n  it('should handle errors in mapper function', function(done) {\n    const source = pull_stream.values([1, 2, 3]);\n    const error = new Error('test error');\n    const mapper = x => {\n      if (x === 2) throw error;\n      return x;\n    };\n    const stream = map(mapper)(source);\n\n    pull_stream.collect(stream, function(err, results) {\n      assert.strictEqual(err, error);\n      assert.strictEqual(results, undefined);\n      done();\n    });\n  });\n\n  it('should pass through end signal', function(done) {\n    const source = pull_stream.values([]);\n    const mapper = x => x;\n    const stream = map(mapper)(source);\n\n    pull_stream.collect(stream, function(err, results) {\n      assert.ifError(err);\n      assert.deepStrictEqual(results, []);\n      done();\n    });\n  });\n\n  it('should handle abort signal', function(done) {\n    let aborted = false;\n    const source = function(abort, cb) {\n      if (abort) {\n        aborted = true;\n        return cb(abort);\n      }\n      cb(null, 1);\n    };\n    const mapper = x => x;\n    const stream = map(mapper)(source);\n\n    const abortError = new Error('abort test');\n    stream(abortError, function(err) {\n      assert.strictEqual(err, abortError);\n      assert(aborted, 'source should have been aborted');\n      done();\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. The identity function case when no mapper is provided\n2. Basic mapping functionality with a function mapper\n3. Property access mapping with a string mapper\n4. Error handling in the mapper function\n5. Proper handling of end signals\n6. Proper handling of abort signals\n\nThe tests use `pull-stream.values` to create source streams and `pull-stream.collect` to consume the mapped streams, which are common patterns when working with pull-streams."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 179,
+      "completion_tokens": 726,
+      "total_tokens": 905,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 179
+    },
+    "system_fingerprint": ""
+  }
+}

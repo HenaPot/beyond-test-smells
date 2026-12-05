@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "filter",
+  "tp_access_path": "bluebird.filter",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.filter` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (promises, fn, options) {\n    return PromiseMap(promises, fn, options, INTERNAL);\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 102,
+    "completion_tokens": 811,
+    "total_tokens": 913,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 102
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:29:18+00:00",
+  "response": {
+    "id": "01a21352d2f9ab765598cd38c0ddb0e9",
+    "object": "chat.completion",
+    "created": 1795620524,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `bluebird.filter` function using Mocha and Node's assert module:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.filter', function() {\n  it('should filter array values synchronously', function() {\n    const input = [1, 2, 3, 4, 5];\n    const expected = [2, 4];\n    \n    return bluebird.filter(input, function(num) {\n      return num % 2 === 0;\n    }).then(function(result) {\n      assert.deepStrictEqual(result, expected);\n    });\n  });\n\n  it('should filter array values asynchronously', function() {\n    const input = [10, 20, 30, 40, 50];\n    const expected = [20, 40];\n    \n    return bluebird.filter(input, function(num) {\n      return bluebird.delay(10).then(function() {\n        return num % 20 === 0;\n      });\n    }).then(function(result) {\n      assert.deepStrictEqual(result, expected);\n    });\n  });\n\n  it('should filter promise values', function() {\n    const input = [\n      bluebird.resolve(1),\n      bluebird.resolve(2),\n      bluebird.resolve(3)\n    ];\n    const expected = [2];\n    \n    return bluebird.filter(input, function(num) {\n      return num === 2;\n    }).then(function(result) {\n      assert.deepStrictEqual(result, expected);\n    });\n  });\n\n  it('should handle empty array', function() {\n    return bluebird.filter([], function() {\n      return true;\n    }).then(function(result) {\n      assert.deepStrictEqual(result, []);\n    });\n  });\n\n  it('should respect concurrency option', function() {\n    const input = [1, 2, 3, 4, 5];\n    const expected = [2, 4];\n    let concurrent = 0;\n    let maxConcurrent = 0;\n    \n    return bluebird.filter(input, function(num) {\n      concurrent++;\n      maxConcurrent = Math.max(maxConcurrent, concurrent);\n      return bluebird.delay(10).then(function() {\n        concurrent--;\n        return num % 2 === 0;\n      });\n    }, {concurrency: 2}).then(function(result) {\n      assert.deepStrictEqual(result, expected);\n      assert.strictEqual(maxConcurrent, 2);\n    });\n  });\n\n  it('should propagate errors', function() {\n    const input = [1, 2, 3];\n    const error = new Error('Test error');\n    \n    return bluebird.filter(input, function(num) {\n      if (num === 2) {\n        throw error;\n      }\n      return true;\n    }).then(function() {\n      assert.fail('Should not reach here');\n    }, function(err) {\n      assert.strictEqual(err, error);\n    });\n  });\n\n  it('should handle mixed promise and non-promise values', function() {\n    const input = [\n      1,\n      bluebird.resolve(2),\n      3,\n      bluebird.resolve(4)\n    ];\n    const expected = [2, 4];\n    \n    return bluebird.filter(input, function(num) {\n      return num % 2 === 0;\n    }).then(function(result) {\n      assert.deepStrictEqual(result, expected);\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. Basic synchronous filtering\n2. Asynchronous filtering with delays\n3. Handling of promise inputs\n4. Empty array case\n5. Concurrency control\n6. Error propagation\n7. Mixed promise and non-promise inputs\n\nEach test uses appropriate assertions from Node's assert module and follows Mocha's describe/it structure. The tests verify both the happy paths and error cases of the `bluebird.filter` function."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 102,
+      "completion_tokens": 811,
+      "total_tokens": 913,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 102
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "drain",
+  "tp_access_path": "pull-stream.drain",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.drain` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction drain (op, done) {\n  var read, abort\n\n  // Declared here so that it captures the drain's stack trace\n  var doneLackingErr\n  if (!done) {\n    doneLackingErr = new Error('no done callback supplied')\n  }\n\n  function sink (_read) {\n    read = _read\n    if(abort) return sink.abort()\n    //this function is much simpler to write if you\n    //just use recursion, but by using a while loop\n    //we do not blow the stack if the stream happens to be sync.\n    ;(function next() {\n        var loop = true, cbed = false\n        while(loop) {\n          cbed = false\n          read(null, function (end, data) {\n            cbed = true\n            if(end = end || abort) {\n              loop = false\n              if(done) done(end === true ? null : end)\n              else if(end && end !== true) {\n                console.warn(doneLackingErr)\n                throw end\n              }\n            }\n            else if(op && false === op(data) || abort) {\n              loop = false\n              read(abort || true, done || function () {})\n            }\n            else if(!loop){\n              next()\n            }\n          })\n          if(!cbed) {\n            loop = false\n            return\n          }\n        }\n      })()\n  }\n\n  sink.abort = function (err, cb) {\n    if('function' == typeof err)\n      cb = err, err = true\n    abort = err || true\n    if(read) return read(abort, cb || function () {})\n  }\n\n  return sink\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 435,
+    "completion_tokens": 850,
+    "total_tokens": 1285,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 435
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:36:53+00:00",
+  "response": {
+    "id": "01a2146c848d10f7eb5da37bb8e254ca",
+    "object": "chat.completion",
+    "created": 1795638986,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.drain` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.drain', function() {\n  it('should process all data from a stream', function(done) {\n    const source = pull_stream.values([1, 2, 3]);\n    const processed = [];\n    \n    pull_stream(\n      source,\n      pull_stream.drain(function(data) {\n        processed.push(data);\n      }, function(err) {\n        assert.ifError(err);\n        assert.deepStrictEqual(processed, [1, 2, 3]);\n        done();\n      })\n    );\n  });\n\n  it('should stop processing when op returns false', function(done) {\n    const source = pull_stream.values([1, 2, 3, 4, 5]);\n    const processed = [];\n    \n    pull_stream(\n      source,\n      pull_stream.drain(function(data) {\n        processed.push(data);\n        return data < 3; // stop after 3\n      }, function(err) {\n        assert.ifError(err);\n        assert.deepStrictEqual(processed, [1, 2, 3]);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty streams', function(done) {\n    const source = pull_stream.values([]);\n    let called = false;\n    \n    pull_stream(\n      source,\n      pull_stream.drain(function(data) {\n        called = true;\n      }, function(err) {\n        assert.ifError(err);\n        assert.strictEqual(called, false);\n        done();\n      })\n    );\n  });\n\n  it('should handle errors from source', function(done) {\n    const error = new Error('test error');\n    const source = function(abort, cb) {\n      cb(error);\n    };\n    \n    pull_stream(\n      source,\n      pull_stream.drain(null, function(err) {\n        assert.strictEqual(err, error);\n        done();\n      })\n    );\n  });\n\n  it('should throw error when no done callback is provided and stream errors', function(done) {\n    const error = new Error('test error');\n    const source = function(abort, cb) {\n      cb(error);\n    };\n    \n    try {\n      pull_stream(\n        source,\n        pull_stream.drain(null)\n      );\n      done(new Error('Expected error to be thrown'));\n    } catch (err) {\n      assert.strictEqual(err, error);\n      done();\n    }\n  });\n\n  it('should support aborting the stream', function(done) {\n    const source = pull_stream.values([1, 2, 3, 4, 5]);\n    const processed = [];\n    const drain = pull_stream.drain(function(data) {\n      processed.push(data);\n      if (data === 3) {\n        drain.abort();\n      }\n    }, function(err) {\n      assert.ifError(err);\n      assert.deepStrictEqual(processed, [1, 2, 3]);\n      done();\n    });\n    \n    pull_stream(source, drain);\n  });\n\n  it('should support aborting with an error', function(done) {\n    const error = new Error('abort error');\n    const source = pull_stream.values([1, 2, 3]);\n    const drain = pull_stream.drain(null, function(err) {\n      assert.strictEqual(err, error);\n      done();\n    });\n    \n    drain.abort(error);\n    pull_stream(source, drain);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality - processing all data\n2. Early termination when op returns false\n3. Empty stream handling\n4. Error handling from source\n5. Error handling when no done callback is provided\n6. Manual abort functionality\n7. Abort with error functionality\n\nThe tests use a combination of pull-stream's `values` helper to create test streams and custom source functions to simulate different scenarios. Each test verifies both the happy path and edge cases of the drain function's behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 435,
+      "completion_tokens": 850,
+      "total_tokens": 1285,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 435
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getNodeByRangeIndex",
+  "tp_access_path": "eslint.SourceCode.prototype.getNodeByRangeIndex",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getNodeByRangeIndex` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetNodeByRangeIndex(index) {\n\t\tlet result = null;\n\n\t\tTraverser.traverse(this.ast, {\n\t\t\tvisitorKeys: this.visitorKeys,\n\t\t\tenter(node) {\n\t\t\t\tif (node.range[0] <= index && index < node.range[1]) {\n\t\t\t\t\tresult = node;\n\t\t\t\t} else {\n\t\t\t\t\tthis.skip();\n\t\t\t\t}\n\t\t\t},\n\t\t\tleave(node) {\n\t\t\t\tif (node === result) {\n\t\t\t\t\tthis.break();\n\t\t\t\t}\n\t\t\t},\n\t\t});\n\n\t\treturn result;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 247,
+    "completion_tokens": 1092,
+    "total_tokens": 1339,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 247
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:26:39+00:00",
+  "response": {
+    "id": "01a213f5125ecfebb2b58dbcf962a9f6",
+    "object": "chat.completion",
+    "created": 1795631157,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `getNodeByRangeIndex` function and plan the tests:\n\n**Function Analysis:**\n1. Purpose: Finds the most specific AST node that contains a given index in the source code\n2. Behavior:\n   - Traverses the AST starting from the root\n   - Returns the deepest node whose range includes the index\n   - Uses `range[0]` (start) and `range[1]` (end) positions\n   - Stops traversal when it finds a matching node and no deeper nodes match\n3. Inputs:\n   - `index`: A number representing a position in the source code\n4. Edge Cases:\n   - Index exactly at node start/end boundaries\n   - Index not matching any node (should return null)\n   - Index before first node or after last node\n   - Empty AST\n   - Invalid index (non-number)\n\n**Test Plan:**\n1. Happy path: Find node for index within a simple expression\n2. Boundary case: Index exactly at node start\n3. Boundary case: Index exactly at node end (should not match)\n4. No matching node: Index outside all nodes\n5. Deepest node: Index exists in multiple nested nodes\n6. Invalid inputs: Non-number index\n7. Empty AST: Should return null\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Traverser } = require('eslint/lib/shared/traverser');\n\ndescribe('getNodeByRangeIndex', () => {\n    // Helper to create a simple AST with nodes having [start, end] ranges\n    function createTestAST() {\n        const ast = {\n            type: 'Program',\n            range: [0, 20],\n            body: [\n                {\n                    type: 'ExpressionStatement',\n                    range: [0, 10],\n                    expression: {\n                        type: 'Literal',\n                        range: [1, 5],\n                        value: 'test'\n                    }\n                },\n                {\n                    type: 'ExpressionStatement',\n                    range: [11, 19],\n                    expression: {\n                        type: 'BinaryExpression',\n                        range: [12, 18],\n                        left: {\n                            type: 'Literal',\n                            range: [12, 14],\n                            value: 1\n                        },\n                        operator: '+',\n                        right: {\n                            type: 'Literal',\n                            range: [16, 18],\n                            value: 2\n                        }\n                    }\n                }\n            ]\n        };\n\n        const sourceCode = new eslint.SourceCode('', ast);\n        sourceCode.visitorKeys = Traverser.DEFAULT_VISITOR_KEYS;\n        return sourceCode;\n    }\n\n    it('should find the deepest node containing the index', () => {\n        const sourceCode = createTestAST();\n        const result = sourceCode.getNodeByRangeIndex(2);\n        assert.strictEqual(result.type, 'Literal');\n        assert.strictEqual(result.value, 'test');\n    });\n\n    it('should match node when index is at start position', () => {\n        const sourceCode = createTestAST();\n        const result = sourceCode.getNodeByRangeIndex(12);\n        assert.strictEqual(result.type, 'Literal');\n        assert.strictEqual(result.value, 1);\n    });\n\n    it('should not match node when index is at end position', () => {\n        const sourceCode = createTestAST();\n        const result = sourceCode.getNodeByRangeIndex(14);\n        assert.notStrictEqual(result.type, 'Literal');\n        assert.strictEqual(result.type, 'BinaryExpression');\n    });\n\n    it('should return null when index is outside all nodes', () => {\n        const sourceCode = createTestAST();\n        assert.strictEqual(sourceCode.getNodeByRangeIndex(-1), null);\n        assert.strictEqual(sourceCode.getNodeByRangeIndex(100), null);\n    });\n\n    it('should return the deepest matching node for nested nodes', () => {\n        const sourceCode = createTestAST();\n        const result = sourceCode.getNodeByRangeIndex(13);\n        assert.strictEqual(result.type, 'Literal');\n    });\n\n    it('should return null for empty AST', () => {\n        const emptyAST = new eslint.SourceCode('', { type: 'Program', range: [0, 0], body: [] });\n        emptyAST.visitorKeys = Traverser.DEFAULT_VISITOR_KEYS;\n        assert.strictEqual(emptyAST.getNodeByRangeIndex(0), null);\n    });\n\n    it('should throw for invalid index', () => {\n        const sourceCode = createTestAST();\n        assert.throws(() => sourceCode.getNodeByRangeIndex('not a number'), TypeError);\n    });\n});\n```\n\nThis test suite:\n1. Creates a test AST with various node types and ranges\n2. Tests normal cases where index is inside nodes\n3. Handles boundary conditions\n4. Verifies null results for non-matching indices\n5. Checks error cases for invalid inputs\n6. Uses Node's assert module for assertions\n7. Follows Mocha's describe/it structure\n\nThe tests cover all the important behaviors while being concise and clear about expectations."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 247,
+      "completion_tokens": 1092,
+      "total_tokens": 1339,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 247
+    },
+    "system_fingerprint": ""
+  }
+}

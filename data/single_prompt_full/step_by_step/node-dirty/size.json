@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-dirty",
+  "target": "size",
+  "tp_access_path": "dirty.Dirty.prototype.size",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.size` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nsize() {\n    return this._data.size;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 134,
+    "completion_tokens": 534,
+    "total_tokens": 668,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 134
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:34:44+00:00",
+  "response": {
+    "id": "01a21433ad99b19f238b36efbed67d75",
+    "object": "chat.completion",
+    "created": 1795635261,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `dirty.Dirty.prototype.size()` function and test cases:\n\n1. **Function Analysis**:\n   - The function simply returns the size of `this._data` (which appears to be a Map or similar collection)\n   - It's a getter with no parameters\n   - Main behavior to test:\n     * Returns 0 for empty data\n     * Returns correct count for non-empty data\n     * Doesn't throw when called\n     * Returns a number type\n\n2. **Edge Cases**:\n   - When `_data` is empty\n   - When `_data` has one item\n   - When `_data` has multiple items\n   - When `_data` might be undefined (though this shouldn't happen in normal usage)\n\n3. **Test Strategy**:\n   - Need to create Dirty instances and populate them\n   - Verify size matches expected values\n   - Check return type is number\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\n\ndescribe('dirty.Dirty.prototype.size', function() {\n  beforeEach(function() {\n    this.db = new dirty.Dirty();\n  });\n\n  it('should return 0 for empty database', function() {\n    assert.strictEqual(this.db.size(), 0);\n  });\n\n  it('should return 1 after adding one item', function() {\n    this.db.set('key1', 'value1');\n    assert.strictEqual(this.db.size(), 1);\n  });\n\n  it('should return correct count for multiple items', function() {\n    this.db.set('key1', 'value1');\n    this.db.set('key2', 'value2');\n    this.db.set('key3', 'value3');\n    assert.strictEqual(this.db.size(), 3);\n  });\n\n  it('should return number type', function() {\n    this.db.set('key1', 'value1');\n    assert.strictEqual(typeof this.db.size(), 'number');\n  });\n\n  it('should decrement after removing items', function() {\n    this.db.set('key1', 'value1');\n    this.db.set('key2', 'value2');\n    this.db.remove('key1');\n    assert.strictEqual(this.db.size(), 1);\n  });\n\n  it('should handle duplicate sets correctly', function() {\n    this.db.set('key1', 'value1');\n    this.db.set('key1', 'value2'); // overwrite\n    assert.strictEqual(this.db.size(), 1);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 134,
+      "completion_tokens": 534,
+      "total_tokens": 668,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 134
+    },
+    "system_fingerprint": ""
+  }
+}

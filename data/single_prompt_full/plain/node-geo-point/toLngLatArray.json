@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "toLngLatArray",
+  "tp_access_path": "geo-point.GeoPoint.prototype.toLngLatArray",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.prototype.toLngLatArray` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ntoLngLatArray() {\n        return [this.longitude, this.latitude];\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 105,
+    "completion_tokens": 584,
+    "total_tokens": 689,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 105
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:17:28+00:00",
+  "response": {
+    "id": "01a2145ad15330e5067c6909d7c5828a",
+    "object": "chat.completion",
+    "created": 1795637825,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `toLngLatArray` method using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.prototype.toLngLatArray', function() {\n    it('should return an array with longitude and latitude in correct order', function() {\n        // Test with positive coordinates\n        const point1 = new geo_point.GeoPoint(12.34, 56.78);\n        assert.deepStrictEqual(point1.toLngLatArray(), [12.34, 56.78]);\n\n        // Test with negative coordinates\n        const point2 = new geo_point.GeoPoint(-12.34, -56.78);\n        assert.deepStrictEqual(point2.toLngLatArray(), [-12.34, -56.78]);\n\n        // Test with zero coordinates\n        const point3 = new geo_point.GeoPoint(0, 0);\n        assert.deepStrictEqual(point3.toLngLatArray(), [0, 0]);\n    });\n\n    it('should maintain the precision of coordinates', function() {\n        // Test with decimal precision\n        const point = new geo_point.GeoPoint(123.456789, -98.765432);\n        assert.deepStrictEqual(point.toLngLatArray(), [123.456789, -98.765432]);\n    });\n\n    it('should return longitude first and latitude second in the array', function() {\n        // Verify the order of elements in the array\n        const point = new geo_point.GeoPoint(100, 50);\n        const result = point.toLngLatArray();\n        assert.strictEqual(result[0], point.longitude);\n        assert.strictEqual(result[1], point.latitude);\n    });\n\n    it('should return a new array on each call', function() {\n        const point = new geo_point.GeoPoint(30, 40);\n        const firstCall = point.toLngLatArray();\n        const secondCall = point.toLngLatArray();\n        \n        // Verify contents are equal\n        assert.deepStrictEqual(firstCall, secondCall);\n        // But they should be different array instances\n        assert.notStrictEqual(firstCall, secondCall);\n    });\n});\n```\n\nThis test suite includes:\n1. Basic functionality test with positive, negative, and zero coordinates\n2. Precision maintenance test\n3. Order verification test (longitude first, latitude second)\n4. Test to ensure a new array is returned on each call (not the same reference)\n\nThe tests use `deepStrictEqual` for array comparison and `strictEqual` for direct value comparisons. The tests cover the main functionality as well as some edge cases of the simple `toLngLatArray` method."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 105,
+      "completion_tokens": 584,
+      "total_tokens": 689,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 105
+    },
+    "system_fingerprint": ""
+  }
+}

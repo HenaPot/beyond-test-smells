@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "loadESLint",
+  "tp_access_path": "eslint.loadESLint",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.loadESLint` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nasync function loadESLint({ useFlatConfig } = {}) {\n\t/*\n\t * Note: The v8.x version of this function also accepted a `cwd` option, but\n\t * it is not used in this implementation so we silently ignore it.\n\t */\n\n\tconst shouldESLintUseFlatConfig =\n\t\tuseFlatConfig ?? (await shouldUseFlatConfig());\n\n\treturn shouldESLintUseFlatConfig ? ESLint : LegacyESLint;\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 175,
+    "completion_tokens": 739,
+    "total_tokens": 914,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 175
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:45:21+00:00",
+  "response": {
+    "id": "01a2140675c6979cc0ccc9366be99d08",
+    "object": "chat.completion",
+    "created": 1795632297,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file using Mocha and Node's assert module to test the `eslint.loadESLint` function:\n\n```js\nconst assert = require('node:assert');\nconst sinon = require('sinon');\nconst eslint = require('eslint');\n\ndescribe('loadESLint', () => {\n  let originalShouldUseFlatConfig;\n\n  before(() => {\n    // Save original implementation\n    originalShouldUseFlatConfig = eslint.shouldUseFlatConfig;\n  });\n\n  afterEach(() => {\n    // Restore original implementation after each test\n    eslint.shouldUseFlatConfig = originalShouldUseFlatConfig;\n  });\n\n  it('should return ESLint when useFlatConfig is true', async () => {\n    const result = await eslint.loadESLint({ useFlatConfig: true });\n    assert.strictEqual(result, eslint.ESLint);\n  });\n\n  it('should return LegacyESLint when useFlatConfig is false', async () => {\n    const result = await eslint.loadESLint({ useFlatConfig: false });\n    assert.strictEqual(result, eslint.LegacyESLint);\n  });\n\n  it('should use shouldUseFlatConfig when useFlatConfig is undefined', async () => {\n    // Stub shouldUseFlatConfig to return true\n    eslint.shouldUseFlatConfig = sinon.stub().resolves(true);\n    const result = await eslint.loadESLint({ useFlatConfig: undefined });\n    assert.strictEqual(result, eslint.ESLint);\n    sinon.assert.calledOnce(eslint.shouldUseFlatConfig);\n\n    // Stub shouldUseFlatConfig to return false\n    eslint.shouldUseFlatConfig = sinon.stub().resolves(false);\n    const result2 = await eslint.loadESLint(); // Also test without arguments\n    assert.strictEqual(result2, eslint.LegacyESLint);\n    sinon.assert.calledOnce(eslint.shouldUseFlatConfig);\n  });\n\n  it('should ignore cwd option if provided', async () => {\n    // This test ensures the function doesn't throw with unexpected options\n    eslint.shouldUseFlatConfig = sinon.stub().resolves(true);\n    const result = await eslint.loadESLint({ cwd: '/some/path', useFlatConfig: true });\n    assert.strictEqual(result, eslint.ESLint);\n    sinon.assert.notCalled(eslint.shouldUseFlatConfig);\n  });\n\n  it('should default to empty object when no options provided', async () => {\n    eslint.shouldUseFlatConfig = sinon.stub().resolves(false);\n    const result = await eslint.loadESLint();\n    assert.strictEqual(result, eslint.LegacyESLint);\n    sinon.assert.calledOnce(eslint.shouldUseFlatConfig);\n  });\n});\n```\n\nNote:\n1. This test file uses Sinon for stubbing, which is a common testing utility. If you don't want to use Sinon, you could replace the stubs with manual implementations.\n2. The tests cover:\n   - Explicit true/false values for useFlatConfig\n   - Undefined useFlatConfig (default behavior)\n   - Ignoring the cwd option\n   - No options provided case\n3. For this to work, you'll need to install sinon as a dev dependency:\n   ```sh\n   npm install --save-dev sinon\n   ```\n4. If you can't use Sinon, you could modify the tests to mock `shouldUseFlatConfig` using other techniques like direct assignment of a mock function."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 175,
+      "completion_tokens": 739,
+      "total_tokens": 914,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 175
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "concat",
+  "tp_access_path": "pull-stream.concat",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.concat` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction concat (cb) {\n  return reduce(function (a, b) {\n    return a + b\n  }, '', cb)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 149,
+    "completion_tokens": 670,
+    "total_tokens": 819,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 149
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:35:27+00:00",
+  "response": {
+    "id": "01a2146b48821a7cba216de2730527fc",
+    "object": "chat.completion",
+    "created": 1795638905,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.concat` function step by step before writing the tests.\n\n**Analysis:**\n1. The function is a pull-stream sink that concatenates all incoming data into a single string\n2. It uses `reduce` internally with:\n   - A reducer function that concatenates strings (a + b)\n   - An initial value of empty string ('')\n3. Behavior expectations:\n   - Should concatenate all strings in the stream\n   - Should work with empty streams (return empty string)\n   - Should handle non-string inputs (coerce to string via + operator)\n   - Should properly handle the callback (cb) when complete\n4. Edge cases:\n   - Empty input stream\n   - Mixed string/non-string inputs\n   - Large amount of data\n   - Error cases (though this is just a reducer)\n\n**Test Plan:**\n1. Test with empty stream\n2. Test with single string\n3. Test with multiple strings\n4. Test with mixed string/non-string values\n5. Test callback is called with result\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst concat = pull_stream.concat;\n\ndescribe('pull-stream.concat', () => {\n  it('should return empty string for empty stream', (done) => {\n    pull_stream(\n      pull_stream.values([]),\n      concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, '');\n        done();\n      })\n    );\n  });\n\n  it('should return single string unchanged', (done) => {\n    const input = ['hello'];\n    pull_stream(\n      pull_stream.values(input),\n      concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, 'hello');\n        done();\n      })\n    );\n  });\n\n  it('should concatenate multiple strings', (done) => {\n    const input = ['hello', ' ', 'world', '!'];\n    pull_stream(\n      pull_stream.values(input),\n      concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, 'hello world!');\n        done();\n      })\n    );\n  });\n\n  it('should coerce non-string values to strings', (done) => {\n    const input = ['num:', 42, ' bool:', true, ' obj:', {key: 'value'}];\n    pull_stream(\n      pull_stream.values(input),\n      concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, 'num:42 bool:true obj:[object Object]');\n        done();\n      })\n    );\n  });\n\n  it('should handle large amount of data', (done) => {\n    const bigStr = 'a'.repeat(10000);\n    const input = [bigStr, bigStr];\n    pull_stream(\n      pull_stream.values(input),\n      concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result.length, bigStr.length * 2);\n        assert.strictEqual(result, bigStr + bigStr);\n        done();\n      })\n    );\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 149,
+      "completion_tokens": 670,
+      "total_tokens": 819,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 149
+    },
+    "system_fingerprint": ""
+  }
+}

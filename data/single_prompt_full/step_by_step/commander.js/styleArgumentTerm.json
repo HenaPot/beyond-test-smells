@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "styleArgumentTerm",
+  "tp_access_path": "commander.Help.prototype.styleArgumentTerm",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleArgumentTerm` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleArgumentTerm(str) {\n    return this.styleArgumentText(str);\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 140,
+    "completion_tokens": 766,
+    "total_tokens": 906,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 140
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:26:11+00:00",
+  "response": {
+    "id": "01a213bdeec0b32540a7eed918e634c8",
+    "object": "chat.completion",
+    "created": 1795627544,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the function step by step:\n\n1. **Function Purpose**: \n   - This is a simple wrapper function that calls `styleArgumentText()` with the same input.\n   - Its purpose appears to be providing consistent styling for argument terms in help text.\n\n2. **Inputs/Outputs**:\n   - Input: A string `str` representing an argument term\n   - Output: Styled string (result of `styleArgumentText()`)\n   - The function doesn't modify input or add logic - it just delegates\n\n3. **Edge Cases**:\n   - Empty string input\n   - Non-string inputs (should it handle them?)\n   - Very long strings\n   - Strings with special characters\n   - Undefined/null inputs\n\n4. **Dependencies**:\n   - Relies on `styleArgumentText()` implementation\n   - Needs commander instance with help configured\n\n5. **Test Strategy**:\n   - Mock `styleArgumentText()` to control its behavior\n   - Test that input is passed through unchanged\n   - Test edge cases to ensure error handling\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Help } = commander;\n\ndescribe('Help.prototype.styleArgumentTerm', function() {\n  let helpInstance;\n  let originalStyleArgumentText;\n\n  beforeEach(function() {\n    helpInstance = new Help();\n    // Save original implementation\n    originalStyleArgumentText = helpInstance.styleArgumentText;\n  });\n\n  afterEach(function() {\n    // Restore original implementation\n    helpInstance.styleArgumentText = originalStyleArgumentText;\n  });\n\n  it('should call styleArgumentText with same input', function() {\n    const input = '--flag';\n    let receivedInput;\n    \n    helpInstance.styleArgumentText = (str) => {\n      receivedInput = str;\n      return 'styled_' + str;\n    };\n\n    const result = helpInstance.styleArgumentTerm(input);\n    assert.strictEqual(receivedInput, input);\n    assert.strictEqual(result, 'styled_' + input);\n  });\n\n  it('should handle empty string', function() {\n    helpInstance.styleArgumentText = (str) => str;\n    \n    const result = helpInstance.styleArgumentTerm('');\n    assert.strictEqual(result, '');\n  });\n\n  it('should pass through special characters', function() {\n    const input = '--weird-@#$%^&*()';\n    helpInstance.styleArgumentText = (str) => str;\n    \n    const result = helpInstance.styleArgumentTerm(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle long strings', function() {\n    const input = 'x'.repeat(1000);\n    helpInstance.styleArgumentText = (str) => str;\n    \n    const result = helpInstance.styleArgumentTerm(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should throw when styleArgumentText throws', function() {\n    helpInstance.styleArgumentText = () => {\n      throw new Error('styling failed');\n    };\n    \n    assert.throws(() => {\n      helpInstance.styleArgumentTerm('test');\n    }, /styling failed/);\n  });\n\n  // Note: Current implementation doesn't validate input type\n  it('should pass non-string inputs to styleArgumentText', function() {\n    const input = 123;\n    let receivedInput;\n    \n    helpInstance.styleArgumentText = (str) => {\n      receivedInput = str;\n      return String(str);\n    };\n\n    const result = helpInstance.styleArgumentTerm(input);\n    assert.strictEqual(receivedInput, input);\n    assert.strictEqual(result, '123');\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 140,
+      "completion_tokens": 766,
+      "total_tokens": 906,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 140
+    },
+    "system_fingerprint": ""
+  }
+}

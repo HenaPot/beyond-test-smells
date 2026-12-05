@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "visibleArguments",
+  "tp_access_path": "commander.Help.prototype.visibleArguments",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.visibleArguments` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nvisibleArguments(cmd) {\n    // Side effect! Apply the legacy descriptions before the arguments are displayed.\n    if (cmd._argsDescription) {\n      cmd.registeredArguments.forEach((argument) => {\n        argument.description =\n          argument.description || cmd._argsDescription[argument.name()] || '';\n      });\n    }\n\n    // If there are any arguments with a description then return all the arguments.\n    if (cmd.registeredArguments.find((argument) => argument.description)) {\n      return cmd.registeredArguments;\n    }\n    return [];\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 234,
+    "completion_tokens": 815,
+    "total_tokens": 1049,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 234
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:46:31+00:00",
+  "response": {
+    "id": "01a213d08976a537964e001f8f477a28",
+    "object": "chat.completion",
+    "created": 1795628763,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `visibleArguments` function step by step:\n\n1. **Function Purpose**: \n   - Determines which command arguments should be visible in help text\n   - Has two main behaviors:\n     1. Applies legacy argument descriptions (side effect)\n     2. Returns either all registered arguments (if any has description) or empty array\n\n2. **Key Behaviors to Test**:\n   - When no argument descriptions exist → returns empty array\n   - When some arguments have descriptions → returns all arguments\n   - Legacy description assignment (side effect) \n     - Should apply _argsDescription if no description exists\n     - Should preserve existing descriptions\n   - Edge cases:\n     - Empty arguments array\n     - Mix of described/undescribed arguments\n     - Undefined _argsDescription\n\n3. **Test Cases Needed**:\n   - No descriptions → empty array\n   - Some descriptions → all arguments\n   - Legacy description assignment works:\n     - Adds missing descriptions\n     - Doesn't overwrite existing descriptions\n   - Empty arguments array\n   - No _argsDescription (shouldn't error)\n\nHere's the complete test file:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.prototype.visibleArguments', function() {\n  function createTestCommand() {\n    const cmd = new commander.Command('test');\n    // Reset these for each test\n    cmd.registeredArguments = [];\n    cmd._argsDescription = undefined;\n    return cmd;\n  }\n\n  it('should return empty array when no arguments have descriptions', function() {\n    const cmd = createTestCommand();\n    const help = new Help();\n    cmd.registeredArguments = [\n      { name: () => 'arg1', description: '' },\n      { name: () => 'arg2', description: undefined }\n    ];\n\n    const result = help.visibleArguments(cmd);\n    assert.deepStrictEqual(result, []);\n  });\n\n  it('should return all arguments when any has description', function() {\n    const cmd = createTestCommand();\n    const help = new Help();\n    const arg1 = { name: () => 'arg1', description: 'desc1' };\n    const arg2 = { name: () => 'arg2', description: '' };\n    cmd.registeredArguments = [arg1, arg2];\n\n    const result = help.visibleArguments(cmd);\n    assert.deepStrictEqual(result, [arg1, arg2]);\n  });\n\n  it('should apply legacy descriptions to arguments without descriptions', function() {\n    const cmd = createTestCommand();\n    const help = new Help();\n    const arg1 = { name: () => 'arg1', description: 'existing' };\n    const arg2 = { name: () => 'arg2', description: '' };\n    cmd.registeredArguments = [arg1, arg2];\n    cmd._argsDescription = { arg1: 'ignored', arg2: 'new' };\n\n    help.visibleArguments(cmd);\n    assert.strictEqual(arg1.description, 'existing'); // unchanged\n    assert.strictEqual(arg2.description, 'new'); // updated\n  });\n\n  it('should handle empty arguments array', function() {\n    const cmd = createTestCommand();\n    const help = new Help();\n    cmd.registeredArguments = [];\n\n    const result = help.visibleArguments(cmd);\n    assert.deepStrictEqual(result, []);\n  });\n\n  it('should not error when _argsDescription is undefined', function() {\n    const cmd = createTestCommand();\n    const help = new Help();\n    const arg = { name: () => 'arg', description: '' };\n    cmd.registeredArguments = [arg];\n    cmd._argsDescription = undefined;\n\n    assert.doesNotThrow(() => help.visibleArguments(cmd));\n    assert.strictEqual(arg.description, ''); // unchanged\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 234,
+      "completion_tokens": 815,
+      "total_tokens": 1049,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 234
+    },
+    "system_fingerprint": ""
+  }
+}

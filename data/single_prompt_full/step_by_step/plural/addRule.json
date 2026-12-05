@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "plural",
+  "target": "addRule",
+  "tp_access_path": "plural.addRule",
+  "package": "plural",
+  "prompt": "Write unit tests for the function `plural.addRule` from the npm package `plural`.\nLoad the package with: const plural = require('plural');\n\nHere is the function's code:\n```js\nfunction addRule(match, result) {\n  rules.unshift([match, result])\n  return plural\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 140,
+    "completion_tokens": 888,
+    "total_tokens": 1028,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 140
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:28:34+00:00",
+  "response": {
+    "id": "01a21464cbb79111f4d9c7e5946f7398",
+    "object": "chat.completion",
+    "created": 1795638479,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `plural.addRule` function step by step before writing the tests:\n\n1. **Function Purpose**:\n   - Adds a new pluralization rule to the beginning of the `rules` array\n   - Returns the `plural` object for chaining\n   - The rule consists of a `match` pattern and a `result`\n\n2. **Input Considerations**:\n   - `match`: Can be string or regex (but code doesn't validate)\n   - `result`: Typically a string, but could be any value\n   - Edge cases: empty strings, null/undefined, non-string inputs\n\n3. **Side Effects**:\n   - Modifies the shared `rules` array by unshifting new rule\n   - Should maintain existing rules after the new one\n\n4. **Expected Behavior**:\n   - New rule should be at index 0 of `rules` array\n   - Should return the plural object\n   - Should not throw on any input (though maybe it should)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst plural = require('plural');\n\ndescribe('plural.addRule', function() {\n  // Store original rules to restore after each test\n  let originalRules;\n\n  beforeEach(function() {\n    // Make a copy of the original rules\n    originalRules = plural.rules.slice();\n  });\n\n  afterEach(function() {\n    // Restore original rules\n    plural.rules = originalRules.slice();\n  });\n\n  it('should add a new rule to the beginning of rules array', function() {\n    const initialLength = plural.rules.length;\n    const match = /test$/;\n    const result = 'tests';\n\n    plural.addRule(match, result);\n\n    assert.strictEqual(plural.rules.length, initialLength + 1);\n    assert.deepStrictEqual(plural.rules[0], [match, result]);\n  });\n\n  it('should return the plural object for chaining', function() {\n    const returnValue = plural.addRule('mouse', 'mice');\n    assert.strictEqual(returnValue, plural);\n  });\n\n  it('should handle string match patterns', function() {\n    plural.addRule('ox', 'oxen');\n    assert.strictEqual(typeof plural.rules[0][0], 'string');\n    assert.strictEqual(plural.rules[0][0], 'ox');\n  });\n\n  it('should handle regex match patterns', function() {\n    const regex = /person$/i;\n    plural.addRule(regex, 'people');\n    assert(regex.test(plural.rules[0][0].toString()));\n  });\n\n  it('should handle empty string match', function() {\n    plural.addRule('', 'empty');\n    assert.strictEqual(plural.rules[0][0], '');\n    assert.strictEqual(plural.rules[0][1], 'empty');\n  });\n\n  it('should handle non-string results', function() {\n    plural.addRule('datum', 123);\n    assert.strictEqual(plural.rules[0][1], 123);\n  });\n\n  it('should maintain existing rules after new one', function() {\n    const originalFirstRule = plural.rules[0];\n    plural.addRule('new', 'rule');\n    assert.notDeepStrictEqual(plural.rules[0], originalFirstRule);\n    assert.deepStrictEqual(plural.rules[1], originalFirstRule);\n  });\n\n  it('should handle undefined/null inputs without throwing', function() {\n    assert.doesNotThrow(() => {\n      plural.addRule(undefined, null);\n    });\n    assert.strictEqual(plural.rules[0][0], undefined);\n    assert.strictEqual(plural.rules[0][1], null);\n  });\n});\n```\n\nThe test file includes:\n1. Setup/teardown to preserve original rules\n2. Tests for core functionality (adding rules, chaining)\n3. Tests for different input types (string, regex)\n4. Edge cases (empty strings, non-string results)\n5. Verification of rules array modification\n6. Tests confirming no throwing on bad inputs\n\nNote that the function appears quite permissive in what it accepts (no validation), so the tests reflect that behavior rather than what might be ideal behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 140,
+      "completion_tokens": 888,
+      "total_tokens": 1028,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 140
+    },
+    "system_fingerprint": ""
+  }
+}

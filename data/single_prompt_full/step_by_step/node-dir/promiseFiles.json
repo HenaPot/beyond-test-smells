@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-dir",
+  "target": "promiseFiles",
+  "tp_access_path": "node-dir.promiseFiles",
+  "package": "node-dir",
+  "prompt": "Write unit tests for the function `node_dir.promiseFiles` from the npm package `node-dir`.\nLoad the package with: const node_dir = require('node-dir');\n\nHere is the function's code:\n```js\nfunction promiseFiles(dir, type, options){\n  type = type || 'file'\n\n  var processor = function(res,rej){\n    var cb = function(err,data){\n      if(err)return rej(err)\n      res(data)\n    }\n    exports.files(dir,type,cb,options)\n  }\n  return new Promise(processor)\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 197,
+    "completion_tokens": 912,
+    "total_tokens": 1109,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 197
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:22:20+00:00",
+  "response": {
+    "id": "01a21428212fb25e40de07b5d83a70a4",
+    "object": "chat.completion",
+    "created": 1795634504,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `node_dir.promiseFiles` function and plan the tests:\n\n**Function Analysis:**\n1. Purpose: Wraps the `node_dir.files` function in a Promise interface to get files from a directory.\n2. Parameters:\n   - `dir`: Directory path to scan (required)\n   - `type`: Type of items to return ('file' by default)\n   - `options`: Additional options passed to `files()`\n3. Behavior:\n   - Resolves with file list on success\n   - Rejects with error if directory scanning fails\n   - Defaults to 'file' type if not specified\n4. Edge Cases:\n   - Non-existent directory (should reject)\n   - No type specified (should use default)\n   - Different types (file/dir/all)\n   - Empty directory (should return empty array)\n   - Invalid inputs (should reject)\n\n**Test Plan:**\n1. Happy path - existing directory with files\n2. Default type behavior\n3. Different type specifications\n4. Error cases (invalid dir)\n5. Empty directory case\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst node_dir = require('node-dir');\nconst fs = require('fs');\nconst path = require('path');\n\ndescribe('node_dir.promiseFiles', function() {\n  // Setup test directory structure\n  const testDir = path.join(__dirname, 'test_dir');\n  const file1 = path.join(testDir, 'file1.txt');\n  const file2 = path.join(testDir, 'file2.txt');\n  const subDir = path.join(testDir, 'subdir');\n\n  before(function() {\n    // Create test directory structure\n    if (!fs.existsSync(testDir)) {\n      fs.mkdirSync(testDir);\n      fs.writeFileSync(file1, 'test');\n      fs.writeFileSync(file2, 'test');\n      fs.mkdirSync(subDir);\n    }\n  });\n\n  after(function() {\n    // Cleanup\n    if (fs.existsSync(testDir)) {\n      fs.rmSync(testDir, { recursive: true, force: true });\n    }\n  });\n\n  it('should resolve with files for existing directory', async function() {\n    const files = await node_dir.promiseFiles(testDir);\n    assert(Array.isArray(files));\n    assert(files.includes('file1.txt'));\n    assert(files.includes('file2.txt'));\n  });\n\n  it('should use default \"file\" type when not specified', async function() {\n    const files = await node_dir.promiseFiles(testDir);\n    assert(!files.includes('subdir')); // directories should be excluded\n  });\n\n  it('should include directories when type is \"all\"', async function() {\n    const files = await node_dir.promiseFiles(testDir, 'all');\n    assert(files.includes('subdir'));\n  });\n\n  it('should reject for non-existent directory', async function() {\n    try {\n      await node_dir.promiseFiles('/nonexistent/path');\n      assert.fail('Should have rejected');\n    } catch (err) {\n      assert(err instanceof Error);\n    }\n  });\n\n  it('should return empty array for empty directory', async function() {\n    const emptyDir = path.join(testDir, 'empty_dir');\n    fs.mkdirSync(emptyDir);\n    try {\n      const files = await node_dir.promiseFiles(emptyDir);\n      assert(Array.isArray(files));\n      assert.strictEqual(files.length, 0);\n    } finally {\n      fs.rmdirSync(emptyDir);\n    }\n  });\n\n  it('should respect options parameter', async function() {\n    const files = await node_dir.promiseFiles(testDir, 'file', {\n      exclude: ['file2.txt']\n    });\n    assert(files.includes('file1.txt'));\n    assert(!files.includes('file2.txt'));\n  });\n});\n```\n\nThis test suite:\n1. Sets up and cleans up a test directory structure\n2. Tests the main functionality with different scenarios\n3. Verifies error handling\n4. Checks default behavior\n5. Tests options handling\n6. Uses async/await for clean Promise testing\n7. Verifies both happy paths and error cases\n\nThe tests assume write access to the current directory for setup/teardown. You might want to adjust paths or use a temporary directory in production tests."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 197,
+      "completion_tokens": 912,
+      "total_tokens": 1109,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 197
+    },
+    "system_fingerprint": ""
+  }
+}

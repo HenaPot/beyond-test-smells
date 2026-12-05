@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "markVariableAsUsed",
+  "tp_access_path": "eslint.SourceCode.prototype.markVariableAsUsed",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.markVariableAsUsed` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nmarkVariableAsUsed(name, refNode = this.ast) {\n\t\tconst currentScope = this.getScope(refNode);\n\t\tlet initialScope = currentScope;\n\n\t\t/*\n\t\t * When we are in an ESM or CommonJS module, we need to start searching\n\t\t * from the top-level scope, not the global scope. For ESM the top-level\n\t\t * scope is the module scope; for CommonJS the top-level scope is the\n\t\t * outer function scope.\n\t\t *\n\t\t * Without this check, we might miss a variable declared with `var` at\n\t\t * the top-level because it won't exist in the global scope.\n\t\t */\n\t\tif (\n\t\t\tcurrentScope.type === \"global\" &&\n\t\t\tcurrentScope.childScopes.length > 0 &&\n\t\t\t// top-level scopes refer to a `Program` node\n\t\t\tcurrentScope.childScopes[0].block === this.ast\n\t\t) {\n\t\t\tinitialScope = currentScope.childScopes[0];\n\t\t}\n\n\t\tfor (let scope = initialScope; scope; scope = scope.upper) {\n\t\t\tconst variable = scope.variables.find(\n\t\t\t\tscopeVar => scopeVar.name === name,\n\t\t\t);\n\n\t\t\tif (variable) {\n\t\t\t\tvariable.eslintUsed = true;\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}\n\n\t\treturn false;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 408,
+    "completion_tokens": 1189,
+    "total_tokens": 1597,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 408
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:48:56+00:00",
+  "response": {
+    "id": "01a214091eda73399574ceecff072a35",
+    "object": "chat.completion",
+    "created": 1795632471,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's my step-by-step reasoning before writing the tests:\n\n1. **Function Purpose**: The function marks a variable as used by setting `eslintUsed = true` on the variable object in the scope chain.\n\n2. **Key Behaviors to Test**:\n   - Successfully finds and marks variables in current scope\n   - Successfully finds and marks variables in parent scopes\n   - Handles module scope cases (ESM/CommonJS) correctly\n   - Returns true when variable is found and marked\n   - Returns false when variable isn't found\n   - Handles default `refNode` parameter (this.ast)\n\n3. **Edge Cases**:\n   - Variables declared with `var` in top-level scope\n   - Variables in different scope types (block, function, global, module)\n   - Undefined/non-existent variables\n   - Non-string names\n   - Invalid reference nodes\n\n4. **Setup Needed**:\n   - Need to create ESLint SourceCode instances with different ASTs\n   - Need to test with different scope structures\n   - Should mock minimal AST structures to test scope traversal\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('SourceCode.prototype.markVariableAsUsed', function() {\n    // Helper to create a minimal SourceCode instance with a given scope structure\n    function createSourceCode(scopes) {\n        const ast = { type: 'Program' };\n        const sourceCode = new eslint.SourceCode('', ast);\n        \n        // Mock scope chain\n        sourceCode.getScope = function() {\n            return scopes.currentScope;\n        };\n        \n        sourceCode.ast = ast;\n        return sourceCode;\n    }\n\n    it('should mark variable in current scope and return true', function() {\n        const variable = { name: 'foo', eslintUsed: false };\n        const scope = {\n            type: 'function',\n            variables: [variable],\n            upper: null\n        };\n        \n        const sourceCode = createSourceCode({ currentScope: scope });\n        const result = sourceCode.markVariableAsUsed('foo');\n        \n        assert.strictEqual(result, true);\n        assert.strictEqual(variable.eslintUsed, true);\n    });\n\n    it('should find and mark variable in parent scope', function() {\n        const variable = { name: 'bar', eslintUsed: false };\n        const parentScope = {\n            type: 'function',\n            variables: [variable],\n            upper: null\n        };\n        const currentScope = {\n            type: 'block',\n            variables: [],\n            upper: parentScope\n        };\n        \n        const sourceCode = createSourceCode({ currentScope });\n        const result = sourceCode.markVariableAsUsed('bar');\n        \n        assert.strictEqual(result, true);\n        assert.strictEqual(variable.eslintUsed, true);\n    });\n\n    it('should check module scope first when in global scope with child scopes', function() {\n        const moduleVariable = { name: 'mod', eslintUsed: false };\n        const globalVariable = { name: 'mod', eslintUsed: false };\n        \n        const moduleScope = {\n            type: 'module',\n            variables: [moduleVariable],\n            upper: null,\n            block: { type: 'Program' }, // matches this.ast\n            childScopes: []\n        };\n        \n        const globalScope = {\n            type: 'global',\n            variables: [globalVariable],\n            upper: null,\n            childScopes: [moduleScope]\n        };\n        \n        moduleScope.upper = globalScope;\n        \n        const sourceCode = createSourceCode({ currentScope: globalScope });\n        sourceCode.ast = { type: 'Program' }; // matches moduleScope.block\n        \n        const result = sourceCode.markVariableAsUsed('mod');\n        \n        assert.strictEqual(result, true);\n        assert.strictEqual(moduleVariable.eslintUsed, true);\n        assert.strictEqual(globalVariable.eslintUsed, false); // shouldn't touch this\n    });\n\n    it('should return false when variable is not found', function() {\n        const scope = {\n            type: 'function',\n            variables: [{ name: 'x', eslintUsed: false }],\n            upper: null\n        };\n        \n        const sourceCode = createSourceCode({ currentScope: scope });\n        const result = sourceCode.markVariableAsUsed('nonexistent');\n        \n        assert.strictEqual(result, false);\n    });\n\n    it('should use ast as default refNode', function() {\n        const variable = { name: 'default', eslintUsed: false };\n        const scope = {\n            type: 'function',\n            variables: [variable],\n            upper: null\n        };\n        \n        const sourceCode = createSourceCode({ currentScope: scope });\n        const result = sourceCode.markVariableAsUsed('default');\n        \n        assert.strictEqual(result, true);\n        assert.strictEqual(variable.eslintUsed, true);\n    });\n\n    it('should handle empty variable lists in scopes', function() {\n        const scope = {\n            type: 'function',\n            variables: [],\n            upper: null\n        };\n        \n        const sourceCode = createSourceCode({ currentScope: scope });\n        const result = sourceCode.markVariableAsUsed('test');\n        \n        assert.strictEqual(result, false);\n    });\n});\n```\n\nThe tests cover:\n1. Basic variable marking in current scope\n2. Scope chain traversal\n3. Special module scope handling\n4. Negative cases (missing variables)\n5. Default parameter behavior\n6. Edge cases (empty variable lists)\n\nThe tests use minimal mocked scope structures to isolate the function's behavior from the rest of ESLint's complex scope analysis system."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 408,
+      "completion_tokens": 1189,
+      "total_tokens": 1597,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 408
+    },
+    "system_fingerprint": ""
+  }
+}

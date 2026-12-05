@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "styleArgumentDescription",
+  "tp_access_path": "commander.Help.prototype.styleArgumentDescription",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleArgumentDescription` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleArgumentDescription(str) {\n    return this.styleDescriptionText(str);\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 140,
+    "completion_tokens": 904,
+    "total_tokens": 1044,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 140
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:25:00+00:00",
+  "response": {
+    "id": "01a213bcc1cf2d83d1445c4776334344",
+    "object": "chat.completion",
+    "created": 1795627467,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function step by step before writing the tests:\n\n1. **Function Analysis**:\n   - The function `styleArgumentDescription` is a simple wrapper that calls `styleDescriptionText` with the same input\n   - It's purpose is to style argument descriptions consistently with how other descriptions are styled\n   - The actual styling behavior depends on the implementation of `styleDescriptionText`\n\n2. **Input Considerations**:\n   - Regular strings - should be passed through as-is if no styling is applied\n   - Empty string - should handle gracefully\n   - Non-string inputs - should either be converted to string or throw\n   - Strings with special characters - should handle properly\n   - Very long strings - should handle properly\n\n3. **Edge Cases**:\n   - null/undefined inputs\n   - Non-string primitives (numbers, booleans)\n   - Object inputs that have toString() method\n   - Strings with newlines or other whitespace\n\n4. **Mocking Considerations**:\n   - We should mock `styleDescriptionText` to control its behavior for testing\n   - The mock should verify it's called with the correct input\n   - We should test both styled and unstyled scenarios\n\nHere's the complete test file:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\nconst sinon = require('sinon');\n\ndescribe('commander.Help.prototype.styleArgumentDescription', () => {\n  let helpInstance;\n  let styleDescriptionTextStub;\n\n  beforeEach(() => {\n    helpInstance = new commander.Help();\n    styleDescriptionTextStub = sinon.stub(helpInstance, 'styleDescriptionText');\n  });\n\n  afterEach(() => {\n    sinon.restore();\n  });\n\n  it('should call styleDescriptionText with the same string', () => {\n    const testString = 'test description';\n    helpInstance.styleArgumentDescription(testString);\n    assert.ok(styleDescriptionTextStub.calledOnce);\n    assert.strictEqual(styleDescriptionTextStub.firstCall.args[0], testString);\n  });\n\n  it('should return the result of styleDescriptionText', () => {\n    const expected = 'styled text';\n    styleDescriptionTextStub.returns(expected);\n    const result = helpInstance.styleArgumentDescription('input');\n    assert.strictEqual(result, expected);\n  });\n\n  it('should handle empty string', () => {\n    styleDescriptionTextStub.callsFake(str => str);\n    const result = helpInstance.styleArgumentDescription('');\n    assert.strictEqual(result, '');\n    assert.ok(styleDescriptionTextStub.calledWith(''));\n  });\n\n  it('should handle strings with special characters', () => {\n    const testString = 'description with \\n newline and \\t tab';\n    styleDescriptionTextStub.callsFake(str => str);\n    const result = helpInstance.styleArgumentDescription(testString);\n    assert.strictEqual(result, testString);\n    assert.ok(styleDescriptionTextStub.calledWith(testString));\n  });\n\n  it('should convert non-string inputs to string', () => {\n    const testCases = [\n      [123, '123'],\n      [true, 'true'],\n      [null, 'null'],\n      [undefined, 'undefined'],\n      [{}, '[object Object]'],\n      [[1, 2], '1,2']\n    ];\n\n    styleDescriptionTextStub.callsFake(str => String(str));\n\n    testCases.forEach(([input, expected]) => {\n      const result = helpInstance.styleArgumentDescription(input);\n      assert.strictEqual(result, expected);\n      assert.ok(styleDescriptionTextStub.calledWith(input));\n    });\n  });\n});\n```\n\nKey points about the test file:\n1. Uses sinon for stubbing to isolate the function under test\n2. Tests both the pass-through behavior and return value propagation\n3. Verifies correct handling of edge cases\n4. Tests non-string inputs to ensure proper conversion\n5. Each test verifies both the output and that the stub was called correctly\n6. Uses Node's built-in assert for assertions\n7. Follows Mocha's describe/it structure\n\nThe test file assumes the actual styling behavior is tested elsewhere (in tests for `styleDescriptionText`), and focuses on verifying the proper delegation of work."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 140,
+      "completion_tokens": 904,
+      "total_tokens": 1044,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 140
+    },
+    "system_fingerprint": ""
+  }
+}

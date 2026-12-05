@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getFixPassCount",
+  "tp_access_path": "eslint.Linter.prototype.getFixPassCount",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.getFixPassCount` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetFixPassCount() {\n\t\treturn internalSlotsMap.get(this).fixPasses ?? 0;\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 105,
+    "completion_tokens": 629,
+    "total_tokens": 734,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 105
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:16:22+00:00",
+  "response": {
+    "id": "01a213ebf270015eac0facf39dfb3fdb",
+    "object": "chat.completion",
+    "created": 1795630559,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `getFixPassCount` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('eslint.Linter.prototype.getFixPassCount', () => {\n    it('should return 0 when fixPasses is not set', () => {\n        const linter = new eslint.Linter();\n        assert.strictEqual(linter.getFixPassCount(), 0);\n    });\n\n    it('should return the correct fixPasses count when set', () => {\n        const linter = new eslint.Linter();\n        \n        // Access internal slots to set fixPasses (mocking internal behavior)\n        const internalSlots = internalSlotsMap.get(linter);\n        internalSlots.fixPasses = 3;\n        \n        assert.strictEqual(linter.getFixPassCount(), 3);\n    });\n\n    it('should return 0 when fixPasses is explicitly set to 0', () => {\n        const linter = new eslint.Linter();\n        \n        // Access internal slots to set fixPasses to 0\n        const internalSlots = internalSlotsMap.get(linter);\n        internalSlots.fixPasses = 0;\n        \n        assert.strictEqual(linter.getFixPassCount(), 0);\n    });\n\n    // Note: The following variable would normally be private in eslint\n    // For testing purposes, we need to access it\n    const internalSlotsMap = new WeakMap();\n    const originalInternalSlotsMap = eslint.Linter.prototype.internalSlotsMap;\n    \n    // Setup and teardown to handle the internalSlotsMap\n    before(() => {\n        // Store original if it exists\n        if (originalInternalSlotsMap) {\n            eslint.Linter.prototype.internalSlotsMap = internalSlotsMap;\n        }\n        \n        // Initialize internalSlotsMap for our tests\n        eslint.Linter.prototype.internalSlotsMap = internalSlotsMap;\n    });\n    \n    after(() => {\n        // Restore original if it existed\n        if (originalInternalSlotsMap) {\n            eslint.Linter.prototype.internalSlotsMap = originalInternalSlotsMap;\n        }\n    });\n});\n```\n\nNote: This test makes some assumptions about ESLint's internals. In a real-world scenario, you might need to:\n1. Adjust how you access the internal slots map (this might be different in different ESLint versions)\n2. Potentially use a different approach to mock the internal state if the WeakMap isn't directly accessible\n3. Consider using a more robust mocking solution for complex internals\n\nThe test covers three main cases:\n1. Default case where fixPasses isn't set (should return 0)\n2. Case where fixPasses is set to a non-zero value\n3. Case where fixPasses is explicitly set to 0\n\nYou might need to adjust the implementation depending on the exact version of ESLint you're testing against and how its internals are structured."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 105,
+      "completion_tokens": 629,
+      "total_tokens": 734,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 105
+    },
+    "system_fingerprint": ""
+  }
+}

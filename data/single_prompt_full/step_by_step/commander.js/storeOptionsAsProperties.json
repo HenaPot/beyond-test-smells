@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "storeOptionsAsProperties",
+  "tp_access_path": "commander.Command.prototype.storeOptionsAsProperties",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.storeOptionsAsProperties` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstoreOptionsAsProperties(storeAsProperties = true) {\n    if (this.options.length) {\n      throw new Error('call .storeOptionsAsProperties() before adding options');\n    }\n    if (Object.keys(this._optionValues).length) {\n      throw new Error(\n        'call .storeOptionsAsProperties() before setting option values',\n      );\n    }\n    this._storeOptionsAsProperties = !!storeAsProperties;\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 217,
+    "completion_tokens": 735,
+    "total_tokens": 952,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 217
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:23:42+00:00",
+  "response": {
+    "id": "01a213bba80e3508c2f0ec6f011211e0",
+    "object": "chat.completion",
+    "created": 1795627395,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function first:\n\n1. **Function Purpose**:\n   - Controls whether command options are stored as properties on the command object\n   - Must be called before adding options or setting option values\n   - Accepts a boolean parameter (defaults to true)\n   - Returns the command instance for chaining\n\n2. **Key Test Cases**:\n   - Happy path: should set flag correctly with true/false values\n   - Default behavior: should default to true when no parameter\n   - Error cases:\n     - Should throw if called after options are added\n     - Should throw if called after option values are set\n   - Edge cases:\n     - Should handle truthy/falsy values (coercion to boolean)\n     - Should return command instance (chainable)\n\n3. **Edge Conditions**:\n   - Empty command (no options/values set)\n   - Command with options added\n   - Command with option values set\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.storeOptionsAsProperties', () => {\n  let command;\n\n  beforeEach(() => {\n    command = new commander.Command();\n  });\n\n  describe('when called on fresh command', () => {\n    it('should set flag to true by default', () => {\n      command.storeOptionsAsProperties();\n      assert.strictEqual(command._storeOptionsAsProperties, true);\n    });\n\n    it('should set flag to true when passed true', () => {\n      command.storeOptionsAsProperties(true);\n      assert.strictEqual(command._storeOptionsAsProperties, true);\n    });\n\n    it('should set flag to false when passed false', () => {\n      command.storeOptionsAsProperties(false);\n      assert.strictEqual(command._storeOptionsAsProperties, false);\n    });\n\n    it('should coerce truthy values to true', () => {\n      command.storeOptionsAsProperties('not false');\n      assert.strictEqual(command._storeOptionsAsProperties, true);\n    });\n\n    it('should coerce falsy values to false', () => {\n      command.storeOptionsAsProperties(0);\n      assert.strictEqual(command._storeOptionsAsProperties, false);\n    });\n\n    it('should return command instance for chaining', () => {\n      const result = command.storeOptionsAsProperties();\n      assert.strictEqual(result, command);\n    });\n  });\n\n  describe('when called after options are added', () => {\n    it('should throw error', () => {\n      command.option('-f, --foo');\n      assert.throws(\n        () => command.storeOptionsAsProperties(),\n        /call .storeOptionsAsProperties\\(\\) before adding options/\n      );\n    });\n  });\n\n  describe('when called after option values are set', () => {\n    it('should throw error', () => {\n      command._optionValues.foo = 'bar';\n      assert.throws(\n        () => command.storeOptionsAsProperties(),\n        /call .storeOptionsAsProperties\\(\\) before setting option values/\n      );\n    });\n  });\n\n  describe('when called with options but no values', () => {\n    it('should throw error for options length check', () => {\n      command.option('-f, --foo');\n      command.options = []; // Hack to test just the values check\n      command._optionValues.foo = 'bar';\n      assert.throws(\n        () => command.storeOptionsAsProperties(),\n        /call .storeOptionsAsProperties\\(\\) before setting option values/\n      );\n    });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 217,
+      "completion_tokens": 735,
+      "total_tokens": 952,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 217
+    },
+    "system_fingerprint": ""
+  }
+}

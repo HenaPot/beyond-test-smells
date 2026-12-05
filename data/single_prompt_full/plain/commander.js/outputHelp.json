@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "outputHelp",
+  "tp_access_path": "commander.Command.prototype.outputHelp",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.outputHelp` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\noutputHelp(contextOptions) {\n    let deprecatedCallback;\n    if (typeof contextOptions === 'function') {\n      deprecatedCallback = contextOptions;\n      contextOptions = undefined;\n    }\n\n    const outputContext = this._getOutputContext(contextOptions);\n    /** @type {HelpTextEventContext} */\n    const eventContext = {\n      error: outputContext.error,\n      write: outputContext.write,\n      command: this,\n    };\n\n    this._getCommandAndAncestors()\n      .reverse()\n      .forEach((command) => command.emit('beforeAllHelp', eventContext));\n    this.emit('beforeHelp', eventContext);\n\n    let helpInformation = this.helpInformation({ error: outputContext.error });\n    if (deprecatedCallback) {\n      helpInformation = deprecatedCallback(helpInformation);\n      if (\n        typeof helpInformation !== 'string' &&\n        !Buffer.isBuffer(helpInformation)\n      ) {\n        throw new Error('outputHelp callback must return a string or a Buffer');\n      }\n    }\n    outputContext.write(helpInformation);\n\n    if (this._getHelpOption()?.long) {\n      this.emit(this._getHelpOption().long); // deprecated\n    }\n    this.emit('afterHelp', eventContext);\n    this._getCommandAndAncestors().forEach((command) =>\n      command.emit('afterAllHelp', eventContext),\n    );\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 369,
+    "completion_tokens": 818,
+    "total_tokens": 1187,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 369
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:07:53+00:00",
+  "response": {
+    "id": "01a213ad1740b29499b87652c9304298",
+    "object": "chat.completion",
+    "created": 1795626440,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `outputHelp` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst sinon = require('sinon');\n\ndescribe('Command.prototype.outputHelp', () => {\n  let command;\n  let writeStub;\n  let emitSpy;\n\n  beforeEach(() => {\n    command = new commander.Command('test');\n    writeStub = sinon.stub().returns(undefined);\n    emitSpy = sinon.spy(command, 'emit');\n  });\n\n  afterEach(() => {\n    sinon.restore();\n  });\n\n  it('should output help text with default options', () => {\n    const contextOptions = { write: writeStub };\n    command.outputHelp(contextOptions);\n\n    assert.ok(writeStub.calledOnce);\n    const helpText = writeStub.args[0][0];\n    assert.match(helpText, /^Usage: test/);\n    assert.ok(emitSpy.calledWith('beforeHelp'));\n    assert.ok(emitSpy.calledWith('afterHelp'));\n  });\n\n  it('should support deprecated callback function', () => {\n    const callback = (helpText) => `Modified: ${helpText}`;\n    const writeStub = sinon.stub();\n    command.outputHelp(callback, { write: writeStub });\n\n    assert.ok(writeStub.calledOnce);\n    const output = writeStub.args[0][0];\n    assert.match(output, /^Modified: Usage: test/);\n  });\n\n  it('should throw error when deprecated callback returns invalid type', () => {\n    const callback = () => 123;\n    assert.throws(\n      () => command.outputHelp(callback),\n      /outputHelp callback must return a string or a Buffer/\n    );\n  });\n\n  it('should emit events in correct order', () => {\n    const parentCommand = new commander.Command('parent');\n    parentCommand.addCommand(command);\n    const parentEmitSpy = sinon.spy(parentCommand, 'emit');\n\n    const contextOptions = { write: writeStub };\n    command.outputHelp(contextOptions);\n\n    // Check event order\n    assert.ok(parentEmitSpy.calledBefore(emitSpy));\n    assert.ok(parentEmitSpy.calledWith('beforeAllHelp'));\n    assert.ok(emitSpy.calledWith('beforeHelp'));\n    assert.ok(emitSpy.calledWith('afterHelp'));\n    assert.ok(parentEmitSpy.calledWith('afterAllHelp'));\n  });\n\n  it('should use error stream when specified', () => {\n    const errorStub = sinon.stub().returns(false);\n    const contextOptions = { write: writeStub, error: errorStub };\n    command.outputHelp(contextOptions);\n\n    assert.ok(writeStub.calledOnce);\n    assert.ok(emitSpy.calledWith('beforeHelp', sinon.match({ error: errorStub })));\n  });\n\n  it('should emit deprecated help option event if defined', () => {\n    command.helpOption('-h, --help', 'display help');\n    const contextOptions = { write: writeStub };\n    command.outputHelp(contextOptions);\n\n    assert.ok(emitSpy.calledWith('--help'));\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality with default options\n2. Support for the deprecated callback function\n3. Error handling for invalid callback return types\n4. Event emission order and hierarchy (including parent commands)\n5. Error stream handling\n6. Deprecated help option event emission\n\nNote that the tests use Sinon for spying/stubbing, which is a common testing utility. You'll need to install it as a dev dependency (`npm install sinon --save-dev`) if you haven't already.\n\nThe tests verify both the output behavior and the event emission patterns of the `outputHelp` function, covering the main paths through the code."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 369,
+      "completion_tokens": 818,
+      "total_tokens": 1187,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 369
+    },
+    "system_fingerprint": ""
+  }
+}

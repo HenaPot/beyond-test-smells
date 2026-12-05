@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "findConfigFile",
+  "tp_access_path": "eslint.ESLint.prototype.findConfigFile",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.ESLint.prototype.findConfigFile` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nfindConfigFile(filePath) {\n\t\tconst options = privateMembers.get(this).options;\n\n\t\t/*\n\t\t * Because the new config lookup scheme skips the current directory\n\t\t * and looks into the parent directories, we need to use a placeholder\n\t\t * directory to ensure the file in cwd is checked.\n\t\t */\n\t\tconst fakeCwd = path.join(options.cwd, \"__placeholder__\");\n\n\t\treturn this.#configLoader\n\t\t\t.findConfigFileForPath(filePath ?? fakeCwd)\n\t\t\t.catch(() => void 0);\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 241,
+    "completion_tokens": 1034,
+    "total_tokens": 1275,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 241
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:09:54+00:00",
+  "response": {
+    "id": "01a213e5c51bbefab0004f53a3855cee",
+    "object": "chat.completion",
+    "created": 1795630155,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me break down the analysis first:\n\n1. **Function Purpose**: This function finds an ESLint configuration file (.eslintrc.* or eslint.config.js) for a given file path. If no file path is provided, it uses a placeholder directory to check the current working directory.\n\n2. **Key Behaviors**:\n   - Uses the ESLint instance's options.cwd as base directory\n   - Creates a fake directory \"__placeholder__\" to force checking the current directory\n   - Returns a Promise that resolves to the config file path or undefined\n   - Handles errors by returning undefined\n\n3. **Important Test Cases**:\n   - When config exists in cwd (should return path)\n   - When config exists in parent directory (should return parent's config path)\n   - When no config exists (should return undefined)\n   - When filePath is provided vs not provided\n   - Error handling case\n\n4. **Edge Cases**:\n   - filePath is null/undefined\n   - filePath is invalid\n   - cwd has no config but parent does\n   - no config exists at all\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst path = require('path');\nconst fs = require('fs');\nconst { describe, it, before, after } = require('mocha');\nconst eslint = require('eslint');\nconst { createSandbox } = require('sinon');\n\ndescribe('eslint.ESLint.prototype.findConfigFile', () => {\n  const sandbox = createSandbox();\n  let ESLint;\n  let instance;\n  let tempDir;\n\n  before(() => {\n    ESLint = eslint.ESLint;\n    instance = new ESLint();\n  });\n\n  afterEach(() => {\n    sandbox.restore();\n  });\n\n  it('should return config path when config exists in cwd', async () => {\n    // Create temp dir with config file\n    tempDir = fs.realpathSync(fs.mkdtempSync('eslint-test-'));\n    const configPath = path.join(tempDir, '.eslintrc.js');\n    fs.writeFileSync(configPath, 'module.exports = {};');\n\n    // Mock cwd to our temp dir\n    sandbox.stub(instance.options, 'cwd').value(tempDir);\n\n    const result = await instance.findConfigFile();\n    assert.strictEqual(result, configPath);\n  });\n\n  it('should return parent config path when config exists in parent directory', async () => {\n    // Create temp dir structure\n    tempDir = fs.realpathSync(fs.mkdtempSync('eslint-test-'));\n    const parentConfigPath = path.join(tempDir, '.eslintrc.json');\n    fs.writeFileSync(parentConfigPath, '{}');\n    \n    const subDir = path.join(tempDir, 'subdir');\n    fs.mkdirSync(subDir);\n\n    // Mock cwd to subdir\n    sandbox.stub(instance.options, 'cwd').value(subDir);\n\n    const result = await instance.findConfigFile();\n    assert.strictEqual(result, parentConfigPath);\n  });\n\n  it('should return undefined when no config exists', async () => {\n    // Create empty temp dir\n    tempDir = fs.realpathSync(fs.mkdtempSync('eslint-test-'));\n    sandbox.stub(instance.options, 'cwd').value(tempDir);\n\n    const result = await instance.findConfigFile();\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should use provided filePath instead of cwd when given', async () => {\n    // Create temp dir structure\n    tempDir = fs.realpathSync(fs.mkdtempSync('eslint-test-'));\n    const filePath = path.join(tempDir, 'test.js');\n    fs.writeFileSync(filePath, '');\n    \n    const configPath = path.join(tempDir, '.eslintrc.js');\n    fs.writeFileSync(configPath, 'module.exports = {};');\n\n    // Mock cwd to something else to verify it's not used\n    sandbox.stub(instance.options, 'cwd').value('/some/other/path');\n\n    const result = await instance.findConfigFile(filePath);\n    assert.strictEqual(result, configPath);\n  });\n\n  it('should return undefined when config lookup fails', async () => {\n    // Stub the internal configLoader to throw an error\n    sandbox.stub(instance, 'configLoader').get(() => ({\n      findConfigFileForPath: () => Promise.reject(new Error('Failed'))\n    }));\n\n    const result = await instance.findConfigFile();\n    assert.strictEqual(result, undefined);\n  });\n\n  after(() => {\n    // Clean up temp dirs if they exist\n    if (tempDir && fs.existsSync(tempDir)) {\n      fs.rmSync(tempDir, { recursive: true, force: true });\n    }\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 241,
+      "completion_tokens": 1034,
+      "total_tokens": 1275,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 241
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "implies",
+  "tp_access_path": "commander.Option.prototype.implies",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Option.prototype.implies` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nimplies(impliedOptionValues) {\n    let newImplied = impliedOptionValues;\n    if (typeof impliedOptionValues === 'string') {\n      // string is not documented, but easy mistake and we can do what user probably intended.\n      newImplied = { [impliedOptionValues]: true };\n    }\n    this.implied = Object.assign(this.implied || {}, newImplied);\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 166,
+    "completion_tokens": 515,
+    "total_tokens": 681,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 166
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:50:17+00:00",
+  "response": {
+    "id": "01a2139d2bdb23c76400957bff280a69",
+    "object": "chat.completion",
+    "created": 1795625397,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Option.prototype.implies` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Option.implies()', function() {\n  it('should set implied options when passed an object', function() {\n    const option = new commander.Option('-f, --foo');\n    const impliedOptions = { '--bar': true, '--baz': false };\n    \n    option.implies(impliedOptions);\n    \n    assert.deepStrictEqual(option.implied, impliedOptions);\n  });\n\n  it('should merge new implied options with existing ones', function() {\n    const option = new commander.Option('-f, --foo');\n    option.implied = { '--bar': true };\n    const newImpliedOptions = { '--baz': false };\n    \n    option.implies(newImpliedOptions);\n    \n    assert.deepStrictEqual(option.implied, { '--bar': true, '--baz': false });\n  });\n\n  it('should convert string parameter to implied option object with true value', function() {\n    const option = new commander.Option('-f, --foo');\n    \n    option.implies('--bar');\n    \n    assert.deepStrictEqual(option.implied, { '--bar': true });\n  });\n\n  it('should return the option instance for chaining', function() {\n    const option = new commander.Option('-f, --foo');\n    \n    const result = option.implies({ '--bar': true });\n    \n    assert.strictEqual(result, option);\n  });\n\n  it('should handle when this.implied is initially undefined', function() {\n    const option = new commander.Option('-f, --foo');\n    delete option.implied;\n    \n    option.implies({ '--bar': true });\n    \n    assert.deepStrictEqual(option.implied, { '--bar': true });\n  });\n});\n```\n\nThis test file covers:\n1. Basic functionality with an object parameter\n2. Merging new implied options with existing ones\n3. The undocumented string parameter case that gets converted to an object\n4. The chaining behavior (returning `this`)\n5. The case when `this.implied` is initially undefined\n\nEach test case uses appropriate assertions to verify the expected behavior of the `implies` method. The tests follow the standard Mocha structure with `describe` and `it` blocks."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 166,
+      "completion_tokens": 515,
+      "total_tokens": 681,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 166
+    },
+    "system_fingerprint": ""
+  }
+}

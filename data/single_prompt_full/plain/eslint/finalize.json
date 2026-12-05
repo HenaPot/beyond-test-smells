@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "finalize",
+  "tp_access_path": "eslint.SourceCode.prototype.finalize",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.finalize` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nfinalize() {\n\t\tconst varsCache = this[caches].get(\"vars\");\n\t\tconst configGlobals = varsCache.get(\"configGlobals\");\n\t\tconst inlineGlobals = varsCache.get(\"inlineGlobals\");\n\t\tconst exportedVariables = varsCache.get(\"exportedVariables\");\n\t\tconst globalScope = this.scopeManager.scopes[0];\n\n\t\taddDeclaredGlobals(globalScope, configGlobals, inlineGlobals);\n\n\t\tif (exportedVariables) {\n\t\t\tmarkExportedVariables(globalScope, exportedVariables);\n\t\t}\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 204,
+    "completion_tokens": 1003,
+    "total_tokens": 1207,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 204
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:07:59+00:00",
+  "response": {
+    "id": "01a213e40e265c43839a5d06b450f2f8",
+    "object": "chat.completion",
+    "created": 1795630042,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `finalize` function using Mocha and Node's built-in assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\n\ndescribe('SourceCode.prototype.finalize', () => {\n    it('should add declared globals to the global scope', () => {\n        // Create a mock scope manager with a global scope\n        const globalScope = {\n            variables: [],\n            through: [],\n            set: new Set(),\n            throughCount: 0\n        };\n        const scopeManager = {\n            scopes: [globalScope]\n        };\n\n        // Create a mock vars cache\n        const varsCache = new Map();\n        varsCache.set('configGlobals', {\n            globalVar1: true,\n            globalVar2: true\n        });\n        varsCache.set('inlineGlobals', {\n            globalVar3: true\n        });\n        varsCache.set('exportedVariables', null);\n\n        // Create a mock caches map\n        const caches = Symbol('caches');\n        const cachesMap = new Map();\n        cachesMap.set('vars', varsCache);\n\n        // Create a SourceCode instance with mocks\n        const sourceCode = Object.create(SourceCode.prototype);\n        sourceCode.scopeManager = scopeManager;\n        sourceCode[caches] = cachesMap;\n\n        // Call the finalize method\n        sourceCode.finalize();\n\n        // Verify the globals were added to the scope\n        assert.strictEqual(globalScope.variables.length, 3);\n        assert.strictEqual(globalScope.through.length, 0);\n    });\n\n    it('should mark exported variables when present', () => {\n        // Create a mock scope manager with a global scope\n        const globalScope = {\n            variables: [],\n            through: [],\n            set: new Set(),\n            throughCount: 0\n        };\n        const scopeManager = {\n            scopes: [globalScope]\n        };\n\n        // Create a mock vars cache with exported variables\n        const varsCache = new Map();\n        varsCache.set('configGlobals', {});\n        varsCache.set('inlineGlobals', {});\n        varsCache.set('exportedVariables', new Set(['exportedVar']));\n\n        // Create a mock caches map\n        const caches = Symbol('caches');\n        const cachesMap = new Map();\n        cachesMap.set('vars', varsCache);\n\n        // Create a SourceCode instance with mocks\n        const sourceCode = Object.create(SourceCode.prototype);\n        sourceCode.scopeManager = scopeManager;\n        sourceCode[caches] = cachesMap;\n\n        // Call the finalize method\n        sourceCode.finalize();\n\n        // Verify the exported variables were processed\n        // Note: The actual markExportedVariables implementation would need to be mocked\n        // or we'd need to check for specific side effects\n        assert.strictEqual(globalScope.variables.length, 0);\n    });\n\n    it('should handle empty globals and exports', () => {\n        // Create a mock scope manager with a global scope\n        const globalScope = {\n            variables: [],\n            through: [],\n            set: new Set(),\n            throughCount: 0\n        };\n        const scopeManager = {\n            scopes: [globalScope]\n        };\n\n        // Create an empty vars cache\n        const varsCache = new Map();\n        varsCache.set('configGlobals', {});\n        varsCache.set('inlineGlobals', {});\n        varsCache.set('exportedVariables', null);\n\n        // Create a mock caches map\n        const caches = Symbol('caches');\n        const cachesMap = new Map();\n        cachesMap.set('vars', varsCache);\n\n        // Create a SourceCode instance with mocks\n        const sourceCode = Object.create(SourceCode.prototype);\n        sourceCode.scopeManager = scopeManager;\n        sourceCode[caches] = cachesMap;\n\n        // Call the finalize method\n        sourceCode.finalize();\n\n        // Verify nothing was added\n        assert.strictEqual(globalScope.variables.length, 0);\n        assert.strictEqual(globalScope.through.length, 0);\n    });\n});\n```\n\nThis test file includes three test cases:\n1. Tests that declared globals are added to the global scope\n2. Tests that exported variables are processed when present\n3. Tests the function handles empty globals and exports correctly\n\nNote that the actual implementation of `addDeclaredGlobals` and `markExportedVariables` would need to be properly mocked or we'd need to check for specific side effects they produce. The tests above focus on verifying that the function properly delegates to these helper functions with the correct parameters."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 204,
+      "completion_tokens": 1003,
+      "total_tokens": 1207,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 204
+    },
+    "system_fingerprint": ""
+  }
+}

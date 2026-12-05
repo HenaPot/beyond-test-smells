@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "promisify",
+  "tp_access_path": "bluebird.promisify",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.promisify` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (fn, options) {\n    if (typeof fn !== \"function\") {\n        throw new TypeError(\"expecting a function but got \" + util.classString(fn));\n    }\n    if (isPromisified(fn)) {\n        return fn;\n    }\n    options = Object(options);\n    var receiver = options.context === undefined ? THIS : options.context;\n    var multiArgs = !!options.multiArgs;\n    var ret = promisify(fn, receiver, multiArgs);\n    util.copyDescriptors(fn, ret, propsFilter);\n    return ret;\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 197,
+    "completion_tokens": 736,
+    "total_tokens": 933,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 197
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:35:56+00:00",
+  "response": {
+    "id": "01a2135902deb51fcc6057579a3129ee",
+    "object": "chat.completion",
+    "created": 1795620930,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for `bluebird.promisify` using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst bluebird = require('bluebird');\nconst util = require('util');\n\ndescribe('bluebird.promisify', function() {\n    it('should throw TypeError when input is not a function', function() {\n        assert.throws(\n            () => bluebird.promisify(null),\n            {\n                name: 'TypeError',\n                message: 'expecting a function but got null'\n            }\n        );\n\n        assert.throws(\n            () => bluebird.promisify('not a function'),\n            {\n                name: 'TypeError',\n                message: 'expecting a function but got string'\n            }\n        );\n    });\n\n    it('should return the same function if already promisified', function() {\n        function testFn() {}\n        const promisified = bluebird.promisify(testFn);\n        const result = bluebird.promisify(promisified);\n        assert.strictEqual(result, promisified);\n    });\n\n    it('should promisify a callback-style function', async function() {\n        function callbackFn(arg, cb) {\n            process.nextTick(() => cb(null, arg.toUpperCase()));\n        }\n\n        const promisified = bluebird.promisify(callbackFn);\n        const result = await promisified('test');\n        assert.strictEqual(result, 'TEST');\n    });\n\n    it('should respect context option', async function() {\n        const obj = {\n            value: 'test',\n            callbackFn: function(cb) {\n                process.nextTick(() => cb(null, this.value.toUpperCase()));\n            }\n        };\n\n        const promisified = bluebird.promisify(obj.callbackFn, { context: obj });\n        const result = await promisified();\n        assert.strictEqual(result, 'TEST');\n    });\n\n    it('should support multiArgs option', async function() {\n        function multiCallbackFn(cb) {\n            process.nextTick(() => cb(null, 'a', 'b', 'c'));\n        }\n\n        const promisified = bluebird.promisify(multiCallbackFn, { multiArgs: true });\n        const results = await promisified();\n        assert.deepStrictEqual(results, ['a', 'b', 'c']);\n    });\n\n    it('should copy descriptors from original function', function() {\n        function testFn() {}\n        testFn.prop = 'value';\n        testFn.anotherProp = 123;\n        Object.defineProperty(testFn, 'readOnlyProp', {\n            value: 'readOnly',\n            writable: false\n        });\n\n        const promisified = bluebird.promisify(testFn);\n        assert.strictEqual(promisified.prop, 'value');\n        assert.strictEqual(promisified.anotherProp, 123);\n        assert.strictEqual(promisified.readOnlyProp, 'readOnly');\n        assert.throws(() => { promisified.readOnlyProp = 'new'; }, TypeError);\n    });\n});\n```\n\nThis test suite covers:\n1. Type checking of input\n2. Handling already promisified functions\n3. Basic promisification functionality\n4. Context binding\n5. Multiple arguments support\n6. Descriptor copying behavior\n\nThe tests use async/await where appropriate to test the promise functionality, and include both error cases and success scenarios. The assert module's methods are used to verify both synchronous and asynchronous behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 197,
+      "completion_tokens": 736,
+      "total_tokens": 933,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 197
+    },
+    "system_fingerprint": ""
+  }
+}

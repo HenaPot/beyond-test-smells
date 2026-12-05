@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "groupItems",
+  "tp_access_path": "commander.Help.prototype.groupItems",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.groupItems` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ngroupItems(unsortedItems, visibleItems, getGroup) {\n    const result = new Map();\n    // Add groups in order of appearance in unsortedItems.\n    unsortedItems.forEach((item) => {\n      const group = getGroup(item);\n      if (!result.has(group)) result.set(group, []);\n    });\n    // Add items in order of appearance in visibleItems.\n    visibleItems.forEach((item) => {\n      const group = getGroup(item);\n      if (!result.has(group)) {\n        result.set(group, []);\n      }\n      result.get(group).push(item);\n    });\n    return result;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 252,
+    "completion_tokens": 1177,
+    "total_tokens": 1429,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 252
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:45:52+00:00",
+  "response": {
+    "id": "01a21398c5ddebc31c298c45685fffab",
+    "object": "chat.completion",
+    "created": 1795625109,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `groupItems` function first:\n\n1. **Function Purpose**:\n   - Groups items from `visibleItems` into categories specified by `getGroup`\n   - Preserves order of groups from `unsortedItems` and items from `visibleItems`\n   - Returns a Map where keys are group names and values are arrays of items\n\n2. **Inputs/Outputs**:\n   - Inputs:\n     - `unsortedItems`: Used only to determine group order (via their group names)\n     - `visibleItems`: Actual items to be grouped\n     - `getGroup`: Function that extracts group name from an item\n   - Output: Map<groupName, item[]>\n\n3. **Key Test Cases**:\n   - Basic grouping with simple items\n   - Empty inputs\n   - Mixed groups (some items share groups, some don't)\n   - Groups in unsortedItems that don't appear in visibleItems\n   - Items in visibleItems that weren't in unsortedItems (should still be grouped)\n   - Custom getGroup function\n\n4. **Edge Cases**:\n   - Empty arrays\n   - Duplicate items\n   - getGroup returns non-string values\n   - getGroup throws errors\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.prototype.groupItems', function() {\n  it('should group items by simple property', function() {\n    const help = new Help();\n    const unsortedItems = [\n      { name: 'a', group: 'X' },\n      { name: 'b', group: 'Y' }\n    ];\n    const visibleItems = [\n      { name: 'a', group: 'X' },\n      { name: 'b', group: 'Y' },\n      { name: 'c', group: 'X' }\n    ];\n    const getGroup = (item) => item.group;\n    const result = help.groupItems(unsortedItems, visibleItems, getGroup);\n\n    assert(result instanceof Map);\n    assert.deepStrictEqual(Array.from(result.keys()), ['X', 'Y']);\n    assert.deepStrictEqual(result.get('X'), [{ name: 'a', group: 'X' }, { name: 'c', group: 'X' }]);\n    assert.deepStrictEqual(result.get('Y'), [{ name: 'b', group: 'Y' }]);\n  });\n\n  it('should handle empty inputs', function() {\n    const help = new Help();\n    const result = help.groupItems([], [], (item) => item.group);\n\n    assert(result instanceof Map);\n    assert.strictEqual(result.size, 0);\n  });\n\n  it('should preserve group order from unsortedItems', function() {\n    const help = new Help();\n    const unsortedItems = [\n      { group: 'B' },\n      { group: 'A' }\n    ];\n    const visibleItems = [\n      { group: 'A' },\n      { group: 'B' }\n    ];\n    const result = help.groupItems(unsortedItems, visibleItems, (item) => item.group);\n\n    assert.deepStrictEqual(Array.from(result.keys()), ['B', 'A']);\n  });\n\n  it('should handle groups in unsortedItems but not in visibleItems', function() {\n    const help = new Help();\n    const unsortedItems = [\n      { group: 'X' },\n      { group: 'Y' }\n    ];\n    const visibleItems = [\n      { group: 'X' }\n    ];\n    const result = help.groupItems(unsortedItems, visibleItems, (item) => item.group);\n\n    assert.deepStrictEqual(Array.from(result.keys()), ['X', 'Y']);\n    assert.deepStrictEqual(result.get('X'), [{ group: 'X' }]);\n    assert.deepStrictEqual(result.get('Y'), []);\n  });\n\n  it('should handle groups in visibleItems but not in unsortedItems', function() {\n    const help = new Help();\n    const unsortedItems = [\n      { group: 'X' }\n    ];\n    const visibleItems = [\n      { group: 'X' },\n      { group: 'NEW' }\n    ];\n    const result = help.groupItems(unsortedItems, visibleItems, (item) => item.group);\n\n    assert.deepStrictEqual(Array.from(result.keys()), ['X', 'NEW']);\n    assert.deepStrictEqual(result.get('X'), [{ group: 'X' }]);\n    assert.deepStrictEqual(result.get('NEW'), [{ group: 'NEW' }]);\n  });\n\n  it('should handle non-string group names', function() {\n    const help = new Help();\n    const unsortedItems = [\n      { id: 1 }\n    ];\n    const visibleItems = [\n      { id: 1 },\n      { id: null }\n    ];\n    const result = help.groupItems(unsortedItems, visibleItems, (item) => item.id);\n\n    assert.deepStrictEqual(Array.from(result.keys()), [1, null]);\n    assert.deepStrictEqual(result.get(1), [{ id: 1 }]);\n    assert.deepStrictEqual(result.get(null), [{ id: null }]);\n  });\n\n  it('should throw if getGroup throws', function() {\n    const help = new Help();\n    const items = [{}];\n    const badGetGroup = () => { throw new Error('test error'); };\n\n    assert.throws(() => {\n      help.groupItems(items, items, badGetGroup);\n    }, /test error/);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 252,
+      "completion_tokens": 1177,
+      "total_tokens": 1429,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 252
+    },
+    "system_fingerprint": ""
+  }
+}

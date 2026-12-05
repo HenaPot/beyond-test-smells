@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "hook",
+  "tp_access_path": "commander.Command.prototype.hook",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.hook` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nhook(event, listener) {\n    const allowedValues = ['preSubcommand', 'preAction', 'postAction'];\n    if (!allowedValues.includes(event)) {\n      throw new Error(`Unexpected value for event passed to hook : '${event}'.\nExpecting one of '${allowedValues.join(\"', '\")}'`);\n    }\n    if (this._lifeCycleHooks[event]) {\n      this._lifeCycleHooks[event].push(listener);\n    } else {\n      this._lifeCycleHooks[event] = [listener];\n    }\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 201,
+    "completion_tokens": 704,
+    "total_tokens": 905,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 201
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:49:28+00:00",
+  "response": {
+    "id": "01a2139c42b0c1b9a8b41cbc79e2f847",
+    "object": "chat.completion",
+    "created": 1795625337,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.hook` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.hook', function() {\n  beforeEach(function() {\n    // Create a fresh command instance for each test\n    this.command = new commander.Command();\n  });\n\n  it('should add a listener for a valid event', function() {\n    const listener = () => {};\n    this.command.hook('preAction', listener);\n\n    assert.strictEqual(this.command._lifeCycleHooks.preAction.length, 1);\n    assert.strictEqual(this.command._lifeCycleHooks.preAction[0], listener);\n  });\n\n  it('should allow multiple listeners for same event', function() {\n    const listener1 = () => {};\n    const listener2 = () => {};\n    \n    this.command.hook('postAction', listener1);\n    this.command.hook('postAction', listener2);\n\n    assert.strictEqual(this.command._lifeCycleHooks.postAction.length, 2);\n    assert.strictEqual(this.command._lifeCycleHooks.postAction[0], listener1);\n    assert.strictEqual(this.command._lifeCycleHooks.postAction[1], listener2);\n  });\n\n  it('should return the command instance for chaining', function() {\n    const listener = () => {};\n    const returnValue = this.command.hook('preSubcommand', listener);\n\n    assert.strictEqual(returnValue, this.command);\n  });\n\n  it('should throw error for invalid event type', function() {\n    const invalidEvent = 'invalidEvent';\n    const listener = () => {};\n    \n    assert.throws(\n      () => this.command.hook(invalidEvent, listener),\n      {\n        name: 'Error',\n        message: `Unexpected value for event passed to hook : '${invalidEvent}'.\\nExpecting one of 'preSubcommand', 'preAction', 'postAction'`\n      }\n    );\n  });\n\n  it('should initialize hook array when first listener is added', function() {\n    assert.strictEqual(this.command._lifeCycleHooks.preAction, undefined);\n    \n    const listener = () => {};\n    this.command.hook('preAction', listener);\n    \n    assert(Array.isArray(this.command._lifeCycleHooks.preAction));\n  });\n\n  it('should support all allowed event types', function() {\n    const listener = () => {};\n    \n    this.command.hook('preSubcommand', listener);\n    this.command.hook('preAction', listener);\n    this.command.hook('postAction', listener);\n    \n    assert.strictEqual(this.command._lifeCycleHooks.preSubcommand.length, 1);\n    assert.strictEqual(this.command._lifeCycleHooks.preAction.length, 1);\n    assert.strictEqual(this.command._lifeCycleHooks.postAction.length, 1);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality of adding a listener\n2. Multiple listeners for the same event\n3. Chaining support (returning command instance)\n4. Error handling for invalid event types\n5. Initialization of the hook array\n6. Support for all valid event types\n\nEach test uses a fresh command instance created in the beforeEach hook to ensure test isolation. The tests verify both the happy path and error cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 201,
+      "completion_tokens": 704,
+      "total_tokens": 905,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 201
+    },
+    "system_fingerprint": ""
+  }
+}

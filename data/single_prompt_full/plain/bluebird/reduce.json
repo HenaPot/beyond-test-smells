@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "reduce",
+  "tp_access_path": "bluebird.reduce",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.reduce` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (promises, fn, initialValue, _each) {\n    return reduce(promises, fn, initialValue, _each);\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 829,
+    "total_tokens": 935,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 106
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:39:14+00:00",
+  "response": {
+    "id": "01a2135be26980219cff4a47602a6a8c",
+    "object": "chat.completion",
+    "created": 1795621118,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `bluebird.reduce` function using Mocha and Node's assert module:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.reduce', function() {\n    it('should reduce an array of values with async function', function() {\n        const values = [1, 2, 3, 4];\n        const sumReducer = (total, current) => bluebird.delay(10).then(() => total + current);\n\n        return bluebird.reduce(values, sumReducer, 0)\n            .then(result => {\n                assert.strictEqual(result, 10);\n            });\n    });\n\n    it('should work with an empty array and return initial value', function() {\n        const values = [];\n        const sumReducer = (total, current) => total + current;\n\n        return bluebird.reduce(values, sumReducer, 42)\n            .then(result => {\n                assert.strictEqual(result, 42);\n            });\n    });\n\n    it('should use first item as initial value if none provided', function() {\n        const values = [10, 20, 30];\n        const sumReducer = (total, current) => total + current;\n\n        return bluebird.reduce(values, sumReducer)\n            .then(result => {\n                assert.strictEqual(result, 60);\n            });\n    });\n\n    it('should handle promise values in the array', function() {\n        const values = [\n            bluebird.delay(10).thenReturn(1),\n            bluebird.delay(20).thenReturn(2),\n            bluebird.delay(30).thenReturn(3)\n        ];\n        const sumReducer = (total, current) => total + current;\n\n        return bluebird.reduce(values, sumReducer, 0)\n            .then(result => {\n                assert.strictEqual(result, 6);\n            });\n    });\n\n    it('should propagate errors from the reducer function', function() {\n        const values = [1, 2, 3];\n        const errorReducer = () => bluebird.reject(new Error('Reducer failed'));\n\n        return bluebird.reduce(values, errorReducer, 0)\n            .then(() => assert.fail('Should have rejected'))\n            .catch(err => {\n                assert.strictEqual(err.message, 'Reducer failed');\n            });\n    });\n\n    it('should propagate errors from promise values', function() {\n        const values = [\n            bluebird.resolve(1),\n            bluebird.reject(new Error('Value failed'))\n        ];\n        const sumReducer = (total, current) => total + current;\n\n        return bluebird.reduce(values, sumReducer, 0)\n            .then(() => assert.fail('Should have rejected'))\n            .catch(err => {\n                assert.strictEqual(err.message, 'Value failed');\n            });\n    });\n\n    it('should work with the _each option', function() {\n        const values = [1, 2, 3, 4];\n        const sumReducer = (total, current) => total + current;\n        const _each = (value, index, length) => {\n            assert.strictEqual(index + 1, value);\n            assert.strictEqual(length, 4);\n        };\n\n        return bluebird.reduce(values, sumReducer, 0, _each)\n            .then(result => {\n                assert.strictEqual(result, 10);\n            });\n    });\n});\n```\n\nThis test file covers the following scenarios:\n1. Basic reduction with async reducer function\n2. Empty array case with initial value\n3. Missing initial value (should use first array item)\n4. Array containing promises\n5. Error handling from reducer function\n6. Error handling from promise values in array\n7. Optional _each callback functionality\n\nThe tests use both synchronous and asynchronous reducers, check proper error propagation, and verify the behavior with different input variations. Each test returns a promise that Mocha will wait for, making them all work with the asynchronous nature of Bluebird's promises."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 106,
+      "completion_tokens": 829,
+      "total_tokens": 935,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 106
+    },
+    "system_fingerprint": ""
+  }
+}

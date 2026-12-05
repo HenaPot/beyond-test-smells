@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "exitOverride",
+  "tp_access_path": "commander.Command.prototype.exitOverride",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.exitOverride` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nexitOverride(fn) {\n    if (fn) {\n      this._exitCallback = fn;\n    } else {\n      this._exitCallback = (err) => {\n        if (err.code !== 'commander.executeSubCommandAsync') {\n          throw err;\n        } else {\n          // Async callback from spawn events, not useful to throw.\n        }\n      };\n    }\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 205,
+    "completion_tokens": 670,
+    "total_tokens": 875,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 205
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:36:38+00:00",
+  "response": {
+    "id": "01a213909d7ac0079911990263a0ccc5",
+    "object": "chat.completion",
+    "created": 1795624574,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the function step by step:\n\n1. Function Purpose:\n- Allows overriding Commander's default exit behavior when errors occur\n- Can either take a custom callback or use a default one\n- The default callback throws errors except for 'commander.executeSubCommandAsync'\n\n2. Key Test Cases:\n- Test with no arguments (should set default handler)\n- Test with custom callback (should use provided function)\n- Test that default handler throws normal errors\n- Test that default handler ignores 'commander.executeSubCommandAsync' errors\n- Test chaining behavior (returns command instance)\n\n3. Edge Cases:\n- Passing null/undefined as callback\n- Passing non-function values\n- Different error types\n\nHere's the complete test file:\n\n```js\nconst commander = require('commander');\nconst assert = require('assert');\nconst { describe, it } = require('mocha');\n\ndescribe('commander.Command.prototype.exitOverride', () => {\n  it('should set default exit handler when no callback provided', () => {\n    const cmd = new commander.Command();\n    cmd.exitOverride();\n\n    assert.strictEqual(typeof cmd._exitCallback, 'function');\n  });\n\n  it('should use custom callback when provided', () => {\n    const cmd = new commander.Command();\n    const customFn = () => {};\n    cmd.exitOverride(customFn);\n\n    assert.strictEqual(cmd._exitCallback, customFn);\n  });\n\n  it('should throw error with default handler', () => {\n    const cmd = new commander.Command();\n    cmd.exitOverride();\n\n    const testError = new Error('Test error');\n    assert.throws(() => cmd._exitCallback(testError), { message: 'Test error' });\n  });\n\n  it('should not throw for executeSubCommandAsync with default handler', () => {\n    const cmd = new commander.Command();\n    cmd.exitOverride();\n\n    const testError = new Error('Async error');\n    testError.code = 'commander.executeSubCommandAsync';\n    assert.doesNotThrow(() => cmd._exitCallback(testError));\n  });\n\n  it('should return command instance for chaining', () => {\n    const cmd = new commander.Command();\n    const result = cmd.exitOverride();\n\n    assert.strictEqual(result, cmd);\n  });\n\n  it('should handle null/undefined callback by using default handler', () => {\n    const cmd = new commander.Command();\n    cmd.exitOverride(null);\n\n    assert.strictEqual(typeof cmd._exitCallback, 'function');\n    assert.throws(() => cmd._exitCallback(new Error('Test')));\n  });\n\n  it('should throw if non-function callback provided', () => {\n    const cmd = new commander.Command();\n    \n    assert.throws(() => cmd.exitOverride('not a function'), {\n      message: /must be a function/\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. The basic functionality with and without arguments\n2. The special case for async subcommands\n3. Error handling cases\n4. Type checking for the callback\n5. The chaining behavior\n6. Edge cases with null/undefined\n\nAll tests use Node's assert module and follow Mocha's describe/it structure. The tests verify both the happy path and error cases, ensuring the function behaves as expected in various scenarios."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 205,
+      "completion_tokens": 670,
+      "total_tokens": 875,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 205
+    },
+    "system_fingerprint": ""
+  }
+}

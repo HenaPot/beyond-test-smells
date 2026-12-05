@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "plural",
+  "target": "monkeyPatch",
+  "tp_access_path": "plural.monkeyPatch",
+  "package": "plural",
+  "prompt": "Write unit tests for the function `plural.monkeyPatch` from the npm package `plural`.\nLoad the package with: const plural = require('plural');\n\nHere is the function's code:\n```js\nfunction() {\n  if (String.prototype.plural === undefined) {\n    String.prototype.plural = function(num) {\n      return plural(this, num)\n    }\n  }\n  else {\n    throw new Error('Unable to add plural function to String object')\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 174,
+    "completion_tokens": 781,
+    "total_tokens": 955,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 174
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:29:26+00:00",
+  "response": {
+    "id": "01a21465ae84da03a63e8f359e72082c",
+    "object": "chat.completion",
+    "created": 1795638538,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `plural.monkeyPatch` function first:\n\n**Function Purpose:**\n- The function monkey-patches the `String.prototype` to add a `plural` method\n- This method allows strings to call `.plural(num)` directly\n- It delegates to the existing `plural()` function from the package\n\n**Key Behaviors to Test:**\n1. Successful patching:\n   - Should add `plural` method to String.prototype when not already present\n   - The added method should work correctly (delegate to plural())\n2. Error case:\n   - Should throw if String.prototype.plural already exists\n3. Edge cases:\n   - Should handle empty strings\n   - Should handle numbers 0, 1, and >1\n   - Should maintain original string value\n\n**Test Approach:**\n1. Test successful patching and method delegation\n2. Test error when patching twice\n3. Test with various string and number combinations\n4. Clean up after tests to avoid pollution\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst plural = require('plural');\n\ndescribe('plural.monkeyPatch', function() {\n  let originalPrototype;\n\n  beforeEach(function() {\n    // Store original state before each test\n    originalPrototype = String.prototype.plural;\n  });\n\n  afterEach(function() {\n    // Restore original state after each test\n    String.prototype.plural = originalPrototype;\n  });\n\n  it('should add plural method to String.prototype when not present', function() {\n    // Ensure it's not present initially\n    assert.strictEqual(String.prototype.plural, undefined);\n\n    // Apply monkey patch\n    plural.monkeyPatch();\n\n    // Check method was added\n    assert.strictEqual(typeof String.prototype.plural, 'function');\n  });\n\n  it('added plural method should delegate to plural() correctly', function() {\n    plural.monkeyPatch();\n    \n    // Test basic pluralization\n    assert.strictEqual('apple'.plural(1), 'apple');\n    assert.strictEqual('apple'.plural(2), 'apples');\n    \n    // Test edge cases\n    assert.strictEqual(''.plural(1), '');\n    assert.strictEqual(''.plural(2), '');\n  });\n\n  it('should throw error when String.prototype.plural already exists', function() {\n    // Manually add the method\n    String.prototype.plural = function() { return 'test'; };\n    \n    // Attempt to monkey patch should throw\n    assert.throws(\n      () => plural.monkeyPatch(),\n      Error,\n      'Unable to add plural function to String object'\n    );\n  });\n\n  it('should not modify original string value', function() {\n    plural.monkeyPatch();\n    const str = 'test';\n    str.plural(2);\n    assert.strictEqual(str, 'test');\n  });\n\n  it('should handle various number inputs correctly', function() {\n    plural.monkeyPatch();\n    \n    assert.strictEqual('box'.plural(0), 'boxes');\n    assert.strictEqual('box'.plural(1), 'box');\n    assert.strictEqual('box'.plural(2), 'boxes');\n    assert.strictEqual('box'.plural(100), 'boxes');\n  });\n});\n```\n\nThis test suite:\n1. Uses beforeEach/afterEach to handle test isolation\n2. Tests all the key scenarios identified\n3. Verifies both happy path and error cases\n4. Includes cleanup to prevent test pollution\n5. Uses Node's assert module as requested\n6. Follows Mocha's describe/it structure\n\nThe tests cover:\n- Method addition verification\n- Delegation correctness\n- Error throwing\n- Immutability of original string\n- Edge case number inputs"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 174,
+      "completion_tokens": 781,
+      "total_tokens": 955,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 174
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "missingMandatoryOptionValue",
+  "tp_access_path": "commander.Command.prototype.missingMandatoryOptionValue",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.missingMandatoryOptionValue` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nmissingMandatoryOptionValue(option) {\n    const message = `error: required option '${option.flags}' not specified`;\n    this.error(message, { code: 'commander.missingMandatoryOptionValue' });\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 130,
+    "completion_tokens": 594,
+    "total_tokens": 724,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 130
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:59:15+00:00",
+  "response": {
+    "id": "01a213a54c0609ccfaf2d8f80cebbe62",
+    "object": "chat.completion",
+    "created": 1795625930,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `missingMandatoryOptionValue` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst sinon = require('sinon');\n\ndescribe('commander.Command.prototype.missingMandatoryOptionValue', () => {\n  let commandInstance;\n  let errorSpy;\n\n  beforeEach(() => {\n    commandInstance = new commander.Command();\n    errorSpy = sinon.spy(commandInstance, 'error');\n  });\n\n  afterEach(() => {\n    sinon.restore();\n  });\n\n  it('should call error with correct message and options when a mandatory option is missing', () => {\n    const mockOption = {\n      flags: '--required <value>'\n    };\n\n    commandInstance.missingMandatoryOptionValue(mockOption);\n\n    assert(errorSpy.calledOnce, 'error should be called once');\n    assert.strictEqual(\n      errorSpy.firstCall.args[0],\n      \"error: required option '--required <value>' not specified\",\n      'should have correct error message'\n    );\n    assert.deepStrictEqual(\n      errorSpy.firstCall.args[1],\n      { code: 'commander.missingMandatoryOptionValue' },\n      'should have correct error options'\n    );\n  });\n\n  it('should handle different option flag formats', () => {\n    const mockOption = {\n      flags: '-r, --required <value>'\n    };\n\n    commandInstance.missingMandatoryOptionValue(mockOption);\n\n    assert(errorSpy.calledOnce, 'error should be called once');\n    assert.strictEqual(\n      errorSpy.firstCall.args[0],\n      \"error: required option '-r, --required <value>' not specified\",\n      'should handle option with both short and long flags'\n    );\n  });\n\n  it('should handle option flags without angle brackets', () => {\n    const mockOption = {\n      flags: '--required'\n    };\n\n    commandInstance.missingMandatoryOptionValue(mockOption);\n\n    assert(errorSpy.calledOnce, 'error should be called once');\n    assert.strictEqual(\n      errorSpy.firstCall.args[0],\n      \"error: required option '--required' not specified\",\n      'should handle option flags without value specifier'\n    );\n  });\n});\n```\n\nNote that this test uses Sinon.js for spying on the `error` method, which is a common practice when testing methods that call other methods. The tests cover:\n1. Basic functionality with a simple mandatory option\n2. Different option flag formats (both short and long flags)\n3. Options without angle brackets (though technically this might not be a \"mandatory value\" case)\n\nYou'll need to install Sinon as a dev dependency for these tests to work:\n```\nnpm install --save-dev sinon\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 130,
+      "completion_tokens": 594,
+      "total_tokens": 724,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 130
+    },
+    "system_fingerprint": ""
+  }
+}

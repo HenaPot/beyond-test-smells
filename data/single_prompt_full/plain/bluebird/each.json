@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "each",
+  "tp_access_path": "bluebird.each",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.each` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (promises, fn) {\n    return PromiseReduce(promises, fn, INTERNAL, 0)\n              ._then(promiseAllThis, undefined, undefined, promises, undefined);\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 118,
+    "completion_tokens": 714,
+    "total_tokens": 832,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 118
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:28:03+00:00",
+  "response": {
+    "id": "01a21351c968a76fd79e20e4e965fcf3",
+    "object": "chat.completion",
+    "created": 1795620457,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `bluebird.each` function using Mocha and Node's assert module:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.each', function() {\n  it('should process each item in sequence and return original array', function() {\n    const items = [1, 2, 3];\n    const processed = [];\n    const expectedResults = [1, 2, 3];\n    \n    return bluebird.each(items, function(item) {\n      return bluebird.delay(10).then(() => {\n        processed.push(item);\n      });\n    }).then(results => {\n      assert.deepStrictEqual(results, expectedResults);\n      assert.deepStrictEqual(processed, expectedResults);\n    });\n  });\n\n  it('should maintain order of processing', function() {\n    const items = [1, 2, 3];\n    const processed = [];\n    \n    return bluebird.each(items, function(item) {\n      // Reverse delay - later items process faster\n      const delay = (4 - item) * 10;\n      return bluebird.delay(delay).then(() => {\n        processed.push(item);\n      });\n    }).then(() => {\n      assert.deepStrictEqual(processed, [1, 2, 3]);\n    });\n  });\n\n  it('should wait for promises returned by the iterator', function() {\n    const items = [1, 2];\n    let processed = 0;\n    \n    return bluebird.each(items, function(item) {\n      return new Promise(resolve => {\n        setTimeout(() => {\n          processed++;\n          resolve();\n        }, 50);\n      });\n    }).then(() => {\n      assert.strictEqual(processed, 2);\n    });\n  });\n\n  it('should reject if iterator function rejects', function() {\n    const items = [1, 2, 3];\n    const error = new Error('Test error');\n    \n    return bluebird.each(items, function(item) {\n      if (item === 2) {\n        return Promise.reject(error);\n      }\n      return Promise.resolve();\n    }).then(() => {\n      assert.fail('Should not resolve');\n    }).catch(err => {\n      assert.strictEqual(err, error);\n    });\n  });\n\n  it('should work with empty array', function() {\n    return bluebird.each([], function() {\n      assert.fail('Iterator should not be called');\n    }).then(result => {\n      assert.deepStrictEqual(result, []);\n    });\n  });\n\n  it('should pass the correct index', function() {\n    const items = ['a', 'b', 'c'];\n    const indices = [];\n    \n    return bluebird.each(items, function(item, index) {\n      indices.push(index);\n      return Promise.resolve();\n    }).then(() => {\n      assert.deepStrictEqual(indices, [0, 1, 2]);\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality - processes items in sequence and returns original array\n2. Order preservation - ensures processing happens in order regardless of timing\n3. Promise handling - verifies it waits for promises returned by iterator\n4. Error handling - tests rejection behavior\n5. Edge case - empty array handling\n6. Parameter passing - verifies correct index is passed to iterator\n\nThe tests use bluebird's promise capabilities and verify both the resolution value and the side effects of the iteration."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 118,
+      "completion_tokens": 714,
+      "total_tokens": 832,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 118
+    },
+    "system_fingerprint": ""
+  }
+}

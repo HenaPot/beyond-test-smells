@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "enablePositionalOptions",
+  "tp_access_path": "commander.Command.prototype.enablePositionalOptions",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.enablePositionalOptions` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nenablePositionalOptions(positional = true) {\n    this._enablePositionalOptions = !!positional;\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 153,
+    "completion_tokens": 646,
+    "total_tokens": 799,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 153
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:35:13+00:00",
+  "response": {
+    "id": "01a2138f590b9980f3edb58d4070c653",
+    "object": "chat.completion",
+    "created": 1795624491,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `enablePositionalOptions` function first:\n\n**Function Analysis:**\n1. Purpose: Enables or disables positional option processing in Commander.js\n2. Behavior:\n   - Sets `_enablePositionalOptions` property based on input\n   - Uses boolean coercion (!!) to ensure the value is always boolean\n   - Supports method chaining by returning `this`\n3. Inputs/Edge Cases:\n   - No argument (defaults to true)\n   - Explicit true/false\n   - Truthy/falsy values (should be coerced to boolean)\n   - Non-boolean values\n4. Expected Outputs:\n   - Should always return the command instance (for chaining)\n   - Should correctly set the internal flag to boolean\n   - Should handle all input types via boolean coercion\n\n**Test Strategy:**\n1. Test default behavior (no args)\n2. Test explicit true/false\n3. Test truthy/falsy values\n4. Test non-boolean values\n5. Verify method chaining works\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.enablePositionalOptions', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should enable positional options by default', function() {\n    const result = command.enablePositionalOptions();\n    assert.strictEqual(command._enablePositionalOptions, true);\n    assert.strictEqual(result, command);\n  });\n\n  it('should enable positional options when true is passed', function() {\n    const result = command.enablePositionalOptions(true);\n    assert.strictEqual(command._enablePositionalOptions, true);\n    assert.strictEqual(result, command);\n  });\n\n  it('should disable positional options when false is passed', function() {\n    const result = command.enablePositionalOptions(false);\n    assert.strictEqual(command._enablePositionalOptions, false);\n    assert.strictEqual(result, command);\n  });\n\n  it('should enable positional options for truthy values', function() {\n    command.enablePositionalOptions('truthy');\n    assert.strictEqual(command._enablePositionalOptions, true);\n\n    command.enablePositionalOptions(1);\n    assert.strictEqual(command._enablePositionalOptions, true);\n\n    command.enablePositionalOptions({});\n    assert.strictEqual(command._enablePositionalOptions, true);\n  });\n\n  it('should disable positional options for falsy values', function() {\n    command.enablePositionalOptions('');\n    assert.strictEqual(command._enablePositionalOptions, false);\n\n    command.enablePositionalOptions(0);\n    assert.strictEqual(command._enablePositionalOptions, false);\n\n    command.enablePositionalOptions(null);\n    assert.strictEqual(command._enablePositionalOptions, false);\n  });\n\n  it('should support method chaining', function() {\n    const result = command.enablePositionalOptions().enablePositionalOptions(false);\n    assert.strictEqual(result, command);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 153,
+      "completion_tokens": 646,
+      "total_tokens": 799,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 153
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "fromGeoJSON",
+  "tp_access_path": "geo-point.GeoPoint.fromGeoJSON",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.fromGeoJSON` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\nfromGeoJSON(point) {\n        if (!isObject(point)) {\n            throw new TypeError('GeoPoint: Argument must be an object');\n        }\n        if (!point.hasOwnProperty('type') || !point.hasOwnProperty('coordinates')) {\n            throw new TypeError('Object must have type and coordinates');\n        }\n        if (point.type !== 'Point') {\n            throw new TypeError('The value of type should be \\'Point\\'');\n        }\n        if (!Array.isArray(point.coordinates) || point.coordinates.length !== 2) {\n            throw new TypeError('coordinates must be an array and contain 2 elements');\n        }\n        return this.fromLngLatArray(point.coordinates);\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 269,
+    "completion_tokens": 851,
+    "total_tokens": 1120,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 269
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:12:29+00:00",
+  "response": {
+    "id": "01a21456133f1accf9f499ba93289967",
+    "object": "chat.completion",
+    "created": 1795637515,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `fromGeoJSON` function and plan the tests:\n\n1. **Function Purpose**: Converts a GeoJSON Point object to a GeoPoint instance by validating the input structure and extracting coordinates.\n\n2. **Key Test Cases**:\n   - Happy path: Valid GeoJSON Point object\n   - Invalid inputs:\n     - Non-object input\n     - Missing 'type' or 'coordinates'\n     - Wrong type (not 'Point')\n     - Invalid coordinates (not array or wrong length)\n   \n3. **Edge Cases**:\n   - Empty object\n   - Null/undefined input\n   - Malformed coordinates\n   - Extra properties (should they be allowed?)\n\n4. **Expected Behavior**:\n   - Valid input: Returns GeoPoint instance\n   - Invalid input: Throws TypeError with specific messages\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.fromGeoJSON', function() {\n    it('should create GeoPoint from valid GeoJSON Point', function() {\n        const validGeoJSON = {\n            type: 'Point',\n            coordinates: [10, 20]\n        };\n        const point = geo_point.GeoPoint.fromGeoJSON(validGeoJSON);\n        assert.strictEqual(point.longitude, 10);\n        assert.strictEqual(point.latitude, 20);\n    });\n\n    it('should throw when input is not an object', function() {\n        const testCases = [null, undefined, 'string', 123, true];\n        testCases.forEach(input => {\n            assert.throws(() => {\n                geo_point.GeoPoint.fromGeoJSON(input);\n            }, {\n                name: 'TypeError',\n                message: 'GeoPoint: Argument must be an object'\n            });\n        });\n    });\n\n    it('should throw when missing type or coordinates', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromGeoJSON({});\n        }, {\n            name: 'TypeError',\n            message: 'Object must have type and coordinates'\n        });\n\n        assert.throws(() => {\n            geo_point.GeoPoint.fromGeoJSON({ type: 'Point' });\n        }, {\n            name: 'TypeError',\n            message: 'Object must have type and coordinates'\n        });\n\n        assert.throws(() => {\n            geo_point.GeoPoint.fromGeoJSON({ coordinates: [10, 20] });\n        }, {\n            name: 'TypeError',\n            message: 'Object must have type and coordinates'\n        });\n    });\n\n    it('should throw when type is not Point', function() {\n        assert.throws(() => {\n            geo_point.GeoPoint.fromGeoJSON({\n                type: 'Polygon',\n                coordinates: [10, 20]\n            });\n        }, {\n            name: 'TypeError',\n            message: 'The value of type should be \\'Point\\''\n        });\n    });\n\n    it('should throw when coordinates is invalid', function() {\n        const testCases = [\n            { desc: 'not an array', value: '10,20' },\n            { desc: 'wrong length', value: [10] },\n            { desc: 'too many elements', value: [10, 20, 30] },\n            { desc: 'empty array', value: [] }\n        ];\n\n        testCases.forEach(({desc, value}) => {\n            assert.throws(() => {\n                geo_point.GeoPoint.fromGeoJSON({\n                    type: 'Point',\n                    coordinates: value\n                });\n            }, {\n                name: 'TypeError',\n                message: 'coordinates must be an array and contain 2 elements'\n            }, `Failed for case: ${desc}`);\n        });\n    });\n\n    it('should accept objects with extra properties', function() {\n        const point = geo_point.GeoPoint.fromGeoJSON({\n            type: 'Point',\n            coordinates: [10, 20],\n            extraProp: 'value'\n        });\n        assert.strictEqual(point.longitude, 10);\n        assert.strictEqual(point.latitude, 20);\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 269,
+      "completion_tokens": 851,
+      "total_tokens": 1120,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 269
+    },
+    "system_fingerprint": ""
+  }
+}

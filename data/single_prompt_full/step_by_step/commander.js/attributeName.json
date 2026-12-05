@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "attributeName",
+  "tp_access_path": "commander.Option.prototype.attributeName",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Option.prototype.attributeName` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nattributeName() {\n    if (this.negate) {\n      return camelcase(this.name().replace(/^no-/, ''));\n    }\n    return camelcase(this.name());\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 163,
+    "completion_tokens": 656,
+    "total_tokens": 819,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 163
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:16:32+00:00",
+  "response": {
+    "id": "01a2137e11402be2af54455d60af1561",
+    "object": "chat.completion",
+    "created": 1795623358,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `attributeName()` function step by step:\n\n1. **Function Purpose**:\n   - Returns the option name in camelCase format\n   - Handles negated options (flags starting with 'no-') by removing the prefix before conversion\n\n2. **Key Input Cases**:\n   - Regular option names (should convert to camelCase)\n   - Negated option names (should remove 'no-' prefix then convert)\n   - Option names with dashes (should convert to camelCase)\n   - Empty names (edge case)\n   - Non-string names (edge case, though likely prevented by commander's API)\n\n3. **Expected Outputs**:\n   - 'foo-bar' → 'fooBar'\n   - 'no-foo-bar' → 'fooBar'\n   - 'foo' → 'foo'\n   - 'no-foo' → 'foo'\n   - '' → ''\n\n4. **Edge Cases**:\n   - Option name with multiple dashes\n   - Option name starting with 'no-' but with additional dashes\n   - Empty string name\n\nHere's the complete test file:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\nconst { Option } = commander;\n\ndescribe('Option.prototype.attributeName', function() {\n  it('should convert regular option to camelCase', function() {\n    const option = new Option('--foo-bar');\n    assert.strictEqual(option.attributeName(), 'fooBar');\n  });\n\n  it('should convert negated option by removing no- prefix', function() {\n    const option = new Option('--no-foo-bar');\n    option.negate = true;\n    assert.strictEqual(option.attributeName(), 'fooBar');\n  });\n\n  it('should handle simple option name without dashes', function() {\n    const option = new Option('--foo');\n    assert.strictEqual(option.attributeName(), 'foo');\n  });\n\n  it('should handle simple negated option without dashes', function() {\n    const option = new Option('--no-foo');\n    option.negate = true;\n    assert.strictEqual(option.attributeName(), 'foo');\n  });\n\n  it('should handle multiple dashes in option name', function() {\n    const option = new Option('--foo-bar-baz');\n    assert.strictEqual(option.attributeName(), 'fooBarBaz');\n  });\n\n  it('should handle multiple dashes in negated option name', function() {\n    const option = new Option('--no-foo-bar-baz');\n    option.negate = true;\n    assert.strictEqual(option.attributeName(), 'fooBarBaz');\n  });\n\n  it('should handle empty option name', function() {\n    const option = new Option('--');\n    assert.strictEqual(option.attributeName(), '');\n  });\n\n  it('should not modify name if negate is false', function() {\n    const option = new Option('--no-foo');\n    option.negate = false;\n    assert.strictEqual(option.attributeName(), 'noFoo');\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 163,
+      "completion_tokens": 656,
+      "total_tokens": 819,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 163
+    },
+    "system_fingerprint": ""
+  }
+}

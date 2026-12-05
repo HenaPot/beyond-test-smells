@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "showHelpAfterError",
+  "tp_access_path": "commander.Command.prototype.showHelpAfterError",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.showHelpAfterError` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nshowHelpAfterError(displayHelp = true) {\n    if (typeof displayHelp !== 'string') displayHelp = !!displayHelp;\n    this._showHelpAfterError = displayHelp;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 125,
+    "completion_tokens": 549,
+    "total_tokens": 674,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 125
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:21:39+00:00",
+  "response": {
+    "id": "01a213b9e6236ac43b939edaa3bb0cb1",
+    "object": "chat.completion",
+    "created": 1795627280,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `showHelpAfterError` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.showHelpAfterError', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should set _showHelpAfterError to true when called with no arguments', function() {\n    command.showHelpAfterError();\n    assert.strictEqual(command._showHelpAfterError, true);\n  });\n\n  it('should set _showHelpAfterError to true when called with true', function() {\n    command.showHelpAfterError(true);\n    assert.strictEqual(command._showHelpAfterError, true);\n  });\n\n  it('should set _showHelpAfterError to false when called with false', function() {\n    command.showHelpAfterError(false);\n    assert.strictEqual(command._showHelpAfterError, false);\n  });\n\n  it('should set _showHelpAfterError to a string when called with a string', function() {\n    const helpText = 'Custom help message';\n    command.showHelpAfterError(helpText);\n    assert.strictEqual(command._showHelpAfterError, helpText);\n  });\n\n  it('should return the command instance for chaining', function() {\n    const result = command.showHelpAfterError();\n    assert.strictEqual(result, command);\n  });\n\n  it('should handle truthy non-boolean values', function() {\n    command.showHelpAfterError('truthy string');\n    assert.strictEqual(command._showHelpAfterError, 'truthy string');\n    \n    command.showHelpAfterError(1);\n    assert.strictEqual(command._showHelpAfterError, true);\n  });\n\n  it('should handle falsy non-boolean values', function() {\n    command.showHelpAfterError('');\n    assert.strictEqual(command._showHelpAfterError, false);\n    \n    command.showHelpAfterError(0);\n    assert.strictEqual(command._showHelpAfterError, false);\n    \n    command.showHelpAfterError(null);\n    assert.strictEqual(command._showHelpAfterError, false);\n  });\n});\n```\n\nThis test suite covers:\n1. The default behavior when no arguments are passed\n2. Boolean true/false cases\n3. String argument case\n4. Chaining behavior verification\n5. Various truthy/falsy non-boolean values\n6. Type conversion behavior as specified in the function\n\nEach test is isolated and checks a specific aspect of the function's behavior. The beforeEach hook ensures we start with a fresh command instance for each test."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 125,
+      "completion_tokens": 549,
+      "total_tokens": 674,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 125
+    },
+    "system_fingerprint": ""
+  }
+}

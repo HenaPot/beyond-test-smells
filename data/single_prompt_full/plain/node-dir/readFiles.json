@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dir",
+  "target": "readFiles",
+  "tp_access_path": "node-dir.readFiles",
+  "package": "node-dir",
+  "prompt": "Write unit tests for the function `node_dir.readFiles` from the npm package `node-dir`.\nLoad the package with: const node_dir = require('node-dir');\n\nHere is the function's code:\n```js\nfunction readFiles(dir, options, callback, complete) {\n    if (typeof options === 'function') {\n        complete = callback;\n        callback = options;\n        options = {};\n    }\n    if (typeof options === 'string') options = {\n        encoding: options\n    };\n    options = extend({\n        recursive: true,\n        encoding: 'utf8',\n        doneOnErr: true\n    }, options);\n    var files = [];\n\n    var done = function(err) {\n        if (typeof complete === 'function') {\n            if (err) return complete(err);\n            complete(null, files);\n        }\n    };\n\n    fs.readdir(dir, function(err, list) {\n        if (err)  {\n            if (options.doneOnErr === true) {\n              if (err.code === 'EACCES') return done();\n              return done(err);\n            }\n        }\n        var i = 0;\n\n        if (options.reverse === true ||\n            (typeof options.sort == 'string' &&\n                (/reverse|desc/i).test(options.sort))) {\n            list = list.reverse();\n        } else if (options.sort !== false) list = list.sort();\n\n        (function next() {\n            var filename = list[i++];\n            if (!filename) return done(null, files);\n            var file = path.join(dir, filename);\n            fs.stat(file, function(err, stat) {\n                if (err && options.doneOnErr === true) return done(err);\n                if (stat && stat.isDirectory()) {\n                    if (options.recursive) {\n                        if (options.matchDir && !matches(filename, options.matchDir)) return next();\n                        if (options.excludeDir && matches(filename, options.excludeDir)) return next();\n                        readFiles(file, options, callback, function(err, sfiles) {\n                            if (err && options.doneOnErr === true) return done(err);\n                            files = files.concat(sfiles);\n                            next();\n                        });\n                    } else next();\n                } else if (stat && stat.isFile()) {\n                    if (options.match && !matches(filename, options.match)) return next();\n                    if (options.exclude && matches(filename, options.exclude)) return next();\n                    if (options.filter && !options.filter(filename)) return next();\n                    if (options.shortName) files.push(filename);\n                    else files.push(file);\n                    fs.readFile(file, options.encoding, function(err, data) {\n                        if (err) {\n                            if (err.code === 'EACCES') return next();\n                            if (options.doneOnErr === true) {\n                                return done(err);\n                            }\n                        }\n                        if (callback.length > 3)\n                            if (options.shortName) callback(null, data, filename, next);\n                            else callback(null, data, file, next);\n                            else callback(null, data, next);\n                    });\n                }\n                else {\n                    next();\n                }\n            });\n        })();\n\n    });\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 687,
+    "completion_tokens": 1238,
+    "total_tokens": 1925,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 687
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:23:33+00:00",
+  "response": {
+    "id": "01a21428b2ed9b41ee8225b5f1ae17a1",
+    "object": "chat.completion",
+    "created": 1795634541,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `node_dir.readFiles` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst node_dir = require('node-dir');\nconst { describe, it, before, after } = require('mocha');\n\ndescribe('node_dir.readFiles', function() {\n  const testDir = path.join(__dirname, 'test_dir');\n  const subDir = path.join(testDir, 'subdir');\n  const testFiles = [\n    { name: 'file1.txt', content: 'File 1 content' },\n    { name: 'file2.txt', content: 'File 2 content' },\n    { name: 'ignore.txt', content: 'Should be ignored' },\n    { name: path.join('subdir', 'file3.txt'), content: 'File 3 content' }\n  ];\n\n  before(function(done) {\n    // Create test directory structure\n    if (!fs.existsSync(testDir)) {\n      fs.mkdirSync(testDir);\n      fs.mkdirSync(subDir);\n    }\n\n    // Create test files\n    testFiles.forEach(file => {\n      const filePath = path.join(testDir, file.name);\n      const dir = path.dirname(filePath);\n      if (!fs.existsSync(dir)) {\n        fs.mkdirSync(dir);\n      }\n      fs.writeFileSync(filePath, file.content);\n    });\n    done();\n  });\n\n  after(function(done) {\n    // Cleanup test files\n    testFiles.forEach(file => {\n      const filePath = path.join(testDir, file.name);\n      if (fs.existsSync(filePath)) {\n        fs.unlinkSync(filePath);\n      }\n    });\n\n    // Cleanup directories\n    if (fs.existsSync(subDir)) {\n      fs.rmdirSync(subDir);\n    }\n    if (fs.existsSync(testDir)) {\n      fs.rmdirSync(testDir);\n    }\n    done();\n  });\n\n  it('should read all files recursively by default', function(done) {\n    node_dir.readFiles(testDir, function(err, content, next) {\n      if (err) return done(err);\n      assert.ok(content);\n      next();\n    }, function(err, files) {\n      if (err) return done(err);\n      assert.strictEqual(files.length, 4);\n      done();\n    });\n  });\n\n  it('should read files with short names when option is set', function(done) {\n    node_dir.readFiles(testDir, { shortName: true }, function(err, content, filename, next) {\n      if (err) return done(err);\n      assert.ok(filename);\n      assert.ok(!filename.includes(testDir));\n      next();\n    }, function(err, files) {\n      if (err) return done(err);\n      assert(files.some(f => f === 'file1.txt'));\n      done();\n    });\n  });\n\n  it('should exclude files matching exclude pattern', function(done) {\n    node_dir.readFiles(testDir, { exclude: /ignore\\.txt$/ }, function(err, content, next) {\n      if (err) return done(err);\n      next();\n    }, function(err, files) {\n      if (err) return done(err);\n      assert.strictEqual(files.length, 3);\n      assert(!files.some(f => f.endsWith('ignore.txt')));\n      done();\n    });\n  });\n\n  it('should exclude directories matching excludeDir pattern', function(done) {\n    node_dir.readFiles(testDir, { excludeDir: /subdir/ }, function(err, content, next) {\n      if (err) return done(err);\n      next();\n    }, function(err, files) {\n      if (err) return done(err);\n      assert.strictEqual(files.length, 3); // Should not include subdir files\n      done();\n    });\n  });\n\n  it('should handle non-recursive option', function(done) {\n    node_dir.readFiles(testDir, { recursive: false }, function(err, content, next) {\n      if (err) return done(err);\n      next();\n    }, function(err, files) {\n      if (err) return done(err);\n      assert.strictEqual(files.length, 3); // Only files in root directory\n      done();\n    });\n  });\n\n  it('should handle encoding option', function(done) {\n    node_dir.readFiles(testDir, { encoding: 'utf8' }, function(err, content, next) {\n      if (err) return done(err);\n      assert.strictEqual(typeof content, 'string');\n      next();\n    }, done);\n  });\n\n  it('should handle errors when doneOnErr is true', function(done) {\n    const nonExistentDir = path.join(__dirname, 'nonexistent');\n    node_dir.readFiles(nonExistentDir, function(err, content, next) {\n      next();\n    }, function(err) {\n      assert(err);\n      done();\n    });\n  });\n\n  it('should handle callback with file path parameter', function(done) {\n    node_dir.readFiles(testDir, function(err, content, filePath, next) {\n      if (err) return done(err);\n      assert(filePath.includes(testDir));\n      next();\n    }, done);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality with default options\n2. Short name option\n3. File exclusion patterns\n4. Directory exclusion patterns\n5. Non-recursive reading\n6. Encoding options\n7. Error handling\n8. Different callback signatures\n\nThe tests create a temporary directory structure before running and clean it up afterward. They verify both the file content reading functionality and the various options available in the `readFiles` function.\n\nNote that you'll need to have Mocha installed (`npm install mocha --save-dev`) to run these tests. You can run them with `npx mocha test-file.js`."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 687,
+      "completion_tokens": 1238,
+      "total_tokens": 1925,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 687
+    },
+    "system_fingerprint": ""
+  }
+}

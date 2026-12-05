@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "concat",
+  "tp_access_path": "pull-stream.concat",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.concat` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction concat (cb) {\n  return reduce(function (a, b) {\n    return a + b\n  }, '', cb)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 105,
+    "completion_tokens": 615,
+    "total_tokens": 720,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 105
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:35:04+00:00",
+  "response": {
+    "id": "01a2146aea38b0616722539ce760c094",
+    "object": "chat.completion",
+    "created": 1795638881,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `pull_stream.concat` function:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { describe, it } = require('mocha');\n\ndescribe('pull_stream.concat', () => {\n  it('should concatenate an empty stream into an empty string', (done) => {\n    pull_stream(\n      pull_stream.values([]),\n      pull_stream.concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, '');\n        done();\n      })\n    );\n  });\n\n  it('should concatenate a single string', (done) => {\n    pull_stream(\n      pull_stream.values(['hello']),\n      pull_stream.concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, 'hello');\n        done();\n      })\n    );\n  });\n\n  it('should concatenate multiple strings in order', (done) => {\n    pull_stream(\n      pull_stream.values(['a', 'b', 'c']),\n      pull_stream.concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, 'abc');\n        done();\n      })\n    );\n  });\n\n  it('should handle non-string values by converting them to strings', (done) => {\n    pull_stream(\n      pull_stream.values([1, 2, 3]),\n      pull_stream.concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, '123');\n        done();\n      })\n    );\n  });\n\n  it('should handle mixed string and non-string values', (done) => {\n    pull_stream(\n      pull_stream.values(['num:', 42, ' is answer']),\n      pull_stream.concat((err, result) => {\n        assert.ifError(err);\n        assert.strictEqual(result, 'num:42 is answer');\n        done();\n      })\n    );\n  });\n\n  it('should propagate errors from the source stream', (done) => {\n    const error = new Error('test error');\n    const source = (end, cb) => {\n      if (end) return cb(end);\n      cb(error);\n    };\n\n    pull_stream(\n      source,\n      pull_stream.concat((err, result) => {\n        assert.strictEqual(err, error);\n        assert.strictEqual(result, undefined);\n        done();\n      })\n    );\n  });\n});\n```\n\nThis test file includes:\n1. Basic functionality tests (empty stream, single string)\n2. Multiple string concatenation test\n3. Type conversion tests (numbers to strings)\n4. Mixed type test\n5. Error propagation test\n6. Uses Node's assert module for assertions\n7. Follows Mocha's describe/it structure\n8. Properly handles async operations with done() callback\n\nThe tests cover the main use cases and edge cases for the concat function, verifying it works correctly with different input types and error conditions."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 105,
+      "completion_tokens": 615,
+      "total_tokens": 720,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 105
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getDisableDirectives",
+  "tp_access_path": "eslint.SourceCode.prototype.getDisableDirectives",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getDisableDirectives` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetDisableDirectives() {\n\t\t// check the cache first\n\t\tconst cachedDirectives = this[caches].get(\"disableDirectives\");\n\n\t\tif (cachedDirectives) {\n\t\t\treturn cachedDirectives;\n\t\t}\n\n\t\tconst problems = [];\n\t\tconst directives = [];\n\n\t\tthis.getInlineConfigNodes().forEach(comment => {\n\t\t\t// Step 1: Parse the directive\n\t\t\tconst {\n\t\t\t\tlabel,\n\t\t\t\tvalue,\n\t\t\t\tjustification: justificationPart,\n\t\t\t} = commentParser.parseDirective(comment.value);\n\n\t\t\t// Step 2: Extract the directive value\n\t\t\tconst lineCommentSupported = /^eslint-disable-(next-)?line$/u.test(\n\t\t\t\tlabel,\n\t\t\t);\n\n\t\t\tif (comment.type === \"Line\" && !lineCommentSupported) {\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\t// Step 3: Validate the directive does not span multiple lines\n\t\t\tif (\n\t\t\t\tlabel === \"eslint-disable-line\" &&\n\t\t\t\tcomment.loc.start.line !== comment.loc.end.line\n\t\t\t) {\n\t\t\t\tconst message = `${label} comment should not span multiple lines.`;\n\n\t\t\t\tproblems.push({\n\t\t\t\t\truleId: null,\n\t\t\t\t\tmessage,\n\t\t\t\t\tloc: comment.loc,\n\t\t\t\t});\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\t// Step 4: Extract the directive value and create the Directive object\n\t\t\tswitch (label) {\n\t\t\t\tcase \"eslint-disable\":\n\t\t\t\tcase \"eslint-enable\":\n\t\t\t\tcase \"eslint-disable-next-line\":\n\t\t\t\tcase \"eslint-disable-line\": {\n\t\t\t\t\tconst directiveType = label.slice(\"eslint-\".length);\n\n\t\t\t\t\tdirectives.push(\n\t\t\t\t\t\tnew Directive({\n\t\t\t\t\t\t\ttype: directiveType,\n\t\t\t\t\t\t\tnode: comment,\n\t\t\t\t\t\t\tvalue,\n\t\t\t\t\t\t\tjustification: justificationPart,\n\t\t\t\t\t\t}),\n\t\t\t\t\t);\n\t\t\t\t}\n\n\t\t\t\t// no default\n\t\t\t}\n\t\t});\n\n\t\tconst result = { problems, directives };\n\n\t\tthis[caches].set(\"disableDirectives\", result);\n\n\t\treturn result;\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 504,
+    "completion_tokens": 1053,
+    "total_tokens": 1557,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 504
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:13:45+00:00",
+  "response": {
+    "id": "01a213e91118b06635a78455654c75b5",
+    "object": "chat.completion",
+    "created": 1795630371,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `getDisableDirectives` function:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\nconst { parseForESLint } = require('eslint/lib/linter');\n\ndescribe('SourceCode.prototype.getDisableDirectives', function() {\n    // Helper function to create a SourceCode instance with given text\n    function createSourceCode(text) {\n        const { ast } = parseForESLint(text, {\n            ecmaVersion: 2020,\n            sourceType: 'module'\n        });\n        return new SourceCode(text, ast);\n    }\n\n    it('should return cached directives if available', function() {\n        const sourceCode = createSourceCode('// eslint-disable no-console\\nconsole.log()');\n        \n        // Manually set cache\n        const caches = Object.getOwnPropertySymbols(sourceCode).find(s => s.description === 'caches');\n        const cachedValue = { problems: [], directives: ['cached'] };\n        sourceCode[caches].set('disableDirectives', cachedValue);\n        \n        const result = sourceCode.getDisableDirectives();\n        assert.deepStrictEqual(result, cachedValue);\n    });\n\n    it('should parse eslint-disable directives', function() {\n        const sourceCode = createSourceCode('/* eslint-disable no-console */\\nconsole.log()');\n        const { directives } = sourceCode.getDisableDirectives();\n        \n        assert.strictEqual(directives.length, 1);\n        assert.strictEqual(directives[0].type, 'disable');\n        assert.strictEqual(directives[0].value, 'no-console');\n    });\n\n    it('should parse eslint-enable directives', function() {\n        const sourceCode = createSourceCode('/* eslint-enable no-console */');\n        const { directives } = sourceCode.getDisableDirectives();\n        \n        assert.strictEqual(directives.length, 1);\n        assert.strictEqual(directives[0].type, 'enable');\n        assert.strictEqual(directives[0].value, 'no-console');\n    });\n\n    it('should parse eslint-disable-line directives', function() {\n        const sourceCode = createSourceCode('console.log() // eslint-disable-line no-console');\n        const { directives } = sourceCode.getDisableDirectives();\n        \n        assert.strictEqual(directives.length, 1);\n        assert.strictEqual(directives[0].type, 'disable-line');\n        assert.strictEqual(directives[0].value, 'no-console');\n    });\n\n    it('should parse eslint-disable-next-line directives', function() {\n        const sourceCode = createSourceCode('// eslint-disable-next-line no-console\\nconsole.log()');\n        const { directives } = sourceCode.getDisableDirectives();\n        \n        assert.strictEqual(directives.length, 1);\n        assert.strictEqual(directives[0].type, 'disable-next-line');\n        assert.strictEqual(directives[0].value, 'no-console');\n    });\n\n    it('should ignore unsupported line comment directives', function() {\n        const sourceCode = createSourceCode('// eslint-disable no-console\\nconsole.log()');\n        const { directives } = sourceCode.getDisableDirectives();\n        \n        assert.strictEqual(directives.length, 0);\n    });\n\n    it('should report problems for multi-line eslint-disable-line comments', function() {\n        const sourceCode = createSourceCode('/* eslint-disable-line \\n no-console */\\nconsole.log()');\n        const { problems } = sourceCode.getDisableDirectives();\n        \n        assert.strictEqual(problems.length, 1);\n        assert.strictEqual(problems[0].message, 'eslint-disable-line comment should not span multiple lines.');\n    });\n\n    it('should handle justification text', function() {\n        const sourceCode = createSourceCode('/* eslint-disable no-console -- justification */');\n        const { directives } = sourceCode.getDisableDirectives();\n        \n        assert.strictEqual(directives.length, 1);\n        assert.strictEqual(directives[0].justification, 'justification');\n    });\n\n    it('should return empty result when no directives exist', function() {\n        const sourceCode = createSourceCode('console.log()');\n        const result = sourceCode.getDisableDirectives();\n        \n        assert.deepStrictEqual(result, {\n            problems: [],\n            directives: []\n        });\n    });\n});\n```\n\nThis test suite covers:\n1. Cache functionality\n2. All supported directive types (disable, enable, disable-line, disable-next-line)\n3. Edge cases like unsupported line comments\n4. Multi-line disable-line directive validation\n5. Justification text handling\n6. Cases with no directives\n\nThe tests use Node's built-in assert module and follow Mocha's describe/it pattern. The helper function `createSourceCode` simplifies creating SourceCode instances for testing."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 504,
+      "completion_tokens": 1053,
+      "total_tokens": 1557,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 504
+    },
+    "system_fingerprint": ""
+  }
+}

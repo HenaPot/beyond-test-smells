@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "optionsGroup",
+  "tp_access_path": "commander.Command.prototype.optionsGroup",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.optionsGroup` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\noptionsGroup(heading) {\n    if (heading === undefined) return this._defaultOptionGroup ?? '';\n    this._defaultOptionGroup = heading;\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 158,
+    "completion_tokens": 638,
+    "total_tokens": 796,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 158
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:06:11+00:00",
+  "response": {
+    "id": "01a213ab664b52b82aceaffb50e0438a",
+    "object": "chat.completion",
+    "created": 1795626331,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `optionsGroup` function step by step:\n\n1. **Function Purpose**:\n   - This appears to be a method for managing option groups in the commander CLI framework\n   - It can both get and set the default option group heading\n\n2. **Behavior**:\n   - When called with no argument (`undefined`), it returns the current default option group heading (empty string if none set)\n   - When called with a heading argument, it sets the default option group heading and returns `this` (for chaining)\n\n3. **Test Cases**:\n   - Getting when no default set (should return empty string)\n   - Getting when default set (should return heading)\n   - Setting the default (should be chainable and store the value)\n   - Setting then getting (should return the set value)\n   - Edge case: null/undefined as input (same as no argument)\n   - Non-string inputs (should accept and store them)\n\n4. **Output Expectations**:\n   - Should return string when getting\n   - Should return Command instance when setting\n   - Should handle various input types when setting\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.optionsGroup', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should return empty string when no default group set', function() {\n    assert.strictEqual(command.optionsGroup(), '');\n  });\n\n  it('should return the set heading when default group is set', function() {\n    command.optionsGroup('Test Group');\n    assert.strictEqual(command.optionsGroup(), 'Test Group');\n  });\n\n  it('should be chainable when setting the group', function() {\n    assert.strictEqual(command.optionsGroup('Group'), command);\n  });\n\n  it('should store and return the set value', function() {\n    const heading = 'New Group';\n    command.optionsGroup(heading);\n    assert.strictEqual(command.optionsGroup(), heading);\n  });\n\n  it('should handle undefined input same as no argument', function() {\n    command.optionsGroup(undefined);\n    assert.strictEqual(command.optionsGroup(), '');\n  });\n\n  it('should handle null input by storing it', function() {\n    command.optionsGroup(null);\n    assert.strictEqual(command.optionsGroup(), null);\n  });\n\n  it('should accept and store non-string values', function() {\n    const numberInput = 123;\n    command.optionsGroup(numberInput);\n    assert.strictEqual(command.optionsGroup(), numberInput);\n\n    const objectInput = { key: 'value' };\n    command.optionsGroup(objectInput);\n    assert.deepStrictEqual(command.optionsGroup(), objectInput);\n  });\n\n  it('should maintain separate state for different command instances', function() {\n    const command2 = new commander.Command();\n    command.optionsGroup('First');\n    command2.optionsGroup('Second');\n    \n    assert.strictEqual(command.optionsGroup(), 'First');\n    assert.strictEqual(command2.optionsGroup(), 'Second');\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 158,
+      "completion_tokens": 638,
+      "total_tokens": 796,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 158
+    },
+    "system_fingerprint": ""
+  }
+}

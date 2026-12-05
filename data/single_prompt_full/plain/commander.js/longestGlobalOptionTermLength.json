@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "longestGlobalOptionTermLength",
+  "tp_access_path": "commander.Help.prototype.longestGlobalOptionTermLength",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.longestGlobalOptionTermLength` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nlongestGlobalOptionTermLength(cmd, helper) {\n    return helper.visibleGlobalOptions(cmd).reduce((max, option) => {\n      return Math.max(\n        max,\n        this.displayWidth(helper.styleOptionTerm(helper.optionTerm(option))),\n      );\n    }, 0);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 149,
+    "completion_tokens": 701,
+    "total_tokens": 850,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 149
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:54:00+00:00",
+  "response": {
+    "id": "01a213a07d4543acb9e76f64bd12221e",
+    "object": "chat.completion",
+    "created": 1795625614,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `longestGlobalOptionTermLength` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Help.prototype.longestGlobalOptionTermLength', function() {\n  let Help;\n  let cmd;\n  let helper;\n\n  beforeEach(function() {\n    Help = commander.Help.prototype;\n    cmd = new commander.Command();\n    helper = {\n      visibleGlobalOptions: () => [],\n      optionTerm: (option) => option.flags,\n      styleOptionTerm: (term) => term,\n    };\n  });\n\n  it('should return 0 when no global options', function() {\n    helper.visibleGlobalOptions = () => [];\n    assert.strictEqual(Help.longestGlobalOptionTermLength(cmd, helper), 0);\n  });\n\n  it('should return length of longest option term with one option', function() {\n    helper.visibleGlobalOptions = () => [{ flags: '--verbose' }];\n    Help.displayWidth = (term) => term.length;\n    assert.strictEqual(Help.longestGlobalOptionTermLength(cmd, helper), '--verbose'.length);\n  });\n\n  it('should return length of longest option term with multiple options', function() {\n    helper.visibleGlobalOptions = () => [\n      { flags: '-v, --verbose' },\n      { flags: '--port <number>' },\n      { flags: '--long-option-name' }\n    ];\n    Help.displayWidth = (term) => term.length;\n    assert.strictEqual(Help.longestGlobalOptionTermLength(cmd, helper), '--long-option-name'.length);\n  });\n\n  it('should handle styled option terms', function() {\n    helper.visibleGlobalOptions = () => [{ flags: '--verbose' }];\n    helper.styleOptionTerm = (term) => `\\x1B[1m${term}\\x1B[0m`; // bold styling\n    Help.displayWidth = (term) => term.replace(/\\x1B\\[\\d+m/g, '').length; // strip ANSI codes\n    assert.strictEqual(Help.longestGlobalOptionTermLength(cmd, helper), '--verbose'.length);\n  });\n\n  it('should handle multi-byte characters in option terms', function() {\n    helper.visibleGlobalOptions = () => [{ flags: '--日本語' }];\n    Help.displayWidth = (term) => {\n      // Simple implementation that counts Unicode characters\n      // (real implementation might handle full width characters differently)\n      return term.length;\n    };\n    assert.strictEqual(Help.longestGlobalOptionTermLength(cmd, helper), '--日本語'.length);\n  });\n});\n```\n\nThis test file includes:\n1. Setup with beforeEach to initialize fresh instances for each test\n2. Tests for empty options case\n3. Tests with single and multiple options\n4. Tests for styled output (ANSI codes)\n5. Tests for Unicode characters (would need proper displayWidth implementation for full width characters)\n\nNote: The actual implementation of `displayWidth` would be more complex than shown here (handling ANSI codes and full-width characters properly), but the tests show the expected behavior. In a real project, you might want to test against the actual `displayWidth` implementation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 149,
+      "completion_tokens": 701,
+      "total_tokens": 850,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 149
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "outputJsonSync",
+  "tp_access_path": "fs-extra.outputJsonSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.outputJsonSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction outputJsonSync (file, data, options) {\n  const str = stringify(data, options)\n\n  outputFileSync(file, str, options)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 823,
+    "total_tokens": 938,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 115
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:53:54+00:00",
+  "response": {
+    "id": "01a214451b90968556708cb90979146c",
+    "object": "chat.completion",
+    "created": 1795636403,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.outputJsonSync` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\nconst os = require('os');\n\ndescribe('fs_extra.outputJsonSync', function() {\n  let tempDir;\n  const testFileName = 'test.json';\n\n  beforeEach(function() {\n    // Create a temporary directory for each test\n    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-extra-test-'));\n  });\n\n  afterEach(function() {\n    // Clean up the temporary directory after each test\n    fs_extra.removeSync(tempDir);\n  });\n\n  it('should create a JSON file with the given data', function() {\n    const testData = { key: 'value', number: 123, array: [1, 2, 3] };\n    const filePath = path.join(tempDir, testFileName);\n\n    fs_extra.outputJsonSync(filePath, testData);\n\n    // Verify file exists\n    assert.strictEqual(fs.existsSync(filePath), true);\n\n    // Verify file content\n    const fileContent = fs.readFileSync(filePath, 'utf8');\n    assert.deepStrictEqual(JSON.parse(fileContent), testData);\n  });\n\n  it('should create directories recursively if they don\\'t exist', function() {\n    const testData = { test: 'data' };\n    const nestedPath = path.join(tempDir, 'nested', 'directory', testFileName);\n\n    fs_extra.outputJsonSync(nestedPath, testData);\n\n    // Verify file exists in nested directory\n    assert.strictEqual(fs.existsSync(nestedPath), true);\n  });\n\n  it('should respect formatting options', function() {\n    const testData = { a: 1, b: 2 };\n    const filePath = path.join(tempDir, testFileName);\n    const spaces = 4;\n    \n    fs_extra.outputJsonSync(filePath, testData, { spaces });\n\n    // Verify formatting\n    const fileContent = fs.readFileSync(filePath, 'utf8');\n    const lines = fileContent.split('\\n');\n    assert.strictEqual(lines[1].startsWith(' '.repeat(spaces)), true);\n  });\n\n  it('should overwrite existing file by default', function() {\n    const initialData = { old: 'data' };\n    const newData = { new: 'data' };\n    const filePath = path.join(tempDir, testFileName);\n\n    fs_extra.outputJsonSync(filePath, initialData);\n    fs_extra.outputJsonSync(filePath, newData);\n\n    const fileContent = fs.readFileSync(filePath, 'utf8');\n    assert.deepStrictEqual(JSON.parse(fileContent), newData);\n  });\n\n  it('should throw error for invalid data that cannot be stringified', function() {\n    const circularObj = {};\n    circularObj.circular = circularObj;\n    const filePath = path.join(tempDir, testFileName);\n\n    assert.throws(() => {\n      fs_extra.outputJsonSync(filePath, circularObj);\n    }, TypeError);\n  });\n});\n```\n\nThis test file includes:\n\n1. Setup and teardown with temporary directories\n2. Basic functionality test for JSON file creation\n3. Test for recursive directory creation\n4. Test for formatting options (spaces)\n5. Test for file overwrite behavior\n6. Test for error handling with circular references\n\nEach test verifies a different aspect of the `outputJsonSync` function while maintaining isolation between tests. The tests cover the main functionality as well as some edge cases.\n\nThe file uses Node's built-in `assert` module for assertions and follows Mocha's `describe`/`it` pattern. Temporary directories are created for each test run and cleaned up afterward to ensure test isolation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 115,
+      "completion_tokens": 823,
+      "total_tokens": 938,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 115
+    },
+    "system_fingerprint": ""
+  }
+}

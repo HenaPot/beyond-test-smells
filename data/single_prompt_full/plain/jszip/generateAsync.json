@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "jszip",
+  "target": "generateAsync",
+  "tp_access_path": "jszip.prototype.generateAsync",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.generateAsync` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction(options, onUpdate) {\n        return this.generateInternalStream(options).accumulate(onUpdate);\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 101,
+    "completion_tokens": 751,
+    "total_tokens": 852,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 101
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:11:02+00:00",
+  "response": {
+    "id": "01a2141df4b90f7c66a866cadb095443",
+    "object": "chat.completion",
+    "created": 1795633837,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for `jszip.prototype.generateAsync` using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\nconst { PassThrough } = require('stream');\n\ndescribe('JSZip#generateAsync', function() {\n    it('should generate a zip file asynchronously without options or callback', async function() {\n        const zip = new JSZip();\n        zip.file('test.txt', 'Hello World');\n        \n        const result = await zip.generateAsync();\n        assert(Buffer.isBuffer(result), 'Should return a Buffer by default');\n        assert(result.length > 0, 'Generated zip should not be empty');\n    });\n\n    it('should generate a zip file with specified output type', async function() {\n        const zip = new JSZip();\n        zip.file('test.txt', 'Hello World');\n        \n        const result = await zip.generateAsync({ type: 'string' });\n        assert.strictEqual(typeof result, 'string', 'Should return a string when type=\"string\"');\n    });\n\n    it('should generate a zip file with base64 encoding', async function() {\n        const zip = new JSZip();\n        zip.file('test.txt', 'Hello World');\n        \n        const result = await zip.generateAsync({ type: 'base64' });\n        assert(/^[A-Za-z0-9+/]+=*$/.test(result), 'Should return a base64 string when type=\"base64\"');\n    });\n\n    it('should call the onUpdate callback with progress updates', async function() {\n        const zip = new JSZip();\n        zip.file('test.txt', 'Hello World');\n        \n        let updateCalled = false;\n        const result = await zip.generateAsync({\n            type: 'nodebuffer',\n            compression: 'DEFLATE'\n        }, (metadata) => {\n            updateCalled = true;\n            assert.strictEqual(typeof metadata.percent, 'number', 'Metadata should contain percent');\n            assert(metadata.percent >= 0 && metadata.percent <= 100, 'Percent should be between 0 and 100');\n            assert.strictEqual(typeof metadata.currentFile, 'string', 'Metadata should contain currentFile');\n        });\n\n        assert(updateCalled, 'onUpdate callback should have been called');\n        assert(Buffer.isBuffer(result), 'Should return a Buffer');\n    });\n\n    it('should handle stream output type', async function() {\n        const zip = new JSZip();\n        zip.file('test.txt', 'Hello World');\n        \n        const result = await zip.generateAsync({ type: 'nodestream' });\n        assert(result instanceof PassThrough, 'Should return a stream when type=\"nodestream\"');\n    });\n\n    it('should reject if there is an error in generation', async function() {\n        const zip = new JSZip();\n        // Create an invalid entry to force an error\n        zip.file('test.txt', {});\n        \n        try {\n            await zip.generateAsync();\n            assert.fail('Should have thrown an error');\n        } catch (err) {\n            assert(err instanceof Error, 'Should throw an error');\n        }\n    });\n});\n```\n\nThis test suite covers:\n1. Basic generation without options\n2. Different output types (string, base64, nodebuffer, nodestream)\n3. Progress callback functionality\n4. Error handling\n5. Verification of output formats\n\nThe tests use async/await to handle the asynchronous nature of generateAsync. Each test verifies both the successful case and the expected output format or behavior. The error case test ensures proper error handling when the zip generation fails."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 101,
+      "completion_tokens": 751,
+      "total_tokens": 852,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 101
+    },
+    "system_fingerprint": ""
+  }
+}

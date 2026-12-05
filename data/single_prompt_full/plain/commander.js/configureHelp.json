@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "configureHelp",
+  "tp_access_path": "commander.Command.prototype.configureHelp",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.configureHelp` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nconfigureHelp(configuration) {\n    if (configuration === undefined) return this._helpConfiguration;\n\n    this._helpConfiguration = configuration;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 111,
+    "completion_tokens": 548,
+    "total_tokens": 659,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 111
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:24:33+00:00",
+  "response": {
+    "id": "01a21385974e646335d23a12928f5323",
+    "object": "chat.completion",
+    "created": 1795623852,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.configureHelp` function using Mocha and Node's assert module:\n\n```js\nconst commander = require('commander');\nconst assert = require('assert');\nconst { describe, it } = require('mocha');\n\ndescribe('commander.Command.prototype.configureHelp', () => {\n  it('should return the command instance when setting configuration', () => {\n    const cmd = new commander.Command();\n    const configuration = { sortOptions: true };\n    const result = cmd.configureHelp(configuration);\n    \n    assert.strictEqual(result, cmd);\n  });\n\n  it('should set the help configuration when provided', () => {\n    const cmd = new commander.Command();\n    const configuration = { sortSubcommands: true };\n    \n    cmd.configureHelp(configuration);\n    assert.deepStrictEqual(cmd._helpConfiguration, configuration);\n  });\n\n  it('should return the current help configuration when no argument is provided', () => {\n    const cmd = new commander.Command();\n    const defaultConfig = cmd._helpConfiguration;\n    \n    assert.deepStrictEqual(cmd.configureHelp(), defaultConfig);\n  });\n\n  it('should maintain separate configurations for different command instances', () => {\n    const cmd1 = new commander.Command();\n    const cmd2 = new commander.Command();\n    const config1 = { showGlobalOptions: true };\n    const config2 = { showGlobalOptions: false };\n    \n    cmd1.configureHelp(config1);\n    cmd2.configureHelp(config2);\n    \n    assert.notDeepStrictEqual(cmd1._helpConfiguration, cmd2._helpConfiguration);\n    assert.deepStrictEqual(cmd1._helpConfiguration, config1);\n    assert.deepStrictEqual(cmd2._helpConfiguration, config2);\n  });\n\n  it('should overwrite previous configuration when called again', () => {\n    const cmd = new commander.Command();\n    const initialConfig = { sortOptions: false };\n    const updatedConfig = { sortOptions: true };\n    \n    cmd.configureHelp(initialConfig);\n    assert.deepStrictEqual(cmd._helpConfiguration, initialConfig);\n    \n    cmd.configureHelp(updatedConfig);\n    assert.deepStrictEqual(cmd._helpConfiguration, updatedConfig);\n  });\n});\n```\n\nThis test suite covers:\n1. The fluent interface pattern (returning the command instance)\n2. Setting the configuration\n3. Getting the configuration when no argument is provided\n4. Instance-specific configurations\n5. Configuration overwrite behavior\n\nThe tests use both `assert.strictEqual` for reference comparisons and `assert.deepStrictEqual` for object comparisons. The `describe`/`it` structure follows standard Mocha conventions."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 111,
+      "completion_tokens": 548,
+      "total_tokens": 659,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 111
+    },
+    "system_fingerprint": ""
+  }
+}

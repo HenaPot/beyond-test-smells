@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "name",
+  "tp_access_path": "commander.Command.prototype.name",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.name` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nname(str) {\n    if (str === undefined) return this._name;\n    this._name = str;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 392,
+    "total_tokens": 498,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 106
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:00:07+00:00",
+  "response": {
+    "id": "01a213a63aaa9ddd94ccc1d13339e903",
+    "object": "chat.completion",
+    "created": 1795625991,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.name` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.name', function() {\n  it('should return undefined when no name is set', function() {\n    const cmd = new commander.Command();\n    assert.strictEqual(cmd.name(), undefined);\n  });\n\n  it('should return the current name when called without arguments', function() {\n    const cmd = new commander.Command();\n    cmd._name = 'test-command';\n    assert.strictEqual(cmd.name(), 'test-command');\n  });\n\n  it('should set the name when called with a string argument', function() {\n    const cmd = new commander.Command();\n    const result = cmd.name('new-command');\n    assert.strictEqual(cmd._name, 'new-command');\n    assert.strictEqual(result, cmd); // should return the command instance for chaining\n  });\n\n  it('should allow chaining of name() calls', function() {\n    const cmd = new commander.Command();\n    cmd\n      .name('first-name')\n      .name('second-name');\n    assert.strictEqual(cmd._name, 'second-name');\n  });\n\n  it('should handle empty string as a valid name', function() {\n    const cmd = new commander.Command();\n    cmd.name('');\n    assert.strictEqual(cmd._name, '');\n  });\n});\n```\n\nThis test suite covers:\n1. The default behavior when no name is set\n2. Getting the current name\n3. Setting a new name and verifying the return value\n4. Method chaining capability\n5. Edge case with an empty string name\n\nThe tests use Node's built-in assert module for simplicity and clarity. Each test case is focused on a specific aspect of the function's behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 106,
+      "completion_tokens": 392,
+      "total_tokens": 498,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 106
+    },
+    "system_fingerprint": ""
+  }
+}

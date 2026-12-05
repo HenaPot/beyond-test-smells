@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "unique",
+  "tp_access_path": "pull-stream.unique",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.unique` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction unique (field, invert) {\n  field = prop(field) || id\n  var seen = {}\n  return filter(function (data) {\n    var key = field(data)\n    if(seen[key]) return !!invert //false, by default\n    else seen[key] = true\n    return !invert //true by default\n  })\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 196,
+    "completion_tokens": 1095,
+    "total_tokens": 1291,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 196
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:57:04+00:00",
+  "response": {
+    "id": "01a2147ed7de982d6a5fb7308a54d785",
+    "object": "chat.completion",
+    "created": 1795640187,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.unique` function first:\n\n**Function Analysis:**\n1. Purpose: Creates a filter that ensures only unique values pass through a pull-stream. Can be inverted to return only duplicates.\n2. Parameters:\n   - `field`: A field/property to check uniqueness on (or identity function if not provided)\n   - `invert`: When true, returns duplicates instead of uniques\n3. Behavior:\n   - Tracks seen values in an object\n   - For each item, checks if its key (from field extractor) has been seen\n   - Default mode (invert=false): passes first occurrence, filters duplicates\n   - Invert mode (invert=true): passes duplicates, filters first occurrence\n4. Edge Cases:\n   - Null/undefined field parameter\n   - Null/undefined data items\n   - Non-string/non-number keys (object keys get converted to strings)\n   - Empty stream\n   - Mixed types in same stream\n\n**Test Cases Needed:**\n1. Basic uniqueness filtering\n2. Field-based uniqueness\n3. Inverted mode (duplicates only)\n4. Edge cases: null/undefined values, empty stream, mixed types\n5. Custom field function behavior\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { unique } = pull_stream;\n\ndescribe('pull-stream.unique', () => {\n  it('should filter out duplicate values by default', (done) => {\n    pull_stream(\n      pull_stream.values([1, 2, 2, 3, 1, 4]),\n      unique(),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [1, 2, 3, 4]);\n        done();\n      })\n    );\n  });\n\n  it('should handle object properties for uniqueness', (done) => {\n    const data = [\n      { id: 1, name: 'a' },\n      { id: 2, name: 'b' },\n      { id: 1, name: 'c' },\n      { id: 3, name: 'd' }\n    ];\n    \n    pull_stream(\n      pull_stream.values(data),\n      unique('id'),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [data[0], data[1], data[3]]);\n        done();\n      })\n    );\n  });\n\n  it('should return only duplicates when invert=true', (done) => {\n    pull_stream(\n      pull_stream.values(['a', 'b', 'a', 'c', 'b', 'd']),\n      unique(null, true),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, ['a', 'b']);\n        done();\n      })\n    );\n  });\n\n  it('should handle null/undefined values', (done) => {\n    pull_stream(\n      pull_stream.values([null, undefined, 1, null, undefined, 2]),\n      unique(),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [null, undefined, 1, 2]);\n        done();\n      })\n    );\n  });\n\n  it('should work with custom field function', (done) => {\n    const data = [\n      { val: 'a' },\n      { val: 'b' },\n      { val: 'a' }\n    ];\n    \n    pull_stream(\n      pull_stream.values(data),\n      unique(item => item.val.toUpperCase()),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, [data[0], data[1]]);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty stream', (done) => {\n    pull_stream(\n      pull_stream.values([]),\n      unique(),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, []);\n        done();\n      })\n    );\n  });\n\n  it('should handle mixed types in same stream', (done) => {\n    // Note: '1' (string) and 1 (number) are different keys\n    pull_stream(\n      pull_stream.values(['1', 1, '1', 1, '2']),\n      unique(),\n      pull_stream.collect((err, result) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, ['1', 1, '2']);\n        done();\n      })\n    );\n  });\n});\n```\n\nThe tests cover:\n1. Basic uniqueness filtering with primitive values\n2. Object property-based uniqueness\n3. Inverted mode behavior\n4. Null/undefined value handling\n5. Custom field extraction function\n6. Empty stream case\n7. Mixed type handling\n\nEach test uses pull-stream's standard pattern of:\n1. Creating a source stream with test values\n2. Applying the unique filter\n3. Collecting results and asserting expectations\n4. Proper error handling and test completion"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 196,
+      "completion_tokens": 1095,
+      "total_tokens": 1291,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 196
+    },
+    "system_fingerprint": ""
+  }
+}

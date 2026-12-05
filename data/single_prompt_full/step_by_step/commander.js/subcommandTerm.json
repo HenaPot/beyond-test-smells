@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "subcommandTerm",
+  "tp_access_path": "commander.Help.prototype.subcommandTerm",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.subcommandTerm` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nsubcommandTerm(cmd) {\n    // Legacy. Ignores custom usage string, and nested commands.\n    const args = cmd.registeredArguments\n      .map((arg) => humanReadableArgName(arg))\n      .join(' ');\n    return (\n      cmd._name +\n      (cmd._aliases[0] ? '|' + cmd._aliases[0] : '') +\n      (cmd.options.length ? ' [options]' : '') + // simplistic check for non-help option\n      (args ? ' ' + args : '')\n    );\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 245,
+    "completion_tokens": 976,
+    "total_tokens": 1221,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 245
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:39:58+00:00",
+  "response": {
+    "id": "01a213ca60cb7d7c68fa8b733d24b6ea",
+    "object": "chat.completion",
+    "created": 1795628360,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `subcommandTerm` function and think through the testing approach:\n\nWhat the function does:\n1. Takes a command object (`cmd`) as input\n2. Generates a help string term representing the subcommand usage\n3. Components included in the output (in order):\n   - Command name (`_name`)\n   - First alias (if exists) joined with `|`\n   - \"[options]\" if the command has any options\n   - Space-separated arguments (human-readable versions of registered arguments)\n\nKey inputs/edge cases to test:\n1. Basic command with just a name\n2. Command with aliases\n3. Command with options\n4. Command with arguments\n5. Command with all of the above\n6. Empty/undefined command (should throw)\n7. Command with no registered arguments\n8. Command with multiple aliases (should only use first)\n\nTest approach:\n- We'll need to mock command objects with the required properties\n- Should verify each component appears correctly in the output\n- Should verify components are omitted when not present\n- Should verify proper spacing between components\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.prototype.subcommandTerm', function() {\n  const help = new Help();\n\n  it('should return just the command name when no extras', function() {\n    const cmd = createMockCommand({ name: 'test' });\n    const result = help.subcommandTerm(cmd);\n    assert.strictEqual(result, 'test');\n  });\n\n  it('should include first alias when present', function() {\n    const cmd = createMockCommand({ name: 'test', aliases: ['alt'] });\n    const result = help.subcommandTerm(cmd);\n    assert.strictEqual(result, 'test|alt');\n  });\n\n  it('should include [options] when command has options', function() {\n    const cmd = createMockCommand({ name: 'test', options: ['--verbose'] });\n    const result = help.subcommandTerm(cmd);\n    assert.strictEqual(result, 'test [options]');\n  });\n\n  it('should include arguments when present', function() {\n    const cmd = createMockCommand({\n      name: 'test',\n      arguments: [{ required: true, name: 'file' }]\n    });\n    const result = help.subcommandTerm(cmd);\n    assert.strictEqual(result, 'test <file>');\n  });\n\n  it('should combine all components when present', function() {\n    const cmd = createMockCommand({\n      name: 'test',\n      aliases: ['alt'],\n      options: ['--verbose'],\n      arguments: [{ required: false, name: 'file' }]\n    });\n    const result = help.subcommandTerm(cmd);\n    assert.strictEqual(result, 'test|alt [options] [file]');\n  });\n\n  it('should only include first alias when multiple exist', function() {\n    const cmd = createMockCommand({\n      name: 'test',\n      aliases: ['alt1', 'alt2'],\n    });\n    const result = help.subcommandTerm(cmd);\n    assert.strictEqual(result, 'test|alt1');\n  });\n\n  it('should throw when command is undefined', function() {\n    assert.throws(() => help.subcommandTerm(undefined), TypeError);\n  });\n});\n\n// Helper to create mock command objects\nfunction createMockCommand({ name, aliases = [], options = [], arguments = [] }) {\n  return {\n    _name: name,\n    _aliases: aliases,\n    options: options,\n    registeredArguments: arguments,\n    // The actual humanReadableArgName function behavior\n    humanReadableArgName: (arg) => {\n      return arg.required ? `<${arg.name}>` : `[${arg.name}]`;\n    }\n  };\n}\n\n// Since the function uses a helper from the module scope, we need to mock it\nfunction humanReadableArgName(arg) {\n  return arg.required ? `<${arg.name}>` : `[${arg.name}]`;\n}\n```\n\nKey points about the test implementation:\n1. Uses a helper function to create consistent mock command objects\n2. Tests each component in isolation and combination\n3. Verifies edge cases like empty input\n4. Mocks the humanReadableArgName behavior to ensure predictable output\n5. Follows Mocha's describe/it structure with clear test names\n6. Uses Node's assert for simple assertions\n\nThe tests cover all the main scenarios while keeping the test code DRY through the helper function. Each test verifies a specific aspect of the function's behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 245,
+      "completion_tokens": 976,
+      "total_tokens": 1221,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 245
+    },
+    "system_fingerprint": ""
+  }
+}

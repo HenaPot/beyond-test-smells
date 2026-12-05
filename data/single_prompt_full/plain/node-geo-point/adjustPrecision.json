@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "adjustPrecision",
+  "tp_access_path": "geo-point.GeoPoint.prototype.adjustPrecision",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.prototype.adjustPrecision` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\nadjustPrecision(precision) {\n        const adjust = (input) => parseFloat(input.toFixed(precision));\n        return new GeoPoint(adjust(this.latitude), adjust(this.longitude));\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 125,
+    "completion_tokens": 622,
+    "total_tokens": 747,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 125
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:06:13+00:00",
+  "response": {
+    "id": "01a2145060841c84dad2ed95219b0a61",
+    "object": "chat.completion",
+    "created": 1795637141,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `adjustPrecision` method using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\nconst GeoPoint = geo_point.GeoPoint;\n\ndescribe('GeoPoint.adjustPrecision', function() {\n    it('should adjust latitude and longitude to specified precision', function() {\n        const point = new GeoPoint(40.7128, -74.0060);\n        const adjusted = point.adjustPrecision(2);\n        \n        assert.strictEqual(adjusted.latitude, 40.71);\n        assert.strictEqual(adjusted.longitude, -74.01);\n    });\n\n    it('should handle zero precision by rounding to integers', function() {\n        const point = new GeoPoint(40.7128, -74.0060);\n        const adjusted = point.adjustPrecision(0);\n        \n        assert.strictEqual(adjusted.latitude, 41);\n        assert.strictEqual(adjusted.longitude, -74);\n    });\n\n    it('should handle high precision values', function() {\n        const point = new GeoPoint(40.71287654, -74.00609876);\n        const adjusted = point.adjustPrecision(6);\n        \n        assert.strictEqual(adjusted.latitude, 40.712877);\n        assert.strictEqual(adjusted.longitude, -74.006099);\n    });\n\n    it('should return a new GeoPoint instance', function() {\n        const point = new GeoPoint(40.7128, -74.0060);\n        const adjusted = point.adjustPrecision(2);\n        \n        assert(adjusted instanceof GeoPoint);\n        assert.notStrictEqual(adjusted, point);\n    });\n\n    it('should handle negative coordinates correctly', function() {\n        const point = new GeoPoint(-40.7128, -74.0060);\n        const adjusted = point.adjustPrecision(3);\n        \n        assert.strictEqual(adjusted.latitude, -40.713);\n        assert.strictEqual(adjusted.longitude, -74.006);\n    });\n\n    it('should handle edge case of maximum decimal places', function() {\n        const point = new GeoPoint(0.000000001, -0.000000001);\n        const adjusted = point.adjustPrecision(8);\n        \n        assert.strictEqual(adjusted.latitude, 0);\n        assert.strictEqual(adjusted.longitude, -0);\n    });\n});\n```\n\nThis test suite includes:\n1. Basic precision adjustment test\n2. Zero precision (integer rounding) test\n3. High precision test\n4. Verification that a new instance is returned\n5. Negative coordinate handling test\n6. Edge case test with very small numbers\n\nAll tests use Node's assert module for verification and follow the Mocha test structure with describe/it. The tests cover the main functionality as well as edge cases to ensure the method works as expected in various scenarios."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 125,
+      "completion_tokens": 622,
+      "total_tokens": 747,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 125
+    },
+    "system_fingerprint": ""
+  }
+}

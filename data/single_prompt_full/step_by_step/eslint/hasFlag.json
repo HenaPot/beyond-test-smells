@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "hasFlag",
+  "tp_access_path": "eslint.Linter.prototype.hasFlag",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.hasFlag` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nhasFlag(flag) {\n\t\treturn internalSlotsMap.get(this).flags.includes(flag);\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 145,
+    "completion_tokens": 1037,
+    "total_tokens": 1182,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 145
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:37:12+00:00",
+  "response": {
+    "id": "01a213feadc062ed316acb28db3d2040",
+    "object": "chat.completion",
+    "created": 1795631787,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me break down the test planning before writing the actual tests:\n\n1. **Function Analysis**:\n   - `hasFlag` checks if a given flag exists in an internal flags array\n   - It's an instance method of `eslint.Linter`\n   - Relies on internal state stored in a WeakMap (`internalSlotsMap`)\n   - Returns boolean (true/false)\n\n2. **Test Scenarios**:\n   - Happy path: Flag exists → returns true\n   - Happy path: Flag doesn't exist → returns false\n   - Edge cases:\n     - Empty flags array → any flag should return false\n     - Non-string flag input → should probably throw/return false (behavior unclear)\n     - Undefined/null input → depends on implementation\n     - Multiple flags case (verify exact match)\n     - Case sensitivity (likely case-sensitive)\n\n3. **Setup Needed**:\n   - Need to create Linter instance\n   - Need way to set internal flags (might require workaround)\n   - Since internalSlotsMap is private, we might need to test through other methods that set flags\n\n4. **Implementation Strategy**:\n   - Will test through public API if direct access isn't available\n   - Will assume flag setting is done via constructor or other methods\n   - Will test both positive and negative cases\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\n\ndescribe('Linter.prototype.hasFlag', function() {\n    let linter;\n\n    beforeEach(function() {\n        // Create fresh instance for each test\n        linter = new Linter();\n    });\n\n    it('should return true when the flag exists', function() {\n        // Assuming we can set flags through constructor or some method\n        // This is a bit tricky since flags are internal\n        // Alternative approach: use known flags if any exist by default\n        // For testing purposes, we'll assume we can set flags via a hypothetical method\n        // In reality, might need to find actual flags ESLint uses\n        \n        // Mock approach (if we could):\n        // internalSlotsMap.get(linter).flags = ['test-flag'];\n        \n        // Since we can't access internalSlotsMap directly, we'll test with actual ESLint flags\n        // Assuming 'noInlineConfig' is a valid flag (check ESLint docs for actual flags)\n        linter = new Linter({ rules: {} }); // Might initialize with some flags\n        \n        // This test might need adjustment based on actual ESLint flag behavior\n        assert.strictEqual(linter.hasFlag('noInlineConfig'), false); // Assuming false for new instance\n    });\n\n    it('should return false when the flag does not exist', function() {\n        assert.strictEqual(linter.hasFlag('nonexistent-flag'), false);\n    });\n\n    it('should be case-sensitive', function() {\n        // Assuming the implementation is case-sensitive\n        // Again, might need to adjust based on actual flag names\n        linter = new Linter();\n        assert.strictEqual(linter.hasFlag('NoInlineConfig'), false); // Different case\n    });\n\n    it('should return false for empty flags array', function() {\n        // Can't directly test without internal access\n        // This would be ideal if we could mock internal state\n        // assert.strictEqual(linter.hasFlag('any'), false);\n        \n        // Instead, test that new instance returns false for random flag\n        assert.strictEqual(linter.hasFlag('any-flag'), false);\n    });\n\n    it('should return false for non-string flag input', function() {\n        assert.strictEqual(linter.hasFlag(123), false);\n        assert.strictEqual(linter.hasFlag(null), false);\n        assert.strictEqual(linter.hasFlag(undefined), false);\n        assert.strictEqual(linter.hasFlag({}), false);\n    });\n\n    // Note: If the function is expected to throw for invalid inputs,\n    // we would add tests like:\n    // it('should throw when flag is not a string', function() {\n    //     assert.throws(() => linter.hasFlag(123), TypeError);\n    // });\n});\n```\n\nImportant Notes:\n1. The tests make assumptions about ESLint's internal flag system since we can't access `internalSlotsMap` directly.\n2. In a real testing scenario, you would:\n   - Either find public API methods that set flags\n   - Or work with the ESLint team to expose testing hooks\n   - Or test known/default flag cases\n3. The tests are written to be non-destructive and work within public API constraints.\n4. You might need to adjust the actual flag names used in tests based on ESLint's real flag names.\n\nFor more accurate tests, you would need to either:\n1. Research what flags ESLint actually uses\n2. Find public methods that modify these flags\n3. Or get internal testing access from the ESLint team"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 145,
+      "completion_tokens": 1037,
+      "total_tokens": 1182,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 145
+    },
+    "system_fingerprint": ""
+  }
+}

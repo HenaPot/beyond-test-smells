@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "remove",
+  "tp_access_path": "fs-extra.remove",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.remove` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    if (typeof args[args.length - 1] === 'function') fn.apply(this, args)\n    else {\n      return new Promise((resolve, reject) => {\n        args.push((err, res) => (err != null) ? reject(err) : resolve(res))\n        fn.apply(this, args)\n      })\n    }\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 200,
+    "completion_tokens": 1115,
+    "total_tokens": 1315,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 200
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:59:42+00:00",
+  "response": {
+    "id": "01a2144a2f33ed39436f32928b865cd9",
+    "object": "chat.completion",
+    "created": 1795636736,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function first:\n\n1. **Function Purpose**: The `fs_extra.remove` function is used to delete files/directories. It has dual behavior:\n   - Callback-style: If last argument is a function, it treats it as a callback\n   - Promise-style: Otherwise returns a promise\n\n2. **Key Features to Test**:\n   - Basic file/directory removal (success cases)\n   - Error cases (non-existent paths, permission issues)\n   - Both callback and promise interfaces\n   - Correct error propagation\n\n3. **Edge Cases**:\n   - Empty path\n   - Non-string path\n   - Missing callback in callback mode\n   - System-level errors (like permission denied)\n\n4. **Test Approach**:\n   - Need to create temporary test files/dirs before tests\n   - Clean up after tests\n   - Test both promise and callback styles\n   - Verify both success and error cases\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\nconst { promisify } = require('util');\nconst mkdirp = promisify(fs_extra.mkdirp);\nconst writeFile = promisify(fs.writeFile);\n\ndescribe('fs_extra.remove', function() {\n  const testDir = path.join(__dirname, 'test-temp');\n  const testFile = path.join(testDir, 'test.txt');\n  const nonExistentPath = path.join(testDir, 'nonexistent');\n\n  // Setup before all tests\n  before(async function() {\n    await mkdirp(testDir);\n    await writeFile(testFile, 'test content');\n  });\n\n  // Cleanup after all tests\n  after(async function() {\n    try {\n      await fs_extra.remove(testDir);\n    } catch (err) {\n      // Ignore cleanup errors\n    }\n  });\n\n  describe('Promise interface', function() {\n    it('should remove a file successfully', async function() {\n      await fs_extra.remove(testFile);\n      assert.strictEqual(fs.existsSync(testFile), false);\n    });\n\n    it('should reject when path does not exist', async function() {\n      try {\n        await fs_extra.remove(nonExistentPath);\n        assert.fail('Should have thrown an error');\n      } catch (err) {\n        assert.ok(err instanceof Error);\n      }\n    });\n\n    it('should reject with TypeError for non-string path', async function() {\n      try {\n        await fs_extra.remove(123);\n        assert.fail('Should have thrown a TypeError');\n      } catch (err) {\n        assert.ok(err instanceof TypeError);\n      }\n    });\n  });\n\n  describe('Callback interface', function() {\n    it('should remove a directory and call callback', function(done) {\n      const tempDir = path.join(testDir, 'temp-dir');\n      fs.mkdirSync(tempDir);\n\n      fs_extra.remove(tempDir, (err) => {\n        try {\n          assert.ifError(err);\n          assert.strictEqual(fs.existsSync(tempDir), false);\n          done();\n        } catch (assertErr) {\n          done(assertErr);\n        }\n      });\n    });\n\n    it('should call callback with error for non-existent path', function(done) {\n      fs_extra.remove(nonExistentPath, (err) => {\n        try {\n          assert.ok(err instanceof Error);\n          done();\n        } catch (assertErr) {\n          done(assertErr);\n        }\n      });\n    });\n\n    it('should throw when no callback is provided', function() {\n      assert.throws(() => {\n        fs_extra.remove(testFile, null);\n      }, /Expected callback to be a function/);\n    });\n  });\n\n  describe('Edge cases', function() {\n    it('should handle empty string path', async function() {\n      try {\n        await fs_extra.remove('');\n        assert.fail('Should have thrown an error');\n      } catch (err) {\n        assert.ok(err instanceof Error);\n      }\n    });\n\n    it('should handle concurrent removal attempts', async function() {\n      const concurrentDir = path.join(testDir, 'concurrent');\n      await mkdirp(concurrentDir);\n\n      // Start two removal operations concurrently\n      const promises = [\n        fs_extra.remove(concurrentDir),\n        fs_extra.remove(concurrentDir)\n      ];\n\n      // At least one should succeed, others may fail\n      const results = await Promise.allSettled(promises);\n      const success = results.some(r => r.status === 'fulfilled');\n      const failures = results.some(r => r.status === 'rejected');\n      \n      assert.ok(success, 'At least one removal should succeed');\n      assert.strictEqual(fs.existsSync(concurrentDir), false);\n    });\n  });\n});\n```\n\nThis test file:\n1. Sets up a temporary directory with test files before tests\n2. Tests both promise and callback interfaces\n3. Verifies error cases and edge conditions\n4. Cleans up after tests\n5. Uses proper error handling and assertions\n6. Tests for both success and failure scenarios\n7. Includes concurrency testing (important for file operations)\n\nThe tests cover the main functionality while being careful about proper cleanup and error handling."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 200,
+      "completion_tokens": 1115,
+      "total_tokens": 1315,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 200
+    },
+    "system_fingerprint": ""
+  }
+}

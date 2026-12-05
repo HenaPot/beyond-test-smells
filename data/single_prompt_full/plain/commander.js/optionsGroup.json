@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "optionsGroup",
+  "tp_access_path": "commander.Command.prototype.optionsGroup",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.optionsGroup` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\noptionsGroup(heading) {\n    if (heading === undefined) return this._defaultOptionGroup ?? '';\n    this._defaultOptionGroup = heading;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 114,
+    "completion_tokens": 441,
+    "total_tokens": 555,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 114
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:05:29+00:00",
+  "response": {
+    "id": "01a213ab18fe0cba9c7bf04b33421086",
+    "object": "chat.completion",
+    "created": 1795626310,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.optionsGroup` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.optionsGroup', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should return empty string when no default group is set', function() {\n    const result = command.optionsGroup();\n    assert.strictEqual(result, '');\n  });\n\n  it('should set and return the default option group heading', function() {\n    const heading = 'Common Options';\n    const result = command.optionsGroup(heading);\n    \n    assert.strictEqual(result, command); // Should return the command instance for chaining\n    assert.strictEqual(command.optionsGroup(), heading); // Should return the set heading\n  });\n\n  it('should return the current default group without modifying it', function() {\n    const heading = 'Advanced Options';\n    command.optionsGroup(heading);\n    \n    const result = command.optionsGroup();\n    assert.strictEqual(result, heading);\n  });\n\n  it('should allow changing the default option group', function() {\n    const firstHeading = 'First Group';\n    const secondHeading = 'Second Group';\n    \n    command.optionsGroup(firstHeading);\n    assert.strictEqual(command.optionsGroup(), firstHeading);\n    \n    command.optionsGroup(secondHeading);\n    assert.strictEqual(command.optionsGroup(), secondHeading);\n  });\n\n  it('should handle undefined parameter correctly', function() {\n    command.optionsGroup('Some Options');\n    const result = command.optionsGroup(undefined);\n    \n    assert.strictEqual(result, 'Some Options');\n  });\n});\n```\n\nThis test suite covers:\n1. The initial state (no default group set)\n2. Setting and getting the default option group\n3. Verifying proper chaining behavior\n4. Updating the default group\n5. Edge case with undefined parameter\n6. Maintaining the current state when getting the value\n\nThe tests follow the Arrange-Act-Assert pattern and verify both the return values and the internal state of the command object."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 114,
+      "completion_tokens": 441,
+      "total_tokens": 555,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 114
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "once",
+  "tp_access_path": "pull-stream.once",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.once` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction once (value, onAbort) {\n  return function (abort, cb) {\n    if(abort)\n      return abortCb(cb, abort, onAbort)\n    if(value != null) {\n      var _value = value; value = null\n      cb(null, _value)\n    } else\n      cb(true)\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 153,
+    "completion_tokens": 665,
+    "total_tokens": 818,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 153
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:50:27+00:00",
+  "response": {
+    "id": "01a214790c650b74036afe647c8186fe",
+    "object": "chat.completion",
+    "created": 1795639807,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.once` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.once', function() {\n  it('should emit the value once when called without abort', function(done) {\n    const expected = 'test value';\n    const source = pull_stream.once(expected);\n    \n    source(null, function(err, value) {\n      assert.ifError(err);\n      assert.strictEqual(value, expected);\n      \n      // Second call should emit end signal\n      source(null, function(err, value) {\n        assert.strictEqual(err, true);\n        assert.strictEqual(value, undefined);\n        done();\n      });\n    });\n  });\n\n  it('should handle null value by emitting end signal immediately', function(done) {\n    const source = pull_stream.once(null);\n    \n    source(null, function(err, value) {\n      assert.ifError(err);\n      assert.strictEqual(value, null);\n      \n      // Second call should emit end signal\n      source(null, function(err, value) {\n        assert.strictEqual(err, true);\n        assert.strictEqual(value, undefined);\n        done();\n      });\n    });\n  });\n\n  it('should handle undefined value by emitting end signal immediately', function(done) {\n    const source = pull_stream.once(undefined);\n    \n    source(null, function(err, value) {\n      assert.strictEqual(err, true);\n      assert.strictEqual(value, undefined);\n      done();\n    });\n  });\n\n  it('should call onAbort callback when aborted', function(done) {\n    let abortCalled = false;\n    const onAbort = function(err) {\n      abortCalled = true;\n      assert.strictEqual(err, 'abort reason');\n      done();\n    };\n    \n    const source = pull_stream.once('value', onAbort);\n    source('abort reason', function(err) {\n      assert.strictEqual(err, 'abort reason');\n      assert(abortCalled, 'onAbort should have been called');\n    });\n  });\n\n  it('should not emit value when aborted', function(done) {\n    const source = pull_stream.once('value');\n    \n    source('abort reason', function(err) {\n      assert.strictEqual(err, 'abort reason');\n      \n      // Try to read after abort - should not get the value\n      source(null, function(err, value) {\n        assert.strictEqual(err, true);\n        assert.strictEqual(value, undefined);\n        done();\n      });\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. Normal operation - emitting a value exactly once\n2. Handling of null values (treating them as valid values)\n3. Handling of undefined values (treating them as end signal)\n4. Proper behavior when the stream is aborted\n5. Proper calling of the onAbort callback\n6. Ensuring no value is emitted after abort\n\nThe tests verify both the happy path and edge cases, including proper error handling and abort behavior. Each test uses the standard Mocha structure with descriptive names and proper assertions."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 153,
+      "completion_tokens": 665,
+      "total_tokens": 818,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 153
+    },
+    "system_fingerprint": ""
+  }
+}

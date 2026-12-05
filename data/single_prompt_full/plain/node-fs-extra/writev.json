@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "writev",
+  "tp_access_path": "fs-extra.writev",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.writev` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (fd, buffers, ...args) {\n  if (typeof args[args.length - 1] === 'function') {\n    return fs.writev(fd, buffers, ...args)\n  }\n\n  return new Promise((resolve, reject) => {\n    fs.writev(fd, buffers, ...args, (err, bytesWritten, buffers) => {\n      if (err) return reject(err)\n      resolve({ bytesWritten, buffers })\n    })\n  })\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 178,
+    "completion_tokens": 985,
+    "total_tokens": 1163,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 178
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:02:59+00:00",
+  "response": {
+    "id": "01a2144d6367275e43863ddafdb9fe64",
+    "object": "chat.completion",
+    "created": 1795636945,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.writev` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst fs_extra = require('fs-extra');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\nconst { tmpdir } = require('os');\nconst { join } = require('path');\n\ndescribe('fs_extra.writev', () => {\n  let tempFile;\n  let fd;\n\n  beforeEach(async () => {\n    tempFile = join(tmpdir(), `test-${Date.now()}`);\n    fd = await fs_extra.open(tempFile, 'w');\n  });\n\n  afterEach(async () => {\n    if (fd) {\n      await fs_extra.close(fd).catch(() => {});\n    }\n    if (tempFile) {\n      await fs_extra.remove(tempFile).catch(() => {});\n    }\n  });\n\n  it('should write buffers to file descriptor (callback style)', (done) => {\n    const buffers = [Buffer.from('hello '), Buffer.from('world')];\n    \n    fs_extra.writev(fd, buffers, (err, bytesWritten, writtenBuffers) => {\n      assert.ifError(err);\n      assert.strictEqual(bytesWritten, 11);\n      assert.deepStrictEqual(writtenBuffers, buffers);\n\n      fs_extra.readFile(tempFile, 'utf8', (err, content) => {\n        assert.ifError(err);\n        assert.strictEqual(content, 'hello world');\n        done();\n      });\n    });\n  });\n\n  it('should write buffers to file descriptor (promise style)', async () => {\n    const buffers = [Buffer.from('test '), Buffer.from('data')];\n    \n    const result = await fs_extra.writev(fd, buffers);\n    assert.strictEqual(result.bytesWritten, 9);\n    assert.deepStrictEqual(result.buffers, buffers);\n\n    const content = await fs_extra.readFile(tempFile, 'utf8');\n    assert.strictEqual(content, 'test data');\n  });\n\n  it('should reject if file descriptor is invalid (promise style)', async () => {\n    const invalidFd = 999999;\n    const buffers = [Buffer.from('test')];\n    \n    await assert.rejects(\n      fs_extra.writev(invalidFd, buffers),\n      { code: 'EBADF' }\n    );\n  });\n\n  it('should call callback with error if file descriptor is invalid (callback style)', (done) => {\n    const invalidFd = 999999;\n    const buffers = [Buffer.from('test')];\n    \n    fs_extra.writev(invalidFd, buffers, (err) => {\n      assert(err);\n      assert.strictEqual(err.code, 'EBADF');\n      done();\n    });\n  });\n\n  it('should write empty buffers array', async () => {\n    const buffers = [];\n    \n    const result = await fs_extra.writev(fd, buffers);\n    assert.strictEqual(result.bytesWritten, 0);\n    assert.deepStrictEqual(result.buffers, []);\n\n    const content = await fs_extra.readFile(tempFile, 'utf8');\n    assert.strictEqual(content, '');\n  });\n\n  it('should handle position argument (promise style)', async () => {\n    // First write some initial content\n    await fs_extra.writeFile(tempFile, 'initial content');\n    await fs_extra.close(fd);\n    fd = await fs_extra.open(tempFile, 'r+');\n\n    const buffers = [Buffer.from('overwrite')];\n    const position = 8; // Will overwrite starting at 'c' in \"initial content\"\n    \n    const result = await fs_extra.writev(fd, buffers, position);\n    assert.strictEqual(result.bytesWritten, 9);\n\n    const content = await fs_extra.readFile(tempFile, 'utf8');\n    assert.strictEqual(content, 'initial overwrite');\n  });\n});\n```\n\nThis test file includes:\n\n1. Setup and teardown with temporary files\n2. Tests for both callback and promise styles\n3. Error handling tests\n4. Edge case with empty buffers\n5. Position parameter test\n6. Verification of written content\n\nThe tests cover:\n- Successful writes for both callback and promise styles\n- Error cases (invalid file descriptor)\n- Empty buffers case\n- Position parameter functionality\n- Verification of written content matches expectations\n\nThe tests use Node's built-in assert module for assertions and Mocha's describe/it structure for test organization. Each test is isolated and cleans up after itself using the beforeEach/afterEach hooks."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 178,
+      "completion_tokens": 985,
+      "total_tokens": 1163,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 178
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "CommanderError",
+  "tp_access_path": "commander.CommanderError",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.CommanderError` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nclass CommanderError extends Error {\n  /**\n   * Constructs the CommanderError class\n   * @param {number} exitCode suggested exit code which could be used with process.exit\n   * @param {string} code an id string representing the error\n   * @param {string} message human-readable description of the error\n   */\n  constructor(exitCode, code, message) {\n    super(message);\n    // properly capture stack trace in Node.js\n    Error.captureStackTrace(this, this.constructor);\n    this.name = this.constructor.name;\n    this.code = code;\n    this.exitCode = exitCode;\n    this.nestedError = undefined;\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 217,
+    "completion_tokens": 601,
+    "total_tokens": 818,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 217
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:49:33+00:00",
+  "response": {
+    "id": "01a21365753b46f78fe3f2a2e6291a92",
+    "object": "chat.completion",
+    "created": 1795621746,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `CommanderError` class using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('CommanderError', () => {\n  it('should create an instance with correct properties', () => {\n    const exitCode = 1;\n    const code = 'commander.test';\n    const message = 'Test error message';\n    const error = new commander.CommanderError(exitCode, code, message);\n\n    assert.strictEqual(error.exitCode, exitCode);\n    assert.strictEqual(error.code, code);\n    assert.strictEqual(error.message, message);\n    assert.strictEqual(error.name, 'CommanderError');\n    assert(error.stack); // Check stack trace exists\n    assert.strictEqual(error.nestedError, undefined);\n  });\n\n  it('should be an instance of Error', () => {\n    const error = new commander.CommanderError(1, 'code', 'message');\n    assert(error instanceof Error);\n  });\n\n  it('should capture stack trace properly', () => {\n    const error = new commander.CommanderError(1, 'code', 'message');\n    assert.strictEqual(typeof error.stack, 'string');\n    assert(error.stack.includes('CommanderError'));\n  });\n\n  it('should allow undefined nestedError by default', () => {\n    const error = new commander.CommanderError(1, 'code', 'message');\n    assert.strictEqual(error.nestedError, undefined);\n  });\n\n  it('should allow setting nestedError after creation', () => {\n    const innerError = new Error('inner error');\n    const error = new commander.CommanderError(1, 'code', 'message');\n    error.nestedError = innerError;\n    assert.strictEqual(error.nestedError, innerError);\n  });\n\n  it('should handle different exit codes', () => {\n    const error1 = new commander.CommanderError(0, 'code', 'message');\n    assert.strictEqual(error1.exitCode, 0);\n\n    const error2 = new commander.CommanderError(127, 'code', 'message');\n    assert.strictEqual(error2.exitCode, 127);\n  });\n\n  it('should handle empty message', () => {\n    const error = new commander.CommanderError(1, 'code', '');\n    assert.strictEqual(error.message, '');\n  });\n});\n```\n\nThis test suite covers:\n1. Basic property assignment\n2. Inheritance from Error\n3. Stack trace capture\n4. Default nestedError behavior\n5. Ability to set nestedError after creation\n6. Different exit code scenarios\n7. Edge case with empty message\n\nAll tests use Node's built-in assert module and follow Mocha's describe/it structure. The tests verify both the happy path and edge cases for the CommanderError class."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 217,
+      "completion_tokens": 601,
+      "total_tokens": 818,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 217
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "createCommand",
+  "tp_access_path": "commander.createCommand",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.createCommand` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\n(name) => new Command(name)\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 127,
+    "completion_tokens": 652,
+    "total_tokens": 779,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 127
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:31:14+00:00",
+  "response": {
+    "id": "01a2138b9f825ae64d313d4ca6deb1f0",
+    "object": "chat.completion",
+    "created": 1795624247,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `commander.createCommand` function step by step:\n\n1. **Function Purpose**: Creates a new Command instance with the given name.\n\n2. **Inputs/Edge Cases**:\n   - Valid string name (normal case)\n   - Empty string name\n   - Non-string input (numbers, objects, etc.)\n   - Undefined/null input\n   - Very long string name\n   - String with special characters\n\n3. **Expected Behavior**:\n   - Should return a Command object when given valid string input\n   - Should allow empty string names (commander may have default handling)\n   - Should throw or return error for non-string inputs\n   - Command object should have the correct name property set\n\n4. **Side Effects**: None - pure function\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.createCommand', function() {\n  it('should create a command with valid string name', function() {\n    const commandName = 'test-command';\n    const command = commander.createCommand(commandName);\n    \n    assert.strictEqual(command.name(), commandName);\n    assert(command instanceof commander.Command);\n  });\n\n  it('should create a command with empty string name', function() {\n    const command = commander.createCommand('');\n    assert.strictEqual(command.name(), '');\n    assert(command instanceof commander.Command);\n  });\n\n  it('should create a command with special characters in name', function() {\n    const specialName = 'command@test!123';\n    const command = commander.createCommand(specialName);\n    assert.strictEqual(command.name(), specialName);\n  });\n\n  it('should create a command with long name', function() {\n    const longName = 'a'.repeat(1000);\n    const command = commander.createCommand(longName);\n    assert.strictEqual(command.name(), longName);\n  });\n\n  it('should throw when name is not a string (number)', function() {\n    assert.throws(() => {\n      commander.createCommand(123);\n    }, /must be a string/);\n  });\n\n  it('should throw when name is not a string (object)', function() {\n    assert.throws(() => {\n      commander.createCommand({});\n    }, /must be a string/);\n  });\n\n  it('should throw when name is not a string (null)', function() {\n    assert.throws(() => {\n      commander.createCommand(null);\n    }, /must be a string/);\n  });\n\n  it('should throw when name is not a string (undefined)', function() {\n    assert.throws(() => {\n      commander.createCommand(undefined);\n    }, /must be a string/);\n  });\n});\n```\n\nNote: The actual error messages may vary based on commander's implementation. If you find the actual error messages are different in practice, you should adjust the regex patterns in the `assert.throws()` calls accordingly.\n\nThe tests cover:\n- Happy path with normal string\n- Edge cases (empty string, long string, special chars)\n- Type validation\n- Verification that returned object is a Command instance\n- Verification that the name is properly set"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 127,
+      "completion_tokens": 652,
+      "total_tokens": 779,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 127
+    },
+    "system_fingerprint": ""
+  }
+}

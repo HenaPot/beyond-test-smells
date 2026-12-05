@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "createFileSync",
+  "tp_access_path": "fs-extra.createFileSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.createFileSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction createFileSync (file) {\n  let stats\n  try {\n    stats = fs.statSync(file)\n  } catch { }\n  if (stats && stats.isFile()) return\n\n  const dir = path.dirname(file)\n  try {\n    if (!fs.statSync(dir).isDirectory()) {\n      // parent is not a directory\n      // This is just to cause an internal ENOTDIR error to be thrown\n      fs.readdirSync(dir)\n    }\n  } catch (err) {\n    // If the stat call above failed because the directory doesn't exist, create it\n    if (err && err.code === 'ENOENT') mkdir.mkdirsSync(dir)\n    else throw err\n  }\n\n  fs.writeFileSync(file, '')\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 287,
+    "completion_tokens": 1065,
+    "total_tokens": 1352,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 287
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:41:23+00:00",
+  "response": {
+    "id": "01a2143978e61b1b7e4a0c05ce500b7b",
+    "object": "chat.completion",
+    "created": 1795635640,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `createFileSync` function first:\n\nWhat the function does:\n1. Takes a file path as input\n2. Checks if file already exists (if yes, does nothing)\n3. If file doesn't exist:\n   - Checks if parent directory exists\n   - If parent doesn't exist, creates it (including any needed parent dirs)\n   - Creates an empty file at specified path\n4. Throws errors if:\n   - Parent path exists but isn't a directory (ENOTDIR)\n   - Other unexpected filesystem errors occur\n\nImportant test cases to cover:\n1. File already exists (should do nothing)\n2. Happy path - creates file and any needed parent dirs\n3. Parent dir exists but isn't a directory (should throw ENOTDIR)\n4. No write permissions (should throw EACCES)\n5. Various path formats (relative, absolute, nested)\n6. Edge cases: empty string, non-string input\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\nconst { tmpdir } = require('os');\n\ndescribe('createFileSync', function() {\n  const tmpDir = path.join(tmpdir(), 'fs_extra_test_' + Math.random().toString(36).slice(2));\n  const existingFile = path.join(tmpDir, 'exists.txt');\n  const newFile = path.join(tmpDir, 'newfile.txt');\n  const nestedFile = path.join(tmpDir, 'nested', 'dir', 'file.txt');\n  const parentIsFile = path.join(tmpDir, 'parent_file', 'file.txt');\n  const noPermissionDir = '/no_permission_dir';\n\n  before(function() {\n    // Setup test directory\n    fs.mkdirSync(tmpDir, { recursive: true });\n    fs.writeFileSync(existingFile, 'content');\n    \n    // Create a file where we'll try to put a directory\n    fs.writeFileSync(parentIsFile.split(path.sep)[0], 'content');\n  });\n\n  after(function() {\n    // Cleanup\n    try {\n      fs.rmSync(tmpDir, { recursive: true, force: true });\n    } catch {}\n  });\n\n  it('should do nothing if file already exists', function() {\n    const beforeStats = fs.statSync(existingFile);\n    fs_extra.createFileSync(existingFile);\n    const afterStats = fs.statSync(existingFile);\n    \n    assert.strictEqual(beforeStats.mtimeMs, afterStats.mtimeMs);\n    assert.strictEqual(fs.readFileSync(existingFile, 'utf8'), 'content');\n  });\n\n  it('should create new empty file and any needed parent directories', function() {\n    assert.doesNotThrow(() => fs_extra.createFileSync(nestedFile));\n    assert.ok(fs.statSync(nestedFile).isFile());\n    assert.strictEqual(fs.readFileSync(nestedFile, 'utf8'), '');\n  });\n\n  it('should throw ENOTDIR if parent exists but is not a directory', function() {\n    assert.throws(\n      () => fs_extra.createFileSync(parentIsFile),\n      { code: 'ENOTDIR' }\n    );\n  });\n\n  it('should throw EACCES if no permission to create file', function() {\n    if (process.platform === 'win32') return this.skip(); // No reliable way to test on Windows\n    \n    // This will fail if tests are run as root\n    assert.throws(\n      () => fs_extra.createFileSync(path.join(noPermissionDir, 'file.txt')),\n      { code: 'EACCES' }\n    );\n  });\n\n  it('should throw TypeError if path is not a string', function() {\n    assert.throws(\n      () => fs_extra.createFileSync(null),\n      { name: 'TypeError' }\n    );\n    assert.throws(\n      () => fs_extra.createFileSync(123),\n      { name: 'TypeError' }\n    );\n  });\n\n  it('should throw with empty string path', function() {\n    assert.throws(\n      () => fs_extra.createFileSync(''),\n      { code: 'ENOENT' }\n    );\n  });\n\n  it('should work with relative paths', function() {\n    const relativePath = path.relative(process.cwd(), path.join(tmpDir, 'relative.txt'));\n    assert.doesNotThrow(() => fs_extra.createFileSync(relativePath));\n    assert.ok(fs.statSync(relativePath).isFile());\n  });\n});\n```\n\nNotes about the test file:\n1. Uses a temporary directory for isolation\n2. Tests all major scenarios and edge cases\n3. Skips permission test on Windows (permissions work differently)\n4. Cleans up after tests\n5. Uses both positive and negative assertions\n6. Tests different path formats (relative/absolute)\n7. Validates both behavior and error cases\n\nThe tests verify both the happy path and all expected error conditions while maintaining isolation between test cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 287,
+      "completion_tokens": 1065,
+      "total_tokens": 1352,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 287
+    },
+    "system_fingerprint": ""
+  }
+}

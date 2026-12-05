@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "addOption",
+  "tp_access_path": "commander.Command.prototype.addOption",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.addOption` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\naddOption(option) {\n    this._registerOption(option);\n\n    const oname = option.name();\n    const name = option.attributeName();\n\n    // store default value\n    if (option.negate) {\n      // --no-foo is special and defaults foo to true, unless a --foo option is already defined\n      const positiveLongFlag = option.long.replace(/^--no-/, '--');\n      if (!this._findOption(positiveLongFlag)) {\n        this.setOptionValueWithSource(\n          name,\n          option.defaultValue === undefined ? true : option.defaultValue,\n          'default',\n        );\n      }\n    } else if (option.defaultValue !== undefined) {\n      this.setOptionValueWithSource(name, option.defaultValue, 'default');\n    }\n\n    // handler for cli and env supplied values\n    const handleOptionValue = (val, invalidValueMessage, valueSource) => {\n      // val is null for optional option used without an optional-argument.\n      // val is undefined for boolean and negated option.\n      if (val == null && option.presetArg !== undefined) {\n        val = option.presetArg;\n      }\n\n      // custom processing\n      const oldValue = this.getOptionValue(name);\n      if (val !== null && option.parseArg) {\n        val = this._callParseArg(option, val, oldValue, invalidValueMessage);\n      } else if (val !== null && option.variadic) {\n        val = option._concatValue(val, oldValue);\n      }\n\n      // Fill-in appropriate missing values. Long winded but easy to follow.\n      if (val == null) {\n        if (option.negate) {\n          val = false;\n        } else if (option.isBoolean() || option.optional) {\n          val = true;\n        } else {\n          val = ''; // not normal, parseArg might have failed or be a mock function for testing\n        }\n      }\n      this.setOptionValueWithSource(name, val, valueSource);\n    };\n\n    this.on('option:' + oname, (val) => {\n      const invalidValueMessage = `error: option '${option.flags}' argument '${val}' is invalid.`;\n      handleOptionValue(val, invalidValueMessage, 'cli');\n    });\n\n    if (option.envVar) {\n      this.on('optionEnv:' + oname, (val) => {\n        const invalidValueMessage = `error: option '${option.flags}' value '${val}' from env '${option.envVar}' is invalid.`;\n        handleOptionValue(val, invalidValueMessage, 'env');\n      });\n    }\n\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 638,
+    "completion_tokens": 872,
+    "total_tokens": 1510,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 638
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:06:06+00:00",
+  "response": {
+    "id": "01a2137489dcdb7985eccf09f960b284",
+    "object": "chat.completion",
+    "created": 1795622734,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `addOption` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.addOption', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should register an option and set default values', function() {\n    const option = new commander.Option('--foo <value>').default('bar');\n    command.addOption(option);\n\n    assert.strictEqual(command.getOptionValue('foo'), 'bar');\n  });\n\n  it('should handle negated options with default true when no positive option exists', function() {\n    const option = new commander.Option('--no-foo');\n    command.addOption(option);\n\n    assert.strictEqual(command.getOptionValue('foo'), true);\n  });\n\n  it('should not override positive option default with negated option default', function() {\n    const positiveOption = new commander.Option('--foo').default(false);\n    const negatedOption = new commander.Option('--no-foo');\n    command.addOption(positiveOption);\n    command.addOption(negatedOption);\n\n    assert.strictEqual(command.getOptionValue('foo'), false);\n  });\n\n  it('should handle optional arguments with preset values', function() {\n    const option = new commander.Option('--foo [value]').preset('presetValue');\n    command.addOption(option);\n\n    // Simulate option being used without value\n    command.emit('option:foo', null);\n    assert.strictEqual(command.getOptionValue('foo'), 'presetValue');\n  });\n\n  it('should handle custom parseArg functions', function() {\n    const parseArg = (value) => parseInt(value) * 2;\n    const option = new commander.Option('--number <value>').argParser(parseArg);\n    command.addOption(option);\n\n    command.emit('option:number', '5');\n    assert.strictEqual(command.getOptionValue('number'), 10);\n  });\n\n  it('should handle variadic options by concatenating values', function() {\n    const option = new commander.Option('--file <files...>');\n    command.addOption(option);\n\n    command.emit('option:file', 'file1');\n    command.emit('option:file', 'file2');\n    assert.deepStrictEqual(command.getOptionValue('file'), ['file1', 'file2']);\n  });\n\n  it('should handle boolean flags', function() {\n    const option = new commander.Option('--enable');\n    command.addOption(option);\n\n    command.emit('option:enable', undefined);\n    assert.strictEqual(command.getOptionValue('enable'), true);\n  });\n\n  it('should handle negated boolean flags', function() {\n    const option = new commander.Option('--no-disable');\n    command.addOption(option);\n\n    command.emit('option:disable', undefined);\n    assert.strictEqual(command.getOptionValue('disable'), false);\n  });\n\n  it('should handle environment variables', function() {\n    const option = new commander.Option('--port <number>').env('PORT');\n    command.addOption(option);\n\n    command.emit('optionEnv:port', '8080');\n    assert.strictEqual(command.getOptionValue('port'), '8080');\n  });\n\n  it('should return the command instance for chaining', function() {\n    const option = new commander.Option('--test');\n    const result = command.addOption(option);\n    assert.strictEqual(result, command);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic option registration and default values\n2. Negated options and their special handling\n3. Optional arguments with preset values\n4. Custom argument parsers\n5. Variadic options\n6. Boolean flags (both regular and negated)\n7. Environment variable handling\n8. The chaining behavior of the method\n\nEach test creates a fresh Command instance to ensure test isolation. The tests use both direct method calls and event emission to simulate different ways options can be processed (CLI arguments vs environment variables)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 638,
+      "completion_tokens": 872,
+      "total_tokens": 1510,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 638
+    },
+    "system_fingerprint": ""
+  }
+}

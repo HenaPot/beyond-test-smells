@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "choices",
+  "tp_access_path": "commander.Option.prototype.choices",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Option.prototype.choices` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nchoices(values) {\n    this.argChoices = values.slice();\n    this.parseArg = (arg, previous) => {\n      if (!this.argChoices.includes(arg)) {\n        throw new InvalidArgumentError(\n          `Allowed choices are ${this.argChoices.join(', ')}.`,\n        );\n      }\n      if (this.variadic) {\n        return this._concatValue(arg, previous);\n      }\n      return arg;\n    };\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 222,
+    "completion_tokens": 786,
+    "total_tokens": 1008,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 222
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:19:26+00:00",
+  "response": {
+    "id": "01a21380b618d8d07d79cb3c30a7faa4",
+    "object": "chat.completion",
+    "created": 1795623532,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `choices` function step by step:\n\n1. **Function Purpose**:\n   - Sets allowed values for an option\n   - When parsing arguments, validates that the provided value is in the allowed set\n   - For variadic options, concatenates values; otherwise returns single value\n   - Throws `InvalidArgumentError` for invalid values\n\n2. **Key Test Cases**:\n   - Basic functionality: should accept valid choices\n   - Should reject invalid choices with proper error\n   - Should work with variadic options (multiple values)\n   - Should handle empty choices array (though likely uncommon)\n   - Should maintain method chaining by returning `this`\n\n3. **Edge Cases**:\n   - Empty string in choices vs empty string input\n   - Duplicate values in choices array\n   - Non-string values in choices array\n   - Null/undefined inputs\n\nHere's the complete test file:\n\n```js\nconst commander = require('commander');\nconst assert = require('assert');\nconst { InvalidArgumentError } = commander;\n\ndescribe('Option.prototype.choices', function() {\n  it('should accept valid choices', function() {\n    const option = new commander.Option('-f, --fruit <type>');\n    option.choices(['apple', 'banana']);\n    \n    // Test valid choice\n    assert.strictEqual(option.parseArg('apple', undefined), 'apple');\n    assert.strictEqual(option.parseArg('banana', undefined), 'banana');\n  });\n\n  it('should reject invalid choices with error', function() {\n    const option = new commander.Option('-f, --fruit <type>');\n    option.choices(['apple', 'banana']);\n    \n    assert.throws(\n      () => option.parseArg('orange', undefined),\n      { \n        name: 'InvalidArgumentError',\n        message: 'Allowed choices are apple, banana.'\n      }\n    );\n  });\n\n  it('should work with variadic options', function() {\n    const option = new commander.Option('-f, --fruit <types...>');\n    option.choices(['apple', 'banana']).variadic();\n    \n    // Test valid variadic input\n    const result = option.parseArg('apple', ['banana']);\n    assert.deepStrictEqual(result, ['banana', 'apple']);\n  });\n\n  it('should handle empty choices array', function() {\n    const option = new commander.Option('-f, --fruit <type>');\n    option.choices([]);\n    \n    assert.throws(\n      () => option.parseArg('anything', undefined),\n      { message: 'Allowed choices are .' } // Empty list\n    );\n  });\n\n  it('should return this for method chaining', function() {\n    const option = new commander.Option('-f, --fruit <type>');\n    const returned = option.choices(['apple']);\n    \n    assert.strictEqual(returned, option);\n  });\n\n  it('should handle duplicate values in choices', function() {\n    const option = new commander.Option('-f, --fruit <type>');\n    option.choices(['apple', 'apple']);\n    \n    // Should work with duplicate in choices\n    assert.strictEqual(option.parseArg('apple', undefined), 'apple');\n    assert.throws(\n      () => option.parseArg('banana', undefined),\n      { message: 'Allowed choices are apple, apple.' }\n    );\n  });\n\n  it('should handle empty string in choices', function() {\n    const option = new commander.Option('-f, --fruit <type>');\n    option.choices(['apple', '']);\n    \n    assert.strictEqual(option.parseArg('', undefined), '');\n    assert.strictEqual(option.parseArg('apple', undefined), 'apple');\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 222,
+      "completion_tokens": 786,
+      "total_tokens": 1008,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 222
+    },
+    "system_fingerprint": ""
+  }
+}

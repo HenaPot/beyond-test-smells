@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-dirty",
+  "target": "get",
+  "tp_access_path": "dirty.Dirty.prototype.get",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.get` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nget(key) {\n    return this._data.get(key);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 92,
+    "completion_tokens": 518,
+    "total_tokens": 610,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 92
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:31:40+00:00",
+  "response": {
+    "id": "01a21430e76baacc1ec571ba6b444861",
+    "object": "chat.completion",
+    "created": 1795635079,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `dirty.Dirty.prototype.get` function using Mocha and Node's assert module:\n\n```js\nconst dirty = require('dirty');\nconst assert = require('assert');\nconst { describe, it, beforeEach } = require('mocha');\n\ndescribe('Dirty.prototype.get', function() {\n  let db;\n\n  beforeEach(function() {\n    db = dirty();\n  });\n\n  it('should return undefined for non-existent key', function() {\n    assert.strictEqual(db.get('nonexistent'), undefined);\n  });\n\n  it('should return the value for an existing key', function() {\n    const key = 'testKey';\n    const value = 'testValue';\n    db._data.set(key, value);\n    assert.strictEqual(db.get(key), value);\n  });\n\n  it('should return the most recent value when key is updated', function() {\n    const key = 'updateKey';\n    const initialValue = 'initial';\n    const updatedValue = 'updated';\n    \n    db._data.set(key, initialValue);\n    assert.strictEqual(db.get(key), initialValue);\n    \n    db._data.set(key, updatedValue);\n    assert.strictEqual(db.get(key), updatedValue);\n  });\n\n  it('should handle various value types correctly', function() {\n    const testCases = [\n      { key: 'string', value: 'hello world' },\n      { key: 'number', value: 42 },\n      { key: 'boolean', value: true },\n      { key: 'object', value: { a: 1, b: 2 } },\n      { key: 'array', value: [1, 2, 3] },\n      { key: 'null', value: null },\n      { key: 'undefined', value: undefined }\n    ];\n\n    testCases.forEach(({ key, value }) => {\n      db._data.set(key, value);\n      assert.deepStrictEqual(db.get(key), value);\n    });\n  });\n});\n```\n\nThis test file includes:\n1. A test for non-existent keys (should return undefined)\n2. A test for retrieving existing values\n3. A test for checking value updates\n4. A comprehensive test for different value types (using deepStrictEqual for object comparison)\n\nThe tests use `beforeEach` to create a fresh Dirty instance before each test, ensuring test isolation. The `_data` Map is accessed directly for setup purposes since that's how the data is stored internally in the Dirty package."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 92,
+      "completion_tokens": 518,
+      "total_tokens": 610,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 92
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getRulesMetaForResults",
+  "tp_access_path": "eslint.ESLint.prototype.getRulesMetaForResults",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.ESLint.prototype.getRulesMetaForResults` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetRulesMetaForResults(results) {\n\t\t// short-circuit simple case\n\t\tif (results.length === 0) {\n\t\t\treturn {};\n\t\t}\n\n\t\tconst resultRules = new Map();\n\t\tconst {\n\t\t\tconfigLoader,\n\t\t\toptions: { cwd },\n\t\t} = privateMembers.get(this);\n\n\t\tfor (const result of results) {\n\t\t\t/*\n\t\t\t * Normalize filename for <text>.\n\t\t\t */\n\t\t\tconst filePath =\n\t\t\t\tresult.filePath === \"<text>\"\n\t\t\t\t\t? getPlaceholderPath(cwd)\n\t\t\t\t\t: result.filePath;\n\t\t\tconst allMessages = result.messages.concat(\n\t\t\t\tresult.suppressedMessages,\n\t\t\t);\n\n\t\t\tfor (const { ruleId } of allMessages) {\n\t\t\t\tif (!ruleId) {\n\t\t\t\t\tcontinue;\n\t\t\t\t}\n\n\t\t\t\t/*\n\t\t\t\t * All of the plugin and rule information is contained within the\n\t\t\t\t * calculated config for the given file.\n\t\t\t\t */\n\t\t\t\tlet configs;\n\n\t\t\t\ttry {\n\t\t\t\t\tconfigs =\n\t\t\t\t\t\tconfigLoader.getCachedConfigArrayForFile(filePath);\n\t\t\t\t} catch {\n\t\t\t\t\tthrow createExtraneousResultsError();\n\t\t\t\t}\n\n\t\t\t\tconst config = configs.getConfig(filePath);\n\n\t\t\t\tif (!config) {\n\t\t\t\t\tthrow createExtraneousResultsError();\n\t\t\t\t}\n\t\t\t\tconst rule = config.getRuleDefinition(ruleId);\n\n\t\t\t\t// ignore unknown rules\n\t\t\t\tif (rule) {\n\t\t\t\t\tresultRules.set(ruleId, rule);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\treturn createRulesMeta(resultRules);\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 449,
+    "completion_tokens": 1046,
+    "total_tokens": 1495,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 449
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:30:50+00:00",
+  "response": {
+    "id": "01a213f8f7fb97f689fada0437882bb4",
+    "object": "chat.completion",
+    "created": 1795631413,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and plan the tests:\n\nAnalysis:\n1. Function purpose: Extracts rule metadata for all rules that appear in ESLint results.\n2. Key behaviors:\n   - Returns empty object if no results\n   - Processes both regular and suppressed messages\n   - Ignores messages without ruleId\n   - Handles special \"<text>\" filePath case\n   - Throws error for extraneous results (invalid config)\n   - Returns metadata only for known rules\n3. Edge cases:\n   - Empty results array\n   - Results with no messages\n   - Messages without ruleId\n   - Results with suppressed messages\n   - \"<text>\" filePath\n   - Invalid/nonexistent file paths\n   - Unknown rules\n   - Multiple results with same rule\n\nTest cases needed:\n1. Empty results -> empty object\n2. Results with no messages -> empty object\n3. Messages without ruleId -> ignored\n4. Valid results with known rules -> returns metadata\n5. Results with suppressed messages -> includes those rules\n6. \"<text>\" filePath -> handled correctly\n7. Invalid file path -> throws error\n8. Unknown rules -> ignored\n9. Multiple results with same rule -> deduped\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { ESLint } = eslint;\nconst path = require('path');\n\ndescribe('ESLint.prototype.getRulesMetaForResults', () => {\n    let eslintInstance;\n\n    // Setup a basic ESLint instance for testing\n    before(() => {\n        eslintInstance = new ESLint({\n            useEslintrc: false,\n            overrideConfig: {\n                rules: {\n                    'no-unused-vars': 'error',\n                    'semi': ['error', 'always']\n                }\n            }\n        });\n    });\n\n    it('should return empty object for empty results', async () => {\n        const result = eslintInstance.getRulesMetaForResults([]);\n        assert.deepStrictEqual(result, {});\n    });\n\n    it('should return empty object for results with no messages', async () => {\n        const result = eslintInstance.getRulesMetaForResults([{ filePath: 'test.js', messages: [] }]);\n        assert.deepStrictEqual(result, {});\n    });\n\n    it('should ignore messages without ruleId', async () => {\n        const result = eslintInstance.getRulesMetaForResults([\n            { \n                filePath: 'test.js',\n                messages: [{ ruleId: null }, { ruleId: undefined }, { message: 'test' }] \n            }\n        ]);\n        assert.deepStrictEqual(result, {});\n    });\n\n    it('should return metadata for known rules', async () => {\n        const result = eslintInstance.getRulesMetaForResults([\n            { \n                filePath: 'test.js',\n                messages: [{ ruleId: 'semi' }] \n            }\n        ]);\n        assert.ok(result.semi);\n        assert.strictEqual(typeof result.semi, 'object');\n    });\n\n    it('should include suppressed messages', async () => {\n        const result = eslintInstance.getRulesMetaForResults([\n            { \n                filePath: 'test.js',\n                messages: [{ ruleId: 'no-unused-vars' }],\n                suppressedMessages: [{ ruleId: 'semi' }] \n            }\n        ]);\n        assert.ok(result['no-unused-vars']);\n        assert.ok(result.semi);\n    });\n\n    it('should handle \"<text>\" filePath', async () => {\n        const result = eslintInstance.getRulesMetaForResults([\n            { \n                filePath: '<text>',\n                messages: [{ ruleId: 'semi' }] \n            }\n        ]);\n        assert.ok(result.semi);\n    });\n\n    it('should throw for extraneous results (invalid file path)', async () => {\n        assert.throws(() => {\n            eslintInstance.getRulesMetaForResults([\n                { \n                    filePath: 'nonexistent.js',\n                    messages: [{ ruleId: 'semi' }] \n                }\n            ]);\n        }, /Results were not generated/);\n    });\n\n    it('should ignore unknown rules', async () => {\n        const result = eslintInstance.getRulesMetaForResults([\n            { \n                filePath: 'test.js',\n                messages: [{ ruleId: 'non-existent-rule' }] \n            }\n        ]);\n        assert.deepStrictEqual(result, {});\n    });\n\n    it('should deduplicate same rule from multiple results', async () => {\n        const result = eslintInstance.getRulesMetaForResults([\n            { \n                filePath: 'test1.js',\n                messages: [{ ruleId: 'semi' }] \n            },\n            { \n                filePath: 'test2.js',\n                messages: [{ ruleId: 'semi' }] \n            }\n        ]);\n        assert.ok(result.semi);\n        assert.strictEqual(Object.keys(result).length, 1);\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 449,
+      "completion_tokens": 1046,
+      "total_tokens": 1495,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 449
+    },
+    "system_fingerprint": ""
+  }
+}

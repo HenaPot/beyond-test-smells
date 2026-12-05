@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "formatHelp",
+  "tp_access_path": "commander.Help.prototype.formatHelp",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.formatHelp` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nformatHelp(cmd, helper) {\n    const termWidth = helper.padWidth(cmd, helper);\n    const helpWidth = helper.helpWidth ?? 80; // in case prepareContext() was not called\n\n    function callFormatItem(term, description) {\n      return helper.formatItem(term, termWidth, description, helper);\n    }\n\n    // Usage\n    let output = [\n      `${helper.styleTitle('Usage:')} ${helper.styleUsage(helper.commandUsage(cmd))}`,\n      '',\n    ];\n\n    // Description\n    const commandDescription = helper.commandDescription(cmd);\n    if (commandDescription.length > 0) {\n      output = output.concat([\n        helper.boxWrap(\n          helper.styleCommandDescription(commandDescription),\n          helpWidth,\n        ),\n        '',\n      ]);\n    }\n\n    // Arguments\n    const argumentList = helper.visibleArguments(cmd).map((argument) => {\n      return callFormatItem(\n        helper.styleArgumentTerm(helper.argumentTerm(argument)),\n        helper.styleArgumentDescription(helper.argumentDescription(argument)),\n      );\n    });\n    output = output.concat(\n      this.formatItemList('Arguments:', argumentList, helper),\n    );\n\n    // Options\n    const optionGroups = this.groupItems(\n      cmd.options,\n      helper.visibleOptions(cmd),\n      (option) => option.helpGroupHeading ?? 'Options:',\n    );\n    optionGroups.forEach((options, group) => {\n      const optionList = options.map((option) => {\n        return callFormatItem(\n          helper.styleOptionTerm(helper.optionTerm(option)),\n          helper.styleOptionDescription(helper.optionDescription(option)),\n        );\n      });\n      output = output.concat(this.formatItemList(group, optionList, helper));\n    });\n\n    if (helper.showGlobalOptions) {\n      const globalOptionList = helper\n        .visibleGlobalOptions(cmd)\n        .map((option) => {\n          return callFormatItem(\n            helper.styleOptionTerm(helper.optionTerm(option)),\n            helper.styleOptionDescription(helper.optionDescription(option)),\n          );\n        });\n      output = output.concat(\n        this.formatItemList('Global Options:', globalOptionList, helper),\n      );\n    }\n\n    // Commands\n    const commandGroups = this.groupItems(\n      cmd.commands,\n      helper.visibleCommands(cmd),\n      (sub) => sub.helpGroup() || 'Commands:',\n    );\n    commandGroups.forEach((commands, group) => {\n      const commandList = commands.map((sub) => {\n        return callFormatItem(\n          helper.styleSubcommandTerm(helper.subcommandTerm(sub)),\n          helper.styleSubcommandDescription(helper.subcommandDescription(sub)),\n        );\n      });\n      output = output.concat(this.formatItemList(group, commandList, helper));\n    });\n\n    return output.join('\\n');\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 667,
+    "completion_tokens": 1261,
+    "total_tokens": 1928,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 667
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:37:38+00:00",
+  "response": {
+    "id": "01a21390fee97bc0f4cb2af574ce911f",
+    "object": "chat.completion",
+    "created": 1795624599,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `formatHelp` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.formatHelp', () => {\n  let cmd;\n  let helper;\n  let formatHelp;\n\n  beforeEach(() => {\n    // Create a minimal command and helper for testing\n    cmd = new commander.Command('test');\n    helper = new commander.Help();\n\n    // Stub helper methods with basic implementations\n    helper.padWidth = () => 20;\n    helper.formatItem = (term, termWidth, description) => `${term.padEnd(termWidth)} ${description}`;\n    helper.styleTitle = (text) => `*${text}*`;\n    helper.styleUsage = (text) => `[${text}]`;\n    helper.commandUsage = () => 'test [options]';\n    helper.commandDescription = () => 'Test command description';\n    helper.styleCommandDescription = (text) => `>${text}<`;\n    helper.boxWrap = (text) => text;\n    helper.visibleArguments = () => [];\n    helper.visibleOptions = () => [];\n    helper.visibleGlobalOptions = () => [];\n    helper.visibleCommands = () => [];\n    helper.showGlobalOptions = false;\n    helper.helpWidth = 80;\n\n    // Test subject\n    formatHelp = commander.Help.prototype.formatHelp.bind(helper);\n  });\n\n  it('should include usage section with styled title and usage', () => {\n    const result = formatHelp(cmd, helper);\n    assert.match(result, /\\*Usage:\\* \\[test \\[options\\]\\]/);\n  });\n\n  it('should include description section when present', () => {\n    const result = formatHelp(cmd, helper);\n    assert.match(result, />Test command description</);\n  });\n\n  it('should not include arguments section when no arguments', () => {\n    const result = formatHelp(cmd, helper);\n    assert.doesNotMatch(result, /Arguments:/);\n  });\n\n  it('should include arguments section when arguments present', () => {\n    helper.visibleArguments = () => [{\n      _name: 'file',\n      description: 'Input file'\n    }];\n    helper.argumentTerm = (arg) => arg._name;\n    helper.styleArgumentTerm = (text) => `<${text}>`;\n    helper.argumentDescription = (arg) => arg.description;\n    helper.styleArgumentDescription = (text) => `{${text}}`;\n\n    const result = formatHelp(cmd, helper);\n    assert.match(result, /Arguments:[\\s\\S]*<file>\\s+{Input file}/);\n  });\n\n  it('should include options section when options present', () => {\n    helper.visibleOptions = () => [{\n      flags: '-f, --file <file>',\n      description: 'Specify input file'\n    }];\n    helper.optionTerm = (opt) => opt.flags;\n    helper.styleOptionTerm = (text) => `[${text}]`;\n    helper.optionDescription = (opt) => opt.description;\n    helper.styleOptionDescription = (text) => `(${text})`;\n\n    const result = formatHelp(cmd, helper);\n    assert.match(result, /Options:[\\s\\S]*\\[\\-f, --file <file>\\]\\s+\\(Specify input file\\)/);\n  });\n\n  it('should include grouped options when helpGroupHeading specified', () => {\n    helper.visibleOptions = () => [{\n      flags: '-f, --file <file>',\n      description: 'Specify input file',\n      helpGroupHeading: 'File Options:'\n    }];\n    helper.optionTerm = (opt) => opt.flags;\n    helper.optionDescription = (opt) => opt.description;\n\n    const result = formatHelp(cmd, helper);\n    assert.match(result, /File Options:/);\n  });\n\n  it('should include global options when showGlobalOptions is true', () => {\n    helper.showGlobalOptions = true;\n    helper.visibleGlobalOptions = () => [{\n      flags: '--verbose',\n      description: 'Enable verbose output'\n    }];\n    helper.optionTerm = (opt) => opt.flags;\n    helper.optionDescription = (opt) => opt.description;\n\n    const result = formatHelp(cmd, helper);\n    assert.match(result, /Global Options:[\\s\\S]*--verbose\\s+Enable verbose output/);\n  });\n\n  it('should include commands section when subcommands present', () => {\n    const subCmd = new commander.Command('sub');\n    cmd.addCommand(subCmd);\n    helper.visibleCommands = () => [subCmd];\n    helper.subcommandTerm = (sub) => sub.name();\n    helper.styleSubcommandTerm = (text) => `cmd:${text}`;\n    helper.subcommandDescription = (sub) => sub.description();\n    helper.styleSubcommandDescription = (text) => `desc:${text}`;\n\n    const result = formatHelp(cmd, helper);\n    assert.match(result, /Commands:[\\s\\S]*cmd:sub\\s+desc:undefined/);\n  });\n\n  it('should use custom help width when specified', () => {\n    helper.boxWrap = (text, width) => `[${width}:${text}]`;\n    helper.helpWidth = 60;\n    \n    const result = formatHelp(cmd, helper);\n    assert.match(result, /\\[60:>Test command description<\\]/);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic structure with usage and description\n2. Arguments section when present\n3. Options section (including grouped options)\n4. Global options when enabled\n5. Commands section\n6. Custom help width handling\n7. Styling of different sections\n\nThe tests use minimal stubs for helper methods to focus on testing the `formatHelp` logic. Each test verifies specific sections of the output while mocking the necessary dependencies."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 667,
+      "completion_tokens": 1261,
+      "total_tokens": 1928,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 667
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "using",
+  "tp_access_path": "bluebird.using",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.using` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction () {\n        var len = arguments.length;\n        if (len < 2) return apiRejection(\n                        \"you must pass at least 2 arguments to Promise.using\");\n        var fn = arguments[len - 1];\n        if (typeof fn !== \"function\") {\n            return apiRejection(\"expecting a function but got \" + util.classString(fn));\n        }\n        var input;\n        var spreadArgs = true;\n        if (len === 2 && Array.isArray(arguments[0])) {\n            input = arguments[0];\n            len = input.length;\n            spreadArgs = false;\n        } else {\n            input = arguments;\n            len--;\n        }\n        var resources = new ResourceList(len);\n        for (var i = 0; i < len; ++i) {\n            var resource = input[i];\n            if (Disposer.isDisposer(resource)) {\n                var disposer = resource;\n                resource = resource.promise();\n                resource._setDisposable(disposer);\n            } else {\n                var maybePromise = tryConvertToPromise(resource);\n                if (maybePromise instanceof Promise) {\n                    resource =\n                        maybePromise._then(maybeUnwrapDisposer, null, null, {\n                            resources: resources,\n                            index: i\n                    }, undefined);\n                }\n            }\n            resources[i] = resource;\n        }\n\n        var reflectedResources = new Array(resources.length);\n        for (var i = 0; i < reflectedResources.length; ++i) {\n            reflectedResources[i] = Promise.resolve(resources[i]).reflect();\n        }\n\n        var resultPromise = Promise.all(reflectedResources)\n            .then(function(inspections) {\n                for (var i = 0; i < inspections.length; ++i) {\n                    var inspection = inspections[i];\n                    if (inspection.isRejected()) {\n                        errorObj.e = inspection.error();\n                        return errorObj;\n                    } else if (!inspection.isFulfilled()) {\n                        resultPromise.cancel();\n                        return;\n                    }\n                    inspections[i] = inspection.value();\n                }\n                promise._pushContext();\n\n                fn = tryCatch(fn);\n                var ret = spreadArgs\n                    ? fn.apply(undefined, inspections) : fn(inspections);\n                var promiseCreated = promise._popContext();\n                debug.checkForgottenReturns(\n                    ret, promiseCreated, \"Promise.using\", promise);\n                return ret;\n            });\n\n        var promise = resultPromise.lastly(function() {\n            var inspection = new Promise.PromiseInspection(resultPromise);\n            return dispose(resources, inspection);\n        });\n        resources.promise = promise;\n        promise._setOnCancel(resources);\n        return promise;\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 637,
+    "completion_tokens": 1003,
+    "total_tokens": 1640,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 637
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:44:33+00:00",
+  "response": {
+    "id": "01a21360a920ad272a945c484f1a516b",
+    "object": "chat.completion",
+    "created": 1795621431,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `bluebird.using` function using Mocha and Node's assert module:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\nconst { describe, it } = require('mocha');\n\ndescribe('bluebird.using', () => {\n  it('should reject when fewer than 2 arguments are passed', async () => {\n    try {\n      await bluebird.using();\n      assert.fail('Should have rejected');\n    } catch (err) {\n      assert.strictEqual(err.message, 'you must pass at least 2 arguments to Promise.using');\n    }\n  });\n\n  it('should reject when last argument is not a function', async () => {\n    try {\n      await bluebird.using('resource', 'not-a-function');\n      assert.fail('Should have rejected');\n    } catch (err) {\n      assert.strictEqual(err.message, 'expecting a function but got string');\n    }\n  });\n\n  it('should work with disposers', async () => {\n    let disposed = false;\n    const resource = bluebird.resolve('resource').disposer(() => {\n      disposed = true;\n    });\n\n    const result = await bluebird.using(resource, (resource) => {\n      return resource.toUpperCase();\n    });\n\n    assert.strictEqual(result, 'RESOURCE');\n    assert.strictEqual(disposed, true);\n  });\n\n  it('should spread arguments by default', async () => {\n    const res1 = bluebird.resolve('resource1');\n    const res2 = bluebird.resolve('resource2');\n\n    const result = await bluebird.using(res1, res2, (r1, r2) => {\n      return r1 + r2;\n    });\n\n    assert.strictEqual(result, 'resource1resource2');\n  });\n\n  it('should not spread arguments when single array is passed', async () => {\n    const res1 = bluebird.resolve('resource1');\n    const res2 = bluebird.resolve('resource2');\n\n    const result = await bluebird.using([res1, res2], (resources) => {\n      return resources.join('');\n    });\n\n    assert.strictEqual(result, 'resource1resource2');\n  });\n\n  it('should dispose resources even when handler fails', async () => {\n    let disposed = false;\n    const resource = bluebird.resolve('resource').disposer(() => {\n      disposed = true;\n    });\n\n    try {\n      await bluebird.using(resource, () => {\n        throw new Error('handler failed');\n      });\n      assert.fail('Should have rejected');\n    } catch (err) {\n      assert.strictEqual(err.message, 'handler failed');\n      assert.strictEqual(disposed, true);\n    }\n  });\n\n  it('should reject if any resource promise rejects', async () => {\n    const goodResource = bluebird.resolve('good');\n    const badResource = bluebird.reject(new Error('bad resource'));\n\n    try {\n      await bluebird.using(goodResource, badResource, () => {\n        assert.fail('Handler should not be called');\n      });\n      assert.fail('Should have rejected');\n    } catch (err) {\n      assert.strictEqual(err.message, 'bad resource');\n    }\n  });\n\n  it('should cancel pending resources when handler rejects', async () => {\n    let resource1Disposed = false;\n    let resource2Disposed = false;\n\n    const resource1 = new bluebird((resolve) => setTimeout(() => resolve('r1'), 100))\n      .disposer(() => { resource1Disposed = true; });\n    \n    const resource2 = new bluebird((resolve) => setTimeout(() => resolve('r2'), 100))\n      .disposer(() => { resource2Disposed = true; });\n\n    try {\n      await bluebird.using(resource1, resource2, () => {\n        throw new Error('handler error');\n      });\n      assert.fail('Should have rejected');\n    } catch (err) {\n      assert.strictEqual(err.message, 'handler error');\n      // Give time for disposers to run\n      await bluebird.delay(50);\n      assert.strictEqual(resource1Disposed, true);\n      assert.strictEqual(resource2Disposed, true);\n    }\n  });\n});\n```\n\nThis test suite covers:\n1. Basic argument validation\n2. Disposer functionality\n3. Argument spreading behavior\n4. Error cases (handler failing, resource failing)\n5. Resource disposal in all scenarios\n6. Cancellation behavior\n\nThe tests use both synchronous and asynchronous patterns to verify the behavior of `bluebird.using`. They check that resources are properly disposed in all cases (success, failure, and cancellation) and that the function handles both disposer and non-disposer resources correctly."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 637,
+      "completion_tokens": 1003,
+      "total_tokens": 1640,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 637
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-jsonfile",
+  "target": "writeFile",
+  "tp_access_path": "jsonfile.writeFile",
+  "package": "jsonfile",
+  "prompt": "Write unit tests for the function `jsonfile.writeFile` from the npm package `jsonfile`.\nLoad the package with: const jsonfile = require('jsonfile');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 138,
+    "completion_tokens": 799,
+    "total_tokens": 937,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 138
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:24:23+00:00",
+  "response": {
+    "id": "01a2146101e7fd66d40d0dec70c9a952",
+    "object": "chat.completion",
+    "created": 1795638231,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `jsonfile.writeFile` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst jsonfile = require('jsonfile');\nconst { describe, it, afterEach } = require('mocha');\n\n// Temporary test file path\nconst TEST_FILE = path.join(__dirname, 'test.json');\n\ndescribe('jsonfile.writeFile', function() {\n  afterEach(function(done) {\n    // Clean up: remove test file after each test\n    fs.unlink(TEST_FILE, () => done());\n  });\n\n  it('should write JSON to file (callback style)', function(done) {\n    const testData = { name: 'Test', value: 123 };\n    \n    jsonfile.writeFile(TEST_FILE, testData, function(err) {\n      assert.ifError(err);\n      \n      // Verify file was written correctly\n      fs.readFile(TEST_FILE, 'utf8', function(err, content) {\n        assert.ifError(err);\n        assert.deepStrictEqual(JSON.parse(content), testData);\n        done();\n      });\n    });\n  });\n\n  it('should write JSON to file (promise style)', function() {\n    const testData = { key: 'value', array: [1, 2, 3] };\n    \n    return jsonfile.writeFile(TEST_FILE, testData)\n      .then(() => {\n        // Verify file was written correctly\n        const content = fs.readFileSync(TEST_FILE, 'utf8');\n        assert.deepStrictEqual(JSON.parse(content), testData);\n      });\n  });\n\n  it('should return a promise when no callback is provided', function() {\n    const result = jsonfile.writeFile(TEST_FILE, {});\n    assert(result instanceof Promise, 'Should return a Promise');\n  });\n\n  it('should handle errors in callback style', function(done) {\n    // Attempt to write to invalid path\n    const invalidPath = '/invalid/path/test.json';\n    \n    jsonfile.writeFile(invalidPath, {}, function(err) {\n      assert(err instanceof Error, 'Should pass error to callback');\n      done();\n    });\n  });\n\n  it('should reject promise on error when no callback is provided', function() {\n    // Attempt to write to invalid path\n    const invalidPath = '/invalid/path/test.json';\n    \n    return jsonfile.writeFile(invalidPath, {})\n      .then(\n        () => assert.fail('Promise should have rejected'),\n        err => assert(err instanceof Error, 'Should reject with Error')\n      );\n  });\n\n  it('should support options parameter', function(done) {\n    const testData = { a: 1 };\n    const spaces = 4;\n    \n    jsonfile.writeFile(TEST_FILE, testData, { spaces }, function(err) {\n      assert.ifError(err);\n      \n      // Verify file was formatted with 4 spaces\n      const content = fs.readFileSync(TEST_FILE, 'utf8');\n      assert.strictEqual(content, JSON.stringify(testData, null, spaces) + '\\n');\n      done();\n    });\n  });\n});\n```\n\nThis test file covers:\n1. Basic functionality with callback style\n2. Promise style usage\n3. Error handling for both callback and promise styles\n4. Options parameter (like spaces for formatting)\n5. Proper cleanup between tests\n\nThe tests verify that:\n- The file is correctly written with the expected JSON content\n- The function works with both callback and promise styles\n- Errors are properly propagated\n- Options are correctly applied\n- The function returns a Promise when no callback is provided\n\nNote that we're using `afterEach` to clean up the test file after each test case. The tests assume Node's built-in `fs` module is available."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 138,
+      "completion_tokens": 799,
+      "total_tokens": 937,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 138
+    },
+    "system_fingerprint": ""
+  }
+}

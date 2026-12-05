@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "move",
+  "tp_access_path": "fs-extra.move",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.move` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 185,
+    "completion_tokens": 940,
+    "total_tokens": 1125,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 185
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:48:55+00:00",
+  "response": {
+    "id": "01a2144077fc0a8ec905eff84f889058",
+    "object": "chat.completion",
+    "created": 1795636099,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function first and plan the tests:\n\n1. **Function Analysis**:\n   - This is a wrapper function that handles both promise and callback styles\n   - It checks if the last argument is a function (callback)\n   - If no callback, it executes the function normally (promise style)\n   - If callback exists, it executes as promise but converts to callback style\n   - The actual `move` operation isn't shown, but we'll mock it for tests\n\n2. **Test Cases Needed**:\n   - Promise-style usage (no callback)\n   - Callback-style usage (with callback)\n   - Error handling for both styles\n   - Edge cases: no arguments, wrong argument types\n   - Async behavior verification\n\n3. **Mocking Strategy**:\n   - We'll mock fs_extra.move to control its behavior\n   - Need to mock both success and error cases\n\n4. **Assertions Needed**:\n   - Verify callback is called correctly\n   - Verify promise resolves/rejects properly\n   - Verify error propagation\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst sinon = require('sinon');\nconst fs_extra = require('fs-extra');\n\ndescribe('fs_extra.move', function() {\n  let moveStub;\n\n  beforeEach(function() {\n    // Stub the actual move function to control its behavior\n    moveStub = sinon.stub(fs_extra, 'move');\n  });\n\n  afterEach(function() {\n    // Restore the original function after each test\n    moveStub.restore();\n  });\n\n  it('should work in promise style when no callback provided', function(done) {\n    const testResult = 'moved successfully';\n    moveStub.resolves(testResult);\n\n    fs_extra.move('source', 'dest')\n      .then(result => {\n        assert.strictEqual(result, testResult);\n        assert.strictEqual(moveStub.calledWith('source', 'dest'), true);\n        done();\n      })\n      .catch(done);\n  });\n\n  it('should work in callback style when callback provided', function(done) {\n    const testResult = 'moved successfully';\n    moveStub.resolves(testResult);\n\n    fs_extra.move('source', 'dest', (err, result) => {\n      try {\n        assert.strictEqual(err, null);\n        assert.strictEqual(result, testResult);\n        assert.strictEqual(moveStub.calledWith('source', 'dest'), true);\n        done();\n      } catch (assertErr) {\n        done(assertErr);\n      }\n    });\n  });\n\n  it('should propagate errors in promise style', function(done) {\n    const testError = new Error('move failed');\n    moveStub.rejects(testError);\n\n    fs_extra.move('source', 'dest')\n      .then(() => done(new Error('Should have rejected')))\n      .catch(err => {\n        assert.strictEqual(err, testError);\n        done();\n      });\n  });\n\n  it('should propagate errors in callback style', function(done) {\n    const testError = new Error('move failed');\n    moveStub.rejects(testError);\n\n    fs_extra.move('source', 'dest', (err, result) => {\n      try {\n        assert.strictEqual(err, testError);\n        assert.strictEqual(result, undefined);\n        done();\n      } catch (assertErr) {\n        done(assertErr);\n      }\n    });\n  });\n\n  it('should throw when no arguments provided', function() {\n    assert.throws(() => fs_extra.move(), {\n      name: 'Error',\n      message: /src and dest required/\n    });\n  });\n\n  it('should handle wrong argument types', function() {\n    assert.throws(() => fs_extra.move(123, {}), {\n      name: 'Error',\n      message: /src and dest must be strings/\n    });\n  });\n});\n```\n\nNote: The error messages in the last two tests are based on fs-extra's typical behavior. You may need to adjust them to match the actual error messages from the package if they're different.\n\nThe tests cover:\n1. Successful promise-style usage\n2. Successful callback-style usage\n3. Error handling in promise style\n4. Error handling in callback style\n5. Argument validation edge cases\n\nYou'll need to have `sinon` installed as a dev dependency for the mocking functionality. If you can't use sinon, we could rewrite the tests using other mocking approaches."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 185,
+      "completion_tokens": 940,
+      "total_tokens": 1125,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 185
+    },
+    "system_fingerprint": ""
+  }
+}

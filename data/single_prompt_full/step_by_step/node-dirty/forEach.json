@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-dirty",
+  "target": "forEach",
+  "tp_access_path": "dirty.Dirty.prototype.forEach",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.forEach` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nforEach(fn) {\n    for (const [key, val] of this._data) {\n      if (fn(key, val) === false) break;\n    }\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 159,
+    "completion_tokens": 825,
+    "total_tokens": 984,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 159
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:31:18+00:00",
+  "response": {
+    "id": "01a21430782d6fe99fefc920d5642bb2",
+    "object": "chat.completion",
+    "created": 1795635050,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `forEach` function step by step:\n\n1. **Function Purpose**:\n   - It iterates over key-value pairs in `this._data` (which appears to be a Map-like structure)\n   - For each pair, it calls the provided function `fn` with `(key, val)`\n   - If `fn` returns `false`, it breaks out of the loop early\n\n2. **Important Test Cases**:\n   - Basic iteration: Verify all pairs are processed\n   - Early termination: Verify loop stops when `fn` returns false\n   - Empty data: Should handle empty _data without errors\n   - Error cases: Should throw if `fn` is not a function\n   - Side effects: Verify callback can modify external state\n\n3. **Edge Cases**:\n   - Undefined/null `fn` parameter\n   - Non-function `fn` parameter\n   - Different value types in _data\n   - Callback throwing errors\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\n\ndescribe('Dirty.prototype.forEach', function() {\n  let db;\n\n  beforeEach(function() {\n    db = dirty();\n    // Clear and populate with test data\n    db._data = new Map();\n    db._data.set('key1', 'value1');\n    db._data.set('key2', 'value2');\n    db._data.set('key3', 'value3');\n  });\n\n  it('should iterate over all key-value pairs', function() {\n    const keys = [];\n    const values = [];\n\n    db.forEach((key, val) => {\n      keys.push(key);\n      values.push(val);\n    });\n\n    assert.deepStrictEqual(keys, ['key1', 'key2', 'key3']);\n    assert.deepStrictEqual(values, ['value1', 'value2', 'value3']);\n  });\n\n  it('should terminate early when callback returns false', function() {\n    const keys = [];\n    const values = [];\n\n    db.forEach((key, val) => {\n      keys.push(key);\n      values.push(val);\n      if (key === 'key2') return false;\n    });\n\n    assert.deepStrictEqual(keys, ['key1', 'key2']);\n    assert.deepStrictEqual(values, ['value1', 'value2']);\n  });\n\n  it('should work with empty data', function() {\n    db._data = new Map();\n    let called = false;\n\n    db.forEach(() => {\n      called = true;\n    });\n\n    assert.strictEqual(called, false);\n  });\n\n  it('should throw if callback is not a function', function() {\n    assert.throws(() => db.forEach(), TypeError);\n    assert.throws(() => db.forEach(null), TypeError);\n    assert.throws(() => db.forEach('not a function'), TypeError);\n    assert.throws(() => db.forEach(123), TypeError);\n  });\n\n  it('should support modifying external state', function() {\n    const state = { count: 0 };\n    \n    db.forEach((key, val) => {\n      state.count += 1;\n      state[key] = val;\n    });\n\n    assert.strictEqual(state.count, 3);\n    assert.strictEqual(state.key1, 'value1');\n    assert.strictEqual(state.key2, 'value2');\n    assert.strictEqual(state.key3, 'value3');\n  });\n\n  it('should handle different value types', function() {\n    db._data.set('num', 42);\n    db._data.set('bool', true);\n    db._data.set('obj', { a: 1 });\n\n    const results = {};\n    db.forEach((key, val) => {\n      results[key] = val;\n    });\n\n    assert.strictEqual(results.num, 42);\n    assert.strictEqual(results.bool, true);\n    assert.deepStrictEqual(results.obj, { a: 1 });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 159,
+      "completion_tokens": 825,
+      "total_tokens": 984,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 159
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "isError",
+  "tp_access_path": "bluebird.CancellationError.prototype.constructor$.isError",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.CancellationError.prototype.constructor$.isError` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction isError() { [native code] }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 95,
+    "completion_tokens": 586,
+    "total_tokens": 681,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 95
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:30:18+00:00",
+  "response": {
+    "id": "01a21353d68706e2ce3ae506f1a3b097",
+    "object": "chat.completion",
+    "created": 1795620591,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `bluebird.CancellationError.prototype.constructor$.isError` function using Mocha and Node's assert module:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\nconst { describe, it } = require('mocha');\n\ndescribe('bluebird.CancellationError.prototype.constructor$.isError', function() {\n    it('should be a function', function() {\n        assert.strictEqual(\n            typeof bluebird.CancellationError.prototype.constructor$.isError,\n            'function',\n            'Expected isError to be a function'\n        );\n    });\n\n    it('should return true for Error objects', function() {\n        const error = new Error('Test error');\n        assert.strictEqual(\n            bluebird.CancellationError.prototype.constructor$.isError(error),\n            true,\n            'Expected isError to return true for Error objects'\n        );\n    });\n\n    it('should return false for non-Error objects', function() {\n        assert.strictEqual(\n            bluebird.CancellationError.prototype.constructor$.isError({}),\n            false,\n            'Expected isError to return false for plain objects'\n        );\n        assert.strictEqual(\n            bluebird.CancellationError.prototype.constructor$.isError(null),\n            false,\n            'Expected isError to return false for null'\n        );\n        assert.strictEqual(\n            bluebird.CancellationError.prototype.constructor$.isError(undefined),\n            false,\n            'Expected isError to return false for undefined'\n        );\n        assert.strictEqual(\n            bluebird.CancellationError.prototype.constructor$.isError('string'),\n            false,\n            'Expected isError to return false for strings'\n        );\n        assert.strictEqual(\n            bluebird.CancellationError.prototype.constructor$.isError(123),\n            false,\n            'Expected isError to return false for numbers'\n        );\n    });\n\n    it('should recognize Error subclasses', function() {\n        class CustomError extends Error {}\n        const customError = new CustomError('Custom error');\n        \n        assert.strictEqual(\n            bluebird.CancellationError.prototype.constructor$.isError(customError),\n            true,\n            'Expected isError to return true for Error subclasses'\n        );\n    });\n});\n```\n\nThis test suite:\n1. Verifies that `isError` is indeed a function\n2. Tests that it correctly identifies regular Error objects\n3. Tests that it returns false for various non-Error values\n4. Tests that it properly recognizes Error subclasses\n\nThe tests cover the basic functionality you'd expect from an error-checking function, though since this is a native function, we can't see its exact implementation details. The tests assume it behaves similarly to Node's built-in `util.types.isNativeError()`."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 95,
+      "completion_tokens": 586,
+      "total_tokens": 681,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 95
+    },
+    "system_fingerprint": ""
+  }
+}

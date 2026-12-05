@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "log",
+  "tp_access_path": "pull-stream.log",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.log` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction log (done) {\n  return drain(function (data) {\n    console.log(data)\n  }, done)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 100,
+    "completion_tokens": 580,
+    "total_tokens": 680,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 100
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:46:15+00:00",
+  "response": {
+    "id": "01a21474f48bd71de60b4b0ac86b7c7f",
+    "object": "chat.completion",
+    "created": 1795639539,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.log` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst { describe, it } = require('mocha');\nconst pull = require('pull-stream');\nconst log = require('pull-stream').log;\n\ndescribe('pull-stream.log', () => {\n  it('should log each data item to console', (done) => {\n    // Mock console.log to verify calls\n    const originalLog = console.log;\n    const loggedItems = [];\n    console.log = (data) => loggedItems.push(data);\n\n    const testData = [1, 'two', { three: 3 }];\n\n    pull(\n      pull.values(testData),\n      log(() => {\n        // Restore console.log\n        console.log = originalLog;\n\n        try {\n          // Verify all items were logged\n          assert.deepStrictEqual(loggedItems, testData);\n          done();\n        } catch (err) {\n          done(err);\n        }\n      })\n    );\n  });\n\n  it('should call the done callback when stream ends', (done) => {\n    let doneCalled = false;\n\n    pull(\n      pull.values([]),\n      log(() => {\n        doneCalled = true;\n      }),\n      pull.onEnd(() => {\n        try {\n          assert.strictEqual(doneCalled, true);\n          done();\n        } catch (err) {\n          done(err);\n        }\n      })\n    );\n  });\n\n  it('should handle empty streams', (done) => {\n    const originalLog = console.log;\n    const loggedItems = [];\n    console.log = (data) => loggedItems.push(data);\n\n    pull(\n      pull.values([]),\n      log(() => {\n        console.log = originalLog;\n        try {\n          assert.strictEqual(loggedItems.length, 0);\n          done();\n        } catch (err) {\n          done(err);\n        }\n      })\n    );\n  });\n});\n```\n\nThis test file includes three tests:\n\n1. Verifies that each data item in the stream is logged to the console\n2. Ensures the done callback is called when the stream ends\n3. Checks that empty streams are handled properly (no logging occurs)\n\nThe tests use these techniques:\n- Mocking `console.log` to capture logged output\n- Using `pull.values` to create test streams\n- Using `pull.onEnd` to verify stream completion in one test\n- Proper error handling with done() callbacks\n- Both array and object data types are tested\n\nThe tests clean up after themselves by restoring the original `console.log` after each test that mocks it.\n\nYou'll need to have mocha, pull-stream, and assert installed to run these tests. The assert module is built into Node.js, so no additional installation is needed for that."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 580,
+      "total_tokens": 680,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 100
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "some",
+  "tp_access_path": "bluebird.some",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.some` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (promises, howMany) {\n    return some(promises, howMany);\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 141,
+    "completion_tokens": 917,
+    "total_tokens": 1058,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 141
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:43:51+00:00",
+  "response": {
+    "id": "01a21360074edbfa4af8fbc04f91d7f1",
+    "object": "chat.completion",
+    "created": 1795621390,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me break down the thought process before writing the tests:\n\n1. **Function Purpose**: `bluebird.some` takes an array of promises and a number `howMany`. It resolves when `howMany` promises resolve successfully, or rejects if too many promises reject.\n\n2. **Key Behaviors to Test**:\n   - Resolves when exactly `howMany` promises resolve\n   - Resolves with values in original order (not resolution order)\n   - Rejects when insufficient promises resolve (too many reject)\n   - Handles non-promise values in the input array\n   - Edge cases:\n     - Empty input array\n     - howMany = 0\n     - howMany > promises.length\n     - Non-array inputs\n     - Negative howMany\n     - Mixed promise/non-promise inputs\n\n3. **Error Conditions**:\n   - Should throw for invalid howMany values\n   - Should throw for non-array inputs\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.some', function() {\n    it('should resolve when exactly howMany promises resolve', function(done) {\n        const promises = [\n            Promise.resolve(1),\n            Promise.reject(new Error('rejected')),\n            Promise.resolve(3)\n        ];\n        \n        bluebird.some(promises, 2)\n            .then(results => {\n                assert.deepStrictEqual(results, [1, 3]);\n                done();\n            })\n            .catch(done);\n    });\n\n    it('should resolve with values in original order', function(done) {\n        const fast = new Promise(resolve => setTimeout(() => resolve(2), 20));\n        const slow = new Promise(resolve => setTimeout(() => resolve(1), 10));\n        \n        bluebird.some([slow, fast], 2)\n            .then(results => {\n                assert.deepStrictEqual(results, [1, 2]);\n                done();\n            })\n            .catch(done);\n    });\n\n    it('should reject when too many promises reject', function(done) {\n        const promises = [\n            Promise.reject(new Error('rejected1')),\n            Promise.reject(new Error('rejected2')),\n            Promise.resolve(1)\n        ];\n        \n        bluebird.some(promises, 2)\n            .then(() => done(new Error('Should have rejected')))\n            .catch(err => {\n                assert(err instanceof Error);\n                done();\n            });\n    });\n\n    it('should handle non-promise values in input', function(done) {\n        bluebird.some([1, Promise.resolve(2), 3], 3)\n            .then(results => {\n                assert.deepStrictEqual(results, [1, 2, 3]);\n                done();\n            })\n            .catch(done);\n    });\n\n    it('should reject with empty array when howMany is 0', function(done) {\n        bluebird.some([Promise.resolve(1)], 0)\n            .then(results => {\n                assert.deepStrictEqual(results, []);\n                done();\n            })\n            .catch(done);\n    });\n\n    it('should reject when howMany > promises.length', function(done) {\n        bluebird.some([Promise.resolve(1)], 2)\n            .then(() => done(new Error('Should have rejected')))\n            .catch(err => {\n                assert(err instanceof Error);\n                done();\n            });\n    });\n\n    it('should throw for non-array inputs', function() {\n        assert.throws(() => bluebird.some({}, 1), TypeError);\n    });\n\n    it('should throw for negative howMany', function() {\n        assert.throws(() => bluebird.some([], -1), TypeError);\n    });\n\n    it('should reject immediately for empty array when howMany > 0', function(done) {\n        bluebird.some([], 1)\n            .then(() => done(new Error('Should have rejected')))\n            .catch(err => {\n                assert(err instanceof Error);\n                done();\n            });\n    });\n});\n```\n\nThis test suite covers:\n1. Basic functionality\n2. Order preservation\n3. Error cases\n4. Edge cases\n5. Type validation\n6. Empty array handling\n\nEach test is focused on a specific behavior and uses proper cleanup (done callback handling) for async tests. The assertions verify both successful and error cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 141,
+      "completion_tokens": 917,
+      "total_tokens": 1058,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 141
+    },
+    "system_fingerprint": ""
+  }
+}

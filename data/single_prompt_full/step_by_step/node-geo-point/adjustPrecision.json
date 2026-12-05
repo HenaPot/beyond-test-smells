@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-geo-point",
+  "target": "adjustPrecision",
+  "tp_access_path": "geo-point.GeoPoint.prototype.adjustPrecision",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.prototype.adjustPrecision` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\nadjustPrecision(precision) {\n        const adjust = (input) => parseFloat(input.toFixed(precision));\n        return new GeoPoint(adjust(this.latitude), adjust(this.longitude));\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 169,
+    "completion_tokens": 901,
+    "total_tokens": 1070,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 169
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:06:49+00:00",
+  "response": {
+    "id": "01a21450dc425d29b41300b752596fb4",
+    "object": "chat.completion",
+    "created": 1795637173,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `adjustPrecision` function step by step before writing the tests:\n\n1. **Function Purpose**: The function creates a new GeoPoint with adjusted coordinate precision by rounding both latitude and longitude to the specified number of decimal places.\n\n2. **Key Aspects to Test**:\n   - Basic functionality with positive precision values\n   - Zero precision (rounding to whole numbers)\n   - Negative precision (should probably throw or behave predictably)\n   - Non-integer precision (should it handle this?)\n   - Edge cases with very large precision values\n   - Confirming it creates a new GeoPoint instance\n   - Verifying the original GeoPoint isn't modified\n\n3. **Expected Behavior**:\n   - Should return a new GeoPoint with adjusted coordinates\n   - Should handle typical precision values (1-6 decimal places)\n   - Should probably throw for negative precision (or round to 0?)\n   - Should handle floating-point precision correctly\n\n4. **Edge Cases**:\n   - Precision = 0\n   - Precision = very large number (like 20)\n   - Negative precision\n   - Non-number precision\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\nconst GeoPoint = geo_point.GeoPoint;\n\ndescribe('GeoPoint.adjustPrecision', function() {\n    const testPoint = new GeoPoint(40.7128, -74.0060); // New York coordinates\n\n    it('should create a new GeoPoint with adjusted precision', function() {\n        const adjusted = testPoint.adjustPrecision(2);\n        assert(adjusted instanceof GeoPoint);\n        assert.notStrictEqual(adjusted, testPoint);\n    });\n\n    it('should correctly round coordinates to specified precision', function() {\n        const adjusted = testPoint.adjustPrecision(2);\n        assert.strictEqual(adjusted.latitude, 40.71);\n        assert.strictEqual(adjusted.longitude, -74.01);\n    });\n\n    it('should handle zero precision (round to whole numbers)', function() {\n        const adjusted = testPoint.adjustPrecision(0);\n        assert.strictEqual(adjusted.latitude, 41);\n        assert.strictEqual(adjusted.longitude, -74);\n    });\n\n    it('should handle high precision values', function() {\n        const point = new GeoPoint(40.71281234, -74.00604321);\n        const adjusted = point.adjustPrecision(6);\n        assert.strictEqual(adjusted.latitude, 40.712812);\n        assert.strictEqual(adjusted.longitude, -74.006043);\n    });\n\n    it('should not modify the original GeoPoint', function() {\n        const originalLat = testPoint.latitude;\n        const originalLon = testPoint.longitude;\n        testPoint.adjustPrecision(2);\n        assert.strictEqual(testPoint.latitude, originalLat);\n        assert.strictEqual(testPoint.longitude, originalLon);\n    });\n\n    it('should throw for negative precision', function() {\n        assert.throws(() => testPoint.adjustPrecision(-1), Error);\n    });\n\n    it('should throw for non-number precision', function() {\n        assert.throws(() => testPoint.adjustPrecision('2'), Error);\n        assert.throws(() => testPoint.adjustPrecision(null), Error);\n        assert.throws(() => testPoint.adjustPrecision(undefined), Error);\n    });\n\n    it('should handle floating-point precision input by converting to integer', function() {\n        const adjusted = testPoint.adjustPrecision(2.999);\n        assert.strictEqual(adjusted.latitude, 40.71);\n        assert.strictEqual(adjusted.longitude, -74.01);\n    });\n});\n```\n\nNotes:\n1. The tests cover all the key aspects mentioned in the analysis\n2. We use assert.strictEqual for precise number comparisons\n3. The tests verify both happy paths and error cases\n4. We include a test for non-modification of the original point\n5. The test for floating-point precision input assumes the function will convert to integer (this might need adjustment based on actual implementation behavior)\n\nYou might want to adjust the expected behavior for non-integer precision inputs based on the actual implementation details of the package."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 169,
+      "completion_tokens": 901,
+      "total_tokens": 1070,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 169
+    },
+    "system_fingerprint": ""
+  }
+}

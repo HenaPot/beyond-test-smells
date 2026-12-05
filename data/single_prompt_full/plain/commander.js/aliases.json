@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "aliases",
+  "tp_access_path": "commander.Command.prototype.aliases",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.aliases` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\naliases(aliases) {\n    // Getter for the array of aliases is the main reason for having aliases() in addition to alias().\n    if (aliases === undefined) return this._aliases;\n\n    aliases.forEach((alias) => this.alias(alias));\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 145,
+    "completion_tokens": 504,
+    "total_tokens": 649,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 145
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:08:28+00:00",
+  "response": {
+    "id": "01a21376e6dda5a0a1a37a38118687ae",
+    "object": "chat.completion",
+    "created": 1795622889,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.aliases` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.aliases', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command('test');\n  });\n\n  it('should return undefined when no aliases are set', function() {\n    assert.strictEqual(command.aliases(), undefined);\n  });\n\n  it('should set multiple aliases and chain the command', function() {\n    const result = command.aliases(['a', 'b', 'c']);\n    assert.deepStrictEqual(command.aliases(), ['a', 'b', 'c']);\n    assert.strictEqual(result, command);\n  });\n\n  it('should add aliases to existing ones', function() {\n    command.alias('x');\n    command.aliases(['y', 'z']);\n    assert.deepStrictEqual(command.aliases(), ['x', 'y', 'z']);\n  });\n\n  it('should handle empty alias array', function() {\n    command.alias('existing');\n    const result = command.aliases([]);\n    assert.deepStrictEqual(command.aliases(), ['existing']);\n    assert.strictEqual(result, command);\n  });\n\n  it('should ignore duplicate aliases', function() {\n    command.aliases(['dup', 'dup', 'unique']);\n    assert.deepStrictEqual(command.aliases(), ['dup', 'unique']);\n  });\n\n  it('should work with alias() and aliases() together', function() {\n    command.alias('first');\n    command.aliases(['second', 'third']);\n    command.alias('fourth');\n    assert.deepStrictEqual(command.aliases(), ['first', 'second', 'third', 'fourth']);\n  });\n});\n```\n\nThis test suite covers:\n1. The getter functionality when no aliases are set\n2. Setting multiple aliases at once and chaining\n3. Adding to existing aliases\n4. Handling empty alias arrays\n5. Duplicate alias handling\n6. Interaction between `alias()` and `aliases()`\n\nThe tests use `beforeEach` to create a fresh command instance for each test, ensuring test isolation. The assertions verify both the state changes (aliases array) and the return values (command chaining)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 145,
+      "completion_tokens": 504,
+      "total_tokens": 649,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 145
+    },
+    "system_fingerprint": ""
+  }
+}

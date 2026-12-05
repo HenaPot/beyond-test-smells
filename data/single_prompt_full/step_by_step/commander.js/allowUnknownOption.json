@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "allowUnknownOption",
+  "tp_access_path": "commander.Command.prototype.allowUnknownOption",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.allowUnknownOption` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nallowUnknownOption(allowUnknown = true) {\n    this._allowUnknownOption = !!allowUnknown;\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 151,
+    "completion_tokens": 736,
+    "total_tokens": 887,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 151
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:10:45+00:00",
+  "response": {
+    "id": "01a21378d659c25d8d5bf949393bd472",
+    "object": "chat.completion",
+    "created": 1795623016,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `allowUnknownOption` function step by step:\n\n1. **Function Purpose**:\n   - Controls whether unknown options should be allowed in command parsing\n   - Sets a flag (`_allowUnknownOption`) on the Command instance\n   - Returns the Command instance for chaining\n\n2. **Inputs to Test**:\n   - No argument (defaults to true)\n   - Explicit true\n   - Explicit false\n   - Truthy/falsy values (to test coercion)\n   - Non-boolean values (to test type coercion)\n\n3. **Edge Cases**:\n   - Undefined/null inputs\n   - Non-boolean values (strings, numbers, objects)\n   - Method chaining works correctly\n\n4. **Expected Behavior**:\n   - Should always return the Command instance\n   - Should properly coerce any input to boolean\n   - Should correctly set the internal `_allowUnknownOption` flag\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.allowUnknownOption', () => {\n  it('should default to true when no argument is provided', () => {\n    const cmd = new commander.Command();\n    const result = cmd.allowUnknownOption();\n    assert.strictEqual(cmd._allowUnknownOption, true);\n    assert.strictEqual(result, cmd);\n  });\n\n  it('should set to true when explicitly passed true', () => {\n    const cmd = new commander.Command();\n    const result = cmd.allowUnknownOption(true);\n    assert.strictEqual(cmd._allowUnknownOption, true);\n    assert.strictEqual(result, cmd);\n  });\n\n  it('should set to false when explicitly passed false', () => {\n    const cmd = new commander.Command();\n    const result = cmd.allowUnknownOption(false);\n    assert.strictEqual(cmd._allowUnknownOption, false);\n    assert.strictEqual(result, cmd);\n  });\n\n  it('should coerce truthy values to true', () => {\n    const cmd = new commander.Command();\n    const values = [1, 'true', {}, []];\n    values.forEach(value => {\n      cmd.allowUnknownOption(value);\n      assert.strictEqual(cmd._allowUnknownOption, true);\n    });\n  });\n\n  it('should coerce falsy values to false', () => {\n    const cmd = new commander.Command();\n    const values = [0, '', null, undefined, NaN];\n    values.forEach(value => {\n      cmd.allowUnknownOption(value);\n      assert.strictEqual(cmd._allowUnknownOption, false);\n    });\n  });\n\n  it('should maintain method chaining', () => {\n    const cmd = new commander.Command();\n    const result = cmd.allowUnknownOption(false);\n    assert.strictEqual(result, cmd);\n  });\n\n  it('should work when called multiple times', () => {\n    const cmd = new commander.Command();\n    cmd.allowUnknownOption(true);\n    assert.strictEqual(cmd._allowUnknownOption, true);\n    cmd.allowUnknownOption(false);\n    assert.strictEqual(cmd._allowUnknownOption, false);\n  });\n});\n```\n\nThe tests cover:\n1. Default behavior\n2. Explicit true/false cases\n3. Type coercion cases\n4. Method chaining\n5. Multiple calls\n6. Various input types\n\nEach test verifies both the internal state (`_allowUnknownOption`) and the return value (for chaining). The tests use Node's built-in assert module and follow Mocha's describe/it structure."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 151,
+      "completion_tokens": 736,
+      "total_tokens": 887,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 151
+    },
+    "system_fingerprint": ""
+  }
+}

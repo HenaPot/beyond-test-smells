@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "styleSubcommandDescription",
+  "tp_access_path": "commander.Help.prototype.styleSubcommandDescription",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleSubcommandDescription` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleSubcommandDescription(str) {\n    return this.styleDescriptionText(str);\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 142,
+    "completion_tokens": 618,
+    "total_tokens": 760,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 142
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:33:40+00:00",
+  "response": {
+    "id": "01a213c4dbad05c121d0f4f5560f76fa",
+    "object": "chat.completion",
+    "created": 1795627998,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the function step by step before writing the tests:\n\nAnalysis:\n1. The function `styleSubcommandDescription` is a simple wrapper that takes a string input and passes it to `styleDescriptionText`\n2. Key behaviors to test:\n   - It should return the styled version of any normal string input\n   - It should handle empty strings\n   - It should handle non-string inputs by either throwing or returning them as-is (depends on `styleDescriptionText`)\n3. Since this is a style function, we should verify it preserves the content while potentially adding styling\n4. We need to mock or understand the behavior of `styleDescriptionText` to properly test this wrapper\n\nAssumptions:\n1. `styleDescriptionText` is available in the `Help.prototype` context\n2. We'll need to create a mock `Help` instance to test this method\n3. The actual styling implementation isn't important for unit tests - we just verify the forwarding behavior\n\nEdge cases to consider:\n- Empty string\n- Non-string inputs\n- Very long strings\n- Strings with special characters\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Help.prototype.styleSubcommandDescription', function() {\n  let helpInstance;\n  \n  beforeEach(function() {\n    // Create a mock Help instance with stubbed styleDescriptionText\n    helpInstance = new commander.Help();\n    helpInstance.styleDescriptionText = (str) => `styled:${str}`;\n  });\n\n  it('should style normal string descriptions', function() {\n    const input = 'install packages';\n    const result = helpInstance.styleSubcommandDescription(input);\n    assert.strictEqual(result, `styled:${input}`);\n  });\n\n  it('should handle empty strings', function() {\n    const input = '';\n    const result = helpInstance.styleSubcommandDescription(input);\n    assert.strictEqual(result, 'styled:');\n  });\n\n  it('should pass through non-string values', function() {\n    // Note: This depends on styleDescriptionText's behavior\n    // We're testing that it gets passed through, not transformed to string\n    const input = 123;\n    helpInstance.styleDescriptionText = (str) => str; // return as-is for this test\n    const result = helpInstance.styleSubcommandDescription(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should preserve special characters', function() {\n    const input = 'command --flag=true (multiple lines)';\n    const result = helpInstance.styleSubcommandDescription(input);\n    assert.strictEqual(result, `styled:${input}`);\n  });\n\n  it('should handle very long strings', function() {\n    const input = 'a'.repeat(10000);\n    const result = helpInstance.styleSubcommandDescription(input);\n    assert.strictEqual(result, `styled:${input}`);\n    assert.strictEqual(result.length, input.length + 'styled:'.length);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 618,
+      "total_tokens": 760,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 142
+    },
+    "system_fingerprint": ""
+  }
+}

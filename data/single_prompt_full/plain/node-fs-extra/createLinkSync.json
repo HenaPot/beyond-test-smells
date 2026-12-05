@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "createLinkSync",
+  "tp_access_path": "fs-extra.createLinkSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.createLinkSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction createLinkSync (srcpath, dstpath) {\n  let dstStat\n  try {\n    dstStat = fs.lstatSync(dstpath)\n  } catch {}\n\n  try {\n    const srcStat = fs.lstatSync(srcpath)\n    if (dstStat && areIdentical(srcStat, dstStat)) return\n  } catch (err) {\n    err.message = err.message.replace('lstat', 'ensureLink')\n    throw err\n  }\n\n  const dir = path.dirname(dstpath)\n  const dirExists = fs.existsSync(dir)\n  if (dirExists) return fs.linkSync(srcpath, dstpath)\n  mkdir.mkdirsSync(dir)\n\n  return fs.linkSync(srcpath, dstpath)\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 237,
+    "completion_tokens": 855,
+    "total_tokens": 1092,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 237
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:42:51+00:00",
+  "response": {
+    "id": "01a2143b0a57638475c3b21a9d905dc1",
+    "object": "chat.completion",
+    "created": 1795635743,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.createLinkSync` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\nconst sinon = require('sinon');\n\ndescribe('createLinkSync', () => {\n  const tempDir = path.join(__dirname, 'temp-test-dir');\n  const srcFile = path.join(tempDir, 'source.txt');\n  const dstFile = path.join(tempDir, 'destination.txt');\n  const nonExistentDir = path.join(tempDir, 'nonexistent', 'dir');\n  const dstInNonExistentDir = path.join(nonExistentDir, 'linked.txt');\n\n  beforeEach(() => {\n    // Create a clean test directory\n    if (!fs.existsSync(tempDir)) {\n      fs.mkdirSync(tempDir);\n    }\n    fs.writeFileSync(srcFile, 'test content');\n  });\n\n  afterEach(() => {\n    // Clean up test directory\n    if (fs.existsSync(tempDir)) {\n      fs.rmSync(tempDir, { recursive: true, force: true });\n    }\n  });\n\n  it('should create a hard link when destination does not exist', () => {\n    fs_extra.createLinkSync(srcFile, dstFile);\n    assert.strictEqual(fs.existsSync(dstFile), true);\n    assert.strictEqual(fs.statSync(srcFile).ino, fs.statSync(dstFile).ino);\n  });\n\n  it('should not create a link when source and destination are identical', () => {\n    // First create the link\n    fs_extra.createLinkSync(srcFile, dstFile);\n    \n    // Spy on fs.linkSync to ensure it's not called again\n    const linkSyncSpy = sinon.spy(fs, 'linkSync');\n    \n    // Try to create the same link again\n    fs_extra.createLinkSync(srcFile, dstFile);\n    \n    assert.strictEqual(linkSyncSpy.callCount, 0);\n    linkSyncSpy.restore();\n  });\n\n  it('should create parent directories if they do not exist', () => {\n    fs_extra.createLinkSync(srcFile, dstInNonExistentDir);\n    assert.strictEqual(fs.existsSync(dstInNonExistentDir), true);\n    assert.strictEqual(fs.statSync(srcFile).ino, fs.statSync(dstInNonExistentDir).ino);\n  });\n\n  it('should throw an error when source file does not exist', () => {\n    const nonExistentSrc = path.join(tempDir, 'nonexistent.txt');\n    assert.throws(\n      () => fs_extra.createLinkSync(nonExistentSrc, dstFile),\n      {\n        name: 'Error',\n        message: expect.stringContaining('ensureLink')\n      }\n    );\n  });\n\n  it('should throw an error when source path is invalid', () => {\n    assert.throws(\n      () => fs_extra.createLinkSync(null, dstFile),\n      {\n        name: 'TypeError'\n      }\n    );\n  });\n\n  it('should throw an error when destination path is invalid', () => {\n    assert.throws(\n      () => fs_extra.createLinkSync(srcFile, null),\n      {\n        name: 'TypeError'\n      }\n    );\n  });\n});\n```\n\nThis test suite covers the main functionality of `createLinkSync`:\n\n1. Basic link creation when destination doesn't exist\n2. No operation when source and destination are identical\n3. Creation of parent directories when needed\n4. Error cases for non-existent source and invalid paths\n\nNote that I've included sinon for spying on `fs.linkSync` in the identical files test case. You'll need to install sinon as a dev dependency (`npm install sinon --save-dev`) if you don't already have it.\n\nThe tests use a temporary directory that's created and cleaned up for each test, and they verify both the file system state changes and the inode numbers to confirm proper hard link creation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 237,
+      "completion_tokens": 855,
+      "total_tokens": 1092,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 237
+    },
+    "system_fingerprint": ""
+  }
+}

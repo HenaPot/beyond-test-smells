@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getRange",
+  "tp_access_path": "eslint.SourceCode.prototype.getRange",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getRange` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetRange(nodeOrToken) {\n\t\treturn nodeOrToken.range;\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 97,
+    "completion_tokens": 534,
+    "total_tokens": 631,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 97
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:27:31+00:00",
+  "response": {
+    "id": "01a213f5b62a394cd30e75c32d00616a",
+    "object": "chat.completion",
+    "created": 1795631212,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `getRange` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('eslint.SourceCode.prototype.getRange', function() {\n    // Create a fake SourceCode instance for testing\n    const sourceCode = new eslint.SourceCode();\n\n    // Mock node/token objects with range property\n    const nodeWithRange = {\n        type: 'Identifier',\n        name: 'foo',\n        range: [0, 3]\n    };\n\n    const tokenWithRange = {\n        type: 'Punctuator',\n        value: '=',\n        range: [4, 5]\n    };\n\n    const nodeWithoutRange = {\n        type: 'Literal',\n        value: 42\n    };\n\n    it('should return the range array for a node with range property', function() {\n        const result = sourceCode.getRange(nodeWithRange);\n        assert.deepStrictEqual(result, [0, 3]);\n    });\n\n    it('should return the range array for a token with range property', function() {\n        const result = sourceCode.getRange(tokenWithRange);\n        assert.deepStrictEqual(result, [4, 5]);\n    });\n\n    it('should return undefined for a node without range property', function() {\n        const result = sourceCode.getRange(nodeWithoutRange);\n        assert.strictEqual(result, undefined);\n    });\n\n    it('should throw TypeError when called with null or undefined', function() {\n        assert.throws(() => sourceCode.getRange(null), TypeError);\n        assert.throws(() => sourceCode.getRange(undefined), TypeError);\n    });\n\n    it('should return range for objects with numeric range properties', function() {\n        const numericRangeObj = {\n            range: [10, 20]\n        };\n        const result = sourceCode.getRange(numericRangeObj);\n        assert.deepStrictEqual(result, [10, 20]);\n    });\n});\n```\n\nThis test suite includes:\n1. Tests for nodes with range property\n2. Tests for tokens with range property\n3. Test for nodes without range property\n4. Tests for edge cases (null/undefined input)\n5. Test for objects with numeric range properties\n\nThe tests verify that:\n- The function correctly returns the range array when present\n- Returns undefined when range property is missing\n- Throws TypeError for null/undefined input\n- Works with any object that has a range property\n\nAll tests use Node's built-in assert module and follow Mocha's describe/it structure."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 97,
+      "completion_tokens": 534,
+      "total_tokens": 631,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 97
+    },
+    "system_fingerprint": ""
+  }
+}

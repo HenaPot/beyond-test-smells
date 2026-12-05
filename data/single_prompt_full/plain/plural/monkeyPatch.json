@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "plural",
+  "target": "monkeyPatch",
+  "tp_access_path": "plural.monkeyPatch",
+  "package": "plural",
+  "prompt": "Write unit tests for the function `plural.monkeyPatch` from the npm package `plural`.\nLoad the package with: const plural = require('plural');\n\nHere is the function's code:\n```js\nfunction() {\n  if (String.prototype.plural === undefined) {\n    String.prototype.plural = function(num) {\n      return plural(this, num)\n    }\n  }\n  else {\n    throw new Error('Unable to add plural function to String object')\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 130,
+    "completion_tokens": 521,
+    "total_tokens": 651,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 130
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:28:57+00:00",
+  "response": {
+    "id": "01a21465568a803b4e08185c03ab9efb",
+    "object": "chat.completion",
+    "created": 1795638515,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `plural.monkeyPatch` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst plural = require('plural');\n\ndescribe('plural.monkeyPatch', function() {\n  beforeEach(function() {\n    // Store original String.prototype.plural if it exists\n    this.originalPlural = String.prototype.plural;\n  });\n\n  afterEach(function() {\n    // Restore String.prototype.plural after each test\n    if (this.originalPlural !== undefined) {\n      String.prototype.plural = this.originalPlural;\n    } else {\n      delete String.prototype.plural;\n    }\n  });\n\n  it('should add plural function to String.prototype when not already defined', function() {\n    delete String.prototype.plural;\n    assert.strictEqual(String.prototype.plural, undefined);\n    \n    plural.monkeyPatch();\n    \n    assert.strictEqual(typeof String.prototype.plural, 'function');\n    assert.strictEqual('word'.plural(1), 'word');\n    assert.strictEqual('word'.plural(2), 'words');\n  });\n\n  it('should throw an error when String.prototype.plural is already defined', function() {\n    String.prototype.plural = function() { return 'custom'; };\n    \n    assert.throws(\n      () => plural.monkeyPatch(),\n      {\n        name: 'Error',\n        message: 'Unable to add plural function to String object'\n      }\n    );\n    \n    // Verify the original implementation wasn't overwritten\n    assert.strictEqual('word'.plural(), 'custom');\n  });\n\n  it('should properly delegate to the plural function', function() {\n    delete String.prototype.plural;\n    plural.monkeyPatch();\n    \n    assert.strictEqual('apple'.plural(1), 'apple');\n    assert.strictEqual('apple'.plural(2), 'apples');\n    assert.strictEqual('child'.plural(1), 'child');\n    assert.strictEqual('child'.plural(2), 'children');\n  });\n});\n```\n\nThis test file includes:\n1. Setup and teardown to ensure the String prototype is not permanently modified\n2. A test to verify the function is added when not present\n3. A test to verify it throws when the function already exists\n4. A test to verify the delegated functionality works correctly\n\nThe tests cover the main functionality while being careful not to pollute the String prototype permanently. The beforeEach/afterEach hooks ensure clean state for each test."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 130,
+      "completion_tokens": 521,
+      "total_tokens": 651,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 130
+    },
+    "system_fingerprint": ""
+  }
+}

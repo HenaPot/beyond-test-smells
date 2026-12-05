@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "is",
+  "tp_access_path": "commander.Option.prototype.is",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Option.prototype.is` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nis(arg) {\n    return this.short === arg || this.long === arg;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 97,
+    "completion_tokens": 460,
+    "total_tokens": 557,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 97
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:51:14+00:00",
+  "response": {
+    "id": "01a2139deb47d9f9582c6a062798f04f",
+    "object": "chat.completion",
+    "created": 1795625446,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file using Mocha and Node's assert module to test the `commander.Option.prototype.is` function:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Option.prototype.is', function() {\n  it('should return true when arg matches short option', function() {\n    const option = new commander.Option('-s, --long');\n    assert.strictEqual(option.is('-s'), true);\n  });\n\n  it('should return true when arg matches long option', function() {\n    const option = new commander.Option('-s, --long');\n    assert.strictEqual(option.is('--long'), true);\n  });\n\n  it('should return false when arg does not match either short or long option', function() {\n    const option = new commander.Option('-s, --long');\n    assert.strictEqual(option.is('-x'), false);\n    assert.strictEqual(option.is('--other'), false);\n  });\n\n  it('should handle options with only short form', function() {\n    const option = new commander.Option('-s');\n    assert.strictEqual(option.is('-s'), true);\n    assert.strictEqual(option.is('--long'), false);\n  });\n\n  it('should handle options with only long form', function() {\n    const option = new commander.Option('--long');\n    assert.strictEqual(option.is('--long'), true);\n    assert.strictEqual(option.is('-s'), false);\n  });\n\n  it('should be case sensitive for option matching', function() {\n    const option = new commander.Option('-s, --long');\n    assert.strictEqual(option.is('-S'), false);\n    assert.strictEqual(option.is('--LONG'), false);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic matching of short and long options\n2. Non-matching cases\n3. Options with only short or long forms\n4. Case sensitivity\n5. Multiple assertions in some tests where appropriate\n\nThe tests use Node's built-in `assert.strictEqual` for precise equality checks and follow Mocha's BDD-style `describe`/`it` structure."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 97,
+      "completion_tokens": 460,
+      "total_tokens": 557,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 97
+    },
+    "system_fingerprint": ""
+  }
+}

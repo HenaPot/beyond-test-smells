@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-jsonfile",
+  "target": "readFileSync",
+  "tp_access_path": "jsonfile.readFileSync",
+  "package": "jsonfile",
+  "prompt": "Write unit tests for the function `jsonfile.readFileSync` from the npm package `jsonfile`.\nLoad the package with: const jsonfile = require('jsonfile');\n\nHere is the function's code:\n```js\nfunction readFileSync (file, options = {}) {\n  if (typeof options === 'string') {\n    options = { encoding: options }\n  }\n\n  const fs = options.fs || _fs\n\n  const shouldThrow = 'throws' in options ? options.throws : true\n\n  try {\n    let content = fs.readFileSync(file, options)\n    content = stripBom(content)\n    return JSON.parse(content, options.reviver)\n  } catch (err) {\n    if (shouldThrow) {\n      err.message = `${file}: ${err.message}`\n      throw err\n    } else {\n      return null\n    }\n  }\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 259,
+    "completion_tokens": 1119,
+    "total_tokens": 1378,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 259
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:23:51+00:00",
+  "response": {
+    "id": "01a214604e45d89e7e423c1d01a66e5b",
+    "object": "chat.completion",
+    "created": 1795638185,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `jsonfile.readFileSync` function and plan the tests:\n\nKey Function Aspects:\n1. Reads and parses JSON files synchronously\n2. Handles optional parameters:\n   - `options` can be a string (encoding) or object\n   - Custom fs implementation can be provided\n   - `throws` option controls error behavior\n3. Strips BOM (Byte Order Mark) from content\n4. Supports JSON reviver function\n5. Proper error handling:\n   - When `throws=true` (default), errors include filename\n   - When `throws=false`, returns null on error\n\nImportant Test Cases:\n1. Happy path - valid JSON file\n2. Invalid JSON file (should throw)\n3. Non-existent file (should throw)\n4. With `throws=false` option (should return null for errors)\n5. Options as string (encoding)\n6. Custom fs implementation\n7. With reviver function\n8. BOM-stripping functionality\n9. Other error cases (permission issues, etc.)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst jsonfile = require('jsonfile');\nconst fs = require('fs');\nconst path = require('path');\nconst { tmpdir } = require('os');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('jsonfile.readFileSync', () => {\n  let testDir;\n  let validJsonFile;\n  let invalidJsonFile;\n  let nonExistentFile;\n\n  beforeEach(() => {\n    testDir = tmpdir();\n    validJsonFile = path.join(testDir, 'valid.json');\n    invalidJsonFile = path.join(testDir, 'invalid.json');\n    nonExistentFile = path.join(testDir, 'nonexistent.json');\n\n    // Setup test files\n    fs.writeFileSync(validJsonFile, '{\"name\": \"test\", \"value\": 42}');\n    fs.writeFileSync(invalidJsonFile, 'not valid json');\n  });\n\n  afterEach(() => {\n    try {\n      fs.unlinkSync(validJsonFile);\n      fs.unlinkSync(invalidJsonFile);\n    } catch (err) {\n      // Ignore errors\n    }\n  });\n\n  it('should read and parse a valid JSON file', () => {\n    const result = jsonfile.readFileSync(validJsonFile);\n    assert.deepStrictEqual(result, { name: 'test', value: 42 });\n  });\n\n  it('should throw when reading invalid JSON file', () => {\n    assert.throws(() => {\n      jsonfile.readFileSync(invalidJsonFile);\n    }, /Unexpected token/);\n  });\n\n  it('should throw with file path in error message', () => {\n    assert.throws(() => {\n      jsonfile.readFileSync(nonExistentFile);\n    }, new RegExp(`${nonExistentFile}:`));\n  });\n\n  it('should return null for invalid file when throws=false', () => {\n    const result = jsonfile.readFileSync(nonExistentFile, { throws: false });\n    assert.strictEqual(result, null);\n  });\n\n  it('should accept options as encoding string', () => {\n    const result = jsonfile.readFileSync(validJsonFile, 'utf8');\n    assert.deepStrictEqual(result, { name: 'test', value: 42 });\n  });\n\n  it('should work with custom fs implementation', () => {\n    const customFs = {\n      readFileSync: () => '{\"custom\": \"fs\"}'\n    };\n    const result = jsonfile.readFileSync('anyfile.json', { fs: customFs });\n    assert.deepStrictEqual(result, { custom: 'fs' });\n  });\n\n  it('should apply reviver function', () => {\n    const reviver = (key, value) => key === 'value' ? value * 2 : value;\n    const result = jsonfile.readFileSync(validJsonFile, { reviver });\n    assert.deepStrictEqual(result, { name: 'test', value: 84 });\n  });\n\n  it('should strip BOM from content', () => {\n    const fileWithBom = path.join(testDir, 'bom.json');\n    const bomContent = '\\uFEFF{\"with\": \"bom\"}';\n    fs.writeFileSync(fileWithBom, bomContent);\n    \n    const result = jsonfile.readFileSync(fileWithBom);\n    assert.deepStrictEqual(result, { with: 'bom' });\n    \n    fs.unlinkSync(fileWithBom);\n  });\n\n  it('should throw proper error for permission denied', () => {\n    if (process.platform === 'win32') return; // Skip on Windows\n    \n    const protectedFile = '/protected.json';\n    assert.throws(() => {\n      jsonfile.readFileSync(protectedFile);\n    }, /EACCES/);\n  });\n});\n```\n\nThis test suite covers:\n- Basic functionality with valid/invalid JSON\n- Error handling scenarios\n- All option variations\n- Edge cases like BOM stripping\n- Custom filesystem handling\n- Different ways to call the function\n- Proper error messages\n\nEach test is isolated and cleans up after itself. The tests use Node's built-in `assert` module and follow Mocha's BDD style with `describe`/`it` blocks."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 259,
+      "completion_tokens": 1119,
+      "total_tokens": 1378,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 259
+    },
+    "system_fingerprint": ""
+  }
+}

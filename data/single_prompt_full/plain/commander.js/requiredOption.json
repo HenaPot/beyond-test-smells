@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "requiredOption",
+  "tp_access_path": "commander.Command.prototype.requiredOption",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.requiredOption` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nrequiredOption(flags, description, parseArg, defaultValue) {\n    return this._optionEx(\n      { mandatory: true },\n      flags,\n      description,\n      parseArg,\n      defaultValue,\n    );\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 122,
+    "completion_tokens": 784,
+    "total_tokens": 906,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 122
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:16:38+00:00",
+  "response": {
+    "id": "01a213b528f84f21e10889a79a260a2d",
+    "object": "chat.completion",
+    "created": 1795626969,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.requiredOption` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.requiredOption', () => {\n  it('should create a required option with just flags and description', () => {\n    const program = new commander.Command();\n    program.requiredOption('-f, --file <file>', 'input file');\n\n    assert.strictEqual(program.options.length, 1);\n    const option = program.options[0];\n    assert.strictEqual(option.flags, '-f, --file <file>');\n    assert.strictEqual(option.description, 'input file');\n    assert.strictEqual(option.mandatory, true);\n    assert.strictEqual(option.optional, false);\n  });\n\n  it('should create a required option with parseArg function', () => {\n    const program = new commander.Command();\n    const parseArg = (value) => parseInt(value);\n    program.requiredOption('-n, --number <num>', 'number value', parseArg);\n\n    assert.strictEqual(program.options.length, 1);\n    const option = program.options[0];\n    assert.strictEqual(option.flags, '-n, --number <num>');\n    assert.strictEqual(option.description, 'number value');\n    assert.strictEqual(option.parseArg, parseArg);\n    assert.strictEqual(option.mandatory, true);\n  });\n\n  it('should create a required option with defaultValue', () => {\n    const program = new commander.Command();\n    program.requiredOption('-p, --port <port>', 'port number', 8080);\n\n    assert.strictEqual(program.options.length, 1);\n    const option = program.options[0];\n    assert.strictEqual(option.flags, '-p, --port <port>');\n    assert.strictEqual(option.description, 'port number');\n    assert.strictEqual(option.defaultValue, 8080);\n    assert.strictEqual(option.mandatory, true);\n  });\n\n  it('should create a required option with parseArg and defaultValue', () => {\n    const program = new commander.Command();\n    const parseArg = (value) => value.toUpperCase();\n    program.requiredOption('-m, --mode <mode>', 'operation mode', parseArg, 'DEV');\n\n    assert.strictEqual(program.options.length, 1);\n    const option = program.options[0];\n    assert.strictEqual(option.flags, '-m, --mode <mode>');\n    assert.strictEqual(option.description, 'operation mode');\n    assert.strictEqual(option.parseArg, parseArg);\n    assert.strictEqual(option.defaultValue, 'DEV');\n    assert.strictEqual(option.mandatory, true);\n  });\n\n  it('should throw error when required option is missing', () => {\n    const program = new commander.Command();\n    program.requiredOption('-r, --required <value>', 'required field');\n\n    assert.throws(\n      () => program.parse(['node', 'test']),\n      { code: 'commander.missingMandatoryOptionValue' }\n    );\n  });\n});\n```\n\nThis test file covers:\n1. Basic required option creation with flags and description\n2. Required option with a parseArg function\n3. Required option with a default value\n4. Required option with both parseArg and default value\n5. Verification that the option is truly mandatory (throws when missing)\n\nThe tests verify that the options are created with the correct properties and that the mandatory flag is properly set. The last test confirms that the command will fail if the required option is not provided."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 122,
+      "completion_tokens": 784,
+      "total_tokens": 906,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 122
+    },
+    "system_fingerprint": ""
+  }
+}

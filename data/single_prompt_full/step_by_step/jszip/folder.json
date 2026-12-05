@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "jszip",
+  "target": "folder",
+  "tp_access_path": "jszip.prototype.folder",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.folder` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction(arg) {\n        if (!arg) {\n            return this;\n        }\n\n        if (isRegExp(arg)) {\n            return this.filter(function(relativePath, file) {\n                return file.dir && arg.test(relativePath);\n            });\n        }\n\n        // else, name is a new folder\n        var name = this.root + arg;\n        var newFolder = folderAdd.call(this, name);\n\n        // Allow chaining by returning a new object with this folder as the root\n        var ret = this.clone();\n        ret.root = newFolder.name;\n        return ret;\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 244,
+    "completion_tokens": 828,
+    "total_tokens": 1072,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 244
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:09:10+00:00",
+  "response": {
+    "id": "01a2141c17cb816af251ef0ad531f965",
+    "object": "chat.completion",
+    "created": 1795633715,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `jszip.prototype.folder` function first:\n\nWhat the function does:\n1. When no argument is passed, returns the current instance (allows chaining)\n2. When a regex is passed, returns files matching the regex that are directories\n3. When a string is passed, creates a new folder and returns a new instance with that folder as root\n4. Handles path concatenation with existing root path\n\nKey test cases to cover:\n1. No argument - should return the instance itself\n2. Regex argument - should return matching folders\n3. String argument - should create new folder and return new instance with new root\n4. Edge cases:\n   - Empty string argument\n   - Invalid argument types\n   - Nested folder creation\n   - Non-existent regex matches\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\n\ndescribe('JSZip.prototype.folder', function() {\n    let zip;\n\n    beforeEach(function() {\n        zip = new JSZip();\n        // Add some existing folders/files for testing\n        zip.file('test.txt', 'content');\n        zip.folder('existing');\n    });\n\n    it('should return the instance when no argument is provided', function() {\n        const result = zip.folder();\n        assert.strictEqual(result, zip);\n    });\n\n    it('should return matching folders when regex is provided', function() {\n        // Add another folder for testing\n        zip.folder('another');\n        \n        const result = zip.folder(/exist/);\n        assert.strictEqual(result instanceof JSZip, true);\n        \n        const files = result.files;\n        assert.strictEqual(Object.keys(files).length, 1);\n        assert.strictEqual(files['existing/'].dir, true);\n    });\n\n    it('should create new folder and return new instance when string is provided', function() {\n        const newFolder = zip.folder('new');\n        \n        assert.notStrictEqual(newFolder, zip);\n        assert.strictEqual(newFolder instanceof JSZip, true);\n        assert.strictEqual(newFolder.root, 'new/');\n        \n        // Verify the folder was actually created\n        assert.strictEqual(zip.files['new/'].dir, true);\n    });\n\n    it('should handle empty string by creating a folder with empty name', function() {\n        const newFolder = zip.folder('');\n        \n        assert.notStrictEqual(newFolder, zip);\n        assert.strictEqual(newFolder.root, '/');\n        assert.strictEqual(zip.files['/'].dir, true);\n    });\n\n    it('should handle nested folder creation', function() {\n        const nested = zip.folder('parent').folder('child');\n        \n        assert.strictEqual(nested.root, 'parent/child/');\n        assert.strictEqual(zip.files['parent/'].dir, true);\n        assert.strictEqual(zip.files['parent/child/'].dir, true);\n    });\n\n    it('should return an empty result when regex matches nothing', function() {\n        const result = zip.folder(/no-match/);\n        \n        assert.strictEqual(result instanceof JSZip, true);\n        assert.strictEqual(Object.keys(result.files).length, 0);\n    });\n\n    it('should throw when invalid argument type is provided', function() {\n        assert.throws(() => zip.folder(null), /Invalid argument/);\n        assert.throws(() => zip.folder(123), /Invalid argument/);\n        assert.throws(() => zip.folder({}), /Invalid argument/);\n    });\n});\n```\n\nThis test suite covers:\n- The basic functionality cases\n- Edge cases (empty string, no matches)\n- Error cases (invalid inputs)\n- Chaining behavior\n- Verification that the filesystem is actually modified\n\nEach test is isolated and uses the beforeEach to get a fresh zip instance with some initial content for testing. The assertions verify both the return values and the side effects on the zip instance."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 244,
+      "completion_tokens": 828,
+      "total_tokens": 1072,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 244
+    },
+    "system_fingerprint": ""
+  }
+}

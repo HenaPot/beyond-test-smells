@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "allowExcessArguments",
+  "tp_access_path": "commander.Command.prototype.allowExcessArguments",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.allowExcessArguments` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nallowExcessArguments(allowExcess = true) {\n    this._allowExcessArguments = !!allowExcess;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 112,
+    "completion_tokens": 599,
+    "total_tokens": 711,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 112
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:09:18+00:00",
+  "response": {
+    "id": "01a21377a2b81cc7257098af1bc7c05a",
+    "object": "chat.completion",
+    "created": 1795622937,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `allowExcessArguments` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.allowExcessArguments', function() {\n  it('should set _allowExcessArguments to true when called with no arguments', function() {\n    const cmd = new commander.Command();\n    cmd.allowExcessArguments();\n    assert.strictEqual(cmd._allowExcessArguments, true);\n  });\n\n  it('should set _allowExcessArguments to true when called with true', function() {\n    const cmd = new commander.Command();\n    cmd.allowExcessArguments(true);\n    assert.strictEqual(cmd._allowExcessArguments, true);\n  });\n\n  it('should set _allowExcessArguments to false when called with false', function() {\n    const cmd = new commander.Command();\n    cmd.allowExcessArguments(false);\n    assert.strictEqual(cmd._allowExcessArguments, false);\n  });\n\n  it('should set _allowExcessArguments to false when called with falsy values', function() {\n    const cmd = new commander.Command();\n    cmd.allowExcessArguments(0);\n    assert.strictEqual(cmd._allowExcessArguments, false);\n    \n    cmd.allowExcessArguments('');\n    assert.strictEqual(cmd._allowExcessArguments, false);\n    \n    cmd.allowExcessArguments(null);\n    assert.strictEqual(cmd._allowExcessArguments, false);\n    \n    cmd.allowExcessArguments(undefined);\n    assert.strictEqual(cmd._allowExcessArguments, false);\n  });\n\n  it('should set _allowExcessArguments to true when called with truthy values', function() {\n    const cmd = new commander.Command();\n    cmd.allowExcessArguments(1);\n    assert.strictEqual(cmd._allowExcessArguments, true);\n    \n    cmd.allowExcessArguments('test');\n    assert.strictEqual(cmd._allowExcessArguments, true);\n    \n    cmd.allowExcessArguments({});\n    assert.strictEqual(cmd._allowExcessArguments, true);\n  });\n\n  it('should return the command instance for chaining', function() {\n    const cmd = new commander.Command();\n    const returned = cmd.allowExcessArguments();\n    assert.strictEqual(returned, cmd);\n  });\n});\n```\n\nThis test file covers:\n1. The default case (no arguments)\n2. Explicit true/false values\n3. Various falsy values (0, '', null, undefined)\n4. Various truthy values (1, string, object)\n5. The return value (chainability)\n\nEach test creates a new Command instance to ensure isolation between tests. The assertions verify both the internal state (`_allowExcessArguments`) and the return value."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 112,
+      "completion_tokens": 599,
+      "total_tokens": 711,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 112
+    },
+    "system_fingerprint": ""
+  }
+}

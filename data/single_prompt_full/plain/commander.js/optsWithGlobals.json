@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "optsWithGlobals",
+  "tp_access_path": "commander.Command.prototype.optsWithGlobals",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.optsWithGlobals` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\noptsWithGlobals() {\n    // globals overwrite locals\n    return this._getCommandAndAncestors().reduce(\n      (combinedOptions, cmd) => Object.assign(combinedOptions, cmd.opts()),\n      {},\n    );\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 136,
+    "completion_tokens": 752,
+    "total_tokens": 888,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 136
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:06:45+00:00",
+  "response": {
+    "id": "01a213ac0aea6435dd0e0cc3f591c065",
+    "object": "chat.completion",
+    "created": 1795626372,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `optsWithGlobals` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.optsWithGlobals', function() {\n  it('should return empty object when no options are set', function() {\n    const program = new commander.Command();\n    const result = program.optsWithGlobals();\n    assert.deepStrictEqual(result, {});\n  });\n\n  it('should return local options when no global options are set', function() {\n    const program = new commander.Command();\n    program.option('-l, --local', 'local option');\n    program.parse(['node', 'test', '--local']);\n    const result = program.optsWithGlobals();\n    assert.deepStrictEqual(result, { local: true });\n  });\n\n  it('should merge local and global options with globals taking precedence', function() {\n    const root = new commander.Command();\n    root.option('-g, --global <value>', 'global option');\n    \n    const sub = root.command('sub');\n    sub.option('-g, --global <value>', 'global option');\n    sub.option('-l, --local <value>', 'local option');\n    \n    root.parse(['node', 'test', '--global', 'root', 'sub', '--global', 'sub', '--local', 'custom']);\n    \n    const result = sub.optsWithGlobals();\n    assert.deepStrictEqual(result, {\n      global: 'sub', // global from sub takes precedence over root\n      local: 'custom'\n    });\n  });\n\n  it('should include options from all ancestor commands', function() {\n    const root = new commander.Command();\n    root.option('-r, --root', 'root option');\n    \n    const parent = root.command('parent');\n    parent.option('-p, --parent', 'parent option');\n    \n    const child = parent.command('child');\n    child.option('-c, --child', 'child option');\n    \n    root.parse(['node', 'test', '--root', 'parent', '--parent', 'child', '--child']);\n    \n    const result = child.optsWithGlobals();\n    assert.deepStrictEqual(result, {\n      root: true,\n      parent: true,\n      child: true\n    });\n  });\n\n  it('should handle boolean and value options correctly', function() {\n    const root = new commander.Command();\n    root.option('-b, --bool', 'boolean option');\n    root.option('-v, --value <val>', 'value option');\n    \n    const sub = root.command('sub');\n    sub.option('-b, --bool', 'boolean option');\n    \n    root.parse(['node', 'test', '--bool', '--value', 'root', 'sub', '--bool']);\n    \n    const result = sub.optsWithGlobals();\n    assert.deepStrictEqual(result, {\n      bool: true,\n      value: 'root'\n    });\n  });\n});\n```\n\nThis test suite covers:\n1. The basic case with no options\n2. Local options only\n3. Merging of local and global options with precedence\n4. Option inheritance through multiple levels\n5. Different option types (boolean and values)\n\nThe tests verify that:\n- Options are correctly merged from the command and its ancestors\n- Local options take precedence over global options when they have the same name\n- Different types of options are handled correctly\n- The function works with the command hierarchy"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 136,
+      "completion_tokens": 752,
+      "total_tokens": 888,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 136
+    },
+    "system_fingerprint": ""
+  }
+}

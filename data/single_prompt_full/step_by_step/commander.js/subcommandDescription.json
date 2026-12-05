@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "subcommandDescription",
+  "tp_access_path": "commander.Help.prototype.subcommandDescription",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.subcommandDescription` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nsubcommandDescription(cmd) {\n    // @ts-ignore: because overloaded return type\n    return cmd.summary() || cmd.description();\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 156,
+    "completion_tokens": 635,
+    "total_tokens": 791,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 156
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:38:52+00:00",
+  "response": {
+    "id": "01a213c9899f4771bf15eba4551e6688",
+    "object": "chat.completion",
+    "created": 1795628305,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me break down the analysis before writing the tests:\n\n1. **Function Purpose**: The `subcommandDescription` method returns a subcommand's description by:\n   - First trying to get the summary (via `summary()`)\n   - If summary is empty/falsy, falling back to the description (via `description()`)\n\n2. **Key Test Cases**:\n   - Command with both summary and description (should return summary)\n   - Command with only description (should return description)\n   - Command with neither (should return empty string or undefined)\n   - Edge cases: null/undefined input, non-command objects\n\n3. **Behavior Expectations**:\n   - The function doesn't throw errors (gracefully handles inputs)\n   - Follows the || fallback pattern strictly\n   - Default commander commands likely return empty strings when no description\n\n4. **Implementation Notes**:\n   - Need to mock command objects since we're testing in isolation\n   - Should verify the function calls the right methods in the right order\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.prototype.subcommandDescription', function() {\n  it('should return summary when both summary and description exist', function() {\n    const cmd = {\n      summary: () => 'test summary',\n      description: () => 'test description'\n    };\n    const help = new Help();\n    const result = help.subcommandDescription(cmd);\n    assert.strictEqual(result, 'test summary');\n  });\n\n  it('should return description when summary is empty', function() {\n    const cmd = {\n      summary: () => '',\n      description: () => 'test description'\n    };\n    const help = new Help();\n    const result = help.subcommandDescription(cmd);\n    assert.strictEqual(result, 'test description');\n  });\n\n  it('should return description when summary is undefined', function() {\n    const cmd = {\n      summary: () => undefined,\n      description: () => 'test description'\n    };\n    const help = new Help();\n    const result = help.subcommandDescription(cmd);\n    assert.strictEqual(result, 'test description');\n  });\n\n  it('should return empty string when neither summary nor description exist', function() {\n    const cmd = {\n      summary: () => '',\n      description: () => ''\n    };\n    const help = new Help();\n    const result = help.subcommandDescription(cmd);\n    assert.strictEqual(result, '');\n  });\n\n  it('should handle undefined command properties gracefully', function() {\n    const cmd = {};\n    const help = new Help();\n    // @ts-ignore - testing bad input\n    const result = help.subcommandDescription(cmd);\n    assert.strictEqual(result, undefined);\n  });\n\n  it('should handle null command gracefully', function() {\n    const help = new Help();\n    // @ts-ignore - testing bad input\n    const result = help.subcommandDescription(null);\n    assert.strictEqual(result, undefined);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 156,
+      "completion_tokens": 635,
+      "total_tokens": 791,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 156
+    },
+    "system_fingerprint": ""
+  }
+}

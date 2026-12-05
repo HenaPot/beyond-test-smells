@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getAncestors",
+  "tp_access_path": "eslint.SourceCode.prototype.getAncestors",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getAncestors` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetAncestors(node) {\n\t\tif (!node) {\n\t\t\tthrow new TypeError(\"Missing required argument: node.\");\n\t\t}\n\n\t\tconst ancestorsStartingAtParent = [];\n\n\t\tfor (let ancestor = node.parent; ancestor; ancestor = ancestor.parent) {\n\t\t\tancestorsStartingAtParent.push(ancestor);\n\t\t}\n\n\t\treturn ancestorsStartingAtParent.reverse();\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 206,
+    "completion_tokens": 742,
+    "total_tokens": 948,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 206
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:11:41+00:00",
+  "response": {
+    "id": "01a213e78c2df7354737e47643a80cc9",
+    "object": "chat.completion",
+    "created": 1795630271,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's the reasoning followed by the complete test file:\n\n**Reasoning:**\n1. **Function Purpose**: The function takes an AST node and returns an array of its ancestors, starting from the immediate parent up to the root node, in order from root to immediate parent.\n\n2. **Key Test Cases**:\n   - Happy path: Node with multiple ancestors should return them in correct order\n   - Node with no parent (root node) should return empty array\n   - Immediate child node (1 level deep) should return 1-element array\n   - Invalid input cases:\n     - `null`/`undefined` input should throw TypeError\n     - Non-node input should throw (though the exact error depends on parent access)\n\n3. **Edge Cases**:\n   - Circular parent references (though ASTs shouldn't have these)\n   - Nodes with parent property but not actually in a tree\n\n4. **Output**:\n   - Always returns an array\n   - Array is reversed from parent-up collection to root-down order\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\n\ndescribe('getAncestors', () => {\n    // Setup test AST structure\n    let rootNode, childNode, grandchildNode;\n\n    beforeEach(() => {\n        rootNode = { type: 'Program', parent: null };\n        childNode = { type: 'ExpressionStatement', parent: rootNode };\n        grandchildNode = { type: 'Literal', parent: childNode };\n    });\n\n    it('should return empty array for root node', () => {\n        const sourceCode = new SourceCode('', rootNode);\n        const result = sourceCode.getAncestors(rootNode);\n        assert.deepStrictEqual(result, []);\n    });\n\n    it('should return immediate parent for direct child', () => {\n        const sourceCode = new SourceCode('', rootNode);\n        const result = sourceCode.getAncestors(childNode);\n        assert.deepStrictEqual(result, [rootNode]);\n    });\n\n    it('should return all ancestors in root-to-parent order', () => {\n        const sourceCode = new SourceCode('', rootNode);\n        const result = sourceCode.getAncestors(grandchildNode);\n        assert.deepStrictEqual(result, [rootNode, childNode]);\n    });\n\n    it('should throw TypeError when node is null', () => {\n        const sourceCode = new SourceCode('', rootNode);\n        assert.throws(() => {\n            sourceCode.getAncestors(null);\n        }, TypeError);\n    });\n\n    it('should throw TypeError when node is undefined', () => {\n        const sourceCode = new SourceCode('', rootNode);\n        assert.throws(() => {\n            sourceCode.getAncestors(undefined);\n        }, TypeError);\n    });\n\n    it('should handle nodes with broken parent chain', () => {\n        const orphanNode = { type: 'Identifier', parent: undefined };\n        const sourceCode = new SourceCode('', rootNode);\n        const result = sourceCode.getAncestors(orphanNode);\n        assert.deepStrictEqual(result, []);\n    });\n\n    // This test assumes the function will throw when parent access fails\n    // Implementation may vary based on actual AST node validation\n    it('should throw when given non-node object', () => {\n        const sourceCode = new SourceCode('', rootNode);\n        assert.throws(() => {\n            sourceCode.getAncestors({ not: 'a-node' });\n        });\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 206,
+      "completion_tokens": 742,
+      "total_tokens": 948,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 206
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "defineParser",
+  "tp_access_path": "eslint.Linter.prototype.defineParser",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.defineParser` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ndefineParser(parserId, parserModule) {\n\t\tassertEslintrcConfig(this);\n\t\tinternalSlotsMap.get(this).parserMap.set(parserId, parserModule);\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 164,
+    "completion_tokens": 891,
+    "total_tokens": 1055,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 164
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:04:57+00:00",
+  "response": {
+    "id": "01a213e1513e4468be8cd3d8aefd6968",
+    "object": "chat.completion",
+    "created": 1795629863,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `defineParser` function first:\n\n1. **Function Purpose**: \n   - Adds a parser to the eslint.Linter instance's internal parser map\n   - Associates a parserId (string) with a parserModule (object/function)\n   - Requires valid eslintrc configuration (throws if not configured properly)\n\n2. **Inputs to Test**:\n   - Valid parserId and parserModule\n   - Invalid parserId (non-string)\n   - Invalid parserModule (null/undefined)\n   - Duplicate parserId (should overwrite)\n   - Calling without proper eslintrc config (should throw)\n\n3. **Edge Cases**:\n   - Empty string as parserId\n   - Non-object/function parserModule\n   - Calling multiple times with same parserId\n   - Calling before eslint is properly configured\n\n4. **Expected Behavior**:\n   - Should store the parser in internal map when valid\n   - Should throw for invalid inputs\n   - Should throw if eslintrc not configured\n   - Should overwrite existing parsers with same ID\n\nHere's the complete test file:\n\n```js\nconst { strict: assert } = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\n\ndescribe('eslint.Linter.prototype.defineParser', () => {\n    let linter;\n\n    beforeEach(() => {\n        // Create new linter instance for each test\n        linter = new Linter();\n        // Configure eslintrc (needed for defineParser to work)\n        linter.defineRule('test-rule', {});\n    });\n\n    it('should store a valid parser in the internal map', () => {\n        const parserId = 'test-parser';\n        const parserModule = { parse() {} };\n\n        linter.defineParser(parserId, parserModule);\n        \n        // Verify parser was stored\n        assert.doesNotThrow(() => {\n            const result = linter.getParser(parserId);\n            assert.strictEqual(result, parserModule);\n        });\n    });\n\n    it('should throw when parserId is not a string', () => {\n        const invalidIds = [null, undefined, 123, {}, []];\n        \n        invalidIds.forEach(invalidId => {\n            assert.throws(\n                () => linter.defineParser(invalidId, {}),\n                { name: 'TypeError' }\n            );\n        });\n    });\n\n    it('should throw when parserModule is invalid', () => {\n        const invalidModules = [null, undefined, 'not-a-parser', 123, []];\n        \n        invalidModules.forEach(invalidModule => {\n            assert.throws(\n                () => linter.defineParser('test-parser', invalidModule),\n                { name: 'TypeError' }\n            );\n        });\n    });\n\n    it('should overwrite existing parser with same ID', () => {\n        const parserId = 'test-parser';\n        const firstParser = { parse() {} };\n        const secondParser = { parse() {} };\n\n        linter.defineParser(parserId, firstParser);\n        linter.defineParser(parserId, secondParser);\n        \n        const result = linter.getParser(parserId);\n        assert.strictEqual(result, secondParser);\n    });\n\n    it('should throw when eslintrc is not configured', () => {\n        // Create unconfigured linter\n        const unconfiguredLinter = new Linter();\n        assert.throws(\n            () => unconfiguredLinter.defineParser('test', {}),\n            /Cannot add parser when eslintrc config is not available/\n        );\n    });\n\n    it('should accept empty string as parserId', () => {\n        const parserModule = { parse() {} };\n        \n        assert.doesNotThrow(() => {\n            linter.defineParser('', parserModule);\n            const result = linter.getParser('');\n            assert.strictEqual(result, parserModule);\n        });\n    });\n});\n```\n\nThis test suite covers:\n1. Happy path with valid inputs\n2. Type validation for both parameters\n3. Overwrite behavior\n4. Configuration requirement\n5. Edge case with empty string ID\n\nEach test is isolated and the linter instance is fresh for each test case. The tests use Node's assert module for simplicity and Mocha's structure for organization."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 164,
+      "completion_tokens": 891,
+      "total_tokens": 1055,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 164
+    },
+    "system_fingerprint": ""
+  }
+}

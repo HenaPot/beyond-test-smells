@@ -1,6 +1,6 @@
 # Pilot analysis
 
-Written by `scripts/pilot_analysis.py`. 168 items: 120 random, 48 flagged extras. How often something occurs uses the random items only; precision also uses the extras. Pilot numbers show direction, not final values.
+Written by `scripts/analysis.py`. 168 items: 120 random, 48 flagged extras. How often something occurs uses the random items only; precision also uses the extras. Pilot numbers show direction, not final values.
 
 Category wordings marked `(?)` in `labels/category_map.csv` are counted as that category: setup_cleanup_in_test (1), test_does_too_much (1).
 

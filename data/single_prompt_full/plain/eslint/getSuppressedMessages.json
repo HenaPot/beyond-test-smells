@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getSuppressedMessages",
+  "tp_access_path": "eslint.Linter.prototype.getSuppressedMessages",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.getSuppressedMessages` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetSuppressedMessages() {\n\t\treturn internalSlotsMap.get(this).lastSuppressedMessages;\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 103,
+    "completion_tokens": 600,
+    "total_tokens": 703,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 103
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:33:21+00:00",
+  "response": {
+    "id": "01a213fb7c29471c0eb91e4525af266e",
+    "object": "chat.completion",
+    "created": 1795631578,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `getSuppressedMessages` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\n\ndescribe('Linter.prototype.getSuppressedMessages', () => {\n  let linter;\n\n  beforeEach(() => {\n    linter = new Linter();\n  });\n\n  it('should return an empty array when no messages have been suppressed', () => {\n    const result = linter.getSuppressedMessages();\n    assert.deepStrictEqual(result, []);\n  });\n\n  it('should return the last suppressed messages', () => {\n    // Mock some suppressed messages\n    const internalSlots = new WeakMap();\n    const linterSlots = { lastSuppressedMessages: ['error1', 'error2'] };\n    internalSlots.set(linter, linterSlots);\n\n    // Replace the internalSlotsMap with our mock\n    const originalInternalSlotsMap = Linter.prototype.internalSlotsMap;\n    Linter.prototype.internalSlotsMap = internalSlots;\n\n    try {\n      const result = linter.getSuppressedMessages();\n      assert.deepStrictEqual(result, ['error1', 'error2']);\n    } finally {\n      // Restore the original internalSlotsMap\n      Linter.prototype.internalSlotsMap = originalInternalSlotsMap;\n    }\n  });\n\n  it('should return different messages for different linter instances', () => {\n    const linter1 = new Linter();\n    const linter2 = new Linter();\n\n    const internalSlots = new WeakMap();\n    internalSlots.set(linter1, { lastSuppressedMessages: ['error1'] });\n    internalSlots.set(linter2, { lastSuppressedMessages: ['error2'] });\n\n    const originalInternalSlotsMap = Linter.prototype.internalSlotsMap;\n    Linter.prototype.internalSlotsMap = internalSlots;\n\n    try {\n      assert.deepStrictEqual(linter1.getSuppressedMessages(), ['error1']);\n      assert.deepStrictEqual(linter2.getSuppressedMessages(), ['error2']);\n    } finally {\n      Linter.prototype.internalSlotsMap = originalInternalSlotsMap;\n    }\n  });\n});\n```\n\nThis test file includes three tests:\n\n1. Verifies that the function returns an empty array when no messages have been suppressed\n2. Verifies that the function returns the correct suppressed messages\n3. Verifies that different linter instances maintain their own suppressed messages\n\nNote that since `internalSlotsMap` is a private property, the tests need to mock it. The tests clean up after themselves by restoring the original `internalSlotsMap` in a `finally` block to ensure no test pollution occurs.\n\nThe tests use `deepStrictEqual` to verify both the content and type of the returned values match expectations."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 103,
+      "completion_tokens": 600,
+      "total_tokens": 703,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 103
+    },
+    "system_fingerprint": ""
+  }
+}

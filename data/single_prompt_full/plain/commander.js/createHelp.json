@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "createHelp",
+  "tp_access_path": "commander.Command.prototype.createHelp",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.createHelp` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ncreateHelp() {\n    return Object.assign(new Help(), this.configureHelp());\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 95,
+    "completion_tokens": 500,
+    "total_tokens": 595,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 95
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:31:34+00:00",
+  "response": {
+    "id": "01a2138c0d1ad2060332aa0898cd3efb",
+    "object": "chat.completion",
+    "created": 1795624275,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `createHelp` function from the commander package:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\nconst { describe, it } = require('mocha');\n\ndescribe('commander.Command.prototype.createHelp', () => {\n  it('should return an instance of Help', () => {\n    const cmd = new commander.Command();\n    const help = cmd.createHelp();\n    assert.ok(help instanceof commander.Help, 'Expected instance of Help');\n  });\n\n  it('should apply configuration from configureHelp()', () => {\n    const cmd = new commander.Command();\n    const testOption = 'testOption';\n    \n    // Configure help with a custom option\n    cmd.configureHelp({\n      formatHelp: (cmd, helper) => testOption\n    });\n    \n    const help = cmd.createHelp();\n    const result = help.formatHelp(cmd, help);\n    \n    assert.strictEqual(result, testOption, 'Expected help to use configured formatHelp');\n  });\n\n  it('should return a new Help instance each time', () => {\n    const cmd = new commander.Command();\n    const help1 = cmd.createHelp();\n    const help2 = cmd.createHelp();\n    \n    assert.notStrictEqual(help1, help2, 'Expected different Help instances');\n  });\n\n  it('should maintain default behavior when no configuration is set', () => {\n    const cmd = new commander.Command('test');\n    cmd.option('-f, --flag', 'a flag');\n    \n    const help = cmd.createHelp();\n    const result = help.formatHelp(cmd, help);\n    \n    assert.ok(typeof result === 'string', 'Expected string output');\n    assert.ok(result.includes('Usage: test'), 'Expected usage information');\n    assert.ok(result.includes('-f, --flag'), 'Expected option information');\n  });\n});\n```\n\nThis test suite:\n\n1. Verifies that `createHelp()` returns an instance of `commander.Help`\n2. Tests that the help instance is properly configured with options from `configureHelp()`\n3. Ensures that each call to `createHelp()` returns a new instance\n4. Checks that default behavior works as expected when no custom configuration is provided\n\nThe tests use Node's built-in assert module and follow Mocha's describe/it structure. They cover the basic functionality of the method while also verifying that configuration merging works correctly."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 95,
+      "completion_tokens": 500,
+      "total_tokens": 595,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 95
+    },
+    "system_fingerprint": ""
+  }
+}

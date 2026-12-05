@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "formatItem",
+  "tp_access_path": "commander.Help.prototype.formatItem",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.formatItem` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nformatItem(term, termWidth, description, helper) {\n    const itemIndent = 2;\n    const itemIndentStr = ' '.repeat(itemIndent);\n    if (!description) return itemIndentStr + term;\n\n    // Pad the term out to a consistent width, so descriptions are aligned.\n    const paddedTerm = term.padEnd(\n      termWidth + term.length - helper.displayWidth(term),\n    );\n\n    // Format the description.\n    const spacerWidth = 2; // between term and description\n    const helpWidth = this.helpWidth ?? 80; // in case prepareContext() was not called\n    const remainingWidth = helpWidth - termWidth - spacerWidth - itemIndent;\n    let formattedDescription;\n    if (\n      remainingWidth < this.minWidthToWrap ||\n      helper.preformatted(description)\n    ) {\n      formattedDescription = description;\n    } else {\n      const wrappedDescription = helper.boxWrap(description, remainingWidth);\n      formattedDescription = wrappedDescription.replace(\n        /\\n/g,\n        '\\n' + ' '.repeat(termWidth + spacerWidth),\n      );\n    }\n\n    // Construct and overall indent.\n    return (\n      itemIndentStr +\n      paddedTerm +\n      ' '.repeat(spacerWidth) +\n      formattedDescription.replace(/\\n/g, `\\n${itemIndentStr}`)\n    );\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 367,
+    "completion_tokens": 945,
+    "total_tokens": 1312,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 367
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:39:26+00:00",
+  "response": {
+    "id": "01a21392efaaa09959f8f34b1e74f234",
+    "object": "chat.completion",
+    "created": 1795624726,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Help.prototype.formatItem` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.formatItem', function() {\n  let help;\n  let helper;\n\n  beforeEach(function() {\n    help = new commander.Help();\n    // Mock helper object with required methods\n    helper = {\n      displayWidth: (str) => str.length,\n      preformatted: (str) => false,\n      boxWrap: (str, width) => {\n        // Simple box wrap implementation for testing\n        if (str.length <= width) return str;\n        return str.substring(0, width) + '\\n' + str.substring(width);\n      }\n    };\n  });\n\n  it('should return just the indented term when no description', function() {\n    const result = help.formatItem('--option', 10, undefined, helper);\n    assert.strictEqual(result, '  --option');\n  });\n\n  it('should format term and description on single line when enough space', function() {\n    const result = help.formatItem('--option', 10, 'description text', helper);\n    assert.strictEqual(result, '  --option    description text');\n  });\n\n  it('should pad term to specified width', function() {\n    const result = help.formatItem('--opt', 10, 'description', helper);\n    assert.strictEqual(result, '  --opt      description');\n  });\n\n  it('should wrap description when not enough space', function() {\n    help.helpWidth = 20; // Set small width to force wrapping\n    const result = help.formatItem('--option', 10, 'long description that needs wrapping', helper);\n    assert.strictEqual(result, '  --option    long desc\\n  ription th\\n  at needs w\\n  rapping');\n  });\n\n  it('should not wrap preformatted descriptions', function() {\n    helper.preformatted = (str) => true;\n    help.helpWidth = 20; // Small width that would normally cause wrapping\n    const longDescription = 'this should not be wrapped even though it is long';\n    const result = help.formatItem('--option', 10, longDescription, helper);\n    assert.strictEqual(result, '  --option    this should not be wrapped even though it is long');\n  });\n\n  it('should handle multi-line preformatted descriptions', function() {\n    helper.preformatted = (str) => true;\n    const multiLineDesc = 'line1\\nline2\\nline3';\n    const result = help.formatItem('--option', 10, multiLineDesc, helper);\n    assert.strictEqual(result, '  --option    line1\\n  line2\\n  line3');\n  });\n\n  it('should handle non-ASCII characters in term width calculation', function() {\n    helper.displayWidth = (str) => {\n      // Simulate display width where some chars are double width\n      return str.split('').reduce((width, char) => width + (char === '汉' ? 2 : 1), 0);\n    };\n    const result = help.formatItem('--汉', 5, 'description', helper);\n    // The term is 3 chars (--汉) but display width is 4 (-- plus 2 for 汉)\n    // So padding should account for the extra width\n    assert.strictEqual(result, '  --汉    description');\n  });\n\n  it('should respect custom helpWidth and minWidthToWrap', function() {\n    help.helpWidth = 30;\n    help.minWidthToWrap = 15;\n    const result = help.formatItem('--option', 15, 'description that would wrap with these settings', helper);\n    assert.strictEqual(result, '  --option          descripti\\n  on that would\\n  wrap with the\\n  se settings');\n  });\n});\n```\n\nThis test file includes:\n1. Basic test cases for terms with and without descriptions\n2. Tests for proper term padding\n3. Tests for description wrapping behavior\n4. Tests for preformatted descriptions\n5. Tests for multi-line descriptions\n6. Tests for non-ASCII character handling\n7. Tests for custom help width and wrap settings\n\nThe tests use a mocked helper object that provides the required methods (`displayWidth`, `preformatted`, and `boxWrap`) with simple implementations suitable for testing."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 367,
+      "completion_tokens": 945,
+      "total_tokens": 1312,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 367
+    },
+    "system_fingerprint": ""
+  }
+}

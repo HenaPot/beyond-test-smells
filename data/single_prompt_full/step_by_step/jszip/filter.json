@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "jszip",
+  "target": "filter",
+  "tp_access_path": "jszip.prototype.filter",
+  "package": "jszip",
+  "prompt": "Write unit tests for the function `jszip.prototype.filter` from the npm package `jszip`.\nLoad the package with: const jszip = require('jszip');\n\nHere is the function's code:\n```js\nfunction(search) {\n        var result = [];\n        this.forEach(function (relativePath, entry) {\n            if (search(relativePath, entry)) { // the file matches the function\n                result.push(entry);\n            }\n\n        });\n        return result;\n    }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 176,
+    "completion_tokens": 872,
+    "total_tokens": 1048,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 176
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:08:00+00:00",
+  "response": {
+    "id": "01a2141af3f159755c5d0c3d1960073c",
+    "object": "chat.completion",
+    "created": 1795633640,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `jszip.prototype.filter` function and plan the tests:\n\n**Function Analysis:**\n1. Purpose: Filters entries in a JSZip instance based on a provided search function.\n2. Inputs:\n   - `search`: A function that takes `(relativePath, entry)` and returns a boolean\n3. Behavior:\n   - Iterates through all entries (via forEach)\n   - Collects entries where search function returns true\n   - Returns array of matching entries\n4. Edge Cases:\n   - Empty zip file\n   - Search function always returns true/false\n   - Search function throws error\n   - Non-function search parameter\n   - Various path patterns to match against\n\n**Test Plan:**\n1. Happy Path:\n   - Filter by specific file extension\n   - Filter by path pattern\n2. Edge Cases:\n   - Empty zip returns empty array\n   - Search always true returns all entries\n   - Search always false returns empty array\n   - Non-function search throws error\n   - Search function throws error propagates\n3. Validation:\n   - Returned entries match filter criteria\n   - Return order matches iteration order\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst JSZip = require('jszip');\nconst { describe, it } = require('mocha');\n\ndescribe('JSZip.prototype.filter', function() {\n    let zip;\n\n    beforeEach(function() {\n        zip = new JSZip();\n        zip.file(\"test.txt\", \"content\");\n        zip.file(\"data.json\", '{\"key\": \"value\"}');\n        zip.file(\"src/index.js\", \"console.log('test');\");\n        zip.folder(\"empty\");\n    });\n\n    it('should return entries matching file extension', function() {\n        const result = zip.filter((path) => path.endsWith('.js'));\n        assert.strictEqual(result.length, 1);\n        assert.strictEqual(result[0].name, 'src/index.js');\n    });\n\n    it('should return entries in specific directory', function() {\n        const result = zip.filter((path) => path.startsWith('src/'));\n        assert.strictEqual(result.length, 1);\n        assert.strictEqual(result[0].name, 'src/index.js');\n    });\n\n    it('should return all entries when search always returns true', function() {\n        const result = zip.filter(() => true);\n        assert.strictEqual(result.length, 4); // 3 files + 1 folder\n    });\n\n    it('should return empty array when search always returns false', function() {\n        const result = zip.filter(() => false);\n        assert.strictEqual(result.length, 0);\n    });\n\n    it('should return empty array for empty zip', function() {\n        const emptyZip = new JSZip();\n        const result = emptyZip.filter(() => true);\n        assert.strictEqual(result.length, 0);\n    });\n\n    it('should throw when search is not a function', function() {\n        assert.throws(() => zip.filter(\"not a function\"), TypeError);\n    });\n\n    it('should propagate errors thrown by search function', function() {\n        const error = new Error('Test error');\n        assert.throws(() => zip.filter(() => { throw error; }), error);\n    });\n\n    it('should maintain iteration order in results', function() {\n        const result = zip.filter(() => true);\n        const names = result.map(entry => entry.name);\n        assert.deepStrictEqual(names, ['test.txt', 'data.json', 'src/index.js', 'empty/']);\n    });\n\n    it('should include folders when they match search', function() {\n        const result = zip.filter((path) => path.endsWith('/'));\n        assert.strictEqual(result.length, 1);\n        assert.strictEqual(result[0].name, 'empty/');\n    });\n});\n```\n\nThe tests cover:\n- Basic filtering functionality\n- Edge cases (empty zip, error conditions)\n- Order preservation\n- Both file and folder handling\n- Input validation\n- Error propagation\n\nEach test is isolated and uses the beforeEach hook to get a fresh zip instance with consistent test data. The assertions verify both the quantity and identity of matched entries."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 176,
+      "completion_tokens": 872,
+      "total_tokens": 1048,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 176
+    },
+    "system_fingerprint": ""
+  }
+}

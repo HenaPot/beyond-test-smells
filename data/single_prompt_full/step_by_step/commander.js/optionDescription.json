@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "optionDescription",
+  "tp_access_path": "commander.Help.prototype.optionDescription",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.optionDescription` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\noptionDescription(option) {\n    const extraInfo = [];\n\n    if (option.argChoices) {\n      extraInfo.push(\n        // use stringify to match the display of the default value\n        `choices: ${option.argChoices.map((choice) => JSON.stringify(choice)).join(', ')}`,\n      );\n    }\n    if (option.defaultValue !== undefined) {\n      // default for boolean and negated more for programmer than end user,\n      // but show true/false for boolean option as may be for hand-rolled env or config processing.\n      const showDefault =\n        option.required ||\n        option.optional ||\n        (option.isBoolean() && typeof option.defaultValue === 'boolean');\n      if (showDefault) {\n        extraInfo.push(\n          `default: ${option.defaultValueDescription || JSON.stringify(option.defaultValue)}`,\n        );\n      }\n    }\n    // preset for boolean and negated are more for programmer than end user\n    if (option.presetArg !== undefined && option.optional) {\n      extraInfo.push(`preset: ${JSON.stringify(option.presetArg)}`);\n    }\n    if (option.envVar !== undefined) {\n      extraInfo.push(`env: ${option.envVar}`);\n    }\n    if (extraInfo.length > 0) {\n      const extraDescription = `(${extraInfo.join(', ')})`;\n      if (option.description) {\n        return `${option.description} ${extraDescription}`;\n      }\n      return extraDescription;\n    }\n\n    return option.description;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 442,
+    "completion_tokens": 974,
+    "total_tokens": 1416,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 442
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:03:04+00:00",
+  "response": {
+    "id": "01a213a88cbd37d6240b1cc141f800f3",
+    "object": "chat.completion",
+    "created": 1795626143,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's my reasoning for testing `commander.Help.prototype.optionDescription`:\n\n1. **Function Purpose**: This function formats an option's description by combining its description text with any extra metadata (choices, default values, env vars, etc.) in parentheses.\n\n2. **Key Behaviors to Test**:\n   - Basic case: option with just description\n   - With choices: should append choices list\n   - With default value: should append default when appropriate (required/optional/boolean)\n   - With presetArg: should append preset for optional options\n   - With envVar: should append environment variable\n   - Combinations of multiple metadata\n   - No description case: should still show metadata\n   - Edge cases: undefined/null inputs, missing properties\n\n3. **Important Edge Cases**:\n   - Boolean options with default values\n   - Required vs optional options\n   - When defaultValueDescription exists vs using JSON.stringify\n   - Empty description vs no description\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst Help = commander.Help;\n\ndescribe('Help.optionDescription', function() {\n  const help = new Help();\n\n  it('should return just description when no extra info', function() {\n    const option = { description: 'test description' };\n    assert.strictEqual(help.optionDescription(option), 'test description');\n  });\n\n  it('should return undefined when no description and no extra info', function() {\n    const option = {};\n    assert.strictEqual(help.optionDescription(option), undefined);\n  });\n\n  it('should include choices when argChoices exists', function() {\n    const option = {\n      description: 'test',\n      argChoices: ['a', 'b']\n    };\n    assert.strictEqual(help.optionDescription(option), 'test (choices: \"a\", \"b\")');\n  });\n\n  it('should include default for required options', function() {\n    const option = {\n      required: true,\n      defaultValue: 42\n    };\n    assert.strictEqual(help.optionDescription(option), '(default: 42)');\n  });\n\n  it('should include default for optional options', function() {\n    const option = {\n      optional: true,\n      defaultValue: 'test'\n    };\n    assert.strictEqual(help.optionDescription(option), '(default: \"test\")');\n  });\n\n  it('should include default for boolean options', function() {\n    const option = {\n      isBoolean: () => true,\n      defaultValue: false\n    };\n    assert.strictEqual(help.optionDescription(option), '(default: false)');\n  });\n\n  it('should use defaultValueDescription when available', function() {\n    const option = {\n      required: true,\n      defaultValue: { complex: 'object' },\n      defaultValueDescription: 'complex object'\n    };\n    assert.strictEqual(help.optionDescription(option), '(default: complex object)');\n  });\n\n  it('should include preset for optional options', function() {\n    const option = {\n      optional: true,\n      presetArg: 'preset-value'\n    };\n    assert.strictEqual(help.optionDescription(option), '(preset: \"preset-value\")');\n  });\n\n  it('should include env var when specified', function() {\n    const option = {\n      envVar: 'TEST_VAR'\n    };\n    assert.strictEqual(help.optionDescription(option), '(env: TEST_VAR)');\n  });\n\n  it('should combine multiple extra info items', function() {\n    const option = {\n      description: 'test option',\n      argChoices: [1, 2],\n      required: true,\n      defaultValue: 1,\n      envVar: 'TEST_OPT'\n    };\n    const expected = 'test option (choices: 1, 2, default: 1, env: TEST_OPT)';\n    assert.strictEqual(help.optionDescription(option), expected);\n  });\n\n  it('should handle no description with multiple extra info', function() {\n    const option = {\n      argChoices: ['x'],\n      envVar: 'X_VAR',\n      defaultValue: 'x'\n    };\n    const expected = '(choices: \"x\", default: \"x\", env: X_VAR)';\n    assert.strictEqual(help.optionDescription(option), expected);\n  });\n\n  it('should not include default for non-boolean option when not required/optional', function() {\n    const option = {\n      defaultValue: 'test'\n    };\n    assert.strictEqual(help.optionDescription(option), undefined);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 442,
+      "completion_tokens": 974,
+      "total_tokens": 1416,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 442
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "map",
+  "tp_access_path": "bluebird.map",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.map` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (promises, fn, options, _filter) {\n    return map(promises, fn, options, _filter);\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 148,
+    "completion_tokens": 918,
+    "total_tokens": 1066,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 148
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:33:16+00:00",
+  "response": {
+    "id": "01a21356511e4c453b65ce5ffb5ebc6a",
+    "object": "chat.completion",
+    "created": 1795620753,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `bluebird.map` function step by step before writing the tests:\n\n1. **Function Purpose**: \n   - `bluebird.map` is similar to Array.map but works with promises/Promise-like values\n   - It takes an iterable (promises/values), applies a mapper function to each element, and returns a promise that resolves to an array of results\n   - It supports concurrency control through options\n\n2. **Key Aspects to Test**:\n   - Basic functionality with array of values\n   - Handling promises as inputs\n   - Concurrency control (with options.concurrency)\n   - Error handling (both sync and async errors)\n   - Edge cases: empty array, non-iterable inputs\n   - _filter parameter behavior (though this seems like an internal param)\n\n3. **Important Test Cases**:\n   - Simple mapping of values\n   - Mapping with promise-returning mapper\n   - Concurrency limiting\n   - Error propagation\n   - Invalid inputs should reject\n   - Empty input array should resolve to empty array\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.map', function() {\n  it('should map values synchronously', function() {\n    const input = [1, 2, 3];\n    const mapper = x => x * 2;\n    \n    return bluebird.map(input, mapper)\n      .then(results => {\n        assert.deepStrictEqual(results, [2, 4, 6]);\n      });\n  });\n\n  it('should map promises to values', function() {\n    const input = [Promise.resolve(1), Promise.resolve(2), Promise.resolve(3)];\n    const mapper = x => x * 2;\n    \n    return bluebird.map(input, mapper)\n      .then(results => {\n        assert.deepStrictEqual(results, [2, 4, 6]);\n      });\n  });\n\n  it('should handle async mapper functions', function() {\n    const input = [1, 2, 3];\n    const mapper = x => Promise.resolve(x * 2);\n    \n    return bluebird.map(input, mapper)\n      .then(results => {\n        assert.deepStrictEqual(results, [2, 4, 6]);\n      });\n  });\n\n  it('should respect concurrency limit', function() {\n    const input = [1, 2, 3, 4];\n    let active = 0;\n    const maxActive = [];\n    const mapper = async x => {\n      active++;\n      maxActive.push(active);\n      await bluebird.delay(10);\n      active--;\n      return x * 2;\n    };\n    \n    return bluebird.map(input, mapper, { concurrency: 2 })\n      .then(results => {\n        assert.deepStrictEqual(results, [2, 4, 6, 8]);\n        assert.strictEqual(Math.max(...maxActive), 2);\n      });\n  });\n\n  it('should propagate errors from mapper', function() {\n    const input = [1, 2, 3];\n    const error = new Error('test error');\n    const mapper = x => {\n      if (x === 2) throw error;\n      return x;\n    };\n    \n    return bluebird.map(input, mapper)\n      .then(() => assert.fail('should have rejected'))\n      .catch(err => assert.strictEqual(err, error));\n  });\n\n  it('should propagate async errors from mapper', function() {\n    const input = [1, 2, 3];\n    const error = new Error('test error');\n    const mapper = async x => {\n      if (x === 2) throw error;\n      return x;\n    };\n    \n    return bluebird.map(input, mapper)\n      .then(() => assert.fail('should have rejected'))\n      .catch(err => assert.strictEqual(err, error));\n  });\n\n  it('should reject with TypeError for non-iterable input', function() {\n    return bluebird.map(null, x => x)\n      .then(() => assert.fail('should have rejected'))\n      .catch(err => assert(err instanceof TypeError));\n  });\n\n  it('should resolve with empty array for empty input', function() {\n    return bluebird.map([], x => x)\n      .then(results => assert.deepStrictEqual(results, []));\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 148,
+      "completion_tokens": 918,
+      "total_tokens": 1066,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 148
+    },
+    "system_fingerprint": ""
+  }
+}

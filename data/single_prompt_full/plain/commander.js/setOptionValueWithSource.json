@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "setOptionValueWithSource",
+  "tp_access_path": "commander.Command.prototype.setOptionValueWithSource",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.setOptionValueWithSource` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nsetOptionValueWithSource(key, value, source) {\n    if (this._storeOptionsAsProperties) {\n      this[key] = value;\n    } else {\n      this._optionValues[key] = value;\n    }\n    this._optionValueSources[key] = source;\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 144,
+    "completion_tokens": 695,
+    "total_tokens": 839,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 144
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:20:49+00:00",
+  "response": {
+    "id": "01a213b90c4c8671926b14831e300622",
+    "object": "chat.completion",
+    "created": 1795627224,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.setOptionValueWithSource` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.setOptionValueWithSource', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should store option value as property when _storeOptionsAsProperties is true', function() {\n    command._storeOptionsAsProperties = true;\n    const key = 'testOption';\n    const value = 'testValue';\n    const source = 'cli';\n\n    const result = command.setOptionValueWithSource(key, value, source);\n\n    assert.strictEqual(command[key], value);\n    assert.strictEqual(command._optionValueSources[key], source);\n    assert.strictEqual(result, command);\n  });\n\n  it('should store option value in _optionValues when _storeOptionsAsProperties is false', function() {\n    command._storeOptionsAsProperties = false;\n    const key = 'testOption';\n    const value = 'testValue';\n    const source = 'config';\n\n    const result = command.setOptionValueWithSource(key, value, source);\n\n    assert.strictEqual(command._optionValues[key], value);\n    assert.strictEqual(command._optionValueSources[key], source);\n    assert.strictEqual(result, command);\n  });\n\n  it('should overwrite existing option value when called multiple times', function() {\n    command._storeOptionsAsProperties = false;\n    const key = 'testOption';\n    const firstValue = 'firstValue';\n    const secondValue = 'secondValue';\n    const source = 'default';\n\n    command.setOptionValueWithSource(key, firstValue, source);\n    const result = command.setOptionValueWithSource(key, secondValue, source);\n\n    assert.strictEqual(command._optionValues[key], secondValue);\n    assert.strictEqual(command._optionValueSources[key], source);\n    assert.strictEqual(result, command);\n  });\n\n  it('should handle different source values for the same option', function() {\n    command._storeOptionsAsProperties = true;\n    const key = 'testOption';\n    const value = 'testValue';\n    const firstSource = 'cli';\n    const secondSource = 'env';\n\n    command.setOptionValueWithSource(key, value, firstSource);\n    const result = command.setOptionValueWithSource(key, value, secondSource);\n\n    assert.strictEqual(command[key], value);\n    assert.strictEqual(command._optionValueSources[key], secondSource);\n    assert.strictEqual(result, command);\n  });\n});\n```\n\nThis test file includes four test cases:\n1. Verifies the function works correctly when `_storeOptionsAsProperties` is true\n2. Verifies the function works correctly when `_storeOptionsAsProperties` is false\n3. Tests that the function can overwrite existing values\n4. Tests that the function can update source values independently\n\nEach test checks that:\n- The value is stored in the correct location (either as a property or in `_optionValues`)\n- The source is properly recorded in `_optionValueSources`\n- The function returns the command instance for chaining\n\nThe tests use a fresh command instance for each test via the `beforeEach` hook to ensure test isolation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 144,
+      "completion_tokens": 695,
+      "total_tokens": 839,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 144
+    },
+    "system_fingerprint": ""
+  }
+}

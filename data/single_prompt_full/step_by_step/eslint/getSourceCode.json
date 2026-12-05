@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getSourceCode",
+  "tp_access_path": "eslint.Linter.prototype.getSourceCode",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.getSourceCode` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetSourceCode() {\n\t\treturn internalSlotsMap.get(this).lastSourceCode;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 144,
+    "completion_tokens": 757,
+    "total_tokens": 901,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 144
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:32:57+00:00",
+  "response": {
+    "id": "01a213fb06374e17c40d62bd2e6a8b57",
+    "object": "chat.completion",
+    "created": 1795631548,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `getSourceCode()` function and plan the tests:\n\n1. **Function Purpose**: \n   - Returns the `lastSourceCode` from the internal slots map of the Linter instance\n   - Essentially provides access to the most recently processed source code\n\n2. **Key Test Cases**:\n   - Happy path: Should return the lastSourceCode when it exists\n   - Edge case: Should return undefined if no source code was processed yet\n   - Behavior verification: Should return the same reference as was stored\n   - Internal state: Should properly interact with the internal slots map\n\n3. **Test Approach**:\n   - Need to create a Linter instance\n   - May need to process some code first to set lastSourceCode\n   - Should verify both populated and empty states\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\nconst internalSlotsMap = new WeakMap();\n\ndescribe('Linter.prototype.getSourceCode', function() {\n    let linter;\n\n    beforeEach(function() {\n        linter = new Linter();\n    });\n\n    it('should return undefined when no source code was processed', function() {\n        const result = linter.getSourceCode();\n        assert.strictEqual(result, undefined);\n    });\n\n    it('should return the last processed source code', function() {\n        // Process some code to set lastSourceCode\n        const code = 'const x = 1;';\n        const config = { rules: {} };\n        linter.verify(code, config);\n\n        const result = linter.getSourceCode();\n        assert.ok(result);\n        assert.strictEqual(typeof result, 'object');\n        assert.strictEqual(result.text, code);\n    });\n\n    it('should return the same reference that was stored', function() {\n        const code = 'const x = 1;';\n        const config = { rules: {} };\n        linter.verify(code, config);\n\n        // Get the internal slots to verify the reference\n        const internalSlots = internalSlotsMap.get(linter);\n        const expectedSourceCode = internalSlots.lastSourceCode;\n\n        const result = linter.getSourceCode();\n        assert.strictEqual(result, expectedSourceCode);\n    });\n\n    it('should return the most recent source code after multiple verifies', function() {\n        const code1 = 'const x = 1;';\n        const code2 = 'const y = 2;';\n        const config = { rules: {} };\n\n        linter.verify(code1, config);\n        const firstResult = linter.getSourceCode();\n        assert.strictEqual(firstResult.text, code1);\n\n        linter.verify(code2, config);\n        const secondResult = linter.getSourceCode();\n        assert.strictEqual(secondResult.text, code2);\n    });\n});\n```\n\nNotes about the implementation:\n1. The tests cover the basic functionality and edge cases\n2. We verify both the happy path and empty state behavior\n3. The reference equality test ensures proper internal handling\n4. The sequence test verifies the \"last\" aspect of lastSourceCode\n5. We use verify() to set up the test state since it's the normal way to populate lastSourceCode\n\nThe tests assume that:\n- verify() will properly set lastSourceCode in normal operation\n- The WeakMap internalSlotsMap is accessible (in a real scenario, this might need mocking)\n- The SourceCode object has a text property containing the original code\n\nYou might need to adjust the internalSlotsMap access depending on your actual ESLint version's implementation details."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 144,
+      "completion_tokens": 757,
+      "total_tokens": 901,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 144
+    },
+    "system_fingerprint": ""
+  }
+}

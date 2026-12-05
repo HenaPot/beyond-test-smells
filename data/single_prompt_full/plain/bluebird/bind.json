@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "bind",
+  "tp_access_path": "bluebird.bind",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.bind` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (thisArg, value) {\n    return Promise.resolve(value).bind(thisArg);\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 95,
+    "completion_tokens": 727,
+    "total_tokens": 822,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 95
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:25:46+00:00",
+  "response": {
+    "id": "01a2134fb5d90419d6e1b9073282c68e",
+    "object": "chat.completion",
+    "created": 1795620321,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `bluebird.bind` function using Mocha and Node's assert module:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.bind', function() {\n    it('should bind the correct thisArg to the resolved promise', function(done) {\n        const thisArg = { value: 42 };\n        const testValue = 'test';\n        \n        const boundPromise = bluebird.bind(thisArg, testValue);\n        \n        boundPromise.then(function(value) {\n            assert.strictEqual(value, testValue);\n            assert.strictEqual(this.value, 42);\n            done();\n        }).catch(done);\n    });\n\n    it('should work with undefined thisArg', function(done) {\n        const testValue = 'test';\n        \n        const boundPromise = bluebird.bind(undefined, testValue);\n        \n        boundPromise.then(function(value) {\n            assert.strictEqual(value, testValue);\n            // In non-strict mode, this would be global/window\n            // In strict mode it would be undefined\n            // Bluebird makes it undefined in this case\n            assert.strictEqual(this, undefined);\n            done();\n        }).catch(done);\n    });\n\n    it('should work with null thisArg', function(done) {\n        const testValue = 'test';\n        \n        const boundPromise = bluebird.bind(null, testValue);\n        \n        boundPromise.then(function(value) {\n            assert.strictEqual(value, testValue);\n            assert.strictEqual(this, null);\n            done();\n        }).catch(done);\n    });\n\n    it('should work with primitive values as thisArg', function(done) {\n        const testValue = 'test';\n        \n        const boundPromise = bluebird.bind(123, testValue);\n        \n        boundPromise.then(function(value) {\n            assert.strictEqual(value, testValue);\n            assert.strictEqual(this, 123);\n            done();\n        }).catch(done);\n    });\n\n    it('should work with promise as value', function(done) {\n        const thisArg = { value: 42 };\n        const innerPromise = Promise.resolve('inner');\n        \n        const boundPromise = bluebird.bind(thisArg, innerPromise);\n        \n        boundPromise.then(function(value) {\n            assert.strictEqual(value, 'inner');\n            assert.strictEqual(this.value, 42);\n            done();\n        }).catch(done);\n    });\n\n    it('should reject if the input promise rejects', function(done) {\n        const thisArg = { value: 42 };\n        const error = new Error('test error');\n        const rejectingPromise = Promise.reject(error);\n        \n        const boundPromise = bluebird.bind(thisArg, rejectingPromise);\n        \n        boundPromise.then(function() {\n            done(new Error('Should not resolve'));\n        }).catch(function(err) {\n            assert.strictEqual(err, error);\n            done();\n        });\n    });\n});\n```\n\nThis test suite covers:\n1. Basic functionality with object as thisArg\n2. Handling of undefined thisArg\n3. Handling of null thisArg\n4. Primitive values as thisArg\n5. Promise as input value\n6. Error case when input promise rejects\n\nEach test follows the same pattern:\n- Create the input values\n- Call the function under test\n- Verify both the resolved value and the bound this context\n- Properly handles async completion with done() callback\n- Includes proper error handling with .catch(done)"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 95,
+      "completion_tokens": 727,
+      "total_tokens": 822,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 95
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "createOption",
+  "tp_access_path": "commander.createOption",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.createOption` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\n(flags, description) => new Option(flags, description)\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 89,
+    "completion_tokens": 397,
+    "total_tokens": 486,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 89
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:32:17+00:00",
+  "response": {
+    "id": "01a2138cc51edea7b9141c620eeb1e3d",
+    "object": "chat.completion",
+    "created": 1795624322,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete Mocha test file for the `commander.createOption` function:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Option } = commander;\n\ndescribe('commander.createOption', () => {\n  it('should return an instance of Option', () => {\n    const option = commander.createOption('-f, --file <file>', 'specify input file');\n    assert.ok(option instanceof Option);\n  });\n\n  it('should create an option with the correct flags', () => {\n    const flags = '-f, --file <file>';\n    const option = commander.createOption(flags, 'specify input file');\n    assert.strictEqual(option.flags, flags);\n  });\n\n  it('should create an option with the correct description', () => {\n    const description = 'specify input file';\n    const option = commander.createOption('-f, --file <file>', description);\n    assert.strictEqual(option.description, description);\n  });\n\n  it('should handle empty description', () => {\n    const option = commander.createOption('-f, --file <file>', '');\n    assert.strictEqual(option.description, '');\n  });\n\n  it('should handle no description parameter', () => {\n    const option = commander.createOption('-f, --file <file>');\n    assert.strictEqual(option.description, '');\n  });\n});\n```\n\nThis test file includes:\n1. A basic test to verify the returned value is an Option instance\n2. Tests for proper flag and description handling\n3. Tests for edge cases like empty description and missing description parameter\n4. Uses Node's built-in assert module for assertions\n5. Follows Mocha's describe/it structure\n\nThe tests cover the main functionality while being concise. You can extend this with more edge cases if needed, such as testing different flag formats or special characters in descriptions."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 89,
+      "completion_tokens": 397,
+      "total_tokens": 486,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 89
+    },
+    "system_fingerprint": ""
+  }
+}

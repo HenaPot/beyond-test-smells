@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "outputFile",
+  "tp_access_path": "fs-extra.outputFile",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.outputFile` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 142,
+    "completion_tokens": 741,
+    "total_tokens": 883,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 142
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:50:38+00:00",
+  "response": {
+    "id": "01a21442306f312a95477ff665f11f7c",
+    "object": "chat.completion",
+    "created": 1795636212,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.outputFile` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\nconst { promisify } = require('util');\n\ndescribe('fs_extra.outputFile', function() {\n  const testDir = path.join(__dirname, 'test-temp');\n  const testFile = path.join(testDir, 'output.txt');\n  const testContent = 'Hello, World!';\n\n  // Setup and teardown\n  before(async function() {\n    await fs_extra.remove(testDir);\n    await fs_extra.ensureDir(testDir);\n  });\n\n  after(async function() {\n    await fs_extra.remove(testDir);\n  });\n\n  it('should create a file with content (callback style)', function(done) {\n    fs_extra.outputFile(testFile, testContent, (err) => {\n      assert.ifError(err);\n      \n      fs.readFile(testFile, 'utf8', (err, content) => {\n        assert.ifError(err);\n        assert.strictEqual(content, testContent);\n        done();\n      });\n    });\n  });\n\n  it('should create a file with content (promise style)', async function() {\n    await fs_extra.outputFile(testFile, testContent);\n    \n    const content = await fs.promises.readFile(testFile, 'utf8');\n    assert.strictEqual(content, testContent);\n  });\n\n  it('should create directories if they don\\'t exist', async function() {\n    const nestedFile = path.join(testDir, 'nested', 'dir', 'file.txt');\n    await fs_extra.outputFile(nestedFile, testContent);\n    \n    const content = await fs.promises.readFile(nestedFile, 'utf8');\n    assert.strictEqual(content, testContent);\n  });\n\n  it('should overwrite existing file', async function() {\n    const newContent = 'New content';\n    await fs_extra.outputFile(testFile, newContent);\n    \n    const content = await fs.promises.readFile(testFile, 'utf8');\n    assert.strictEqual(content, newContent);\n  });\n\n  it('should handle errors when invalid path is provided (callback)', function(done) {\n    const invalidPath = '/invalid/path/file.txt';\n    fs_extra.outputFile(invalidPath, testContent, (err) => {\n      assert(err);\n      assert(err.code === 'ENOENT' || err.code === 'EACCES');\n      done();\n    });\n  });\n\n  it('should handle errors when invalid path is provided (promise)', async function() {\n    const invalidPath = '/invalid/path/file.txt';\n    \n    try {\n      await fs_extra.outputFile(invalidPath, testContent);\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert(err.code === 'ENOENT' || err.code === 'EACCES');\n    }\n  });\n});\n```\n\nThis test file:\n1. Creates a temporary test directory and cleans it up after tests\n2. Tests both callback and promise styles of the function\n3. Verifies file creation with content\n4. Tests directory creation when needed\n5. Tests file overwriting\n6. Tests error handling for invalid paths\n\nThe tests cover the dual callback/promise interface shown in the function code, as well as the main functionality of creating/updating files and creating necessary directories."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 741,
+      "total_tokens": 883,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 142
+    },
+    "system_fingerprint": ""
+  }
+}

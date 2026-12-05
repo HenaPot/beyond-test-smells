@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "q",
+  "target": "any",
+  "tp_access_path": "q.any",
+  "package": "q",
+  "prompt": "Write unit tests for the function `q.any` from the npm package `q`.\nLoad the package with: const q = require('q');\n\nHere is the function's code:\n```js\nfunction any(promises) {\n    if (promises.length === 0) {\n        return Q.resolve();\n    }\n\n    var deferred = Q.defer();\n    var pendingCount = 0;\n    array_reduce(promises, function (prev, current, index) {\n        var promise = promises[index];\n\n        pendingCount++;\n\n        when(promise, onFulfilled, onRejected, onProgress);\n        function onFulfilled(result) {\n            deferred.resolve(result);\n        }\n        function onRejected(err) {\n            pendingCount--;\n            if (pendingCount === 0) {\n                var rejection = err || new Error(\"\" + err);\n\n                rejection.message = (\"Q can't get fulfillment value from any promise, all \" +\n                    \"promises were rejected. Last error message: \" + rejection.message);\n\n                deferred.reject(rejection);\n            }\n        }\n        function onProgress(progress) {\n            deferred.notify({\n                index: index,\n                value: progress\n            });\n        }\n    }, undefined);\n\n    return deferred.promise;\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 337,
+    "completion_tokens": 812,
+    "total_tokens": 1149,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 337
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:59:07+00:00",
+  "response": {
+    "id": "01a21480dd46763aab05374d618b4758",
+    "object": "chat.completion",
+    "created": 1795640319,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's the reasoning for testing `q.any`:\n\n1. **Function Purpose**: `q.any` takes an array of promises and returns a promise that:\n   - Resolves as soon as any one promise resolves\n   - Rejects only if all promises reject, with a combined error message\n\n2. **Key Test Cases**:\n   - Empty input array: should resolve with undefined\n   - Single resolving promise: should resolve with its value\n   - Single rejecting promise: should reject\n   - Multiple promises where one resolves: should resolve with first success\n   - All promises reject: should reject with combined error\n   - Progress notifications: should forward progress events\n   - Non-promise values: should treat them as immediately resolved promises\n\n3. **Edge Cases**:\n   - Non-array input (should probably throw, but function doesn't check)\n   - Sparse arrays (how does it handle undefined array elements)\n   - Synchronous vs asynchronous promises\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst q = require('q');\n\ndescribe('q.any', function() {\n    it('should resolve with undefined for empty array', function(done) {\n        q.any([]).then(function(result) {\n            assert.strictEqual(result, undefined);\n            done();\n        }).catch(done);\n    });\n\n    it('should resolve with value of first resolving promise', function(done) {\n        const promises = [\n            q.reject(new Error('first')),\n            q.delay(50).then(() => 'success'),\n            q.resolve('fast')\n        ];\n        \n        q.any(promises).then(function(result) {\n            assert.strictEqual(result, 'fast');\n            done();\n        }).catch(done);\n    });\n\n    it('should reject if all promises reject', function(done) {\n        const promises = [\n            q.reject(new Error('error1')),\n            q.delay(30).then(() => q.reject(new Error('error2')))\n        ];\n        \n        q.any(promises).then(function() {\n            done(new Error('should not resolve'));\n        }).catch(function(err) {\n            assert(err instanceof Error);\n            assert.match(err.message, /Q can't get fulfillment value from any promise/);\n            assert.match(err.message, /error2/);\n            done();\n        });\n    });\n\n    it('should handle non-promise values as resolved promises', function(done) {\n        q.any([123, 'immediate']).then(function(result) {\n            assert.ok(result === 123 || result === 'immediate');\n            done();\n        }).catch(done);\n    });\n\n    it('should forward progress notifications', function(done) {\n        const deferred1 = q.defer();\n        const deferred2 = q.defer();\n        const promises = [deferred1.promise, deferred2.promise];\n        const progressEvents = [];\n\n        q.any(promises).then(function() {\n            done();\n        }).catch(done).progress(function(progress) {\n            progressEvents.push(progress);\n        });\n\n        deferred1.notify(10);\n        deferred2.notify(20);\n        deferred1.resolve('done');\n\n        process.nextTick(function() {\n            assert.strictEqual(progressEvents.length, 2);\n            assert.deepStrictEqual(progressEvents[0], {index: 0, value: 10});\n            assert.deepStrictEqual(progressEvents[1], {index: 1, value: 20});\n        });\n    });\n\n    it('should work with already resolved promises', function(done) {\n        const promises = [\n            q.resolve('already done'),\n            q.delay(10).then(() => 'slow')\n        ];\n        \n        q.any(promises).then(function(result) {\n            assert.strictEqual(result, 'already done');\n            done();\n        }).catch(done);\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 337,
+      "completion_tokens": 812,
+      "total_tokens": 1149,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 337
+    },
+    "system_fingerprint": ""
+  }
+}

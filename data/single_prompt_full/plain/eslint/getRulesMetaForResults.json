@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "eslint",
+  "target": "getRulesMetaForResults",
+  "tp_access_path": "eslint.ESLint.prototype.getRulesMetaForResults",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.ESLint.prototype.getRulesMetaForResults` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetRulesMetaForResults(results) {\n\t\t// short-circuit simple case\n\t\tif (results.length === 0) {\n\t\t\treturn {};\n\t\t}\n\n\t\tconst resultRules = new Map();\n\t\tconst {\n\t\t\tconfigLoader,\n\t\t\toptions: { cwd },\n\t\t} = privateMembers.get(this);\n\n\t\tfor (const result of results) {\n\t\t\t/*\n\t\t\t * Normalize filename for <text>.\n\t\t\t */\n\t\t\tconst filePath =\n\t\t\t\tresult.filePath === \"<text>\"\n\t\t\t\t\t? getPlaceholderPath(cwd)\n\t\t\t\t\t: result.filePath;\n\t\t\tconst allMessages = result.messages.concat(\n\t\t\t\tresult.suppressedMessages,\n\t\t\t);\n\n\t\t\tfor (const { ruleId } of allMessages) {\n\t\t\t\tif (!ruleId) {\n\t\t\t\t\tcontinue;\n\t\t\t\t}\n\n\t\t\t\t/*\n\t\t\t\t * All of the plugin and rule information is contained within the\n\t\t\t\t * calculated config for the given file.\n\t\t\t\t */\n\t\t\t\tlet configs;\n\n\t\t\t\ttry {\n\t\t\t\t\tconfigs =\n\t\t\t\t\t\tconfigLoader.getCachedConfigArrayForFile(filePath);\n\t\t\t\t} catch {\n\t\t\t\t\tthrow createExtraneousResultsError();\n\t\t\t\t}\n\n\t\t\t\tconst config = configs.getConfig(filePath);\n\n\t\t\t\tif (!config) {\n\t\t\t\t\tthrow createExtraneousResultsError();\n\t\t\t\t}\n\t\t\t\tconst rule = config.getRuleDefinition(ruleId);\n\n\t\t\t\t// ignore unknown rules\n\t\t\t\tif (rule) {\n\t\t\t\t\tresultRules.set(ruleId, rule);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\treturn createRulesMeta(resultRules);\n\t}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 405,
+    "completion_tokens": 839,
+    "total_tokens": 1244,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 405
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:30:12+00:00",
+  "response": {
+    "id": "01a213f86f03d501132869ce56bc0e5b",
+    "object": "chat.completion",
+    "created": 1795631378,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `getRulesMetaForResults` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst { ESLint } = require('eslint');\nconst path = require('path');\n\ndescribe('ESLint.prototype.getRulesMetaForResults', () => {\n  let eslint;\n\n  beforeEach(() => {\n    eslint = new ESLint({\n      useEslintrc: false,\n      overrideConfig: {\n        rules: {\n          'no-console': 'error',\n          'semi': ['error', 'always'],\n          'no-unused-vars': 'warn'\n        }\n      }\n    });\n  });\n\n  it('should return empty object when results array is empty', async () => {\n    const result = eslint.getRulesMetaForResults([]);\n    assert.deepStrictEqual(result, {});\n  });\n\n  it('should return rules meta for results with valid file path', async () => {\n    const testFile = path.join(__dirname, 'test-file.js');\n    const results = await eslint.lintText('console.log(\"test\");', { filePath: testFile });\n    const rulesMeta = eslint.getRulesMetaForResults(results);\n\n    assert.ok(typeof rulesMeta === 'object');\n    assert.ok(rulesMeta['no-console']);\n    assert.ok(rulesMeta['semi']);\n  });\n\n  it('should return rules meta for results with \"<text>\" file path', async () => {\n    const results = await eslint.lintText('var x;', { filePath: '<text>' });\n    const rulesMeta = eslint.getRulesMetaForResults(results);\n\n    assert.ok(typeof rulesMeta === 'object');\n    assert.ok(rulesMeta['no-unused-vars']);\n  });\n\n  it('should handle suppressed messages', async () => {\n    const testFile = path.join(__dirname, 'test-file.js');\n    const results = await eslint.lintText('console.log(\"test\");', { filePath: testFile });\n    \n    // Add a suppressed message manually since we can't easily generate one via API\n    results[0].suppressedMessages = [{ ruleId: 'semi', message: 'test', suppressions: [] }];\n    \n    const rulesMeta = eslint.getRulesMetaForResults(results);\n    assert.ok(rulesMeta['semi']);\n  });\n\n  it('should ignore messages without ruleId', async () => {\n    const testFile = path.join(__dirname, 'test-file.js');\n    const results = await eslint.lintText('console.log(\"test\");', { filePath: testFile });\n    \n    // Add a message without ruleId\n    results[0].messages.push({ message: 'test message' });\n    \n    const rulesMeta = eslint.getRulesMetaForResults(results);\n    assert.ok(!('undefined' in rulesMeta));\n  });\n\n  it('should throw error for extraneous results', async () => {\n    assert.throws(() => {\n      eslint.getRulesMetaForResults([{ \n        filePath: '/nonexistent/file.js',\n        messages: [{ ruleId: 'some-rule' }]\n      }]);\n    }, /Results were not returned from the same ESLint instance/);\n  });\n});\n```\n\nThis test file includes the following test cases:\n\n1. Tests the empty results array case\n2. Tests with a valid file path\n3. Tests with the special \"<text>\" file path\n4. Tests handling of suppressed messages\n5. Tests ignoring messages without ruleId\n6. Tests the error case for extraneous results\n\nNote that you'll need to have ESLint installed as a dev dependency in your project for these tests to work. The tests assume there's a test file named 'test-file.js' in the same directory as the test file, but since we're using `lintText`, the actual file doesn't need to exist.\n\nYou may need to adjust the test cases slightly based on your specific ESLint configuration or Node.js version. The tests use async/await since ESLint operations are typically asynchronous."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 405,
+      "completion_tokens": 839,
+      "total_tokens": 1244,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 405
+    },
+    "system_fingerprint": ""
+  }
+}

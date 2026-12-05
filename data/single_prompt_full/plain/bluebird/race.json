@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "race",
+  "tp_access_path": "bluebird.race",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.race` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (promises) {\n    return race(promises, undefined);\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 93,
+    "completion_tokens": 646,
+    "total_tokens": 739,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 93
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:38:06+00:00",
+  "response": {
+    "id": "01a2135b003f91936978d263c3de5bf1",
+    "object": "chat.completion",
+    "created": 1795621060,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for `bluebird.race` using Mocha and Node's assert module:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.race', function() {\n    it('should resolve with the first fulfilled promise', async function() {\n        const fast = bluebird.delay(50).then(() => 'fast');\n        const slow = bluebird.delay(100).then(() => 'slow');\n        \n        const result = await bluebird.race([fast, slow]);\n        assert.strictEqual(result, 'fast');\n    });\n\n    it('should reject with the first rejection if it occurs before any fulfillment', async function() {\n        const error = new Error('rejected');\n        const rejected = bluebird.delay(50).then(() => { throw error; });\n        const slowResolve = bluebird.delay(100).then(() => 'slow');\n        \n        try {\n            await bluebird.race([rejected, slowResolve]);\n            assert.fail('Should have rejected');\n        } catch (err) {\n            assert.strictEqual(err, error);\n        }\n    });\n\n    it('should work with non-promise values', async function() {\n        const immediate = 'immediate';\n        const slow = bluebird.delay(100).then(() => 'slow');\n        \n        const result = await bluebird.race([immediate, slow]);\n        assert.strictEqual(result, 'immediate');\n    });\n\n    it('should handle empty array by never settling', function(done) {\n        let settled = false;\n        \n        bluebird.race([])\n            .then(() => settled = true)\n            .catch(() => settled = true);\n        \n        setTimeout(() => {\n            assert.strictEqual(settled, false);\n            done();\n        }, 50);\n    });\n\n    it('should maintain the order when multiple promises resolve quickly', async function() {\n        const p1 = bluebird.resolve('first');\n        const p2 = bluebird.resolve('second');\n        \n        const result = await bluebird.race([p1, p2]);\n        // Whichever is in the first array position should win\n        assert.strictEqual(result, 'first');\n    });\n\n    it('should handle a mix of promises and values correctly', async function() {\n        const immediate = 'immediate';\n        const fast = bluebird.delay(10).then(() => 'fast');\n        const slow = bluebird.delay(100).then(() => 'slow');\n        \n        const result = await bluebird.race([slow, immediate, fast]);\n        assert.strictEqual(result, 'immediate');\n    });\n});\n```\n\nThis test suite covers:\n1. Basic racing behavior with promises\n2. Rejection handling\n3. Non-promise values in the input array\n4. Edge case with empty array\n5. Order preservation when multiple promises resolve quickly\n6. Mixed promise and non-promise values\n\nThe tests use async/await for cleaner syntax and proper promise handling. Each test verifies a different aspect of the race behavior while maintaining isolation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 93,
+      "completion_tokens": 646,
+      "total_tokens": 739,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 93
+    },
+    "system_fingerprint": ""
+  }
+}

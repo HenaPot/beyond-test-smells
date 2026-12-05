@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "read",
+  "tp_access_path": "fs-extra.read",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.read` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (fd, buffer, offset, length, position, callback) {\n  if (typeof callback === 'function') {\n    return fs.read(fd, buffer, offset, length, position, callback)\n  }\n  return new Promise((resolve, reject) => {\n    fs.read(fd, buffer, offset, length, position, (err, bytesRead, buffer) => {\n      if (err) return reject(err)\n      resolve({ bytesRead, buffer })\n    })\n  })\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 181,
+    "completion_tokens": 931,
+    "total_tokens": 1112,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 181
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:56:21+00:00",
+  "response": {
+    "id": "01a2144763bcbcd7ab6bd28f993b499b",
+    "object": "chat.completion",
+    "created": 1795636552,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.read` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst fs_extra = require('fs-extra');\nconst { promisify } = require('util');\nconst { describe, it, before, after } = require('mocha');\n\ndescribe('fs_extra.read', () => {\n  let tempFilePath;\n  let fileDescriptor;\n  const testContent = 'Hello, fs-extra read test!';\n\n  before(async () => {\n    // Create a temporary file\n    tempFilePath = './test-read-file.txt';\n    await fs.promises.writeFile(tempFilePath, testContent);\n    fileDescriptor = await fs.promises.open(tempFilePath, 'r');\n  });\n\n  after(async () => {\n    // Clean up\n    if (fileDescriptor) {\n      await fileDescriptor.close();\n    }\n    if (tempFilePath) {\n      await fs.promises.unlink(tempFilePath);\n    }\n  });\n\n  describe('callback version', () => {\n    it('should read data from file with callback', (done) => {\n      const buffer = Buffer.alloc(testContent.length);\n      fs_extra.read(\n        fileDescriptor.fd,\n        buffer,\n        0,\n        testContent.length,\n        0,\n        (err, bytesRead, buffer) => {\n          assert.ifError(err);\n          assert.strictEqual(bytesRead, testContent.length);\n          assert.strictEqual(buffer.toString(), testContent);\n          done();\n        }\n      );\n    });\n\n    it('should handle read errors with callback', (done) => {\n      const buffer = Buffer.alloc(10);\n      fs_extra.read(\n        -1, // invalid file descriptor\n        buffer,\n        0,\n        10,\n        0,\n        (err) => {\n          assert(err);\n          assert.strictEqual(err.code, 'EBADF');\n          done();\n        }\n      );\n    });\n  });\n\n  describe('promise version', () => {\n    it('should read data from file with promise', async () => {\n      const buffer = Buffer.alloc(testContent.length);\n      const { bytesRead, buffer: resultBuffer } = await fs_extra.read(\n        fileDescriptor.fd,\n        buffer,\n        0,\n        testContent.length,\n        0\n      );\n\n      assert.strictEqual(bytesRead, testContent.length);\n      assert.strictEqual(resultBuffer.toString(), testContent);\n    });\n\n    it('should handle read errors with promise', async () => {\n      const buffer = Buffer.alloc(10);\n      try {\n        await fs_extra.read(-1, buffer, 0, 10, 0);\n        assert.fail('Expected error to be thrown');\n      } catch (err) {\n        assert.strictEqual(err.code, 'EBADF');\n      }\n    });\n\n    it('should read partial content correctly', async () => {\n      const partialLength = 5;\n      const buffer = Buffer.alloc(partialLength);\n      const { bytesRead, buffer: resultBuffer } = await fs_extra.read(\n        fileDescriptor.fd,\n        buffer,\n        0,\n        partialLength,\n        0\n      );\n\n      assert.strictEqual(bytesRead, partialLength);\n      assert.strictEqual(resultBuffer.toString(), testContent.slice(0, partialLength));\n    });\n\n    it('should read with offset correctly', async () => {\n      const buffer = Buffer.alloc(testContent.length);\n      const offset = 7;\n      const length = 5;\n      const { bytesRead, buffer: resultBuffer } = await fs_extra.read(\n        fileDescriptor.fd,\n        buffer,\n        offset,\n        length,\n        0\n      );\n\n      assert.strictEqual(bytesRead, length);\n      assert.strictEqual(buffer.slice(offset, offset + length).toString(), \n                        testContent.slice(0, length));\n    });\n  });\n});\n```\n\nThis test file:\n1. Sets up a temporary file with test content before all tests\n2. Cleans up after all tests are done\n3. Tests both callback and promise versions of the function\n4. Verifies successful reads and error handling\n5. Tests edge cases like partial reads and offset handling\n6. Uses proper assertions for all test cases\n\nThe tests cover:\n- Basic file reading functionality\n- Error handling for invalid file descriptors\n- Partial content reading\n- Reading with buffer offsets\n- Both callback and promise-based usage patterns"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 181,
+      "completion_tokens": 931,
+      "total_tokens": 1112,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 181
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "attributeName",
+  "tp_access_path": "commander.Option.prototype.attributeName",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Option.prototype.attributeName` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nattributeName() {\n    if (this.negate) {\n      return camelcase(this.name().replace(/^no-/, ''));\n    }\n    return camelcase(this.name());\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 119,
+    "completion_tokens": 454,
+    "total_tokens": 573,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 119
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:15:58+00:00",
+  "response": {
+    "id": "01a2137dcb870f1816af67ded773a55c",
+    "object": "chat.completion",
+    "created": 1795623341,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Option.prototype.attributeName` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Option } = commander;\n\ndescribe('Option.prototype.attributeName', () => {\n  it('should return camelCase version of option name', () => {\n    const option = new Option('--foo-bar');\n    assert.strictEqual(option.attributeName(), 'fooBar');\n  });\n\n  it('should handle single-word option names', () => {\n    const option = new Option('--foo');\n    assert.strictEqual(option.attributeName(), 'foo');\n  });\n\n  it('should handle negated options by removing \"no-\" prefix', () => {\n    const option = new Option('--no-foo-bar');\n    option.negate = true;\n    assert.strictEqual(option.attributeName(), 'fooBar');\n  });\n\n  it('should handle negated single-word options', () => {\n    const option = new Option('--no-foo');\n    option.negate = true;\n    assert.strictEqual(option.attributeName(), 'foo');\n  });\n\n  it('should not modify name if negate is false', () => {\n    const option = new Option('--no-foo-bar');\n    option.negate = false;\n    assert.strictEqual(option.attributeName(), 'noFooBar');\n  });\n\n  it('should handle hyphenated names with multiple hyphens', () => {\n    const option = new Option('--foo-bar-baz');\n    assert.strictEqual(option.attributeName(), 'fooBarBaz');\n  });\n});\n```\n\nThis test suite covers:\n1. Basic camelCase conversion of option names\n2. Handling of single-word options\n3. Proper handling of negated options (with 'no-' prefix)\n4. Edge case where negate is false\n5. Complex hyphenated names\n6. Verification that the 'no-' prefix is only removed when negate is true\n\nThe tests use Node's built-in assert module for simplicity and Mocha's describe/it syntax for clear test organization."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 119,
+      "completion_tokens": 454,
+      "total_tokens": 573,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 119
+    },
+    "system_fingerprint": ""
+  }
+}

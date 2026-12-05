@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "arguments",
+  "tp_access_path": "commander.Command.prototype.arguments",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.arguments` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\narguments(names) {\n    names\n      .trim()\n      .split(/ +/)\n      .forEach((detail) => {\n        this.argument(detail);\n      });\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 162,
+    "completion_tokens": 755,
+    "total_tokens": 917,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 162
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:15:40+00:00",
+  "response": {
+    "id": "01a2137d6f118e5028ee7d59817967eb",
+    "object": "chat.completion",
+    "created": 1795623317,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `arguments` function first:\n\n1. Function purpose:\n- Takes a string of space-separated argument names\n- Splits them into individual arguments\n- Adds each one to the command using the `argument` method\n- Returns the command instance for chaining\n\n2. Important test cases:\n- Basic case: single space-separated arguments\n- Multiple spaces between arguments\n- Leading/trailing spaces\n- Empty string input\n- Non-string input (should throw)\n- Verify return value is the command instance\n- Verify arguments are added in correct order\n\n3. Edge cases:\n- String with only spaces\n- Very long argument names\n- Special characters in names\n- Repeated argument names\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.arguments', () => {\n  let command;\n\n  beforeEach(() => {\n    command = new commander.Command('test');\n  });\n\n  it('should add single argument', () => {\n    const result = command.arguments('<arg1>');\n    assert.strictEqual(result, command);\n    assert.strictEqual(command._args.length, 1);\n    assert.strictEqual(command._args[0].name(), 'arg1');\n  });\n\n  it('should add multiple space-separated arguments', () => {\n    command.arguments('<arg1> <arg2>');\n    assert.strictEqual(command._args.length, 2);\n    assert.strictEqual(command._args[0].name(), 'arg1');\n    assert.strictEqual(command._args[1].name(), 'arg2');\n  });\n\n  it('should handle multiple spaces between arguments', () => {\n    command.arguments('<arg1>    <arg2>');\n    assert.strictEqual(command._args.length, 2);\n    assert.strictEqual(command._args[0].name(), 'arg1');\n    assert.strictEqual(command._args[1].name(), 'arg2');\n  });\n\n  it('should trim leading and trailing spaces', () => {\n    command.arguments('  <arg1> <arg2>  ');\n    assert.strictEqual(command._args.length, 2);\n    assert.strictEqual(command._args[0].name(), 'arg1');\n    assert.strictEqual(command._args[1].name(), 'arg2');\n  });\n\n  it('should return command instance for chaining', () => {\n    const result = command.arguments('<arg1>');\n    assert.strictEqual(result, command);\n  });\n\n  it('should throw on non-string input', () => {\n    assert.throws(() => command.arguments(null), /must be a string/);\n    assert.throws(() => command.arguments(123), /must be a string/);\n    assert.throws(() => command.arguments({}), /must be a string/);\n  });\n\n  it('should handle empty string input', () => {\n    command.arguments('');\n    assert.strictEqual(command._args.length, 0);\n  });\n\n  it('should handle string with only spaces', () => {\n    command.arguments('    ');\n    assert.strictEqual(command._args.length, 0);\n  });\n\n  it('should handle special characters in argument names', () => {\n    command.arguments('<arg-1> <arg_2>');\n    assert.strictEqual(command._args.length, 2);\n    assert.strictEqual(command._args[0].name(), 'arg-1');\n    assert.strictEqual(command._args[1].name(), 'arg_2');\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 162,
+      "completion_tokens": 755,
+      "total_tokens": 917,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 162
+    },
+    "system_fingerprint": ""
+  }
+}

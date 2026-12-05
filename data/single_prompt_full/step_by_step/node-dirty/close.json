@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-dirty",
+  "target": "close",
+  "tp_access_path": "dirty.Dirty.prototype.close",
+  "package": "dirty",
+  "prompt": "Write unit tests for the function `dirty.Dirty.prototype.close` from the npm package `dirty`.\nLoad the package with: const dirty = require('dirty');\n\nHere is the function's code:\n```js\nclose() {\n    if (this._queue.size || this._inFlightWrites > 0) {\n      this.once('drain', () => this.close());\n      return;\n    }\n    if (this._readStream) this._readStream.destroy();\n    if (this._writeStream) this._writeStream.end(() => this._writeStream.destroy());\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 201,
+    "completion_tokens": 948,
+    "total_tokens": 1149,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 201
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:30:22+00:00",
+  "response": {
+    "id": "01a2142f8963c41cc011729b0238b1cd",
+    "object": "chat.completion",
+    "created": 1795634989,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `close()` function first:\n\n1. **Function Behavior**:\n- It's a method to close the Dirty database instance\n- It handles 3 main scenarios:\n  a) If there are pending operations (queue not empty or in-flight writes), it waits for 'drain' event\n  b) If there's an active read stream, it destroys it\n  c) If there's an active write stream, it ends and destroys it\n\n2. **Test Cases Needed**:\n- Test closing with pending operations (should wait for drain)\n- Test closing with active read stream (should destroy it)\n- Test closing with active write stream (should end and destroy it)\n- Test closing with both streams active\n- Test closing with no pending operations and no active streams\n\n3. **Edge Cases**:\n- Multiple close calls\n- Error cases (though the function doesn't throw)\n- Stream destruction errors\n\n4. **Mocking Needs**:\n- Need to mock queue, readStream, writeStream\n- Need to simulate drain event\n- Need to track stream destruction\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst dirty = require('dirty');\nconst { EventEmitter } = require('events');\n\ndescribe('Dirty.prototype.close', function() {\n  let Dirty;\n  let db;\n\n  beforeEach(function() {\n    Dirty = dirty.Dirty;\n    db = new Dirty();\n    \n    // Mock required properties\n    db._queue = {\n      size: 0\n    };\n    db._inFlightWrites = 0;\n    db._readStream = null;\n    db._writeStream = null;\n    \n    // Make db an EventEmitter for 'drain' event\n    Object.setPrototypeOf(db, EventEmitter.prototype);\n  });\n\n  it('should close immediately with no pending operations or streams', function() {\n    const result = db.close();\n    assert.strictEqual(result, undefined);\n    assert.strictEqual(db._readStream, null);\n    assert.strictEqual(db._writeStream, null);\n  });\n\n  it('should wait for drain event when there are pending operations', function() {\n    // Set up pending operations\n    db._queue.size = 1;\n    db._inFlightWrites = 1;\n    \n    let drainCalled = false;\n    db.once('drain', () => {\n      drainCalled = true;\n    });\n    \n    db.close();\n    \n    // Shouldn't close immediately\n    assert.strictEqual(drainCalled, false);\n    \n    // Simulate operations completing\n    db._queue.size = 0;\n    db._inFlightWrites = 0;\n    db.emit('drain');\n    \n    assert.strictEqual(drainCalled, true);\n  });\n\n  it('should destroy read stream if present', function() {\n    let destroyed = false;\n    db._readStream = {\n      destroy: function() {\n        destroyed = true;\n      }\n    };\n    \n    db.close();\n    assert.strictEqual(destroyed, true);\n  });\n\n  it('should end and destroy write stream if present', function(done) {\n    let ended = false;\n    let destroyed = false;\n    \n    db._writeStream = {\n      end: function(cb) {\n        ended = true;\n        cb();\n      },\n      destroy: function() {\n        destroyed = true;\n      }\n    };\n    \n    db.close();\n    \n    process.nextTick(() => {\n      assert.strictEqual(ended, true);\n      assert.strictEqual(destroyed, true);\n      done();\n    });\n  });\n\n  it('should handle both read and write streams', function(done) {\n    let readDestroyed = false;\n    let writeEnded = false;\n    let writeDestroyed = false;\n    \n    db._readStream = {\n      destroy: function() {\n        readDestroyed = true;\n      }\n    };\n    \n    db._writeStream = {\n      end: function(cb) {\n        writeEnded = true;\n        cb();\n      },\n      destroy: function() {\n        writeDestroyed = true;\n      }\n    };\n    \n    db.close();\n    \n    process.nextTick(() => {\n      assert.strictEqual(readDestroyed, true);\n      assert.strictEqual(writeEnded, true);\n      assert.strictEqual(writeDestroyed, true);\n      done();\n    });\n  });\n\n  it('should not fail when called multiple times', function() {\n    assert.doesNotThrow(() => {\n      db.close();\n      db.close();\n    });\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 201,
+      "completion_tokens": 948,
+      "total_tokens": 1149,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 201
+    },
+    "system_fingerprint": ""
+  }
+}

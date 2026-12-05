@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "allowExcessArguments",
+  "tp_access_path": "commander.Command.prototype.allowExcessArguments",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.allowExcessArguments` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nallowExcessArguments(allowExcess = true) {\n    this._allowExcessArguments = !!allowExcess;\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 156,
+    "completion_tokens": 758,
+    "total_tokens": 914,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 156
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:09:48+00:00",
+  "response": {
+    "id": "01a21377f55a52e533f6d24864f3de87",
+    "object": "chat.completion",
+    "created": 1795622958,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the function `allowExcessArguments` step by step before writing the tests:\n\n1. **Function Purpose**: \n   - Controls whether a Commander command should allow more arguments than expected\n   - Sets an internal flag `_allowExcessArguments` based on the input\n   - Returns the command instance for chaining\n\n2. **Inputs to Test**:\n   - No argument (default case)\n   - Explicit `true`\n   - Explicit `false`\n   - Truthy values (e.g., 1, \"string\")\n   - Falsy values (e.g., 0, \"\", null, undefined)\n   - Non-boolean values to test type coercion\n\n3. **Edge Cases**:\n   - Verify the return value is the command instance\n   - Verify the internal flag is set correctly\n   - Test chaining behavior\n\n4. **Expected Behavior**:\n   - Should always convert input to boolean\n   - Should maintain method chaining\n   - Should properly set internal state\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.allowExcessArguments', function() {\n  it('should default to true when called with no arguments', function() {\n    const cmd = new commander.Command();\n    const result = cmd.allowExcessArguments();\n    assert.strictEqual(cmd._allowExcessArguments, true);\n    assert.strictEqual(result, cmd);\n  });\n\n  it('should set to true when passed true', function() {\n    const cmd = new commander.Command();\n    const result = cmd.allowExcessArguments(true);\n    assert.strictEqual(cmd._allowExcessArguments, true);\n    assert.strictEqual(result, cmd);\n  });\n\n  it('should set to false when passed false', function() {\n    const cmd = new commander.Command();\n    const result = cmd.allowExcessArguments(false);\n    assert.strictEqual(cmd._allowExcessArguments, false);\n    assert.strictEqual(result, cmd);\n  });\n\n  it('should coerce truthy values to true', function() {\n    const cmd = new commander.Command();\n    cmd.allowExcessArguments(1);\n    assert.strictEqual(cmd._allowExcessArguments, true);\n    \n    cmd.allowExcessArguments('string');\n    assert.strictEqual(cmd._allowExcessArguments, true);\n  });\n\n  it('should coerce falsy values to false', function() {\n    const cmd = new commander.Command();\n    cmd.allowExcessArguments(0);\n    assert.strictEqual(cmd._allowExcessArguments, false);\n    \n    cmd.allowExcessArguments('');\n    assert.strictEqual(cmd._allowExcessArguments, false);\n    \n    cmd.allowExcessArguments(null);\n    assert.strictEqual(cmd._allowExcessArguments, false);\n  });\n\n  it('should support method chaining', function() {\n    const cmd = new commander.Command();\n    const result = cmd.allowExcessArguments(false).allowExcessArguments(true);\n    assert.strictEqual(result, cmd);\n    assert.strictEqual(cmd._allowExcessArguments, true);\n  });\n});\n```\n\nThis test suite:\n1. Tests the default case\n2. Tests explicit boolean values\n3. Tests type coercion of various values\n4. Verifies method chaining works\n5. Checks the internal state is set correctly\n6. Uses Node's assert for simplicity\n7. Follows standard Mocha structure with describe/it\n\nEach test verifies both the state change and the return value to ensure complete coverage of the function's behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 156,
+      "completion_tokens": 758,
+      "total_tokens": 914,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 156
+    },
+    "system_fingerprint": ""
+  }
+}

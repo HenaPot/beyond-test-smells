@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-fs-extra",
+  "target": "createLink",
+  "tp_access_path": "fs-extra.createLink",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.createLink` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 142,
+    "completion_tokens": 834,
+    "total_tokens": 976,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 142
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:41:53+00:00",
+  "response": {
+    "id": "01a2143a23ce8f0f050a19c286a752e9",
+    "object": "chat.completion",
+    "created": 1795635684,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `fs_extra.createLink` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst fs = require('fs');\nconst path = require('path');\nconst { promisify } = require('util');\n\ndescribe('fs_extra.createLink', function() {\n  // Setup test directories and files\n  const testDir = path.join(__dirname, 'test-temp');\n  const srcFile = path.join(testDir, 'source.txt');\n  const linkFile = path.join(testDir, 'link.txt');\n  \n  beforeEach(async function() {\n    // Create test directory and source file\n    await fs_extra.ensureDir(testDir);\n    await fs_extra.writeFile(srcFile, 'test content');\n  });\n  \n  afterEach(async function() {\n    // Clean up test directory\n    await fs_extra.remove(testDir);\n  });\n  \n  it('should create a symlink (callback style)', function(done) {\n    fs_extra.createLink(srcFile, linkFile, function(err) {\n      assert.ifError(err);\n      \n      // Verify link exists and points to correct file\n      fs.readlink(linkFile, function(err, linkPath) {\n        assert.ifError(err);\n        assert.strictEqual(linkPath, srcFile);\n        done();\n      });\n    });\n  });\n  \n  it('should create a symlink (promise style)', async function() {\n    await fs_extra.createLink(srcFile, linkFile);\n    \n    // Verify link exists and points to correct file\n    const linkPath = await promisify(fs.readlink)(linkFile);\n    assert.strictEqual(linkPath, srcFile);\n  });\n  \n  it('should reject when source file doesn\\'t exist (callback)', function(done) {\n    const nonExistentFile = path.join(testDir, 'nonexistent.txt');\n    \n    fs_extra.createLink(nonExistentFile, linkFile, function(err) {\n      assert(err);\n      assert.strictEqual(err.code, 'ENOENT');\n      done();\n    });\n  });\n  \n  it('should reject when source file doesn\\'t exist (promise)', async function() {\n    const nonExistentFile = path.join(testDir, 'nonexistent.txt');\n    \n    try {\n      await fs_extra.createLink(nonExistentFile, linkFile);\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert.strictEqual(err.code, 'ENOENT');\n    }\n  });\n  \n  it('should reject when target directory doesn\\'t exist (callback)', function(done) {\n    const badPath = path.join(testDir, 'nonexistent', 'link.txt');\n    \n    fs_extra.createLink(srcFile, badPath, function(err) {\n      assert(err);\n      assert.strictEqual(err.code, 'ENOENT');\n      done();\n    });\n  });\n  \n  it('should reject when target directory doesn\\'t exist (promise)', async function() {\n    const badPath = path.join(testDir, 'nonexistent', 'link.txt');\n    \n    try {\n      await fs_extra.createLink(srcFile, badPath);\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert.strictEqual(err.code, 'ENOENT');\n    }\n  });\n});\n```\n\nThis test file includes:\n1. Setup and teardown for test files\n2. Tests for both callback and promise styles\n3. Tests for successful link creation\n4. Tests for error cases (non-existent source file and non-existent target directory)\n5. Verification that links are created correctly\n\nThe tests use Node's built-in `assert` module for assertions and Mocha's `describe`/`it` structure. The async/await pattern is used for promise-style tests, while callback-style tests use the `done` parameter."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 834,
+      "total_tokens": 976,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 142
+    },
+    "system_fingerprint": ""
+  }
+}

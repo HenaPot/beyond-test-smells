@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "bluebird",
+  "target": "nodeify",
+  "tp_access_path": "bluebird.prototype.nodeify",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.prototype.nodeify` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction (nodeback,\n                                                                     options) {\n    if (typeof nodeback == \"function\") {\n        var adapter = successAdapter;\n        if (options !== undefined && Object(options).spread) {\n            adapter = spreadAdapter;\n        }\n        this._then(\n            adapter,\n            errorAdapter,\n            undefined,\n            this,\n            nodeback\n        );\n    }\n    return this;\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 203,
+    "completion_tokens": 922,
+    "total_tokens": 1125,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 203
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:35:29+00:00",
+  "response": {
+    "id": "01a2135875e5d918cec51bb27c3d5a18",
+    "object": "chat.completion",
+    "created": 1795620894,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze `bluebird.prototype.nodeify` step by step:\n\n1. **Function Purpose**: This method allows a Promise to be used with Node.js-style callback functions (err-first pattern). It converts a Promise resolution/rejection into a callback invocation.\n\n2. **Key Behaviors**:\n   - Takes a callback function and optional options object\n   - If no callback is provided, does nothing (returns the promise)\n   - When promise resolves:\n     - Calls callback with (null, value) by default\n     - If options.spread is true, spreads resolved array to callback args\n   - When promise rejects:\n     - Calls callback with (error) as first argument\n   - Always returns the original promise (for chaining)\n\n3. **Inputs/Edge Cases to Test**:\n   - Callback provided vs not provided\n   - Promise resolves successfully\n   - Promise rejects\n   - With options.spread true/false\n   - Invalid inputs (non-function callback)\n   - Multiple callbacks attached\n   - Callback throws error\n\nHere's the complete test file:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.prototype.nodeify', function() {\n    it('should do nothing when no callback is provided', function() {\n        const promise = bluebird.resolve('value');\n        const result = promise.nodeify();\n        assert.strictEqual(result, promise);\n    });\n\n    it('should call callback with (null, value) on fulfillment', function(done) {\n        const value = 'test value';\n        bluebird.resolve(value).nodeify((err, result) => {\n            assert.strictEqual(err, null);\n            assert.strictEqual(result, value);\n            done();\n        });\n    });\n\n    it('should call callback with (error) on rejection', function(done) {\n        const error = new Error('test error');\n        bluebird.reject(error).nodeify((err) => {\n            assert.strictEqual(err, error);\n            done();\n        });\n    });\n\n    it('should spread array results when options.spread is true', function(done) {\n        const values = [1, 2, 3];\n        bluebird.resolve(values).nodeify((err, a, b, c) => {\n            assert.strictEqual(err, null);\n            assert.strictEqual(a, 1);\n            assert.strictEqual(b, 2);\n            assert.strictEqual(c, 3);\n            done();\n        }, {spread: true});\n    });\n\n    it('should not spread results by default', function(done) {\n        const values = [1, 2, 3];\n        bluebird.resolve(values).nodeify((err, result) => {\n            assert.strictEqual(err, null);\n            assert.deepStrictEqual(result, values);\n            done();\n        });\n    });\n\n    it('should return the original promise for chaining', function() {\n        const promise = bluebird.resolve('value');\n        const result = promise.nodeify(() => {});\n        assert.strictEqual(result, promise);\n    });\n\n    it('should handle multiple callbacks', function(done) {\n        let callCount = 0;\n        const callback = () => {\n            if (++callCount === 2) done();\n        };\n        const promise = bluebird.resolve('value');\n        promise.nodeify(callback);\n        promise.nodeify(callback);\n    });\n\n    it('should handle callback throwing error', function(done) {\n        const error = new Error('callback error');\n        const promise = bluebird.resolve('value');\n        \n        process.once('uncaughtException', (err) => {\n            assert.strictEqual(err, error);\n            done();\n        });\n\n        promise.nodeify(() => {\n            throw error;\n        });\n    });\n\n    it('should ignore non-function callbacks', function() {\n        const promise = bluebird.resolve('value');\n        const result = promise.nodeify('not a function');\n        assert.strictEqual(result, promise);\n    });\n});\n```\n\nThe tests cover:\n1. Basic fulfillment/rejection cases\n2. Spread option behavior\n3. Return value verification\n4. Multiple callback attachment\n5. Error handling in callbacks\n6. Invalid input handling\n7. Promise chaining capability\n\nEach test verifies specific behavior while maintaining isolation from other tests. The done callback is used for async tests where we need to wait for the callback to be invoked."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 203,
+      "completion_tokens": 922,
+      "total_tokens": 1125,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 203
+    },
+    "system_fingerprint": ""
+  }
+}

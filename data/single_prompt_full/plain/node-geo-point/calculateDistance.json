@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-geo-point",
+  "target": "calculateDistance",
+  "tp_access_path": "geo-point.GeoPoint.calculateDistance",
+  "package": "geo-point",
+  "prompt": "Write unit tests for the function `geo_point.GeoPoint.calculateDistance` from the npm package `geo-point`.\nLoad the package with: const geo_point = require('geo-point');\n\nHere is the function's code:\n```js\ncalculateDistance(point1, point2) {\n        const point1Rad = deg2rad(point1.latitude);\n        const point2Rad = deg2rad(point2.latitude);\n        const a = deg2rad(point2.longitude) - deg2rad(point1.longitude);\n        const b = cos(point1Rad) * cos(point2Rad) * cos(a);\n        const c = sin(point1Rad) * sin(point2Rad);\n        const r = b + c;\n        return acos(r > 1 ? 1 : r) * 6371392.896;\n    }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 207,
+    "completion_tokens": 925,
+    "total_tokens": 1132,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 207
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:10:45+00:00",
+  "response": {
+    "id": "01a2145453f662401f787d4d9f1a33eb",
+    "object": "chat.completion",
+    "created": 1795637400,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `geo_point.GeoPoint.calculateDistance` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst geo_point = require('geo-point');\n\ndescribe('GeoPoint.calculateDistance', function() {\n    it('should calculate distance between two identical points as 0', function() {\n        const point1 = new geo_point.GeoPoint(40.7128, -74.0060); // New York\n        const point2 = new geo_point.GeoPoint(40.7128, -74.0060); // Same as point1\n        const distance = point1.calculateDistance(point1, point2);\n        assert.strictEqual(distance, 0);\n    });\n\n    it('should calculate distance between New York and Los Angeles approximately', function() {\n        const ny = new geo_point.GeoPoint(40.7128, -74.0060); // New York\n        const la = new geo_point.GeoPoint(34.0522, -118.2437); // Los Angeles\n        const distance = ny.calculateDistance(ny, la);\n        // Expected distance is approximately 3935 km ± 50 km\n        assert.ok(distance > 3885000 && distance < 3985000, \n            `Distance ${distance} not within expected range`);\n    });\n\n    it('should calculate distance between London and Paris approximately', function() {\n        const london = new geo_point.GeoPoint(51.5074, -0.1278);\n        const paris = new geo_point.GeoPoint(48.8566, 2.3522);\n        const distance = london.calculateDistance(london, paris);\n        // Expected distance is approximately 343 km ± 10 km\n        assert.ok(distance > 333000 && distance < 353000,\n            `Distance ${distance} not within expected range`);\n    });\n\n    it('should calculate distance across the equator correctly', function() {\n        const point1 = new geo_point.GeoPoint(0, 0);\n        const point2 = new geo_point.GeoPoint(10, 0);\n        const distance = point1.calculateDistance(point1, point2);\n        // 10 degrees of latitude is approximately 1113.2 km\n        assert.ok(distance > 1112000 && distance < 1114000,\n            `Distance ${distance} not within expected range`);\n    });\n\n    it('should calculate distance across the international date line', function() {\n        const point1 = new geo_point.GeoPoint(0, 179);\n        const point2 = new geo_point.GeoPoint(0, -179);\n        const distance = point1.calculateDistance(point1, point2);\n        // Distance should be about 222.6 km (not the long way around)\n        assert.ok(distance > 222000 && distance < 223000,\n            `Distance ${distance} not within expected range`);\n    });\n\n    it('should handle antipodal points (exactly opposite on the globe)', function() {\n        const point1 = new geo_point.GeoPoint(45, 0);\n        const point2 = new geo_point.GeoPoint(-45, 180);\n        const distance = point1.calculateDistance(point1, point2);\n        // Earth's circumference is about 40,075 km, so half should be ~20,037 km\n        const expectedDistance = Math.PI * 6371392.896; // Half circumference in meters\n        assert.ok(Math.abs(distance - expectedDistance) < 1000,\n            `Distance ${distance} not close enough to expected ${expectedDistance}`);\n    });\n});\n```\n\nThis test suite covers:\n1. Basic case with identical points (should be 0 distance)\n2. Real-world distance between major cities (New York-LA, London-Paris)\n3. Special cases (equator crossing, international date line crossing)\n4. Edge case (antipodal points)\n\nThe tests use approximate ranges for real-world distances since the exact values might vary slightly depending on the calculation method. The Earth radius used in the package (6371392.896 meters) appears to be a slightly non-standard value, so the tests account for this in the expected ranges.\n\nNote that the test uses the GeoPoint constructor to create points, which is the expected way to use the package according to the import statement you provided."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 207,
+      "completion_tokens": 925,
+      "total_tokens": 1132,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 207
+    },
+    "system_fingerprint": ""
+  }
+}

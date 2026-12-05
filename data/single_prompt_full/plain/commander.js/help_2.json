@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "help",
+  "tp_access_path": "commander.Command.prototype.help",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.help` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nhelp(contextOptions) {\n    this.outputHelp(contextOptions);\n    let exitCode = Number(process.exitCode ?? 0); // process.exitCode does allow a string or an integer, but we prefer just a number\n    if (\n      exitCode === 0 &&\n      contextOptions &&\n      typeof contextOptions !== 'function' &&\n      contextOptions.error\n    ) {\n      exitCode = 1;\n    }\n    // message: do not have all displayed text available so only passing placeholder.\n    this._exit(exitCode, 'commander.help', '(outputHelp)');\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 200,
+    "completion_tokens": 670,
+    "total_tokens": 870,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 200
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:46:27+00:00",
+  "response": {
+    "id": "01a2139972b2e9fbfa3a826fb6ee3967",
+    "object": "chat.completion",
+    "created": 1795625153,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Command.prototype.help` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst sinon = require('sinon');\n\ndescribe('Command.prototype.help', () => {\n  let command;\n  let exitStub;\n  let outputHelpStub;\n\n  beforeEach(() => {\n    command = new commander.Command();\n    exitStub = sinon.stub(command, '_exit');\n    outputHelpStub = sinon.stub(command, 'outputHelp');\n  });\n\n  afterEach(() => {\n    sinon.restore();\n    process.exitCode = undefined;\n  });\n\n  it('should call outputHelp with contextOptions', () => {\n    const contextOptions = { someOption: true };\n    command.help(contextOptions);\n    sinon.assert.calledOnceWithExactly(outputHelpStub, contextOptions);\n  });\n\n  it('should exit with code 0 when no error in contextOptions', () => {\n    const contextOptions = { error: false };\n    command.help(contextOptions);\n    sinon.assert.calledWith(exitStub, 0, 'commander.help', '(outputHelp)');\n  });\n\n  it('should exit with code 1 when error in contextOptions', () => {\n    const contextOptions = { error: true };\n    command.help(contextOptions);\n    sinon.assert.calledWith(exitStub, 1, 'commander.help', '(outputHelp)');\n  });\n\n  it('should use process.exitCode when set', () => {\n    process.exitCode = 2;\n    command.help();\n    sinon.assert.calledWith(exitStub, 2, 'commander.help', '(outputHelp)');\n  });\n\n  it('should override process.exitCode with error context', () => {\n    process.exitCode = 0;\n    const contextOptions = { error: true };\n    command.help(contextOptions);\n    sinon.assert.calledWith(exitStub, 1, 'commander.help', '(outputHelp)');\n  });\n\n  it('should handle function contextOptions without error', () => {\n    const contextOptions = () => {};\n    command.help(contextOptions);\n    sinon.assert.calledWith(exitStub, 0, 'commander.help', '(outputHelp)');\n  });\n\n  it('should handle undefined contextOptions', () => {\n    command.help();\n    sinon.assert.calledWith(exitStub, 0, 'commander.help', '(outputHelp)');\n  });\n});\n```\n\nNotes about the test file:\n1. Uses sinon for stubbing and assertions\n2. Tests all major paths through the function:\n   - Different contextOptions scenarios\n   - Process.exitCode handling\n   - Error condition priority\n3. Each test focuses on one specific behavior\n4. Includes proper setup/teardown with beforeEach/afterEach\n5. Verifies both the outputHelp call and the exit behavior\n\nYou'll need to have sinon installed as a dev dependency (`npm install --save-dev sinon`) for these tests to work. The tests assume you're using a modern Node.js version that supports nullish coalescing (??)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 200,
+      "completion_tokens": 670,
+      "total_tokens": 870,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 200
+    },
+    "system_fingerprint": ""
+  }
+}

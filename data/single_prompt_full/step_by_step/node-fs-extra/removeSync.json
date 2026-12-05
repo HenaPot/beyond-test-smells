@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "removeSync",
+  "tp_access_path": "fs-extra.removeSync",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.removeSync` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction removeSync (path) {\n  fs.rmSync(path, { recursive: true, force: true })\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 148,
+    "completion_tokens": 1010,
+    "total_tokens": 1158,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 148
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:00:48+00:00",
+  "response": {
+    "id": "01a2144b519638f461330483ba00e57c",
+    "object": "chat.completion",
+    "created": 1795636810,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function `fs_extra.removeSync` and its testing requirements first:\n\n1. **Function Behavior**:\n   - Synchronously removes files/directories at given path\n   - Uses `fs.rmSync` with `recursive:true` and `force:true` options\n   - Recursive: removes directories and their contents\n   - Force: won't throw if path doesn't exist\n\n2. **Test Cases to Consider**:\n   - Should successfully remove an existing file\n   - Should successfully remove an existing directory (recursively)\n   - Should not throw when path doesn't exist (due to force:true)\n   - Should handle invalid path inputs (non-string)\n   - Should handle permission errors (though force:true may suppress some)\n\n3. **Edge Cases**:\n   - Empty string path\n   - Non-existent path\n   - Path pointing to a symlink\n   - Path with special characters\n\n4. **Test Setup**:\n   - Need temp test directory structure\n   - Need cleanup after tests\n   - Should verify files/dirs are actually removed\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst fs_extra = require('fs-extra');\n\ndescribe('fs_extra.removeSync', () => {\n  const testDir = path.join(__dirname, 'test-temp');\n\n  beforeEach(() => {\n    // Create test directory structure before each test\n    fs.mkdirSync(testDir, { recursive: true });\n    fs.writeFileSync(path.join(testDir, 'file1.txt'), 'test');\n    fs.mkdirSync(path.join(testDir, 'subdir'));\n    fs.writeFileSync(path.join(testDir, 'subdir', 'file2.txt'), 'test');\n  });\n\n  afterEach(() => {\n    // Cleanup any remaining files (in case tests fail)\n    try {\n      fs.rmSync(testDir, { recursive: true, force: true });\n    } catch (err) {\n      // Ignore cleanup errors\n    }\n  });\n\n  it('should remove a file', () => {\n    const filePath = path.join(testDir, 'file1.txt');\n    fs_extra.removeSync(filePath);\n    assert.strictEqual(fs.existsSync(filePath), false);\n  });\n\n  it('should remove a directory recursively', () => {\n    const dirPath = path.join(testDir, 'subdir');\n    fs_extra.removeSync(dirPath);\n    assert.strictEqual(fs.existsSync(dirPath), false);\n    assert.strictEqual(fs.existsSync(path.join(dirPath, 'file2.txt')), false);\n  });\n\n  it('should not throw when path does not exist', () => {\n    const nonExistentPath = path.join(testDir, 'nonexistent');\n    assert.doesNotThrow(() => fs_extra.removeSync(nonExistentPath));\n  });\n\n  it('should handle empty string path', () => {\n    assert.throws(() => fs_extra.removeSync(''), { code: 'ENOENT' });\n  });\n\n  it('should throw when path is not a string', () => {\n    assert.throws(() => fs_extra.removeSync(null), { name: 'TypeError' });\n    assert.throws(() => fs_extra.removeSync(123), { name: 'TypeError' });\n    assert.throws(() => fs_extra.removeSync({}), { name: 'TypeError' });\n  });\n\n  it('should remove symlink without following it', () => {\n    const targetFile = path.join(testDir, 'target.txt');\n    const linkFile = path.join(testDir, 'link.txt');\n    fs.writeFileSync(targetFile, 'test');\n    fs.symlinkSync(targetFile, linkFile);\n\n    fs_extra.removeSync(linkFile);\n    assert.strictEqual(fs.existsSync(linkFile), false);\n    assert.strictEqual(fs.existsSync(targetFile), true); // Target should still exist\n  });\n\n  it('should handle special characters in path', () => {\n    const specialPath = path.join(testDir, 'test@#$%^&()[]{}');\n    fs.writeFileSync(specialPath, 'test');\n    fs_extra.removeSync(specialPath);\n    assert.strictEqual(fs.existsSync(specialPath), false);\n  });\n});\n```\n\nThis test file:\n1. Creates a temporary test directory structure before each test\n2. Tests all major scenarios including success cases, edge cases, and error cases\n3. Cleans up after each test\n4. Uses proper assertions to verify both behavior and side effects\n5. Includes tests for special cases like symlinks and special characters\n\nThe tests cover the main functionality while also verifying that the function behaves correctly with edge cases and invalid inputs."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 148,
+      "completion_tokens": 1010,
+      "total_tokens": 1158,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 148
+    },
+    "system_fingerprint": ""
+  }
+}

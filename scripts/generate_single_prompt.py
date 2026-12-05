@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """
-Step 2: single-prompt tests from DeepSeek-V3 on siliconflow.com (key in SILICONFLOW_API_KEY) -> data/single_prompt/.
+Step 2: single-prompt tests from DeepSeek-V3 on siliconflow.com (key in SILICONFLOW_API_KEY) -> data/single_prompt[_full]/.
 Usage: python scripts/generate_single_prompt.py [--dry-run | --check-model]
 """
-import argparse, csv, hashlib, json, os, re, sys, time, urllib.error, urllib.request
+import argparse, csv, hashlib, http.client, json, os, re, sys, time, urllib.error, urllib.request
+from collections import Counter
 from datetime import datetime, timezone
 
-from config import PILOT, RAW, RAW_TESTPILOT
+from config import RESULTS, RAW, RAW_SINGLE, RAW_TESTPILOT, S
 
 MODEL = "deepseek-ai/DeepSeek-V3"                # the authors': Pro/deepseek-ai/DeepSeek-V3
 BASE_URL = "https://api.siliconflow.com/v1"     # the authors': https://api.siliconflow.cn/v1
 KEY_ENV = "SILICONFLOW_API_KEY"
 TEMPERATURE = 0.7
-OUT = RAW / "single_prompt"
-PARTIAL = RAW / "single_prompt.partial"
+OUT = RAW_SINGLE
+PARTIAL = RAW / f"{RAW_SINGLE.name}.partial"
 EST_OUT_TOKENS = {"plain": 1500, "step_by_step": 2500}   # rough guess per answer, for --dry-run only
 
 PLAIN = """Write unit tests for the function `{access}` from the npm package `{package}`.
@@ -47,11 +48,19 @@ CODE_BLOCK = re.compile(r"```(?:js|javascript)?[ \t]*\n(.*?)```", re.S)
 
 
 def build_prompts():
-    """One dict per (variant, pilot target): where it goes and the prompt text."""
-    with (PILOT / "targets.csv").open(encoding="utf-8") as fh:
-        targets = [r for r in csv.DictReader(fh) if r["pilot"] == "1"]
-    apis, packages, jobs = {}, {}, []
+    """One dict per (variant, target of the study): where it goes and the prompt text."""
+    path = RESULTS / "targets.csv"
+    if not path.exists():
+        sys.exit(f"{path} is missing: run python scripts/run_all.py --study <study> --only import,targets first")
+    with path.open(encoding="utf-8") as fh:
+        targets = [r for r in csv.DictReader(fh) if r["project"] in S.projects]
+    apis, packages, jobs, taken = {}, {}, [], set()
     for t in targets:
+        stem, k = t["target"], 1
+        while (t["project"], stem.lower()) in taken:
+            k += 1
+            stem = f"{t['target']}_{k}"
+        taken.add((t["project"], stem.lower()))
         short = t["tp_short"]
         if short not in apis:
             d = RAW_TESTPILOT / f"out-{short}"
@@ -64,7 +73,7 @@ def build_prompts():
         fields = {"access": var + path[len(package):], "package": package, "var": var,
                   "code": apis[short][path]["descriptor"]["implementation"]}
         for variant, template in VARIANTS.items():
-            jobs.append({"variant": variant, "project": t["project"], "target": t["target"],
+            jobs.append({"variant": variant, "project": t["project"], "target": t["target"], "file": stem,
                          "tp_access_path": path, "package": package,
                          "prompt": template.format(**fields)})
     return jobs
@@ -114,7 +123,7 @@ def generate(jobs, args):
     key = api_key()
     done = 0
     for n, j in enumerate(jobs, 1):
-        stem = PARTIAL / j["variant"] / j["project"] / j["target"]
+        stem = PARTIAL / j["variant"] / j["project"] / j["file"]
         if stem.with_suffix(".json").exists():
             done += 1
             continue
@@ -124,7 +133,7 @@ def generate(jobs, args):
             try:
                 resp = request(f"{args.base_url}/chat/completions", key, body)
                 break
-            except (urllib.error.URLError, TimeoutError) as e:
+            except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as e:
                 if isinstance(e, urllib.error.HTTPError) and e.code < 500 and e.code != 429:
                     sys.exit(f"API error {e.code} on {stem.name}: {e.read().decode(errors='replace')[:300]}")
                 print(f"  retry {attempt + 1}/3 after error: {e}", file=sys.stderr)
@@ -150,11 +159,15 @@ def generate(jobs, args):
 
 def finish(jobs, args, resumed):
     records = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(PARTIAL.rglob("*.json"))
-               if p.name != "run.json"]
+               if p != PARTIAL / "run.json"]
     run = {"model": args.model, "base_url": args.base_url, "temperature": TEMPERATURE,
            "system_prompt": None, "answers_per_prompt": 1, "prompts": VARIANTS,
            "calls": len(records), "resumed_calls": resumed,
            "without_code_block": sum(not r["code_block_found"] for r in records),
+           "finish_reasons": dict(Counter(str(r["response"]["choices"][0].get("finish_reason"))
+                                          for r in records)),
+           "several_code_blocks": sorted(f"{r['variant']}/{r['project']}/{r['target']}" for r in records
+                                         if len(CODE_BLOCK.findall(r["response"]["choices"][0]["message"]["content"] or "")) > 1),
            "models_reported": sorted({str(r["model_reported"]) for r in records}),
            "tokens": {k: sum((r["usage"] or {}).get(k, 0) for r in records)
                       for k in ("prompt_tokens", "completion_tokens")},
@@ -169,6 +182,8 @@ def finish(jobs, args, resumed):
         fh.writelines(lines)
     print(f"done: {run['calls']} answers, {run['without_code_block']} without a code block, "
           f"model(s) reported: {', '.join(run['models_reported'])}")
+    print(f"how the answers ended: {run['finish_reasons']}; {len(run['several_code_blocks'])} answers hold more "
+          "than one code block (the first is the test file; see run.json)")
     print(f"-> {OUT}, {len(lines)} checksums added to {RAW / 'SHA256SUMS'}")
 
 

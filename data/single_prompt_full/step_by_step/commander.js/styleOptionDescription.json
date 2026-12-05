@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "styleOptionDescription",
+  "tp_access_path": "commander.Help.prototype.styleOptionDescription",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleOptionDescription` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleOptionDescription(str) {\n    return this.styleDescriptionText(str);\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 140,
+    "completion_tokens": 763,
+    "total_tokens": 903,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 140
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:30:57+00:00",
+  "response": {
+    "id": "01a213c2362709366c695bec2cc69023",
+    "object": "chat.completion",
+    "created": 1795627824,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me break down the analysis before writing the tests:\n\n1. **Function Analysis**:\n- This is a simple wrapper function that delegates to `styleDescriptionText`\n- It takes a string input (`str`) and returns whatever `styleDescriptionText` returns\n- The function appears to be part of Commander's help formatting system\n\n2. **Inputs to Test**:\n- Regular strings\n- Empty string\n- Strings with special characters\n- Non-string inputs (should likely throw or be handled gracefully)\n- Very long strings (to test any potential length limits)\n\n3. **Edge Cases**:\n- `null`/`undefined` input\n- Non-string types (numbers, objects, etc.)\n- Strings containing formatting markers if Commander uses any\n\n4. **Expected Behavior**:\n- Should return a styled version of the input string\n- Should handle empty string gracefully\n- Should throw or return something meaningful for invalid inputs\n\n5. **Dependencies**:\n- The actual styling depends on `styleDescriptionText` which we should mock\n- We need to create a Help instance to test the method\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { describe, it, beforeEach } = require('mocha');\n\ndescribe('Help.prototype.styleOptionDescription', function() {\n  let helpInstance;\n  let originalStyleDescriptionText;\n\n  beforeEach(function() {\n    // Create a fresh Help instance for each test\n    helpInstance = new commander.Help();\n    \n    // Save original method and replace with mock for testing\n    originalStyleDescriptionText = helpInstance.styleDescriptionText;\n    helpInstance.styleDescriptionText = (str) => `styled(${str})`;\n  });\n\n  afterEach(function() {\n    // Restore original method after each test\n    helpInstance.styleDescriptionText = originalStyleDescriptionText;\n  });\n\n  it('should style regular strings', function() {\n    const input = 'sample description';\n    const result = helpInstance.styleOptionDescription(input);\n    assert.strictEqual(result, 'styled(sample description)');\n  });\n\n  it('should handle empty string', function() {\n    const input = '';\n    const result = helpInstance.styleOptionDescription(input);\n    assert.strictEqual(result, 'styled()');\n  });\n\n  it('should handle strings with special characters', function() {\n    const input = 'description with $pec!@l ch@rs';\n    const result = helpInstance.styleOptionDescription(input);\n    assert.strictEqual(result, 'styled(description with $pec!@l ch@rs)');\n  });\n\n  it('should handle undefined input by delegating to styleDescriptionText', function() {\n    const result = helpInstance.styleOptionDescription(undefined);\n    assert.strictEqual(result, 'styled(undefined)');\n  });\n\n  it('should handle null input by delegating to styleDescriptionText', function() {\n    const result = helpInstance.styleOptionDescription(null);\n    assert.strictEqual(result, 'styled(null)');\n  });\n\n  it('should handle non-string inputs by delegating to styleDescriptionText', function() {\n    const numberResult = helpInstance.styleOptionDescription(123);\n    assert.strictEqual(numberResult, 'styled(123)');\n\n    const objResult = helpInstance.styleOptionDescription({ key: 'value' });\n    assert.strictEqual(objResult, 'styled([object Object])');\n  });\n\n  it('should preserve the exact input string', function() {\n    const input = '  leading and trailing spaces  ';\n    const result = helpInstance.styleOptionDescription(input);\n    assert.strictEqual(result, 'styled(  leading and trailing spaces  )');\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 140,
+      "completion_tokens": 763,
+      "total_tokens": 903,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 140
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "passThroughOptions",
+  "tp_access_path": "commander.Command.prototype.passThroughOptions",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.passThroughOptions` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\npassThroughOptions(passThrough = true) {\n    this._passThroughOptions = !!passThrough;\n    this._checkForBrokenPassThrough();\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 117,
+    "completion_tokens": 469,
+    "total_tokens": 586,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 117
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:13:49+00:00",
+  "response": {
+    "id": "01a213b2b80ce3af39d5afa8d89dc1ff",
+    "object": "chat.completion",
+    "created": 1795626809,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `passThroughOptions` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.passThroughOptions', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should set _passThroughOptions to true when called with true', function() {\n    command.passThroughOptions(true);\n    assert.strictEqual(command._passThroughOptions, true);\n  });\n\n  it('should set _passThroughOptions to true when called without arguments', function() {\n    command.passThroughOptions();\n    assert.strictEqual(command._passThroughOptions, true);\n  });\n\n  it('should set _passThroughOptions to false when called with false', function() {\n    command.passThroughOptions(false);\n    assert.strictEqual(command._passThroughOptions, false);\n  });\n\n  it('should convert truthy values to true', function() {\n    command.passThroughOptions('truthy');\n    assert.strictEqual(command._passThroughOptions, true);\n  });\n\n  it('should convert falsy values to false', function() {\n    command.passThroughOptions(0);\n    assert.strictEqual(command._passThroughOptions, false);\n  });\n\n  it('should return the command instance for chaining', function() {\n    const returnValue = command.passThroughOptions();\n    assert.strictEqual(returnValue, command);\n  });\n\n  it('should call _checkForBrokenPassThrough', function() {\n    let called = false;\n    command._checkForBrokenPassThrough = () => { called = true; };\n    command.passThroughOptions();\n    assert.strictEqual(called, true);\n  });\n});\n```\n\nThis test suite:\n1. Creates a fresh Command instance before each test\n2. Tests the basic functionality with true/false/undefined\n3. Verifies type coercion behavior\n4. Checks that the method returns the command instance for chaining\n5. Confirms that _checkForBrokenPassThrough is called\n6. Uses strict equality assertions to ensure precise value matching\n\nThe tests cover all the observable behaviors of the function including its return value and side effects."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 117,
+      "completion_tokens": 469,
+      "total_tokens": 586,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 117
+    },
+    "system_fingerprint": ""
+  }
+}

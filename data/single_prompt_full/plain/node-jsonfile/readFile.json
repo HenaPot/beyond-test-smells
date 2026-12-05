@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "node-jsonfile",
+  "target": "readFile",
+  "tp_access_path": "jsonfile.readFile",
+  "package": "jsonfile",
+  "prompt": "Write unit tests for the function `jsonfile.readFile` from the npm package `jsonfile`.\nLoad the package with: const jsonfile = require('jsonfile');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 138,
+    "completion_tokens": 747,
+    "total_tokens": 885,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 138
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:21:53+00:00",
+  "response": {
+    "id": "01a2145ebdc64b115fe89eeb31bdcb73",
+    "object": "chat.completion",
+    "created": 1795638083,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `jsonfile.readFile` function using Mocha and Node's assert module. The tests cover both callback and promise usage patterns:\n\n```js\nconst assert = require('assert');\nconst fs = require('fs');\nconst path = require('path');\nconst jsonfile = require('jsonfile');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\n\ndescribe('jsonfile.readFile', () => {\n  const testFilePath = path.join(__dirname, 'test.json');\n  const testData = { name: 'Test', value: 42, nested: { key: 'value' } };\n\n  beforeEach(() => {\n    // Create a test JSON file before each test\n    fs.writeFileSync(testFilePath, JSON.stringify(testData));\n  });\n\n  afterEach(() => {\n    // Clean up the test file after each test\n    if (fs.existsSync(testFilePath)) {\n      fs.unlinkSync(testFilePath);\n    }\n  });\n\n  it('should read JSON file successfully with callback', (done) => {\n    jsonfile.readFile(testFilePath, (err, data) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(data, testData);\n      done();\n    });\n  });\n\n  it('should return a promise that resolves with JSON data', async () => {\n    const data = await jsonfile.readFile(testFilePath);\n    assert.deepStrictEqual(data, testData);\n  });\n\n  it('should handle file not found error with callback', (done) => {\n    const nonExistentPath = path.join(__dirname, 'nonexistent.json');\n    jsonfile.readFile(nonExistentPath, (err, data) => {\n      assert(err);\n      assert.strictEqual(err.code, 'ENOENT');\n      done();\n    });\n  });\n\n  it('should reject promise when file not found', async () => {\n    const nonExistentPath = path.join(__dirname, 'nonexistent.json');\n    try {\n      await jsonfile.readFile(nonExistentPath);\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert.strictEqual(err.code, 'ENOENT');\n    }\n  });\n\n  it('should handle invalid JSON with callback', (done) => {\n    fs.writeFileSync(testFilePath, 'invalid json');\n    jsonfile.readFile(testFilePath, (err, data) => {\n      assert(err);\n      assert(err instanceof SyntaxError);\n      done();\n    });\n  });\n\n  it('should reject promise with invalid JSON', async () => {\n    fs.writeFileSync(testFilePath, 'invalid json');\n    try {\n      await jsonfile.readFile(testFilePath);\n      assert.fail('Should have thrown an error');\n    } catch (err) {\n      assert(err instanceof SyntaxError);\n    }\n  });\n\n  it('should work with options parameter', (done) => {\n    const options = { encoding: 'utf8' };\n    jsonfile.readFile(testFilePath, options, (err, data) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(data, testData);\n      done();\n    });\n  });\n});\n```\n\nThis test suite:\n1. Creates a temporary JSON file before each test\n2. Tests both callback and promise usage patterns\n3. Tests successful reads\n4. Tests error cases (file not found and invalid JSON)\n5. Tests with options parameter\n6. Cleans up the temporary file after each test\n\nThe tests use `deepStrictEqual` for comparing JSON objects and check for proper error handling in all cases."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 138,
+      "completion_tokens": 747,
+      "total_tokens": 885,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 138
+    },
+    "system_fingerprint": ""
+  }
+}

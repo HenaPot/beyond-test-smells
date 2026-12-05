@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "configureOutput",
+  "tp_access_path": "commander.Command.prototype.configureOutput",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.configureOutput` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nconfigureOutput(configuration) {\n    if (configuration === undefined) return this._outputConfiguration;\n\n    this._outputConfiguration = Object.assign(\n      {},\n      this._outputConfiguration,\n      configuration,\n    );\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 125,
+    "completion_tokens": 593,
+    "total_tokens": 718,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 125
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:25:41+00:00",
+  "response": {
+    "id": "01a21386688f0f3b71a9c8d0544224d5",
+    "object": "chat.completion",
+    "created": 1795623905,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file with Mocha and Node's assert module for the `commander.Command.prototype.configureOutput` function:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('Command.prototype.configureOutput', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n  });\n\n  it('should return current output configuration when called with no arguments', function() {\n    const defaultConfig = command.configureOutput();\n    assert.strictEqual(typeof defaultConfig, 'object');\n    assert.ok('writeErr' in defaultConfig);\n    assert.ok('getErrHelpWidth' in defaultConfig);\n    assert.ok('getOutHelpWidth' in defaultConfig);\n    assert.ok('outputError' in defaultConfig);\n  });\n\n  it('should return the command instance when called with configuration', function() {\n    const result = command.configureOutput({ writeErr: () => {} });\n    assert.strictEqual(result, command);\n  });\n\n  it('should merge new configuration with existing configuration', function() {\n    const originalConfig = command.configureOutput();\n    const customWriteErr = () => {};\n    \n    command.configureOutput({ writeErr: customWriteErr });\n    const newConfig = command.configureOutput();\n    \n    assert.strictEqual(newConfig.writeErr, customWriteErr);\n    assert.strictEqual(newConfig.getErrHelpWidth, originalConfig.getErrHelpWidth);\n    assert.strictEqual(newConfig.getOutHelpWidth, originalConfig.getOutHelpWidth);\n    assert.strictEqual(newConfig.outputError, originalConfig.outputError);\n  });\n\n  it('should not modify original configuration when merging', function() {\n    const originalConfig = command.configureOutput();\n    const originalWriteErr = originalConfig.writeErr;\n    \n    command.configureOutput({ writeErr: () => {} });\n    const newConfig = command.configureOutput();\n    \n    assert.notStrictEqual(newConfig.writeErr, originalWriteErr);\n    assert.strictEqual(originalConfig.writeErr, originalWriteErr);\n  });\n\n  it('should handle multiple configuration updates', function() {\n    const firstFn = () => {};\n    const secondFn = () => {};\n    \n    command.configureOutput({ writeErr: firstFn });\n    assert.strictEqual(command.configureOutput().writeErr, firstFn);\n    \n    command.configureOutput({ writeErr: secondFn });\n    assert.strictEqual(command.configureOutput().writeErr, secondFn);\n  });\n});\n```\n\nThis test suite covers:\n1. The getter behavior when called without arguments\n2. The setter behavior when called with configuration\n3. Proper merging of configurations\n4. Immutability of the original configuration\n5. Sequential updates to the configuration\n\nThe tests use Node's built-in assert module for assertions and follow Mocha's describe/it structure. Each test is isolated thanks to the beforeEach hook that creates a fresh command instance before each test."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 125,
+      "completion_tokens": 593,
+      "total_tokens": 718,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 125
+    },
+    "system_fingerprint": ""
+  }
+}

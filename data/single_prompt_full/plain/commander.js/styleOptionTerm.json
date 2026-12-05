@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "styleOptionTerm",
+  "tp_access_path": "commander.Help.prototype.styleOptionTerm",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleOptionTerm` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleOptionTerm(str) {\n    return this.styleOptionText(str);\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 96,
+    "completion_tokens": 415,
+    "total_tokens": 511,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 96
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:31:16+00:00",
+  "response": {
+    "id": "01a213c2b7d6206857052cfb92e2ac93",
+    "object": "chat.completion",
+    "created": 1795627858,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `commander.Help.prototype.styleOptionTerm` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.styleOptionTerm', function() {\n  let helpInstance;\n\n  beforeEach(function() {\n    // Create a new instance of Help for each test\n    const command = new commander.Command('test');\n    helpInstance = command.createHelp();\n  });\n\n  it('should return the same output as styleOptionText for the same input', function() {\n    const input = '--test-option';\n    const styledTerm = helpInstance.styleOptionTerm(input);\n    const styledText = helpInstance.styleOptionText(input);\n    assert.strictEqual(styledTerm, styledText);\n  });\n\n  it('should pass through the input string unmodified', function() {\n    const input = '--test-option';\n    const output = helpInstance.styleOptionTerm(input);\n    assert.strictEqual(output, input);\n  });\n\n  it('should handle empty string input', function() {\n    const input = '';\n    const output = helpInstance.styleOptionTerm(input);\n    assert.strictEqual(output, input);\n  });\n\n  it('should handle special characters in option terms', function() {\n    const input = '--test-option-with-special-chars-!@#$%^&*()';\n    const output = helpInstance.styleOptionTerm(input);\n    assert.strictEqual(output, input);\n  });\n});\n```\n\nThis test file includes:\n1. Basic setup with required modules\n2. A test to verify the function delegates to `styleOptionText`\n3. Tests for various input cases including:\n   - Normal option strings\n   - Empty string\n   - Strings with special characters\n\nThe tests use Node's assert module to verify the behavior matches expectations. Since the function simply delegates to `styleOptionText`, the tests focus on verifying this delegation and that the basic functionality works as expected."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 96,
+      "completion_tokens": 415,
+      "total_tokens": 511,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 96
+    },
+    "system_fingerprint": ""
+  }
+}

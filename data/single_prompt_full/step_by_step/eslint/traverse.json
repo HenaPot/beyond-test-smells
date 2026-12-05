@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "traverse",
+  "tp_access_path": "eslint.SourceCode.prototype.traverse",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.traverse` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ntraverse() {\n\t\t// Because the AST doesn't mutate, we can cache the steps\n\t\tif (this.#steps) {\n\t\t\treturn this.#steps;\n\t\t}\n\n\t\tconst steps = (this.#steps = []);\n\n\t\t/*\n\t\t * This logic works for any AST, not just ESTree. Because ESLint has allowed\n\t\t * custom parsers to return any AST, we need to ensure that the traversal\n\t\t * logic works for any AST.\n\t\t */\n\t\tlet analyzer = {\n\t\t\tenterNode(node) {\n\t\t\t\tsteps.push(\n\t\t\t\t\tnew VisitNodeStep({\n\t\t\t\t\t\ttarget: node,\n\t\t\t\t\t\tphase: 1,\n\t\t\t\t\t\targs: [node, node.parent],\n\t\t\t\t\t}),\n\t\t\t\t);\n\t\t\t},\n\t\t\tleaveNode(node) {\n\t\t\t\tsteps.push(\n\t\t\t\t\tnew VisitNodeStep({\n\t\t\t\t\t\ttarget: node,\n\t\t\t\t\t\tphase: 2,\n\t\t\t\t\t\targs: [node, node.parent],\n\t\t\t\t\t}),\n\t\t\t\t);\n\t\t\t},\n\t\t\temit(eventName, args) {\n\t\t\t\tsteps.push(\n\t\t\t\t\tnew CallMethodStep({\n\t\t\t\t\t\ttarget: eventName,\n\t\t\t\t\t\targs,\n\t\t\t\t\t}),\n\t\t\t\t);\n\t\t\t},\n\t\t};\n\n\t\t/*\n\t\t * We do code path analysis for ESTree only. Code path analysis is not\n\t\t * necessary for other ASTs, and it's also not possible to do for other\n\t\t * ASTs because the necessary information is not available.\n\t\t *\n\t\t * Generally speaking, we can tell that the AST is an ESTree if it has a\n\t\t * Program node at the top level. This is not a perfect heuristic, but it\n\t\t * is good enough for now.\n\t\t */\n\t\tif (this.isESTree) {\n\t\t\tanalyzer = new CodePathAnalyzer(analyzer);\n\t\t}\n\n\t\t/*\n\t\t * The actual AST traversal is done by the `Traverser` class. This class\n\t\t * is responsible for walking the AST and calling the appropriate methods\n\t\t * on the `analyzer` object, which is appropriate for the given AST.\n\t\t */\n\t\tTraverser.traverse(this.ast, {\n\t\t\tenter(node, parent) {\n\t\t\t\t// save the parent node on a property for backwards compatibility\n\t\t\t\tnode.parent = parent;\n\n\t\t\t\tanalyzer.enterNode(node);\n\t\t\t},\n\t\t\tleave(node) {\n\t\t\t\tanalyzer.leaveNode(node);\n\t\t\t},\n\t\t\tvisitorKeys: this.visitorKeys,\n\t\t});\n\n\t\treturn steps;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 653,
+    "completion_tokens": 1076,
+    "total_tokens": 1729,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 653
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:59:53+00:00",
+  "response": {
+    "id": "01a214138719f24e4e56ee9dd106fc0f",
+    "object": "chat.completion",
+    "created": 1795633153,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function and plan the tests:\n\n1. **Function Analysis**:\n   - The `traverse()` method generates steps for traversing an AST (Abstract Syntax Tree)\n   - It caches the steps in `this.#steps` for subsequent calls\n   - Creates VisitNodeStep objects for enter/leave node events\n   - Uses CallMethodStep for emitted events\n   - For ESTree ASTs, uses CodePathAnalyzer\n   - Relies on Traverser class for actual traversal\n   - Maintains backward compatibility by setting parent references\n\n2. **Key Test Cases**:\n   - Basic functionality: Verify steps are generated correctly\n   - Caching: Verify subsequent calls return cached steps\n   - ESTree vs Non-ESTree: Verify different analyzer behavior\n   - Node parent assignment: Verify parent references are set\n   - Error cases: Invalid AST, missing visitorKeys\n\n3. **Edge Cases**:\n   - Empty AST\n   - AST with just root node\n   - Deeply nested AST\n   - Custom AST structures (non-ESTree)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\n\ndescribe('SourceCode.prototype.traverse', () => {\n    it('should generate steps for a simple AST', () => {\n        const ast = {\n            type: 'Program',\n            body: [\n                {\n                    type: 'ExpressionStatement',\n                    expression: {\n                        type: 'Literal',\n                        value: 42\n                    }\n                }\n            ]\n        };\n        \n        const sourceCode = new SourceCode('42;', ast);\n        const steps = sourceCode.traverse();\n        \n        assert(Array.isArray(steps), 'Should return an array of steps');\n        assert(steps.length > 0, 'Should generate steps for non-empty AST');\n        \n        // Verify enter/leave steps are generated in pairs\n        const enterSteps = steps.filter(step => step.phase === 1);\n        const leaveSteps = steps.filter(step => step.phase === 2);\n        assert.equal(enterSteps.length, leaveSteps.length, 'Should have matching enter/leave steps');\n    });\n\n    it('should cache steps for subsequent calls', () => {\n        const ast = { type: 'Program', body: [] };\n        const sourceCode = new SourceCode('', ast);\n        \n        const steps1 = sourceCode.traverse();\n        const steps2 = sourceCode.traverse();\n        \n        assert.strictEqual(steps1, steps2, 'Should return cached steps on subsequent calls');\n    });\n\n    it('should set parent references on nodes', () => {\n        const ast = {\n            type: 'Program',\n            body: [\n                {\n                    type: 'ExpressionStatement',\n                    expression: {\n                        type: 'Literal',\n                        value: 42\n                    }\n                }\n            ]\n        };\n        \n        const sourceCode = new SourceCode('42;', ast);\n        sourceCode.traverse();\n        \n        assert.strictEqual(ast.body[0].parent, ast, 'Should set parent reference');\n        assert.strictEqual(ast.body[0].expression.parent, ast.body[0], 'Should set nested parent reference');\n    });\n\n    it('should work with empty AST', () => {\n        const ast = { type: 'Program', body: [] };\n        const sourceCode = new SourceCode('', ast);\n        \n        const steps = sourceCode.traverse();\n        \n        assert(Array.isArray(steps), 'Should return an array');\n        assert.equal(steps.length, 2, 'Should generate enter/leave steps for Program node');\n    });\n\n    it('should use CodePathAnalyzer for ESTree ASTs', () => {\n        const ast = {\n            type: 'Program',\n            body: [\n                {\n                    type: 'ExpressionStatement',\n                    expression: {\n                        type: 'Literal',\n                        value: 42\n                    }\n                }\n            ]\n        };\n        \n        const sourceCode = new SourceCode('42;', ast);\n        const steps = sourceCode.traverse();\n        \n        // For ESTree, we expect additional steps from CodePathAnalyzer\n        assert(steps.some(step => step.target === 'onCodePathStart'), 'Should have code path steps for ESTree');\n    });\n\n    it('should not use CodePathAnalyzer for non-ESTree ASTs', () => {\n        // Create a non-ESTree AST (no Program node)\n        const ast = {\n            type: 'CustomRoot',\n            children: []\n        };\n        \n        // Need to mock SourceCode since it normally expects ESTree\n        const sourceCode = new SourceCode('', ast);\n        sourceCode.isESTree = false;\n        sourceCode.visitorKeys = { CustomRoot: ['children'] };\n        \n        const steps = sourceCode.traverse();\n        \n        // For non-ESTree, we shouldn't have code path steps\n        assert(!steps.some(step => step.target === 'onCodePathStart'), 'Should not have code path steps for non-ESTree');\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 653,
+      "completion_tokens": 1076,
+      "total_tokens": 1729,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 653
+    },
+    "system_fingerprint": ""
+  }
+}

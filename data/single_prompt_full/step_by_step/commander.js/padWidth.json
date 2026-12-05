@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "padWidth",
+  "tp_access_path": "commander.Help.prototype.padWidth",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.padWidth` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\npadWidth(cmd, helper) {\n    return Math.max(\n      helper.longestOptionTermLength(cmd, helper),\n      helper.longestGlobalOptionTermLength(cmd, helper),\n      helper.longestSubcommandTermLength(cmd, helper),\n      helper.longestArgumentTermLength(cmd, helper),\n    );\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 195,
+    "completion_tokens": 890,
+    "total_tokens": 1085,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 195
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:09:38+00:00",
+  "response": {
+    "id": "01a213ae8fa0003daa936aeeafc17b59",
+    "object": "chat.completion",
+    "created": 1795626536,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `padWidth` function step by step:\n\n1. **Function Purpose**:\n   - Determines the maximum width needed for proper alignment of command-line help text\n   - Considers 4 different measurements from the helper object:\n     1. Longest option term length\n     2. Longest global option term length\n     3. Longest subcommand term length\n     4. Longest argument term length\n   - Returns the largest value among these measurements\n\n2. **Inputs/Edge Cases**:\n   - Normal case: All helper methods return different values\n   - Equal values case: Multiple helper methods return same value\n   - Zero values case: All helper methods return 0 (empty command)\n   - Helper methods return undefined/NaN (should be handled by Math.max)\n   - Missing helper methods (should throw)\n   - cmd parameter variations (should be passed through to helper)\n\n3. **Expected Behavior**:\n   - Should always return a number (or NaN in error cases)\n   - Should return the maximum of the 4 helper measurements\n   - Should pass cmd and helper to each helper method\n   - Should throw if helper methods are missing\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.padWidth', function() {\n  // Create a mock command and helper for testing\n  const cmd = { name: 'test' };\n  let helper;\n\n  beforeEach(function() {\n    helper = {\n      longestOptionTermLength: () => 0,\n      longestGlobalOptionTermLength: () => 0,\n      longestSubcommandTermLength: () => 0,\n      longestArgumentTermLength: () => 0,\n    };\n  });\n\n  it('should return maximum of all helper measurements', function() {\n    helper.longestOptionTermLength = () => 5;\n    helper.longestGlobalOptionTermLength = () => 10;\n    helper.longestSubcommandTermLength = () => 3;\n    helper.longestArgumentTermLength = () => 7;\n\n    const help = new commander.Help();\n    const result = help.padWidth(cmd, helper);\n    assert.strictEqual(result, 10);\n  });\n\n  it('should handle equal values from helpers', function() {\n    helper.longestOptionTermLength = () => 8;\n    helper.longestGlobalOptionTermLength = () => 8;\n    helper.longestSubcommandTermLength = () => 8;\n    helper.longestArgumentTermLength = () => 8;\n\n    const help = new commander.Help();\n    const result = help.padWidth(cmd, helper);\n    assert.strictEqual(result, 8);\n  });\n\n  it('should return 0 when all helpers return 0', function() {\n    const help = new commander.Help();\n    const result = help.padWidth(cmd, helper);\n    assert.strictEqual(result, 0);\n  });\n\n  it('should pass cmd and helper to helper methods', function() {\n    let receivedCmd, receivedHelper;\n    helper.longestOptionTermLength = (passedCmd, passedHelper) => {\n      receivedCmd = passedCmd;\n      receivedHelper = passedHelper;\n      return 0;\n    };\n\n    const help = new commander.Help();\n    help.padWidth(cmd, helper);\n    assert.strictEqual(receivedCmd, cmd);\n    assert.strictEqual(receivedHelper, helper);\n  });\n\n  it('should handle undefined/NaN from helpers', function() {\n    helper.longestOptionTermLength = () => undefined;\n    helper.longestGlobalOptionTermLength = () => NaN;\n    helper.longestSubcommandTermLength = () => 5;\n    helper.longestArgumentTermLength = () => undefined;\n\n    const help = new commander.Help();\n    const result = help.padWidth(cmd, helper);\n    assert(Number.isNaN(result));\n  });\n\n  it('should throw when helper methods are missing', function() {\n    delete helper.longestOptionTermLength;\n    const help = new commander.Help();\n    assert.throws(() => help.padWidth(cmd, helper), TypeError);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 195,
+      "completion_tokens": 890,
+      "total_tokens": 1085,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 195
+    },
+    "system_fingerprint": ""
+  }
+}

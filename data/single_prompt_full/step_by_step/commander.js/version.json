@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "version",
+  "tp_access_path": "commander.Command.prototype.version",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.version` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nversion(str, flags, description) {\n    if (str === undefined) return this._version;\n    this._version = str;\n    flags = flags || '-V, --version';\n    description = description || 'output the version number';\n    const versionOption = this.createOption(flags, description);\n    this._versionOptionName = versionOption.attributeName();\n    this._registerOption(versionOption);\n\n    this.on('option:' + versionOption.name(), () => {\n      this._outputConfiguration.writeOut(`${str}\\n`);\n      this._exit(0, 'commander.version', str);\n    });\n    return this;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 253,
+    "completion_tokens": 1099,
+    "total_tokens": 1352,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 253
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:45:33+00:00",
+  "response": {
+    "id": "01a213cf61ce646a263cb769353acf5a",
+    "object": "chat.completion",
+    "created": 1795628688,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's my step-by-step reasoning before writing the tests:\n\n1. **Function Purpose**: The `version` function does three main things:\n   - Sets/gets the version string\n   - Creates a version option (-V, --version by default)\n   - Handles the version output when the option is used\n\n2. **Key Behaviors to Test**:\n   - When called with no arguments, returns current version\n   - When called with version string, sets it and returns command\n   - Creates version option with default flags/description\n   - Allows custom flags and description\n   - Outputs version string and exits when option is used\n   - Properly handles option callback registration\n\n3. **Edge Cases**:\n   - Empty version string\n   - Non-string version input\n   - Empty flags\n   - Empty description\n   - Multiple calls to version()\n   - Option callback behavior\n\n4. **Side Effects**:\n   - Registers a new option\n   - Sets up event listener for option\n   - Modifies internal state (_version, _versionOptionName)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst sinon = require('sinon');\n\ndescribe('commander.Command.prototype.version', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n    // Stub _exit to prevent actual process exit\n    command._exit = sinon.stub();\n    // Stub output methods\n    command._outputConfiguration = {\n      writeOut: sinon.stub()\n    };\n  });\n\n  describe('get version', function() {\n    it('should return undefined when version not set', function() {\n      assert.strictEqual(command.version(), undefined);\n    });\n\n    it('should return current version string', function() {\n      const versionStr = '1.0.0';\n      command.version(versionStr);\n      assert.strictEqual(command.version(), versionStr);\n    });\n  });\n\n  describe('set version', function() {\n    it('should set version and return command', function() {\n      const versionStr = '2.3.4';\n      const result = command.version(versionStr);\n      assert.strictEqual(command._version, versionStr);\n      assert.strictEqual(result, command);\n    });\n\n    it('should handle empty version string', function() {\n      command.version('');\n      assert.strictEqual(command._version, '');\n    });\n  });\n\n  describe('version option', function() {\n    it('should create -V,--version option by default', function() {\n      command.version('1.0.0');\n      const option = command.options.find(opt => \n        opt.short === '-V' && opt.long === '--version'\n      );\n      assert(option);\n      assert.strictEqual(option.description, 'output the version number');\n    });\n\n    it('should allow custom flags and description', function() {\n      command.version('1.0.0', '-v,--vers', 'custom description');\n      const option = command.options.find(opt => \n        opt.short === '-v' && opt.long === '--vers'\n      );\n      assert(option);\n      assert.strictEqual(option.description, 'custom description');\n    });\n\n    it('should output version and exit when option used', function() {\n      const versionStr = '3.2.1';\n      command.version(versionStr);\n      \n      // Find the version option\n      const option = command.options.find(opt => opt.long === '--version');\n      // Simulate option being used\n      command.emit(`option:${option.name()}`);\n      \n      assert(command._outputConfiguration.writeOut.calledWith(`${versionStr}\\n`));\n      assert(command._exit.calledWith(0, 'commander.version', versionStr));\n    });\n\n    it('should only create one version option on multiple calls', function() {\n      command.version('1.0.0');\n      const firstOptionCount = command.options.length;\n      command.version('2.0.0');\n      assert.strictEqual(command.options.length, firstOptionCount);\n    });\n  });\n\n  describe('edge cases', function() {\n    it('should handle non-string version by converting to string', function() {\n      command.version(123);\n      assert.strictEqual(command._version, '123');\n    });\n\n    it('should handle empty flags by using default', function() {\n      command.version('1.0', '');\n      const option = command.options.find(opt => opt.short === '-V');\n      assert(option);\n    });\n\n    it('should handle empty description by using default', function() {\n      command.version('1.0', '-v', '');\n      const option = command.options.find(opt => opt.short === '-v');\n      assert.strictEqual(option.description, 'output the version number');\n    });\n  });\n});\n```\n\nNote: I included `sinon` for stubbing since we need to test side effects like `_exit()` being called and output being written. The tests cover:\n- Getting/setting version\n- Default and custom option creation\n- Option callback behavior\n- Various edge cases\n- Internal state changes\n\nThe tests verify both the direct functionality and the side effects/event handling that makes the version command work."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 253,
+      "completion_tokens": 1099,
+      "total_tokens": 1352,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 253
+    },
+    "system_fingerprint": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getRules",
+  "tp_access_path": "eslint.Linter.prototype.getRules",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.Linter.prototype.getRules` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetRules() {\n\t\tassertEslintrcConfig(this);\n\t\tconst { lastConfigArray, ruleMap } = internalSlotsMap.get(this);\n\n\t\treturn new Map(\n\t\t\t(function* () {\n\t\t\t\tyield* ruleMap;\n\n\t\t\t\tif (lastConfigArray) {\n\t\t\t\t\tyield* lastConfigArray.pluginRules;\n\t\t\t\t}\n\t\t\t})(),\n\t\t);\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 203,
+    "completion_tokens": 941,
+    "total_tokens": 1144,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 203
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:29:37+00:00",
+  "response": {
+    "id": "01a213f7adc23c7bb2bdf49fee3fa1fc",
+    "object": "chat.completion",
+    "created": 1795631338,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `getRules()` function first:\n\n1. **Function Purpose**:\n   - Returns a Map of all available rules\n   - Combines two sources of rules:\n     1. Built-in/core rules from `ruleMap`\n     2. Additional plugin rules from the last used config (`lastConfigArray.pluginRules`)\n   - Requires valid ESLint configuration (throws if not configured)\n\n2. **Inputs/Outputs**:\n   - Input: None (uses internal state from `internalSlotsMap`)\n   - Output: Map containing all rules (both core and plugin rules)\n\n3. **Edge Cases**:\n   - No configuration set (should throw)\n   - Configuration without plugins (only core rules)\n   - Configuration with plugins (both core and plugin rules)\n   - Multiple calls (should be consistent)\n\n4. **Test Scenarios**:\n   - Should throw when no config is set\n   - Should return core rules when no plugins are configured\n   - Should return combined rules when plugins are configured\n   - Should return same rules on subsequent calls\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { Linter } = eslint;\n\ndescribe('Linter.prototype.getRules', () => {\n    let linter;\n\n    beforeEach(() => {\n        linter = new Linter();\n    });\n\n    it('should throw when no config is set', () => {\n        assert.throws(\n            () => linter.getRules(),\n            /^Error: Must call ConfigArrayFactory#create\\(\\) first\\.$/\n        );\n    });\n\n    it('should return core rules when no plugins are configured', () => {\n        // Minimal config with no plugins\n        linter.defineRule('test-rule', {});\n        const config = {\n            rules: {\n                'test-rule': 'error'\n            }\n        };\n        \n        // Need to verify() to populate lastConfigArray\n        linter.verify('const x = 1;', config);\n        \n        const rules = linter.getRules();\n        assert(rules instanceof Map);\n        assert(rules.has('test-rule'));\n    });\n\n    it('should return combined rules when plugins are configured', () => {\n        const pluginName = 'test-plugin';\n        const ruleName = 'test-plugin-rule';\n        \n        // Mock plugin with a rule\n        const plugin = {\n            rules: {\n                [ruleName]: {}\n            }\n        };\n        \n        const config = {\n            plugins: [pluginName],\n            rules: {\n                [`${pluginName}/${ruleName}`]: 'error'\n            }\n        };\n        \n        // Need to register the plugin first\n        linter = new Linter({\n            cwd: __dirname\n        });\n        \n        // For test purposes, we need to mock require.resolve\n        const originalResolve = require.resolve;\n        require.resolve = () => plugin;\n        \n        try {\n            linter.verify('const x = 1;', config);\n            const rules = linter.getRules();\n            \n            assert(rules instanceof Map);\n            assert(rules.has('no-unused-vars')); // core rule\n            assert(rules.has(`${pluginName}/${ruleName}`)); // plugin rule\n        } finally {\n            // Restore original require.resolve\n            require.resolve = originalResolve;\n        }\n    });\n\n    it('should return the same rules on subsequent calls', () => {\n        linter.defineRule('test-rule', {});\n        const config = {\n            rules: {\n                'test-rule': 'error'\n            }\n        };\n        \n        linter.verify('const x = 1;', config);\n        \n        const firstCall = linter.getRules();\n        const secondCall = linter.getRules();\n        \n        assert.strictEqual(firstCall, secondCall);\n    });\n});\n```\n\nKey points about the test implementation:\n\n1. We test both error cases (no config) and success cases\n2. We verify the returned value is a Map and contains expected rules\n3. For plugin testing, we need to mock the plugin system since we can't actually load plugins in tests\n4. We test that multiple calls return the same reference (important for performance)\n5. Each test creates a fresh Linter instance to avoid state pollution\n6. We clean up our mocks (require.resolve) to avoid affecting other tests\n\nThe tests cover all the main scenarios while being reasonably isolated. You might want to add more specific assertions about rule contents depending on your exact needs."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 203,
+      "completion_tokens": 941,
+      "total_tokens": 1144,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 203
+    },
+    "system_fingerprint": ""
+  }
+}

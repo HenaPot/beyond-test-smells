@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "isBoolean",
+  "tp_access_path": "commander.Option.prototype.isBoolean",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Option.prototype.isBoolean` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nisBoolean() {\n    return !this.required && !this.optional && !this.negate;\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 147,
+    "completion_tokens": 748,
+    "total_tokens": 895,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 147
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:52:34+00:00",
+  "response": {
+    "id": "01a2139f33a4e1bde19739f8aa7375c4",
+    "object": "chat.completion",
+    "created": 1795625530,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `isBoolean()` function first:\n\n1. **Function Purpose**: The function checks if an option is a boolean flag by verifying that it's not required, not optional, and not a negatable flag.\n\n2. **Inputs/Properties Considered**:\n   - `this.required`: If true, the option takes a value\n   - `this.optional`: If true, the option can take a value but not required\n   - `this.negate`: If true, the option can be negated (like `--no-color`)\n\n3. **Return Value**: Returns `true` only when all three properties are false.\n\n4. **Test Cases Needed**:\n   - All false (should return true)\n   - `required` true (should return false)\n   - `optional` true (should return false)\n   - `negate` true (should return false)\n   - Various combinations of two flags true (all should return false)\n   - All true (should return false)\n\nHere's the complete test file:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\n\ndescribe('Option.prototype.isBoolean', function() {\n  it('should return true when not required, optional, or negate', function() {\n    const option = new commander.Option('--flag');\n    option.required = false;\n    option.optional = false;\n    option.negate = false;\n    assert.strictEqual(option.isBoolean(), true);\n  });\n\n  it('should return false when required', function() {\n    const option = new commander.Option('--flag');\n    option.required = true;\n    option.optional = false;\n    option.negate = false;\n    assert.strictEqual(option.isBoolean(), false);\n  });\n\n  it('should return false when optional', function() {\n    const option = new commander.Option('--flag');\n    option.required = false;\n    option.optional = true;\n    option.negate = false;\n    assert.strictEqual(option.isBoolean(), false);\n  });\n\n  it('should return false when negate', function() {\n    const option = new commander.Option('--flag');\n    option.required = false;\n    option.optional = false;\n    option.negate = true;\n    assert.strictEqual(option.isBoolean(), false);\n  });\n\n  it('should return false when required and optional', function() {\n    const option = new commander.Option('--flag');\n    option.required = true;\n    option.optional = true;\n    option.negate = false;\n    assert.strictEqual(option.isBoolean(), false);\n  });\n\n  it('should return false when required and negate', function() {\n    const option = new commander.Option('--flag');\n    option.required = true;\n    option.optional = false;\n    option.negate = true;\n    assert.strictEqual(option.isBoolean(), false);\n  });\n\n  it('should return false when optional and negate', function() {\n    const option = new commander.Option('--flag');\n    option.required = false;\n    option.optional = true;\n    option.negate = true;\n    assert.strictEqual(option.isBoolean(), false);\n  });\n\n  it('should return false when all flags are true', function() {\n    const option = new commander.Option('--flag');\n    option.required = true;\n    option.optional = true;\n    option.negate = true;\n    assert.strictEqual(option.isBoolean(), false);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 147,
+      "completion_tokens": 748,
+      "total_tokens": 895,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 147
+    },
+    "system_fingerprint": ""
+  }
+}

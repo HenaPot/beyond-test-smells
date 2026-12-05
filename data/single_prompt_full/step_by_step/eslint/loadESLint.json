@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "loadESLint",
+  "tp_access_path": "eslint.loadESLint",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.loadESLint` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nasync function loadESLint({ useFlatConfig } = {}) {\n\t/*\n\t * Note: The v8.x version of this function also accepted a `cwd` option, but\n\t * it is not used in this implementation so we silently ignore it.\n\t */\n\n\tconst shouldESLintUseFlatConfig =\n\t\tuseFlatConfig ?? (await shouldUseFlatConfig());\n\n\treturn shouldESLintUseFlatConfig ? ESLint : LegacyESLint;\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 219,
+    "completion_tokens": 962,
+    "total_tokens": 1181,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 219
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:46:01+00:00",
+  "response": {
+    "id": "01a21406d64ae01562fde1689391043b",
+    "object": "chat.completion",
+    "created": 1795632322,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `loadESLint` function and its test cases step by step:\n\n1. **Function Purpose**:\n   - Determines which version of ESLint to return (ESLint or LegacyESLint) based on config type\n   - Decision depends on either the explicit `useFlatConfig` parameter or an async check (`shouldUseFlatConfig()`)\n\n2. **Inputs and Outputs**:\n   - Input: Optional object with `useFlatConfig` boolean property\n   - Output: Returns either `ESLint` or `LegacyESLint` constructor (resolves Promise)\n\n3. **Key Test Cases**:\n   - Explicit `useFlatConfig: true` should return ESLint\n   - Explicit `useFlatConfig: false` should return LegacyESLint\n   - No parameter should rely on `shouldUseFlatConfig()` result\n   - Should ignore other properties (like `cwd` mentioned in comment)\n   - Edge case: What if `shouldUseFlatConfig()` rejects?\n\n4. **Mocking Strategy**:\n   - Need to mock `shouldUseFlatConfig()` to control its return value\n   - Need to verify the correct constructors are returned\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst { describe, it, beforeEach, afterEach } = require('mocha');\nconst sinon = require('sinon');\nconst eslint = require('eslint');\n\n// Save original implementations\nconst originalShouldUseFlatConfig = eslint.shouldUseFlatConfig;\n\ndescribe('loadESLint', () => {\n  let shouldUseFlatConfigStub;\n\n  beforeEach(() => {\n    // Stub the shouldUseFlatConfig function before each test\n    shouldUseFlatConfigStub = sinon.stub(eslint, 'shouldUseFlatConfig');\n  });\n\n  afterEach(() => {\n    // Restore the original implementation after each test\n    shouldUseFlatConfigStub.restore();\n  });\n\n  it('should return ESLint when useFlatConfig is true', async () => {\n    const result = await eslint.loadESLint({ useFlatConfig: true });\n    assert.strictEqual(result, eslint.ESLint);\n    assert.ok(!shouldUseFlatConfigStub.called, 'should not check config');\n  });\n\n  it('should return LegacyESLint when useFlatConfig is false', async () => {\n    const result = await eslint.loadESLint({ useFlatConfig: false });\n    assert.strictEqual(result, eslint.LegacyESLint);\n    assert.ok(!shouldUseFlatConfigStub.called, 'should not check config');\n  });\n\n  it('should use shouldUseFlatConfig result when no parameter provided', async () => {\n    shouldUseFlatConfigStub.resolves(true);\n    const result = await eslint.loadESLint();\n    assert.strictEqual(result, eslint.ESLint);\n    assert.ok(shouldUseFlatConfigStub.calledOnce);\n  });\n\n  it('should return LegacyESLint when shouldUseFlatConfig resolves false', async () => {\n    shouldUseFlatConfigStub.resolves(false);\n    const result = await eslint.loadESLint();\n    assert.strictEqual(result, eslint.LegacyESLint);\n    assert.ok(shouldUseFlatConfigStub.calledOnce);\n  });\n\n  it('should ignore additional parameters like cwd', async () => {\n    shouldUseFlatConfigStub.resolves(true);\n    const result = await eslint.loadESLint({ cwd: '/some/path' });\n    assert.strictEqual(result, eslint.ESLint);\n    assert.ok(shouldUseFlatConfigStub.calledOnce);\n  });\n\n  it('should reject when shouldUseFlatConfig rejects', async () => {\n    const testError = new Error('Test error');\n    shouldUseFlatConfigStub.rejects(testError);\n    \n    try {\n      await eslint.loadESLint();\n      assert.fail('Should have thrown an error');\n    } catch (error) {\n      assert.strictEqual(error, testError);\n    }\n  });\n});\n```\n\nKey points about the test file:\n1. Uses sinon for stubbing the async `shouldUseFlatConfig` function\n2. Tests all important scenarios including explicit values, implicit behavior, and error cases\n3. Verifies both the return values and whether the config check was called when appropriate\n4. Tests that extra parameters are ignored as per the function's documentation\n5. Includes proper cleanup in afterEach to restore the original function\n\nThe tests cover the full behavior of the function while being maintainable and clear in their intent."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 219,
+      "completion_tokens": 962,
+      "total_tokens": 1181,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 219
+    },
+    "system_fingerprint": ""
+  }
+}

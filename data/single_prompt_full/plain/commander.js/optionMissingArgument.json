@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "optionMissingArgument",
+  "tp_access_path": "commander.Command.prototype.optionMissingArgument",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.optionMissingArgument` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\noptionMissingArgument(option) {\n    const message = `error: option '${option.flags}' argument missing`;\n    this.error(message, { code: 'commander.optionMissingArgument' });\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 123,
+    "completion_tokens": 537,
+    "total_tokens": 660,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 123
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:03:47+00:00",
+  "response": {
+    "id": "01a213a9326dcc937867e9a64afc058b",
+    "object": "chat.completion",
+    "created": 1795626199,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `optionMissingArgument` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst sinon = require('sinon');\n\ndescribe('Command.prototype.optionMissingArgument', function() {\n  let command;\n  let errorStub;\n\n  beforeEach(function() {\n    command = new commander.Command();\n    errorStub = sinon.stub(command, 'error');\n  });\n\n  afterEach(function() {\n    sinon.restore();\n  });\n\n  it('should call error with correct message when option has flags', function() {\n    const option = {\n      flags: '--test <value>'\n    };\n\n    command.optionMissingArgument(option);\n\n    assert.strictEqual(errorStub.calledOnce, true);\n    const [message, options] = errorStub.firstCall.args;\n    assert.strictEqual(message, \"error: option '--test <value>' argument missing\");\n    assert.deepStrictEqual(options, { code: 'commander.optionMissingArgument' });\n  });\n\n  it('should handle options with multiple flags', function() {\n    const option = {\n      flags: '-t, --test <value>'\n    };\n\n    command.optionMissingArgument(option);\n\n    assert.strictEqual(errorStub.calledOnce, true);\n    const [message] = errorStub.firstCall.args;\n    assert.strictEqual(message, \"error: option '-t, --test <value>' argument missing\");\n  });\n\n  it('should handle options with no flags', function() {\n    const option = {\n      flags: ''\n    };\n\n    command.optionMissingArgument(option);\n\n    assert.strictEqual(errorStub.calledOnce, true);\n    const [message] = errorStub.firstCall.args;\n    assert.strictEqual(message, \"error: option '' argument missing\");\n  });\n});\n```\n\nThis test file includes:\n1. Setup with beforeEach/afterEach to create a fresh Command instance and stub the error method for each test\n2. Tests for different scenarios:\n   - Basic case with a single flag\n   - Case with multiple flags (short and long form)\n   - Edge case with empty flags\n3. Verification that:\n   - The error method is called exactly once\n   - The correct error message is constructed\n   - The error options contain the expected error code\n\nNote: The tests use sinon for stubbing, which is a common testing utility. If you can't use sinon, you could modify the tests to use other mocking approaches or assert on the behavior indirectly."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 123,
+      "completion_tokens": 537,
+      "total_tokens": 660,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 123
+    },
+    "system_fingerprint": ""
+  }
+}

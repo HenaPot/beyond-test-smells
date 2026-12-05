@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "error",
+  "tp_access_path": "pull-stream.error",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.error` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction error (err) {\n  return function (abort, cb) {\n    cb(err)\n  }\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 99,
+    "completion_tokens": 364,
+    "total_tokens": 463,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 99
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:39:02+00:00",
+  "response": {
+    "id": "01a2146eac22fb84d5d211c95e9035b2",
+    "object": "chat.completion",
+    "created": 1795639127,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.error` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\n\ndescribe('pull_stream.error', () => {\n  it('should return a source function that calls back with the error', (done) => {\n    const testError = new Error('Test error');\n    const errorSource = pull_stream.error(testError);\n\n    errorSource(null, (err) => {\n      assert.strictEqual(err, testError);\n      done();\n    });\n  });\n\n  it('should ignore abort signal and still call back with the error', (done) => {\n    const testError = new Error('Another test error');\n    const errorSource = pull_stream.error(testError);\n\n    errorSource(true, (err) => {\n      assert.strictEqual(err, testError);\n      done();\n    });\n  });\n\n  it('should work with non-Error values as well', (done) => {\n    const testValue = 'Not an error but still an error';\n    const errorSource = pull_stream.error(testValue);\n\n    errorSource(null, (err) => {\n      assert.strictEqual(err, testValue);\n      done();\n    });\n  });\n});\n```\n\nThis test file includes three test cases:\n1. Verifies that the returned source function calls back with the provided error\n2. Ensures the abort signal is ignored and the error is still passed to the callback\n3. Demonstrates that non-Error values can also be used as \"errors\"\n\nEach test uses the standard Mocha structure with `describe` and `it`, and Node's `assert` module for assertions. The tests are asynchronous and use the `done` callback to signal completion."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 99,
+      "completion_tokens": 364,
+      "total_tokens": 463,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 99
+    },
+    "system_fingerprint": ""
+  }
+}

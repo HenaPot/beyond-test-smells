@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getErrorResults",
+  "tp_access_path": "eslint.ESLint.getErrorResults",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.ESLint.getErrorResults` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetErrorResults(results) {\n\t\tconst filtered = [];\n\n\t\tresults.forEach(result => {\n\t\t\tconst filteredMessages = result.messages.filter(isErrorMessage);\n\t\t\tconst filteredSuppressedMessages =\n\t\t\t\tresult.suppressedMessages.filter(isErrorMessage);\n\n\t\t\tif (filteredMessages.length > 0) {\n\t\t\t\tfiltered.push({\n\t\t\t\t\t...result,\n\t\t\t\t\tmessages: filteredMessages,\n\t\t\t\t\tsuppressedMessages: filteredSuppressedMessages,\n\t\t\t\t\terrorCount: filteredMessages.length,\n\t\t\t\t\twarningCount: 0,\n\t\t\t\t\tfixableErrorCount: result.fixableErrorCount,\n\t\t\t\t\tfixableWarningCount: 0,\n\t\t\t\t});\n\t\t\t}\n\t\t});\n\n\t\treturn filtered;\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 269,
+    "completion_tokens": 1182,
+    "total_tokens": 1451,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 269
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:15:59+00:00",
+  "response": {
+    "id": "01a213eb45a761093e5af0cdc9920cb4",
+    "object": "chat.completion",
+    "created": 1795630515,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me break down the function's behavior and test cases first:\n\n1. **Function Purpose**: The `getErrorResults` function filters ESLint results to only include files that have error messages (not warnings), and modifies the counts accordingly.\n\n2. **Key Behaviors**:\n   - Only returns results with at least one error message\n   - Filters out all warning messages (both regular and suppressed)\n   - Preserves error messages that match `isErrorMessage` criteria\n   - Updates counts:\n     - `errorCount` becomes the filtered error count\n     - `warningCount` becomes 0\n     - `fixableWarningCount` becomes 0\n     - `fixableErrorCount` remains unchanged\n\n3. **Test Cases Needed**:\n   - Empty input array\n   - Results with only warnings (should be filtered out)\n   - Results with mixed errors and warnings (should keep only errors)\n   - Results with suppressed errors/warnings (should filter suppressed too)\n   - Verify counts are correctly updated\n   - Verify original result properties are preserved\n   - Verify fixable counts are handled correctly\n\n4. **Edge Cases**:\n   - Missing required properties in result objects\n   - Results with no messages at all\n   - Non-array inputs\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\n// Helper function to create mock results\nfunction createMockResult(filePath, messages = [], suppressedMessages = [], errorCount = 0, warningCount = 0, fixableErrorCount = 0, fixableWarningCount = 0) {\n    return {\n        filePath,\n        messages,\n        suppressedMessages,\n        errorCount,\n        warningCount,\n        fixableErrorCount,\n        fixableWarningCount,\n        source: 'mock source'\n    };\n}\n\n// Helper to create error/warning messages\nfunction createMessage(ruleId, severity, message = 'mock message') {\n    return { ruleId, severity, message };\n}\n\ndescribe('ESLint.getErrorResults', () => {\n    it('should return empty array for empty input', () => {\n        const results = [];\n        const filtered = eslint.ESLint.prototype.getErrorResults(results);\n        assert.deepStrictEqual(filtered, []);\n    });\n\n    it('should filter out results with only warnings', () => {\n        const results = [\n            createMockResult('file1.js', [\n                createMessage('rule1', 1) // warning\n            ])\n        ];\n        const filtered = eslint.ESLint.prototype.getErrorResults(results);\n        assert.deepStrictEqual(filtered, []);\n    });\n\n    it('should keep results with errors and filter messages', () => {\n        const results = [\n            createMockResult('file1.js', [\n                createMessage('rule1', 2), // error\n                createMessage('rule2', 1)  // warning\n            ], [], 1, 1)\n        ];\n        const filtered = eslint.ESLint.prototype.getErrorResults(results);\n        \n        assert.strictEqual(filtered.length, 1);\n        assert.strictEqual(filtered[0].messages.length, 1);\n        assert.strictEqual(filtered[0].messages[0].severity, 2);\n        assert.strictEqual(filtered[0].errorCount, 1);\n        assert.strictEqual(filtered[0].warningCount, 0);\n    });\n\n    it('should filter suppressed messages too', () => {\n        const results = [\n            createMockResult('file1.js', \n                [createMessage('rule1', 2)], // error\n                [createMessage('rule2', 1)]  // suppressed warning\n            )\n        ];\n        const filtered = eslint.ESLint.prototype.getErrorResults(results);\n        \n        assert.strictEqual(filtered.length, 1);\n        assert.strictEqual(filtered[0].suppressedMessages.length, 0);\n    });\n\n    it('should preserve all non-message properties', () => {\n        const results = [\n            createMockResult('file1.js', [createMessage('rule1', 2)])\n        ];\n        const filtered = eslint.ESLint.prototype.getErrorResults(results);\n        \n        assert.strictEqual(filtered[0].filePath, 'file1.js');\n        assert.strictEqual(filtered[0].source, 'mock source');\n    });\n\n    it('should handle fixable counts correctly', () => {\n        const results = [\n            createMockResult('file1.js', \n                [createMessage('rule1', 2)], \n                [], \n                1, 0, 1, 0\n            )\n        ];\n        const filtered = eslint.ESLint.prototype.getErrorResults(results);\n        \n        assert.strictEqual(filtered[0].fixableErrorCount, 1);\n        assert.strictEqual(filtered[0].fixableWarningCount, 0);\n    });\n\n    it('should return multiple results when they contain errors', () => {\n        const results = [\n            createMockResult('file1.js', [createMessage('rule1', 2)]),\n            createMockResult('file2.js', [createMessage('rule1', 1)]), // warning only\n            createMockResult('file3.js', [createMessage('rule1', 2)])\n        ];\n        const filtered = eslint.ESLint.prototype.getErrorResults(results);\n        \n        assert.strictEqual(filtered.length, 2);\n        assert.strictEqual(filtered[0].filePath, 'file1.js');\n        assert.strictEqual(filtered[1].filePath, 'file3.js');\n    });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 269,
+      "completion_tokens": 1182,
+      "total_tokens": 1451,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 269
+    },
+    "system_fingerprint": ""
+  }
+}

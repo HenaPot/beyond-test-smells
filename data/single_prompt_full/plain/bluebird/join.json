@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "bluebird",
+  "target": "join",
+  "tp_access_path": "bluebird.join",
+  "package": "bluebird",
+  "prompt": "Write unit tests for the function `bluebird.join` from the npm package `bluebird`.\nLoad the package with: const bluebird = require('bluebird');\n\nHere is the function's code:\n```js\nfunction () {\n    var last = arguments.length - 1;\n    var fn;\n    if (last > 0 && typeof arguments[last] === \"function\") {\n        fn = arguments[last];\n        if (!false) {\n            if (last <= 8 && canEvaluate) {\n                var ret = new Promise(INTERNAL);\n                ret._captureStackTrace();\n                var HolderClass = holderClasses[last - 1];\n                var holder = new HolderClass(fn);\n                var callbacks = thenCallbacks;\n\n                for (var i = 0; i < last; ++i) {\n                    var maybePromise = tryConvertToPromise(arguments[i], ret);\n                    if (maybePromise instanceof Promise) {\n                        maybePromise = maybePromise._target();\n                        var bitField = maybePromise._bitField;\n                        ;\n                        if (((bitField & 50397184) === 0)) {\n                            maybePromise._then(callbacks[i], reject,\n                                               undefined, ret, holder);\n                            promiseSetters[i](maybePromise, holder);\n                            holder.asyncNeeded = false;\n                        } else if (((bitField & 33554432) !== 0)) {\n                            callbacks[i].call(ret,\n                                              maybePromise._value(), holder);\n                        } else if (((bitField & 16777216) !== 0)) {\n                            ret._reject(maybePromise._reason());\n                        } else {\n                            ret._cancel();\n                        }\n                    } else {\n                        callbacks[i].call(ret, maybePromise, holder);\n                    }\n                }\n\n                if (!ret._isFateSealed()) {\n                    if (holder.asyncNeeded) {\n                        var context = Promise._getContext();\n                        holder.fn = util.contextBind(context, holder.fn);\n                    }\n                    ret._setAsyncGuaranteed();\n                    ret._setOnCancel(holder);\n                }\n                return ret;\n            }\n        }\n    }\n    var $_len = arguments.length;var args = new Array($_len); for(var $_i = 0; $_i < $_len ; ++$_i) {args[$_i] = arguments[$_i ];};\n    if (fn) args.pop();\n    var ret = new PromiseArray(args).promise();\n    return fn !== undefined ? ret.spread(fn) : ret;\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 559,
+    "completion_tokens": 977,
+    "total_tokens": 1536,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 559
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T15:31:21+00:00",
+  "response": {
+    "id": "01a213549b9bc9a80f0f3c6e2b4581b0",
+    "object": "chat.completion",
+    "created": 1795620641,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a comprehensive test file for the `bluebird.join` function using Mocha and Node's assert module:\n\n```js\nconst bluebird = require('bluebird');\nconst assert = require('assert');\n\ndescribe('bluebird.join', function() {\n  it('should resolve with the combined values when all promises resolve', function(done) {\n    const p1 = bluebird.resolve(1);\n    const p2 = bluebird.resolve(2);\n    const p3 = bluebird.resolve(3);\n\n    bluebird.join(p1, p2, p3, function(a, b, c) {\n      assert.strictEqual(a, 1);\n      assert.strictEqual(b, 2);\n      assert.strictEqual(c, 3);\n      done();\n    });\n  });\n\n  it('should work with mixed promises and plain values', function(done) {\n    const p1 = bluebird.resolve('hello');\n    const plainValue = 'world';\n\n    bluebird.join(p1, plainValue, function(a, b) {\n      assert.strictEqual(a, 'hello');\n      assert.strictEqual(b, 'world');\n      done();\n    });\n  });\n\n  it('should reject if any promise rejects', function(done) {\n    const p1 = bluebird.resolve(1);\n    const p2 = bluebird.reject(new Error('fail'));\n    const p3 = bluebird.resolve(3);\n\n    bluebird.join(p1, p2, p3, function() {\n      assert.fail('should not be called');\n    }).catch(function(err) {\n      assert.strictEqual(err.message, 'fail');\n      done();\n    });\n  });\n\n  it('should work with no callback function', function(done) {\n    const p1 = bluebird.resolve(1);\n    const p2 = bluebird.resolve(2);\n\n    bluebird.join(p1, p2).then(function(results) {\n      assert.deepStrictEqual(results, [1, 2]);\n      done();\n    });\n  });\n\n  it('should work with a single promise argument', function(done) {\n    const p1 = bluebird.resolve(42);\n\n    bluebird.join(p1, function(result) {\n      assert.strictEqual(result, 42);\n      done();\n    });\n  });\n\n  it('should preserve the correct this context', function(done) {\n    const context = { value: 'test' };\n    const p1 = bluebird.resolve(1);\n\n    function callback(a) {\n      assert.strictEqual(this, context);\n      assert.strictEqual(a, 1);\n      done();\n    }\n\n    bluebird.join.call(context, p1, callback);\n  });\n\n  it('should work with up to 8 promises (optimized path)', function(done) {\n    const promises = Array(8).fill().map((_, i) => bluebird.resolve(i + 1));\n\n    bluebird.join(...promises, function() {\n      const args = Array.from(arguments);\n      assert.deepStrictEqual(args, [1, 2, 3, 4, 5, 6, 7, 8]);\n      done();\n    });\n  });\n\n  it('should work with more than 8 promises (fallback path)', function(done) {\n    const promises = Array(10).fill().map((_, i) => bluebird.resolve(i + 1));\n\n    bluebird.join(...promises, function() {\n      const args = Array.from(arguments);\n      assert.deepStrictEqual(args, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);\n      done();\n    });\n  });\n\n  it('should cancel properly when requested', function(done) {\n    let canceled = false;\n    const p1 = new bluebird((resolve) => {\n      setTimeout(resolve, 50);\n    }).onCancel(() => {\n      canceled = true;\n    });\n\n    const joined = bluebird.join(p1, function() {});\n    joined.cancel();\n\n    setTimeout(() => {\n      assert(canceled, 'should have been canceled');\n      done();\n    }, 10);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic functionality with multiple resolved promises\n2. Mixed promises and plain values\n3. Rejection handling\n4. No callback function case\n5. Single promise argument\n6. Context preservation\n7. Both optimized (<=8 promises) and fallback (>8 promises) paths\n8. Cancellation behavior\n\nThe tests verify both the happy path and error cases, as well as edge cases like the optimized path for 8 or fewer promises and the fallback path for more than 8 promises."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 559,
+      "completion_tokens": 977,
+      "total_tokens": 1536,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 559
+    },
+    "system_fingerprint": ""
+  }
+}

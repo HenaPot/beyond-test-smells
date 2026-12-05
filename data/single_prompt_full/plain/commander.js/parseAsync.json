@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "parseAsync",
+  "tp_access_path": "commander.Command.prototype.parseAsync",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.parseAsync` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nasync parseAsync(argv, parseOptions) {\n    this._prepareForParse();\n    const userArgs = this._prepareUserArgs(argv, parseOptions);\n    await this._parseCommand([], userArgs);\n\n    return this;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 126,
+    "completion_tokens": 589,
+    "total_tokens": 715,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 126
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:11:00+00:00",
+  "response": {
+    "id": "01a213b01dc488ac65d51499f0eada97",
+    "object": "chat.completion",
+    "created": 1795626639,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `parseAsync` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\nconst { describe, it } = require('mocha');\n\ndescribe('commander.Command.prototype.parseAsync', () => {\n  it('should return the command instance', async () => {\n    const cmd = new commander.Command();\n    const result = await cmd.parseAsync([]);\n    assert.strictEqual(result, cmd);\n  });\n\n  it('should parse empty arguments', async () => {\n    const cmd = new commander.Command();\n    await cmd.parseAsync([]);\n    assert.strictEqual(cmd.args.length, 0);\n  });\n\n  it('should parse command arguments', async () => {\n    const cmd = new commander.Command();\n    cmd.argument('<file>', 'file to process');\n    await cmd.parseAsync(['test.txt']);\n    assert.deepStrictEqual(cmd.args, ['test.txt']);\n  });\n\n  it('should handle options', async () => {\n    const cmd = new commander.Command();\n    cmd.option('-d, --debug', 'enable debug mode');\n    await cmd.parseAsync(['--debug']);\n    assert.strictEqual(cmd.opts().debug, true);\n  });\n\n  it('should handle async action', async () => {\n    const cmd = new commander.Command();\n    let executed = false;\n    cmd.action(async () => {\n      await new Promise(resolve => setTimeout(resolve, 10));\n      executed = true;\n    });\n    await cmd.parseAsync([]);\n    assert.strictEqual(executed, true);\n  });\n\n  it('should handle parseOptions', async () => {\n    const cmd = new commander.Command();\n    cmd.argument('[arg]');\n    await cmd.parseAsync(['test'], { from: 'user' });\n    assert.deepStrictEqual(cmd.args, ['test']);\n  });\n\n  it('should maintain chainability', async () => {\n    const cmd = new commander.Command();\n    const result = await cmd.parseAsync([]).option('-v, --verbose', 'verbose output');\n    assert.strictEqual(result, cmd);\n    assert.notStrictEqual(cmd.options.length, 0);\n  });\n});\n```\n\nThis test suite covers:\n\n1. Basic functionality - returning the command instance\n2. Parsing empty arguments\n3. Parsing command arguments\n4. Handling options\n5. Supporting async actions\n6. Using parseOptions parameter\n7. Maintaining chainability of the command\n\nThe tests use Node's assert module for assertions and follow Mocha's describe/it structure. Each test creates a fresh command instance to prevent test pollution.\n\nNote that this tests the public behavior of the function rather than implementation details. The tests would need to be adjusted if the command constructor's behavior changes in future versions of commander."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 126,
+      "completion_tokens": 589,
+      "total_tokens": 715,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 126
+    },
+    "system_fingerprint": ""
+  }
+}

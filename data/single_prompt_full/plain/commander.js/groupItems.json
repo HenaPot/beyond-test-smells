@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "groupItems",
+  "tp_access_path": "commander.Help.prototype.groupItems",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.groupItems` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ngroupItems(unsortedItems, visibleItems, getGroup) {\n    const result = new Map();\n    // Add groups in order of appearance in unsortedItems.\n    unsortedItems.forEach((item) => {\n      const group = getGroup(item);\n      if (!result.has(group)) result.set(group, []);\n    });\n    // Add items in order of appearance in visibleItems.\n    visibleItems.forEach((item) => {\n      const group = getGroup(item);\n      if (!result.has(group)) {\n        result.set(group, []);\n      }\n      result.get(group).push(item);\n    });\n    return result;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 208,
+    "completion_tokens": 1023,
+    "total_tokens": 1231,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 208
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:45:08+00:00",
+  "response": {
+    "id": "01a2139802b79cfacacb169f72ced20c",
+    "object": "chat.completion",
+    "created": 1795625059,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `groupItems` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.groupItems', function() {\n  it('should return empty map for empty inputs', function() {\n    const help = new commander.Help();\n    const result = help.groupItems([], [], () => {});\n    assert.ok(result instanceof Map);\n    assert.strictEqual(result.size, 0);\n  });\n\n  it('should group items by their group value', function() {\n    const help = new commander.Help();\n    const unsortedItems = [\n      { name: 'a', group: 'alpha' },\n      { name: 'b', group: 'beta' },\n      { name: 'c', group: 'alpha' }\n    ];\n    const visibleItems = [\n      { name: 'a', group: 'alpha' },\n      { name: 'c', group: 'alpha' },\n      { name: 'b', group: 'beta' }\n    ];\n    const result = help.groupItems(unsortedItems, visibleItems, item => item.group);\n    \n    assert.strictEqual(result.size, 2);\n    assert.deepStrictEqual(Array.from(result.keys()), ['alpha', 'beta']);\n    assert.deepStrictEqual(result.get('alpha'), [\n      { name: 'a', group: 'alpha' },\n      { name: 'c', group: 'alpha' }\n    ]);\n    assert.deepStrictEqual(result.get('beta'), [\n      { name: 'b', group: 'beta' }\n    ]);\n  });\n\n  it('should maintain group order from unsortedItems and item order from visibleItems', function() {\n    const help = new commander.Help();\n    const unsortedItems = [\n      { name: 'c', group: 'gamma' },\n      { name: 'a', group: 'alpha' },\n      { name: 'b', group: 'beta' }\n    ];\n    const visibleItems = [\n      { name: 'b', group: 'beta' },\n      { name: 'a', group: 'alpha' },\n      { name: 'c', group: 'gamma' }\n    ];\n    const result = help.groupItems(unsortedItems, visibleItems, item => item.group);\n    \n    assert.deepStrictEqual(Array.from(result.keys()), ['gamma', 'alpha', 'beta']);\n    assert.deepStrictEqual(result.get('alpha'), [\n      { name: 'a', group: 'alpha' }\n    ]);\n    assert.deepStrictEqual(result.get('beta'), [\n      { name: 'b', group: 'beta' }\n    ]);\n    assert.deepStrictEqual(result.get('gamma'), [\n      { name: 'c', group: 'gamma' }\n    ]);\n  });\n\n  it('should include groups even if they have no visible items', function() {\n    const help = new commander.Help();\n    const unsortedItems = [\n      { name: 'a', group: 'alpha' },\n      { name: 'b', group: 'beta' }\n    ];\n    const visibleItems = [\n      { name: 'a', group: 'alpha' }\n    ];\n    const result = help.groupItems(unsortedItems, visibleItems, item => item.group);\n    \n    assert.strictEqual(result.size, 2);\n    assert.deepStrictEqual(Array.from(result.keys()), ['alpha', 'beta']);\n    assert.deepStrictEqual(result.get('alpha'), [\n      { name: 'a', group: 'alpha' }\n    ]);\n    assert.deepStrictEqual(result.get('beta'), []);\n  });\n\n  it('should handle items with undefined group', function() {\n    const help = new commander.Help();\n    const unsortedItems = [\n      { name: 'a', group: 'alpha' },\n      { name: 'b' }\n    ];\n    const visibleItems = [\n      { name: 'a', group: 'alpha' },\n      { name: 'b' }\n    ];\n    const result = help.groupItems(unsortedItems, visibleItems, item => item.group);\n    \n    assert.strictEqual(result.size, 2);\n    assert.deepStrictEqual(Array.from(result.keys()), ['alpha', undefined]);\n    assert.deepStrictEqual(result.get('alpha'), [\n      { name: 'a', group: 'alpha' }\n    ]);\n    assert.deepStrictEqual(result.get(undefined), [\n      { name: 'b' }\n    ]);\n  });\n});\n```\n\nThis test suite covers:\n1. Empty input case\n2. Basic grouping functionality\n3. Order preservation (group order from unsortedItems, item order from visibleItems)\n4. Groups with no visible items\n5. Handling of undefined groups\n\nThe tests verify both the structure of the returned Map and the ordering of groups/items."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 208,
+      "completion_tokens": 1023,
+      "total_tokens": 1231,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 208
+    },
+    "system_fingerprint": ""
+  }
+}

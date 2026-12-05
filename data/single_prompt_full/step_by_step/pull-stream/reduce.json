@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "pull-stream",
+  "target": "reduce",
+  "tp_access_path": "pull-stream.reduce",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.reduce` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction reduce (reducer, acc, cb ) {\n  if(!cb) cb = acc, acc = null\n  var sink = drain(function (data) {\n    acc = reducer(acc, data)\n  }, function (err) {\n    cb(err, acc)\n  })\n  if (arguments.length === 2)\n    return function (source) {\n      source(null, function (end, data) {\n        //if ended immediately, and no initial...\n        if(end) return cb(end === true ? null : end)\n        acc = data; sink(source)\n      })\n    }\n  else\n    return sink\n}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 249,
+    "completion_tokens": 1021,
+    "total_tokens": 1270,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 249
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:53:24+00:00",
+  "response": {
+    "id": "01a2147b73e3a41e458928d4f3ada71d",
+    "object": "chat.completion",
+    "created": 1795639964,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `pull_stream.reduce` function step by step:\n\n1. **Function Purpose**:\n   - Reduces values from a pull-stream using a reducer function\n   - Similar to Array.reduce but for streams\n   - Can work with or without an initial accumulator value\n\n2. **Behavior Cases**:\n   - With initial accumulator (3 args: reducer, acc, cb)\n   - Without initial accumulator (2 args: reducer, cb) - first value becomes accumulator\n   - Handles empty streams (should return initial acc or undefined)\n   - Handles error cases\n   - Properly accumulates values using the reducer\n\n3. **Edge Cases**:\n   - Empty stream with no initial accumulator\n   - Stream that ends immediately\n   - Stream with error\n   - Reducer that throws errors\n   - Single value stream without initial accumulator\n\n4. **Expected Outputs**:\n   - Should call callback with final accumulated value\n   - Should handle errors properly\n   - Should work with both sync and async reducers\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst reduce = pull_stream.reduce;\n\ndescribe('pull-stream.reduce', function() {\n  it('should reduce with initial accumulator', function(done) {\n    const source = pull_stream.values([1, 2, 3]);\n    const sum = (a, b) => a + b;\n    \n    pull_stream(\n      source,\n      reduce(sum, 10, function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, 16); // 10 + 1 + 2 + 3\n        done();\n      })\n    );\n  });\n\n  it('should reduce without initial accumulator (first value as seed)', function(done) {\n    const source = pull_stream.values([5, 10, 15]);\n    const sum = (a, b) => a + b;\n    \n    pull_stream(\n      source,\n      reduce(sum, function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, 30); // 5 + 10 + 15\n        done();\n      })\n    );\n  });\n\n  it('should handle empty stream with initial accumulator', function(done) {\n    const source = pull_stream.values([]);\n    const sum = (a, b) => a + b;\n    \n    pull_stream(\n      source,\n      reduce(sum, 42, function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, 42);\n        done();\n      })\n    );\n  });\n\n  it('should handle empty stream without initial accumulator', function(done) {\n    const source = pull_stream.values([]);\n    const sum = (a, b) => a + b;\n    \n    pull_stream(\n      source,\n      reduce(sum, function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, undefined);\n        done();\n      })\n    );\n  });\n\n  it('should handle stream errors', function(done) {\n    const source = function() {\n      return function(end, cb) {\n        cb(new Error('test error'));\n      };\n    };\n    const sum = (a, b) => a + b;\n    \n    pull_stream(\n      source,\n      reduce(sum, 0, function(err, result) {\n        assert(err instanceof Error);\n        assert.strictEqual(err.message, 'test error');\n        done();\n      })\n    );\n  });\n\n  it('should handle reducer errors', function(done) {\n    const source = pull_stream.values([1, 2, 3]);\n    const badReducer = (a, b) => {\n      throw new Error('reducer error');\n    };\n    \n    pull_stream(\n      source,\n      reduce(badReducer, 0, function(err, result) {\n        assert(err instanceof Error);\n        assert.strictEqual(err.message, 'reducer error');\n        done();\n      })\n    );\n  });\n\n  it('should work with single value stream without accumulator', function(done) {\n    const source = pull_stream.values([42]);\n    const sum = (a, b) => a + b;\n    \n    pull_stream(\n      source,\n      reduce(sum, function(err, result) {\n        assert.ifError(err);\n        assert.strictEqual(result, 42);\n        done();\n      })\n    );\n  });\n});\n```\n\nThe test file covers:\n1. Normal operation with initial accumulator\n2. Normal operation without initial accumulator\n3. Empty stream cases (with and without accumulator)\n4. Error cases (stream error and reducer error)\n5. Edge case of single value without accumulator\n\nEach test uses pull-stream's values helper to create a source stream and verifies the reduce operation works as expected, including proper error handling. The tests use Mocha's describe/it structure and Node's assert module as requested."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 249,
+      "completion_tokens": 1021,
+      "total_tokens": 1270,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 249
+    },
+    "system_fingerprint": ""
+  }
+}

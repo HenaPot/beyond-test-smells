@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "getOptionValueSource",
+  "tp_access_path": "commander.Command.prototype.getOptionValueSource",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Command.prototype.getOptionValueSource` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\ngetOptionValueSource(key) {\n    return this._optionValueSources[key];\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 142,
+    "completion_tokens": 601,
+    "total_tokens": 743,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 142
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T16:43:10+00:00",
+  "response": {
+    "id": "01a21396662bd0c04bb99d709554acec",
+    "object": "chat.completion",
+    "created": 1795624953,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function first:\n\n1. **Function Purpose**: \n   - The function `getOptionValueSource` retrieves the source of an option value for a given key from a Commander command object.\n   - It acts as a simple getter for the internal `_optionValueSources` object property.\n\n2. **Inputs and Edge Cases**:\n   - **Happy Path**: Key exists in `_optionValueSources` - should return the corresponding value\n   - **Key Not Found**: Key doesn't exist - should return undefined (default JS behavior)\n   - **Edge Cases**:\n     - Empty string key\n     - Non-string key (though unlikely in Commander's usage)\n     - Undefined/null key\n     - When `_optionValueSources` is empty or undefined\n\n3. **Expected Outputs**:\n   - Should return whatever value is stored in `_optionValueSources[key]`\n   - Should not throw errors for missing keys\n   - Should handle various key types (though Commander likely uses string keys)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Command.prototype.getOptionValueSource', function() {\n  let command;\n\n  beforeEach(function() {\n    command = new commander.Command();\n    // Setup initial state with some values\n    command._optionValueSources = {\n      foo: 'config',\n      bar: 'env',\n      '': 'cli',\n      'numeric-key': 'default'\n    };\n  });\n\n  it('should return value for existing key', function() {\n    assert.strictEqual(command.getOptionValueSource('foo'), 'config');\n    assert.strictEqual(command.getOptionValueSource('bar'), 'env');\n  });\n\n  it('should return undefined for non-existent key', function() {\n    assert.strictEqual(command.getOptionValueSource('nonexistent'), undefined);\n  });\n\n  it('should handle empty string key', function() {\n    assert.strictEqual(command.getOptionValueSource(''), 'cli');\n  });\n\n  it('should handle numeric-looking key', function() {\n    assert.strictEqual(command.getOptionValueSource('numeric-key'), 'default');\n  });\n\n  it('should return undefined when key is undefined', function() {\n    assert.strictEqual(command.getOptionValueSource(undefined), undefined);\n  });\n\n  it('should return undefined when key is null', function() {\n    assert.strictEqual(command.getOptionValueSource(null), undefined);\n  });\n\n  it('should work when _optionValueSources is empty', function() {\n    command._optionValueSources = {};\n    assert.strictEqual(command.getOptionValueSource('foo'), undefined);\n  });\n\n  it('should work when _optionValueSources is undefined', function() {\n    command._optionValueSources = undefined;\n    assert.strictEqual(command.getOptionValueSource('foo'), undefined);\n  });\n});\n```"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 601,
+      "total_tokens": 743,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 142
+    },
+    "system_fingerprint": ""
+  }
+}

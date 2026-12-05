@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "styleCommandText",
+  "tp_access_path": "commander.Help.prototype.styleCommandText",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleCommandText` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleCommandText(str) {\n    return str;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 92,
+    "completion_tokens": 431,
+    "total_tokens": 523,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 92
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:28:09+00:00",
+  "response": {
+    "id": "01a213bfd992b8c129f759a1cb6955d6",
+    "object": "chat.completion",
+    "created": 1795627670,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `styleCommandText` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\n\ndescribe('commander.Help.prototype.styleCommandText', function() {\n  let helpInstance;\n\n  beforeEach(function() {\n    // Create a new instance of Help for each test\n    helpInstance = new commander.Help();\n  });\n\n  it('should return the input string unchanged', function() {\n    const input = 'test command string';\n    const result = helpInstance.styleCommandText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle empty string', function() {\n    const input = '';\n    const result = helpInstance.styleCommandText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle strings with special characters', function() {\n    const input = 'command --option=\"value\" <required>';\n    const result = helpInstance.styleCommandText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should handle multi-line strings', function() {\n    const input = 'command\\nsubcommand\\n--option';\n    const result = helpInstance.styleCommandText(input);\n    assert.strictEqual(result, input);\n  });\n\n  it('should return the same reference for identical inputs', function() {\n    const input = 'same input';\n    const result1 = helpInstance.styleCommandText(input);\n    const result2 = helpInstance.styleCommandText(input);\n    assert.strictEqual(result1, result2);\n  });\n});\n```\n\nThis test suite includes:\n1. A basic test verifying the function returns the input unchanged\n2. A test for empty string handling\n3. A test for strings with special characters\n4. A test for multi-line strings\n5. A test verifying the same input returns the same reference\n\nSince the current implementation simply returns the input string unchanged, these tests verify that behavior. If the implementation changes in the future to add styling, the tests would need to be updated to match the new expected behavior."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 92,
+      "completion_tokens": 431,
+      "total_tokens": 523,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 92
+    },
+    "system_fingerprint": ""
+  }
+}

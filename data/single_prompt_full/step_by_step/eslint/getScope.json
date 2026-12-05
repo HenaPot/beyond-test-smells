@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "getScope",
+  "tp_access_path": "eslint.SourceCode.prototype.getScope",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.getScope` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\ngetScope(currentNode) {\n\t\tif (!currentNode) {\n\t\t\tthrow new TypeError(\"Missing required argument: node.\");\n\t\t}\n\n\t\t// check cache first\n\t\tconst cache = this[caches].get(\"scopes\");\n\t\tconst cachedScope = cache.get(currentNode);\n\n\t\tif (cachedScope) {\n\t\t\treturn cachedScope;\n\t\t}\n\n\t\t// On Program node, get the outermost scope to avoid return Node.js special function scope or ES modules scope.\n\t\tconst inner = currentNode.type !== \"Program\";\n\n\t\tfor (let node = currentNode; node; node = node.parent) {\n\t\t\tconst scope = this.scopeManager.acquire(node, inner);\n\n\t\t\tif (scope) {\n\t\t\t\tif (scope.type === \"function-expression-name\") {\n\t\t\t\t\tcache.set(currentNode, scope.childScopes[0]);\n\t\t\t\t\treturn scope.childScopes[0];\n\t\t\t\t}\n\n\t\t\t\tcache.set(currentNode, scope);\n\t\t\t\treturn scope;\n\t\t\t}\n\t\t}\n\n\t\tcache.set(currentNode, this.scopeManager.scopes[0]);\n\t\treturn this.scopeManager.scopes[0];\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 353,
+    "completion_tokens": 1060,
+    "total_tokens": 1413,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 353
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:32:03+00:00",
+  "response": {
+    "id": "01a213fa01d6efbc4212984aa7ef33e6",
+    "object": "chat.completion",
+    "created": 1795631481,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `getScope` function and determine what tests we should write:\n\nAnalysis:\n1. Purpose: Gets the scope for a given AST node, with caching for performance.\n2. Key behaviors:\n   - Throws TypeError if no node is provided\n   - Checks cache first, returns cached scope if found\n   - For Program nodes, gets the outermost scope\n   - For other nodes, traverses up the AST to find the containing scope\n   - Handles special case for function-expression-name scopes\n   - Falls back to global scope if no other scope found\n3. Important test cases:\n   - Missing/undefined node (should throw)\n   - Program node (should get outer scope)\n   - Regular node (should get containing scope)\n   - Function expression name scope (special case)\n   - Cached scope (should return cached version)\n   - Node with no parent (should return global scope)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\n\ndescribe('SourceCode.prototype.getScope', () => {\n    let sourceCode;\n    let mockScopeManager;\n    let mockNode;\n    let mockProgramNode;\n    let mockFunctionExpressionNode;\n\n    beforeEach(() => {\n        // Setup mock scope manager\n        mockScopeManager = {\n            acquire: (node, inner) => {\n                if (node.type === 'Program' && !inner) {\n                    return { type: 'program', isGlobal: true };\n                }\n                if (node.type === 'FunctionExpression') {\n                    return { \n                        type: 'function-expression-name', \n                        childScopes: [{ type: 'function' }] \n                    };\n                }\n                if (node.scopeType === 'block') {\n                    return { type: 'block' };\n                }\n                return null;\n            },\n            scopes: [{ type: 'global' }]\n        };\n\n        // Setup mock nodes\n        mockProgramNode = { type: 'Program', parent: null };\n        mockFunctionExpressionNode = { \n            type: 'FunctionExpression', \n            parent: mockProgramNode \n        };\n        mockNode = {\n            type: 'Identifier',\n            scopeType: 'block',\n            parent: mockProgramNode\n        };\n\n        // Create SourceCode instance with mock data\n        sourceCode = new eslint.SourceCode('', {});\n        sourceCode.scopeManager = mockScopeManager;\n        \n        // Initialize cache - this is normally done internally\n        sourceCode[caches] = new Map();\n        sourceCode[caches].set('scopes', new WeakMap());\n    });\n\n    it('should throw TypeError when called without node', () => {\n        assert.throws(\n            () => sourceCode.getScope(),\n            { name: 'TypeError', message: 'Missing required argument: node.' }\n        );\n    });\n\n    it('should return cached scope when available', () => {\n        const expectedScope = { type: 'cached' };\n        sourceCode[caches].get('scopes').set(mockNode, expectedScope);\n        \n        const result = sourceCode.getScope(mockNode);\n        assert.strictEqual(result, expectedScope);\n    });\n\n    it('should return outer scope for Program node', () => {\n        const result = sourceCode.getScope(mockProgramNode);\n        assert.strictEqual(result.type, 'program');\n        assert.strictEqual(result.isGlobal, true);\n    });\n\n    it('should return containing scope for regular node', () => {\n        const result = sourceCode.getScope(mockNode);\n        assert.strictEqual(result.type, 'block');\n    });\n\n    it('should return child scope for function-expression-name', () => {\n        const result = sourceCode.getScope(mockFunctionExpressionNode);\n        assert.strictEqual(result.type, 'function');\n    });\n\n    it('should fall back to global scope when no other scope found', () => {\n        const nodeWithNoParent = { type: 'Identifier' };\n        const result = sourceCode.getScope(nodeWithNoParent);\n        assert.strictEqual(result.type, 'global');\n    });\n\n    it('should cache the found scope', () => {\n        const scopeCache = sourceCode[caches].get('scopes');\n        assert.strictEqual(scopeCache.get(mockNode), undefined);\n        \n        const result = sourceCode.getScope(mockNode);\n        assert.strictEqual(scopeCache.get(mockNode), result);\n    });\n});\n\n// Symbol for accessing private cache - this would normally be imported from eslint\nconst caches = Symbol('eslint-source-code-caches');\n```\n\nKey points about the test implementation:\n1. Sets up a comprehensive test environment with mock scope manager and AST nodes\n2. Tests all major functionality points including error cases\n3. Verifies both the return values and side effects (caching)\n4. Uses proper assertions for both values and errors\n5. Handles the private cache symbol appropriately\n6. Tests both happy paths and edge cases\n\nThe tests cover all the important behaviors while keeping the mocks simple enough to verify the function's logic without testing implementation details too heavily."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 353,
+      "completion_tokens": 1060,
+      "total_tokens": 1413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 353
+    },
+    "system_fingerprint": ""
+  }
+}

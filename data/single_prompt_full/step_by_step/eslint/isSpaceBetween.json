@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "eslint",
+  "target": "isSpaceBetween",
+  "tp_access_path": "eslint.SourceCode.prototype.isSpaceBetween",
+  "package": "eslint",
+  "prompt": "Write unit tests for the function `eslint.SourceCode.prototype.isSpaceBetween` from the npm package `eslint`.\nLoad the package with: const eslint = require('eslint');\n\nHere is the function's code:\n```js\nisSpaceBetween(first, second) {\n\t\treturn isSpaceBetween(this, first, second, false);\n\t}\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 148,
+    "completion_tokens": 1358,
+    "total_tokens": 1506,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 148
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T18:40:55+00:00",
+  "response": {
+    "id": "01a21401edd01f759a8f412c4059d9d0",
+    "object": "chat.completion",
+    "created": 1795632000,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the `isSpaceBetween` function step by step before writing the tests:\n\nAnalysis:\n1. The function checks if there's whitespace between two tokens/nodes in source code\n2. It delegates to an internal `isSpaceBetween` function with 4 parameters\n3. The first parameter is the SourceCode instance (`this`)\n4. The last parameter is `false` (purpose unclear without seeing internal implementation)\n5. Important considerations:\n   - Should handle adjacent tokens with no space\n   - Should handle tokens with space between them\n   - Should handle tokens with comments between them (should this count as space?)\n   - Should handle tokens on different lines\n   - Should handle edge cases (first token is last in file, invalid inputs)\n   - Should handle various whitespace types (space, tab, newline)\n\nEdge cases to test:\n1. Consecutive tokens with no space\n2. Tokens separated by single space\n3. Tokens separated by multiple spaces/tabs/newlines\n4. Tokens with comments between them\n5. Tokens at start/end of file\n6. Invalid inputs (null/undefined tokens)\n7. Non-consecutive tokens (other tokens between them)\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst eslint = require('eslint');\nconst { SourceCode } = eslint;\n\ndescribe('SourceCode.prototype.isSpaceBetween', () => {\n    let sourceCode;\n\n    before(() => {\n        // Create a SourceCode instance with sample code for testing\n        const text = [\n            'function foo() {',\n            '  var x = 1; // comment',\n            '  var y = 2;',\n            '}'\n        ].join('\\n');\n        \n        const ast = {\n            type: 'Program',\n            body: [],\n            range: [0, text.length],\n            loc: {\n                start: { line: 1, column: 0 },\n                end: { line: 4, column: 1 }\n            }\n        };\n        \n        sourceCode = new SourceCode(text, ast);\n    });\n\n    it('should return false for adjacent tokens with no space', () => {\n        // Mock tokens - in real usage these would come from the AST\n        const token1 = { range: [0, 8], loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 8 } } };\n        const token2 = { range: [8, 9], loc: { start: { line: 1, column: 8 }, end: { line: 1, column: 9 } } };\n        \n        assert.strictEqual(sourceCode.isSpaceBetween(token1, token2), false);\n    });\n\n    it('should return true for tokens separated by space', () => {\n        const token1 = { range: [11, 14], loc: { start: { line: 2, column: 2 }, end: { line: 2, column: 5 } } };\n        const token2 = { range: [15, 16], loc: { start: { line: 2, column: 6 }, end: { line: 2, column: 7 } } };\n        \n        assert.strictEqual(sourceCode.isSpaceBetween(token1, token2), true);\n    });\n\n    it('should return true for tokens separated by newline', () => {\n        const token1 = { range: [30, 31], loc: { start: { line: 2, column: 21 }, end: { line: 2, column: 22 } } };\n        const token2 = { range: [32, 36], loc: { start: { line: 3, column: 2 }, end: { line: 3, column: 6 } } };\n        \n        assert.strictEqual(sourceCode.isSpaceBetween(token1, token2), true);\n    });\n\n    it('should return true for tokens separated by comment', () => {\n        const token1 = { range: [15, 16], loc: { start: { line: 2, column: 6 }, end: { line: 2, column: 7 } } };\n        const token2 = { range: [22, 23], loc: { start: { line: 2, column: 13 }, end: { line: 2, column: 14 } } };\n        \n        // Note: Behavior might depend on implementation - whether comments count as space\n        assert.strictEqual(sourceCode.isSpaceBetween(token1, token2), true);\n    });\n\n    it('should throw error when first token is invalid', () => {\n        const token2 = { range: [0, 1], loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 1 } } };\n        \n        assert.throws(() => sourceCode.isSpaceBetween(null, token2), TypeError);\n    });\n\n    it('should throw error when second token is invalid', () => {\n        const token1 = { range: [0, 1], loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 1 } } };\n        \n        assert.throws(() => sourceCode.isSpaceBetween(token1, undefined), TypeError);\n    });\n\n    it('should return false for non-consecutive tokens', () => {\n        const token1 = { range: [0, 8], loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 8 } } };\n        const token2 = { range: [30, 31], loc: { start: { line: 2, column: 21 }, end: { line: 2, column: 22 } } };\n        \n        assert.strictEqual(sourceCode.isSpaceBetween(token1, token2), false);\n    });\n});\n```\n\nNote: In a real test environment, you would:\n1. Use actual parsed tokens from the AST instead of mock tokens\n2. Potentially test more edge cases depending on the exact behavior of the internal `isSpaceBetween` function\n3. Add tests for tab characters if they're relevant\n4. Consider adding tests for tokens spanning multiple lines\n\nThe tests above provide good coverage but might need adjustment based on the exact behavior of the internal implementation."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 148,
+      "completion_tokens": 1358,
+      "total_tokens": 1506,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 148
+    },
+    "system_fingerprint": ""
+  }
+}

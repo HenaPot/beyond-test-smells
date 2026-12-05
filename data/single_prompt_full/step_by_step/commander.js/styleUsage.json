@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "commander.js",
+  "target": "styleUsage",
+  "tp_access_path": "commander.Help.prototype.styleUsage",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.styleUsage` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\nstyleUsage(str) {\n    // Usage has lots of parts the user might like to color separately! Assume default usage string which is formed like:\n    //    command subcommand [options] [command] <foo> [bar]\n    return str\n      .split(' ')\n      .map((word) => {\n        if (word === '[options]') return this.styleOptionText(word);\n        if (word === '[command]') return this.styleSubcommandText(word);\n        if (word[0] === '[' || word[0] === '<')\n          return this.styleArgumentText(word);\n        return this.styleCommandText(word); // Restrict to initial words?\n      })\n      .join(' ');\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 270,
+    "completion_tokens": 1122,
+    "total_tokens": 1392,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 270
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:38:07+00:00",
+  "response": {
+    "id": "01a213c8b7b8112d80b295f85a031744",
+    "object": "chat.completion",
+    "created": 1795628251,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let's analyze the `styleUsage` function step by step:\n\nWhat the function does:\n1. Takes a usage string (like \"command subcommand [options] [command] <foo> [bar]\")\n2. Splits it into words/parts\n3. Applies different styling based on each part's format:\n   - `[options]` gets styled with `styleOptionText`\n   - `[command]` gets styled with `styleSubcommandText`\n   - Words starting with `[` or `<` (arguments) get styled with `styleArgumentText`\n   - Other words (commands) get styled with `styleCommandText`\n4. Joins the styled parts back together with spaces\n\nKey test cases to consider:\n1. Full usage string with all part types\n2. Empty string edge case\n3. Single-word command\n4. Mixed case with multiple argument types\n5. Words with special characters that aren't arguments\n6. Multiple spaces between words\n\nMocking approach:\nSince we're testing styling, we'll mock the style methods to return predictable strings we can assert against.\n\nHere's the complete test file:\n\n```js\nconst assert = require('node:assert');\nconst commander = require('commander');\nconst sinon = require('sinon');\n\ndescribe('Help.prototype.styleUsage', function() {\n  let helpInstance;\n  let styleOptionTextStub;\n  let styleSubcommandStub;\n  let styleArgumentStub;\n  let styleCommandStub;\n\n  beforeEach(function() {\n    helpInstance = new commander.Help();\n    \n    // Stub all the style methods to return predictable values\n    styleOptionTextStub = sinon.stub(helpInstance, 'styleOptionText')\n      .callsFake(text => `OPTION(${text})`);\n    styleSubcommandStub = sinon.stub(helpInstance, 'styleSubcommandText')\n      .callsFake(text => `SUBCOMMAND(${text})`);\n    styleArgumentStub = sinon.stub(helpInstance, 'styleArgumentText')\n      .callsFake(text => `ARG(${text})`);\n    styleCommandStub = sinon.stub(helpInstance, 'styleCommandText')\n      .callsFake(text => `CMD(${text})`);\n  });\n\n  afterEach(function() {\n    sinon.restore();\n  });\n\n  it('should handle full usage string with all part types', function() {\n    const input = 'cmd sub [options] [command] <required> [optional]';\n    const result = helpInstance.styleUsage(input);\n    \n    assert.strictEqual(\n      result,\n      'CMD(cmd) CMD(sub) OPTION([options]) SUBCOMMAND([command]) ARG(<required>) ARG([optional])'\n    );\n    \n    sinon.assert.calledOnce(styleOptionTextStub.withArgs('[options]'));\n    sinon.assert.calledOnce(styleSubcommandStub.withArgs('[command]'));\n    sinon.assert.calledTwice(styleArgumentStub);\n    sinon.assert.calledTwice(styleCommandStub);\n  });\n\n  it('should handle empty string', function() {\n    const result = helpInstance.styleUsage('');\n    assert.strictEqual(result, '');\n    sinon.assert.notCalled(styleOptionTextStub);\n    sinon.assert.notCalled(styleSubcommandStub);\n    sinon.assert.notCalled(styleArgumentStub);\n    sinon.assert.notCalled(styleCommandStub);\n  });\n\n  it('should handle single command', function() {\n    const result = helpInstance.styleUsage('command');\n    assert.strictEqual(result, 'CMD(command)');\n    sinon.assert.calledOnce(styleCommandStub);\n    sinon.assert.notCalled(styleOptionTextStub);\n    sinon.assert.notCalled(styleSubcommandStub);\n    sinon.assert.notCalled(styleArgumentStub);\n  });\n\n  it('should handle multiple spaces between words', function() {\n    const result = helpInstance.styleUsage('cmd  sub  [options]');\n    assert.strictEqual(result, 'CMD(cmd) CMD(sub) OPTION([options])');\n  });\n\n  it('should style different argument types correctly', function() {\n    const result = helpInstance.styleUsage('[opt] <req>');\n    assert.strictEqual(result, 'ARG([opt]) ARG(<req>)');\n    sinon.assert.notCalled(styleCommandStub);\n    sinon.assert.notCalled(styleSubcommandStub);\n    sinon.assert.notCalled(styleOptionTextStub);\n    sinon.assert.calledTwice(styleArgumentStub);\n  });\n\n  it('should not style special-looking words unless they start with [ or <', function() {\n    const result = helpInstance.styleUsage('options> command]');\n    assert.strictEqual(result, 'CMD(options>) CMD(command])');\n    sinon.assert.calledTwice(styleCommandStub);\n    sinon.assert.notCalled(styleArgumentStub);\n  });\n});\n```\n\nNote: This test requires the `sinon` package for stubbing, which is a common testing utility. The tests:\n1. Verify the correct styling methods are called for each part type\n2. Check the final output string is correctly assembled\n3. Handle edge cases like empty strings and special characters\n4. Preserve the original spacing (collapsing multiple spaces to single)\n5. Verify no unexpected styling is applied to non-matching words"
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 270,
+      "completion_tokens": 1122,
+      "total_tokens": 1392,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 270
+    },
+    "system_fingerprint": ""
+  }
+}

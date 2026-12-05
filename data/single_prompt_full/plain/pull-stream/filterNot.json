@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "filterNot",
+  "tp_access_path": "pull-stream.filterNot",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.filterNot` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction filterNot (test) {\n  test = tester(test)\n  return filter(function (data) { return !test(data) })\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 105,
+    "completion_tokens": 740,
+    "total_tokens": 845,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 105
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:41:07+00:00",
+  "response": {
+    "id": "01a2147068e428081200dfe492aea3c6",
+    "object": "chat.completion",
+    "created": 1795639241,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.filterNot` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { test } = require('node:test'); // Only needed if tester is not defined elsewhere\n\ndescribe('pull_stream.filterNot', () => {\n  it('should filter out values that pass the test', (done) => {\n    const isEven = x => x % 2 === 0;\n    const source = pull_stream.values([1, 2, 3, 4, 5]);\n    const filtered = pull_stream.filterNot(isEven);\n    const sink = pull_stream.collect((err, result) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, [1, 3, 5]);\n      done();\n    });\n\n    pull_stream(source, filtered, sink);\n  });\n\n  it('should work with a predicate function', (done) => {\n    const greaterThanTen = x => x > 10;\n    const source = pull_stream.values([5, 15, 8, 20, 3]);\n    const filtered = pull_stream.filterNot(greaterThanTen);\n    const sink = pull_stream.collect((err, result) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, [5, 8, 3]);\n      done();\n    });\n\n    pull_stream(source, filtered, sink);\n  });\n\n  it('should pass through all values when test always returns false', (done) => {\n    const alwaysFalse = () => false;\n    const source = pull_stream.values(['a', 'b', 'c']);\n    const filtered = pull_stream.filterNot(alwaysFalse);\n    const sink = pull_stream.collect((err, result) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, ['a', 'b', 'c']);\n      done();\n    });\n\n    pull_stream(source, filtered, sink);\n  });\n\n  it('should filter out all values when test always returns true', (done) => {\n    const alwaysTrue = () => true;\n    const source = pull_stream.values([1, 2, 3]);\n    const filtered = pull_stream.filterNot(alwaysTrue);\n    const sink = pull_stream.collect((err, result) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, []);\n      done();\n    });\n\n    pull_stream(source, filtered, sink);\n  });\n\n  it('should handle empty streams', (done) => {\n    const isTruthy = x => !!x;\n    const source = pull_stream.values([]);\n    const filtered = pull_stream.filterNot(isTruthy);\n    const sink = pull_stream.collect((err, result) => {\n      assert.ifError(err);\n      assert.deepStrictEqual(result, []);\n      done();\n    });\n\n    pull_stream(source, filtered, sink);\n  });\n});\n```\n\nThis test suite covers:\n1. Basic filtering functionality (filtering out even numbers)\n2. Different predicate functions\n3. Edge cases where the test always passes or always fails\n4. Empty input streams\n5. Different data types (numbers and strings)\n\nNote: The tests assume that the `tester` function referenced in the original code is either imported from somewhere in pull-stream or is a utility function that converts various test formats (like regex or property matchers) into predicate functions. If you need to explicitly define it, you would need to add that helper function."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 105,
+      "completion_tokens": 740,
+      "total_tokens": 845,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 105
+    },
+    "system_fingerprint": ""
+  }
+}

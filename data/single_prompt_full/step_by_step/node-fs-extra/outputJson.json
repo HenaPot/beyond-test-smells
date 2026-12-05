@@ -1,0 +1,54 @@
+{
+  "variant": "step_by_step",
+  "project": "node-fs-extra",
+  "target": "outputJson",
+  "tp_access_path": "fs-extra.outputJson",
+  "package": "fs-extra",
+  "prompt": "Write unit tests for the function `fs_extra.outputJson` from the npm package `fs-extra`.\nLoad the package with: const fs_extra = require('fs-extra');\n\nHere is the function's code:\n```js\nfunction (...args) {\n    const cb = args[args.length - 1]\n    if (typeof cb !== 'function') return fn.apply(this, args)\n    else {\n      args.pop()\n      fn.apply(this, args).then(r => cb(null, r), cb)\n    }\n  }\n```\n\nBefore writing the tests, think step by step: what does the function do, which\ninputs and edge cases matter, and what should each one return or throw? Write\nthis reasoning first, then the test file.\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 186,
+    "completion_tokens": 1062,
+    "total_tokens": 1248,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 186
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T19:53:22+00:00",
+  "response": {
+    "id": "01a214448283198dd742c9f70f9c4e06",
+    "object": "chat.completion",
+    "created": 1795636364,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Let me analyze the function step by step before writing the tests:\n\n1. Function Analysis:\n- This appears to be a wrapper function around some `fn` (likely a promise-based function)\n- It handles both callback and promise styles\n- If last arg is a function (callback), it calls `fn` as promise and converts to callback style\n- Otherwise, it calls `fn` directly (passing through promise)\n\n2. Key Test Cases:\n- Should test both callback and promise usage\n- Should verify proper error handling for both styles\n- Should test with different argument counts\n- Should verify the function passes through the promise result correctly\n- Should test error cases (when `fn` rejects)\n\n3. Edge Cases:\n- No arguments provided\n- Non-function passed as callback\n- Error cases from underlying `fn`\n- Various argument combinations\n\nHere's the complete test file:\n\n```js\nconst assert = require('assert');\nconst fs_extra = require('fs-extra');\nconst { promisify } = require('util');\nconst { stub } = require('sinon');\n\ndescribe('fs_extra.outputJson', () => {\n  let mockFn;\n  let originalFn;\n\n  before(() => {\n    // Store original function\n    originalFn = fs_extra.outputJson.__get__('fn');\n    // Create mock function\n    mockFn = stub();\n    // Replace with our mock\n    fs_extra.outputJson.__set__('fn', mockFn);\n  });\n\n  after(() => {\n    // Restore original function\n    fs_extra.outputJson.__set__('fn', originalFn);\n  });\n\n  beforeEach(() => {\n    mockFn.reset();\n  });\n\n  it('should work in promise mode', async () => {\n    const testResult = { success: true };\n    mockFn.resolves(testResult);\n    \n    const result = await fs_extra.outputJson('file.json', { data: 1 });\n    assert.deepStrictEqual(result, testResult);\n    assert.strictEqual(mockFn.callCount, 1);\n  });\n\n  it('should work in callback mode', (done) => {\n    const testResult = { success: true };\n    mockFn.resolves(testResult);\n    \n    fs_extra.outputJson('file.json', { data: 1 }, (err, result) => {\n      try {\n        assert.ifError(err);\n        assert.deepStrictEqual(result, testResult);\n        assert.strictEqual(mockFn.callCount, 1);\n        done();\n      } catch (e) {\n        done(e);\n      }\n    });\n  });\n\n  it('should handle errors in promise mode', async () => {\n    const testError = new Error('Failed');\n    mockFn.rejects(testError);\n    \n    await assert.rejects(\n      fs_extra.outputJson('file.json', { data: 1 }),\n      testError\n    );\n    assert.strictEqual(mockFn.callCount, 1);\n  });\n\n  it('should handle errors in callback mode', (done) => {\n    const testError = new Error('Failed');\n    mockFn.rejects(testError);\n    \n    fs_extra.outputJson('file.json', { data: 1 }, (err, result) => {\n      try {\n        assert.strictEqual(err, testError);\n        assert.strictEqual(result, undefined);\n        assert.strictEqual(mockFn.callCount, 1);\n        done();\n      } catch (e) {\n        done(e);\n      }\n    });\n  });\n\n  it('should pass through arguments correctly', async () => {\n    mockFn.resolves(true);\n    \n    await fs_extra.outputJson('file.json', { data: 1 }, { spaces: 2 });\n    assert.deepStrictEqual(mockFn.firstCall.args, [\n      'file.json',\n      { data: 1 },\n      { spaces: 2 }\n    ]);\n  });\n\n  it('should handle no callback provided', async () => {\n    const testResult = { success: true };\n    mockFn.resolves(testResult);\n    \n    const result = await fs_extra.outputJson('file.json');\n    assert.deepStrictEqual(result, testResult);\n  });\n\n  it('should handle non-function callback', async () => {\n    const testResult = { success: true };\n    mockFn.resolves(testResult);\n    \n    // This would throw if the function didn't handle non-function callbacks\n    const result = await fs_extra.outputJson('file.json', 'not a function');\n    assert.deepStrictEqual(result, testResult);\n    assert.strictEqual(mockFn.callCount, 1);\n  });\n});\n```\n\nNote: This test uses `sinon` for stubbing and `rewire`-like functionality (__get__/__set__) to mock the internal `fn`. You may need to install these packages:\n```bash\nnpm install --save-dev sinon rewire\n```\n\nIf you can't use these, you would need to mock `fs_extra.outputJson` at a higher level or use a different mocking approach. The tests demonstrate all the key scenarios we identified in our analysis."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 186,
+      "completion_tokens": 1062,
+      "total_tokens": 1248,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 186
+    },
+    "system_fingerprint": ""
+  }
+}

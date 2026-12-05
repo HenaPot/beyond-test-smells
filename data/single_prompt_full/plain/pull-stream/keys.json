@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "pull-stream",
+  "target": "keys",
+  "tp_access_path": "pull-stream.keys",
+  "package": "pull-stream",
+  "prompt": "Write unit tests for the function `pull_stream.keys` from the npm package `pull-stream`.\nLoad the package with: const pull_stream = require('pull-stream');\n\nHere is the function's code:\n```js\nfunction (object) {\n  return values(Object.keys(object))\n}\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 89,
+    "completion_tokens": 700,
+    "total_tokens": 789,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 89
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T20:45:04+00:00",
+  "response": {
+    "id": "01a214740ec3e6f695cfa1baff67135c",
+    "object": "chat.completion",
+    "created": 1795639480,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `pull_stream.keys` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst pull_stream = require('pull-stream');\nconst { keys, values } = pull_stream;\n\ndescribe('pull-stream.keys', () => {\n  it('should return an empty stream for an empty object', (done) => {\n    pull_stream(\n      keys({}),\n      pull_stream.collect((err, arr) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, []);\n        done();\n      })\n    );\n  });\n\n  it('should return all keys of an object in a stream', (done) => {\n    const input = { a: 1, b: 2, c: 3 };\n    const expected = ['a', 'b', 'c'];\n    \n    pull_stream(\n      keys(input),\n      pull_stream.collect((err, arr) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, expected);\n        done();\n      })\n    );\n  });\n\n  it('should handle objects with Symbol keys', (done) => {\n    const sym = Symbol('test');\n    const input = { [sym]: 'value', a: 1 };\n    const expected = ['a']; // Note: Symbols are not included in Object.keys\n    \n    pull_stream(\n      keys(input),\n      pull_stream.collect((err, arr) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, expected);\n        done();\n      })\n    );\n  });\n\n  it('should work with inherited properties when enumerable', (done) => {\n    const parent = { a: 1 };\n    const child = Object.create(parent);\n    child.b = 2;\n    \n    // Make 'a' enumerable in child\n    Object.defineProperty(child, 'a', { enumerable: true });\n    \n    pull_stream(\n      keys(child),\n      pull_stream.collect((err, arr) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr.sort(), ['a', 'b'].sort());\n        done();\n      })\n    );\n  });\n\n  it('should not include non-enumerable properties', (done) => {\n    const obj = {};\n    Object.defineProperty(obj, 'hidden', { value: 42, enumerable: false });\n    \n    pull_stream(\n      keys(obj),\n      pull_stream.collect((err, arr) => {\n        assert.ifError(err);\n        assert.deepStrictEqual(arr, []);\n        done();\n      })\n    );\n  });\n});\n```\n\nThis test suite covers:\n1. Empty object case\n2. Basic object with string keys\n3. Objects with Symbol keys (which are not included in Object.keys)\n4. Inherited properties when they're enumerable\n5. Non-enumerable properties (which should be excluded)\n\nThe tests use `pull_stream.collect` to gather all values from the stream and verify them against expected results. Each test follows the same pattern:\n1. Create input object\n2. Define expected output\n3. Run the stream through keys function\n4. Collect results and assert they match expectations\n5. Call done() to handle async completion\n\nNote that we're assuming the `values` function referenced in the implementation is also available from pull-stream (as shown in the require statement)."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 89,
+      "completion_tokens": 700,
+      "total_tokens": 789,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 89
+    },
+    "system_fingerprint": ""
+  }
+}

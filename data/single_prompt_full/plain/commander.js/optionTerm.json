@@ -1,0 +1,54 @@
+{
+  "variant": "plain",
+  "project": "commander.js",
+  "target": "optionTerm",
+  "tp_access_path": "commander.Help.prototype.optionTerm",
+  "package": "commander",
+  "prompt": "Write unit tests for the function `commander.Help.prototype.optionTerm` from the npm package `commander`.\nLoad the package with: const commander = require('commander');\n\nHere is the function's code:\n```js\noptionTerm(option) {\n    return option.flags;\n  }\n```\n\nUse Mocha (describe/it) and Node's built-in assert module.\nReply with one complete test file in a single ```js code block.",
+  "request": {
+    "model": "deepseek-ai/DeepSeek-V3",
+    "temperature": 0.7
+  },
+  "base_url": "https://api.siliconflow.com/v1",
+  "model_reported": "deepseek-ai/DeepSeek-V3",
+  "usage": {
+    "prompt_tokens": 94,
+    "completion_tokens": 486,
+    "total_tokens": 580,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 94
+  },
+  "code_block_found": true,
+  "created_utc": "2026-11-25T17:04:43+00:00",
+  "response": {
+    "id": "01a213aa6a530b3aa8b46a2036306b72",
+    "object": "chat.completion",
+    "created": 1795626265,
+    "model": "deepseek-ai/DeepSeek-V3",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Here's a complete test file for the `optionTerm` function using Mocha and Node's assert module:\n\n```js\nconst assert = require('assert');\nconst commander = require('commander');\nconst { Help } = commander;\n\ndescribe('Help.prototype.optionTerm', function() {\n  it('should return the flags when given an option with short and long flags', function() {\n    const help = new Help();\n    const option = new commander.Option('-s, --short');\n    const result = help.optionTerm(option);\n    assert.strictEqual(result, '-s, --short');\n  });\n\n  it('should return just a short flag when given an option with only short flag', function() {\n    const help = new Help();\n    const option = new commander.Option('-s');\n    const result = help.optionTerm(option);\n    assert.strictEqual(result, '-s');\n  });\n\n  it('should return just a long flag when given an option with only long flag', function() {\n    const help = new Help();\n    const option = new commander.Option('--long');\n    const result = help.optionTerm(option);\n    assert.strictEqual(result, '--long');\n  });\n\n  it('should return an empty string when given an option with no flags', function() {\n    const help = new Help();\n    const option = new commander.Option('');\n    const result = help.optionTerm(option);\n    assert.strictEqual(result, '');\n  });\n\n  it('should return the flags when given an option with flags and description', function() {\n    const help = new Help();\n    const option = new commander.Option('-v, --verbose', 'output extra information');\n    const result = help.optionTerm(option);\n    assert.strictEqual(result, '-v, --verbose');\n  });\n});\n```\n\nThis test suite covers:\n1. Basic case with both short and long flags\n2. Option with only a short flag\n3. Option with only a long flag\n4. Edge case with empty flags\n5. Case where the option includes a description (verifying that only the flags are returned)\n\nThe tests use Node's built-in assert module for simplicity and Mocha's describe/it syntax for organization. Each test creates a new instance of Help and tests the optionTerm method with different types of Option objects."
+        },
+        "finish_reason": "stop",
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 94,
+      "completion_tokens": 486,
+      "total_tokens": 580,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 94
+    },
+    "system_fingerprint": ""
+  }
+}
